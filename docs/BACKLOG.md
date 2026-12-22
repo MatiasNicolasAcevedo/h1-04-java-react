@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-007 · P0 · S · 🧠 frontera · CI con `verify.sh` → [tarea](tasks/T-007-ci-workflow.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -88,6 +88,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)
 - T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)
 - T-013 · Ping keep-alive de Render solo si está habilitado · 2026-12-22 · [PR #14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14)
 - T-005 · PropTypes en los 12 componentes que fallaban (34 → 3 problemas de lint) · 2026-12-22 · [PR #16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16)
@@ -97,4 +98,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
 - T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
 - T-014 · Sin credenciales ni datos personales en la consola del navegador · 2026-12-22 · [PR #9](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/9)
-- T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
