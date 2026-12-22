@@ -1,4 +1,5 @@
 // src/components/DoctorCard.jsx
+import PropTypes from "prop-types";
 
 const DoctorCard = ({ doctor }) => {
   return (
@@ -23,6 +24,15 @@ const DoctorCard = ({ doctor }) => {
       </div>
     </div>
   );
+};
+
+DoctorCard.propTypes = {
+  doctor: PropTypes.shape({
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
+    city: PropTypes.string,
+    specialties: PropTypes.arrayOf(PropTypes.string).isRequired,
+  }).isRequired,
 };
 
 export default DoctorCard;
