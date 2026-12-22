@@ -1,5 +1,5 @@
 # T-003 · Read the API base URL from VITE_API_URL
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-003-client-api-base-url-from-env` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca configuración y deploy del front)

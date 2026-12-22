@@ -7,13 +7,12 @@
 > Próximo ID libre: T-023
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-003 · P0 · S · 🤖 gratuito · URL de la API desde `VITE_API_URL` → [tarea](tasks/T-003-client-api-base-url-from-env.md)
 
 ## ✅ Listas (la cola)
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede crearse un ADMIN sin token._
-- T-003 · P0 · S · 🤖 gratuito · URL de la API desde `VITE_API_URL` → [tarea](tasks/T-003-client-api-base-url-from-env.md)
 - T-002 · P0 · S · 🤖 gratuito · El back carga `server/.env` solo → [tarea](tasks/T-002-server-load-dotenv.md)
 - T-001 · P0 · M · 🧠 frontera · Infraestructura de tests del back (Testcontainers + JaCoCo) → [tarea](tasks/T-001-server-test-infrastructure.md)
 - T-008 · P0 · M · 🧠 frontera · Registro de admin solo para admins + contraseñas seed por env (🔴) → [tarea](tasks/T-008-server-secure-admin-register-and-seed-credentials.md)
