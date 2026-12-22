@@ -63,8 +63,6 @@ Desde la raíz del repo:
 
 **Resultado esperado:** al cabo de ~30 s (más la primera vez, por las descargas) aparece el cuadro `Justina.io running locally` con las URLs. Abrí http://localhost:5173. `Ctrl+C` apaga todo.
 
-> ⚠️ Hoy el front llama a la API de producción, no a la local: el login desde la pantalla no funciona en local. Ver [T-003](docs/tasks/T-003-client-api-base-url-from-env.md).
-
 ### Paso a paso
 
 Es lo mismo que hace `./scripts/dev.sh`, explicado. Usá **dos terminales**: una para el back y otra para el front.
@@ -143,7 +141,11 @@ PASS=$(sed -n 's/.*encode("\([^"]*\)").*/\1/p' server/src/main/java/io/justina/s
 
 Resultado esperado: un JSON con `"message":"Welcome to Justina.io"`, `"role":"ADMIN"` y un `token`.
 
-**7. Levantar el front** (terminal 2, desde la raíz del repo; queda corriendo).
+**7. Levantar el front** (terminal 2, desde la raíz del repo; queda corriendo). El primer comando crea el archivo de variables que apunta el front a tu back local.
+
+```bash
+cp client/.env.example client/.env
+```
 
 ```bash
 cd client
@@ -157,9 +159,7 @@ npm ci
 npm run dev
 ```
 
-Resultado esperado: `VITE v5... ready` y `Local: http://localhost:5173/`. Abrí esa URL: se ve la landing de Justina.io; en `/login` se ve el formulario.
-
-> ⚠️ Hoy falla el login desde la pantalla en local: el front tiene la URL de la API de producción fija en el código. Ver [T-003](docs/tasks/T-003-client-api-base-url-from-env.md). La API local funciona (paso 6).
+Resultado esperado: `VITE v5... ready` y `Local: http://localhost:5173/`. Abrí esa URL: se ve la landing de Justina.io. En `/login` podés entrar con los usuarios del paso 6: el doctor va a `/doctorPatient`, el paciente a `/patient` y el admin a `/admin`.
 
 **8. Correr los controles de calidad** (desde la raíz del repo).
 
@@ -197,10 +197,10 @@ docker compose down -v
 | `Cannot load driver class: ${DB_DRIVER_CLASS_NAME}` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar con el argumento del paso 5, desde `server/` |
 | `Connection to localhost:5432 refused` | La base no está levantada | `docker compose up -d --wait db` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Hay otro PostgreSQL local en el 5432 | Detenerlo (p. ej. `sudo service postgresql stop`) o cambiar el puerto en `docker-compose.yml` (`"5433:5432"`) y en `DB_URL` de `server/.env` |
-| `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o agregar `--server.port=8081` al argumento del paso 5 |
+| `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o agregar `--server.port=8081` al argumento del paso 5 y cambiar `VITE_API_URL` en `client/.env` |
 | `429 Too Many Requests` al bajar `postgres:16-alpine` | Límite de descargas anónimas de Docker Hub | `docker login`, o esperar y reintentar |
 | `release version 17 not supported` | Java menor a 17 | Instalar Java 21 (Prerrequisitos) |
-| El login en la pantalla falla o da error de CORS | El front llama a producción | Ver [T-003](docs/tasks/T-003-client-api-base-url-from-env.md) |
+| El login en la pantalla falla o da error de CORS | El back no está levantado, `VITE_API_URL` apunta a otro lado o el front no corre en el puerto 5173 (el único local que acepta el CORS) | Revisar el paso 5 y `client/.env`, y reiniciar `npm run dev` después de cambiarlo |
 | Faltan íconos en la interfaz | Se descargan de `api.iconify.design` en tiempo de ejecución | Requiere conexión a internet |
 
 Más detalle (variables, sin Docker, IDE, debugging): [docs/SETUP.md](docs/SETUP.md).

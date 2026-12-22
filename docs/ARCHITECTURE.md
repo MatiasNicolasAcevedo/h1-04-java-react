@@ -13,7 +13,7 @@ flowchart LR
   S -. ping cada 14 min .-> S
 ```
 
-- **client** (`client/`): SPA sin SSR. Rutas por rol en `Router/Routers.jsx`; sesión en `context/DoctorContext.jsx` (`localStorage["authData"]`); HTTP en `services/*.js` (URL de producción fija hasta T-003).
+- **client** (`client/`): SPA sin SSR. Rutas por rol en `Router/Routers.jsx`; sesión en `context/DoctorContext.jsx` (`localStorage["authData"]`); HTTP en `services/*.js` (URL base en `services/api.js`, desde `VITE_API_URL`).
 - **server** (`server/`): API REST stateless. Capas `controllers → services (impl) → repositories → entities`, DTOs en `dtos/`. Seed al arrancar (`data/`). OpenAPI en `/v3/api-docs`, Swagger UI en `/swagger-ui`.
 - **DB**: esquema generado por Hibernate (`ddl-auto=create-drop`), sin migraciones versionadas.
 

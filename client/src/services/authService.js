@@ -1,4 +1,4 @@
-const API = 'https://h1-04-java-react-qrtk.onrender.com/v1/api/'
+import { API } from './api';
 
 export const login = async (email, password) => {
   const response = await fetch(`${API}auth/login`, {

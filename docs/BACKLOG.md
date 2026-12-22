@@ -7,7 +7,7 @@
 > Próximo ID libre: T-023
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-003 · P0 · S · 🤖 gratuito · URL de la API desde `VITE_API_URL` → [tarea](tasks/T-003-client-api-base-url-from-env.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -81,6 +81,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-019 · Alinear flujo de agentes y docs con el prompt de bootstrap v3 · 2026-10-10 · [PR #2](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/2), mergeado dentro del [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-000 · Auditoría inicial y harness para agentes · 2026-10-10 · [PR #1](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/1)
