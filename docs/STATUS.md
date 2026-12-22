@@ -1,28 +1,28 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-012_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-006_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20) (T-012); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde. Con él se completa la iteración 2.
+- Último PR de tarea: [#21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21) (T-006); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** T-006 · Infraestructura de tests del front · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
+- **Próximo paso:** T-016 · `PrivateRoute` redirige sin sesión · **ejecuta: 🤖 agente gratuito (IntelliJ)** (o 🧠, si sigue en Claude Code)
+- **Qué hacer:** abrí un chat nuevo del agente de IntelliJ y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`» (en Claude Code: «/tarea»).
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 75 tests, necesita Docker · client: build ✅, lint ✅ |
+| verify.sh | server ✅ · client ✅ | server: 75 tests, necesita Docker · client: build ✅, lint ✅, 2 tests |
 | CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
-| Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
-| Dependencias (npm) | 🔴 1 crítica, 9 altas (14 en total) | T-022 bajó de 35 a 14 · la crítica es del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
+| Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front 4 % (umbral 4 %) · sin E2E | → T-010 |
+| Dependencias (npm) | 🔴 3 críticas, 9 altas (21 en total) | T-022 bajó de 35 a 14 y T-006 sumó 7, todas de herramientas de test que no llegan a la app · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
 | Seguridad | 🔴 reproducido 2026-12-22 en local | un paciente ve y modifica datos de otros pacientes y doctores → T-009 · resueltos: token que abría la cuenta de otro (T-026), registro de admin sin token (T-008), cambio de contraseñas ajenas (T-024), contraseña inicial pública (T-023) y contraseñas en los logs (T-025) |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 2 de 3 completa (6/6), sigue la 3 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 3 de 3 en curso · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -41,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-006 · el front tiene tests (Vitest) y el gate los corre con umbral de cobertura · PR #21
 - 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
 - 2026-12-22 · 🧠 Claude Code · implementó T-007 · cada PR y `main` corren `verify.sh` en GitHub; vuelve a funcionar el control del título · PR #18
 - 2026-12-22 · 🧠 Claude Code · implementó T-018 · el lint del front pasa y `verify.sh` queda en verde · PR #17
 - 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14
-- 2026-12-22 · 🧠 Claude Code · implementó T-005 · los componentes que fallaban declaran sus `propTypes`; quedan 3 warnings de lint · PR #16

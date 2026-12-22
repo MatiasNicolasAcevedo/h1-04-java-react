@@ -1,5 +1,5 @@
 # T-006 · Set up client test infrastructure (Vitest + Testing Library + MSW)
-- Estado: En curso · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-006-client-test-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: docs/TESTING.md §1
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -36,14 +36,19 @@ El front no tiene tests ni script `test` (auditoría §4.7). Las tareas 🤖 de 
 5. `scripts/verify.sh` ya corre `npm test` si existe el script: comprobarlo.
 
 ## Criterios de aceptación
-- [ ] `cd client && npm test` pasa con ≥ 2 tests.
-- [ ] `npx vitest run src/Components/Login/Login.test.jsx -t "redirects"` corre un solo test.
-- [ ] `npm run test:coverage` genera `coverage/` y falla si se baja el umbral (probado).
-- [ ] `./scripts/verify.sh client` muestra `✅ tests` (el lint puede seguir fallando si T-004/T-005 no se mergearon).
-- [ ] TESTING.md cita `Login.test.jsx` como referencia; STATUS.md con cobertura de base.
+- [x] `cd client && npm test` pasa con ≥ 2 tests.
+- [x] `npx vitest run src/Components/Login/Login.test.jsx -t "redirects"` corre un solo test.
+- [x] `npm run test:coverage` genera `coverage/` y falla si se baja el umbral (probado).
+- [x] `./scripts/verify.sh client` muestra `✅ tests` (el lint puede seguir fallando si T-004/T-005 no se mergearon).
+- [x] TESTING.md cita `Login.test.jsx` como referencia; STATUS.md con cobertura de base.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Vitest 3 y MSW 2, no las últimas: Vitest 4+ y MSW 3 piden Vite 6 o más. Por lo mismo, jest-dom 6 (la 8 pide Vitest 5). Suben junto con Vite (P1).
+- `InputComponent`: el `<label>` apuntaba a un `id` que el `<input>` no tenía. Se agregó `id={name}`: hacía falta para consultar por label y además mejora la accesibilidad.
+- El gate corre `npm run test:coverage` en vez de `npm test`: si no, el umbral no se controlaría nunca.
+- El umbral es solo de líneas y sentencias (motivo en `docs/TESTING.md` §5). Probado: con 5 % el comando falla.
+- MSW también responde a `api.iconify.design`, de donde `@iconify/react` baja los íconos: los tests no salen a la red.
+- El caso de error espera «ErrorMessage», el texto actual; cambia cuando se haga la tarea del backlog sobre ese mensaje.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21) · Qué cambió: `npm test` y `npm run test:coverage`, umbral de 4 % y control en `verify.sh` · Tests agregados: `Login.test.jsx` (2 casos) · Pendientes → `npm audit` suma avisos de Vitest 3, solo de desarrollo: van con la línea del backlog sobre versiones mayores
