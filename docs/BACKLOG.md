@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-007 · P0 · S · 🧠 frontera · CI con `verify.sh` → [tarea](tasks/T-007-ci-workflow.md)
 
 ## ✅ Listas (la cola)
 
@@ -17,7 +17,6 @@ _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back t
 
 ### Iteración 2 · Gate en verde y CI
 _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
-- T-007 · P0 · S · 🧠 frontera · CI con `verify.sh` → [tarea](tasks/T-007-ci-workflow.md)
 - T-012 · P0 · S · 🤖 gratuito · Dependabot → [tarea](tasks/T-012-dependabot.md)
 
 ### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
@@ -53,6 +52,8 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Login con clave incorrecta muestra el texto «ErrorMessage»: `Login.jsx` espera «Invalid credentials» y el back responde «Error al iniciar sesión: Bad credentials» · P1 · 🤖
 - `PreviousConsultation.jsx` pide los turnos (`getAppointmentById`) y descarta la respuesta: usarla o quitar el pedido · P2 · 🤖
 - `Login.jsx:168` usa `theme="purpleClear"`, que `ButtonComponent` no acepta: aviso en la consola · P3 · 🤖
+- Un 401/403 al pedir un paciente no cierra la sesión: `patientServices.js` lanza «Error fetching doctor data» y `fetchPatientById` espera «Error fetching patient data» · P2 · 🤖
+- `updateAvailableHours` (`NewTurn.jsx`) no maneja los errores del pedido de turnos · P2 · 🤖
 - «Nuevo turno» pide los turnos del paciente 2 veces al elegir un día (el clic y el efecto) · P3 · 🤖
 - Borrar componentes sin uso: `DoctorCard`, `HomeLayout`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
