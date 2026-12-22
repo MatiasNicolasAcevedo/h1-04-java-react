@@ -7,6 +7,8 @@
   <ProfileButton text='Laboratorio' />
 </div>;
 
+import PropTypes from "prop-types";
+
 export default function ProfileButton(props) {
   return (
     <div className='bg-slate-400 py-4 text-center px-4 text-lg font-semibold w-[48%]'>
@@ -14,3 +16,7 @@ export default function ProfileButton(props) {
     </div>
   );
 }
+
+ProfileButton.propTypes = {
+  text: PropTypes.string.isRequired,
+};

@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-019 · Alinear flujo de agentes y docs con el prompt de bootstrap v3 · 2026-10-10 · [PR #2](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/2), mergeado dentro del [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)

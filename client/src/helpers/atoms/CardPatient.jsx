@@ -5,6 +5,7 @@ import {
   translateDay,
   translateAppointmentType,
 } from "../../utils/hourMapping";
+import PropTypes from "prop-types";
 
 export default function CardPatient(props) {
   const navigate = useNavigate();
@@ -46,3 +47,11 @@ export default function CardPatient(props) {
     </div>
   );
 }
+
+CardPatient.propTypes = {
+  id: PropTypes.number,
+  time: PropTypes.string,
+  name: PropTypes.string,
+  date: PropTypes.string,
+  description: PropTypes.string,
+};

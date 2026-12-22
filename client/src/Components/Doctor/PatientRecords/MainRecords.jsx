@@ -3,6 +3,7 @@ import consultation2 from "../../../Assets/Imgs/imgConsultation2.svg";
 import consultation3 from "../../../Assets/Imgs/imgConsultation3.svg";
 import consultation4 from "../../../Assets/Imgs/imgConsultation4.svg";
 import { Link } from "react-router-dom";
+import PropTypes from "prop-types";
 export default function MainRecords({ patient }) {
   return (
     <div className='flex flex-wrap gap-5'>
@@ -38,3 +39,7 @@ export default function MainRecords({ patient }) {
     </div>
   );
 }
+
+MainRecords.propTypes = {
+  patient: PropTypes.object,
+};

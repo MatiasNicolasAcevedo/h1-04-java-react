@@ -55,7 +55,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 | App completa en contenedores | `docker compose --profile app up -d --build` (existe desde T-020) |
 | E2E | `./scripts/e2e.sh` (existe desde T-010) |
 
-Hoy `verify.sh server` pasa (necesita Docker) y `verify.sh client` falla por lint (T-005, T-018): mirá `docs/STATUS.md` → Salud para saber qué es esperable.
+Hoy `verify.sh server` pasa (necesita Docker) y `verify.sh client` falla por lint (T-018): mirá `docs/STATUS.md` → Salud para saber qué es esperable.
 
 ## 4. Protocolo de sesión
 1. Al empezar: leé `docs/STATUS.md` y `docs/BACKLOG.md`, y mirá los PR abiertos (`gh pr list`; sin `gh`: `git ls-remote --heads origin`: una rama `*/T-NNN-*` = tarea tomada).
