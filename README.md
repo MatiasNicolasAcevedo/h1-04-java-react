@@ -3,6 +3,7 @@
 <p align="center">Plataforma web para la gestión médica de pacientes trasplantados y la coordinación entre pacientes, doctores e instituciones.<br>MVP creado por el equipo <b>h1-04-java-react</b> en la hackatón de <a href="https://www.nocountry.tech/">No Country</a>.<br><sub>Fork de <a href="https://github.com/No-Country-simulation/h1-04-java-react">No-Country-simulation/h1-04-java-react</a>, donde está el historial completo de commits del equipo.</sub></p>
 
 <p align="center">
+  <a href="https://github.com/MatiasNicolasAcevedo/h1-04-java-react/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MatiasNicolasAcevedo/h1-04-java-react/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Java 17+" src="https://img.shields.io/badge/Java-17%2B-007396?logo=openjdk&logoColor=white">
   <img alt="Spring Boot 3.3" src="https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?logo=springboot&logoColor=white">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">

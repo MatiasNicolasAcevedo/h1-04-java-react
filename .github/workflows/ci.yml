@@ -1,0 +1,47 @@
+name: CI
+
+# Runs the same gate used locally (scripts/verify.sh) on every PR and on main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Only PRs cancel superseded runs, so every commit on main keeps its result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      # Testcontainers uses the Docker that ships with ubuntu-latest.
+      - run: ./scripts/verify.sh
+        env:
+          VERIFY_LOG_DIR: verify-logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verify-reports
+          path: |
+            verify-logs/
+            server/target/site/jacoco/
+            client/coverage/
+          if-no-files-found: ignore
