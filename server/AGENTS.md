@@ -6,7 +6,8 @@ Solo lo específico del back. Lo general está en [../AGENTS.md](../AGENTS.md).
 - Configuración: `src/main/resources/application.properties`; todos los valores sensibles vienen de variables (`${DB_URL}`, `${SECRET}`, …) definidas en `server/.env` (ver `server/.env.example`, `docs/SETUP.md`).
 - Correr: desde `server/`, `./mvnw spring-boot:run` con la DB levantada (lee `server/.env`; la ruta es relativa a la carpeta desde donde arrancás).
 - Tests: `./mvnw -q test` · uno solo: `./mvnw -q test -Dtest='NombreTest#metodo'` · gate: `../scripts/verify.sh server`.
-- Hoy el único test (`ServerApplicationTests`) necesita DB y variables: falla sin ellas (T-001 lo resuelve con Testcontainers).
+- Tests de integración (`*IT`): anotá la clase con `@IntegrationTest` (app completa + seed + PostgreSQL en contenedor + MockMvc) y copiá el estilo de `HealthCheckIT`. Necesitan Docker corriendo; no usan `server/.env` ni la DB del compose.
+- Cobertura: `./mvnw verify` la mide (`target/site/jacoco/index.html`) y falla si baja de `jacoco.line.minimum` (`pom.xml`). Ese número solo sube.
 - Seguridad: endpoints públicos en `config/security/SecurityConfig.java` (`publicEndpoints()`); el resto requiere `Authorization: Bearer <jwt>`. **No hay control por rol** todavía (T-009): no asumas que existe.
 - Seed: `data/MasterDataLoader.java` orquesta los `DataLoader*`; las contraseñas de ejemplo están ahí y no se copian en docs.
 - Archivos grandes: `services/impl/PatientServiceImpl.java` (346 líneas), `DoctorServiceImpl.java` (276), `controllers/PatientController.java` (230): leé por rangos.

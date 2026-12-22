@@ -90,7 +90,7 @@ Diferencias con una compu propia (comprobadas el 2026-12-22, salvo lo marcado):
 | `gh pr comment N` | `gh api 'repos/{owner}/{repo}/issues/N/comments' -F body=@review.md` ⚠️ sin probar |
 
 - **Docker arranca apagado:** corré `dockerd` en segundo plano antes de `docker compose` o de Testcontainers.
-- **Maven Central puede dar 429** (`Failed to fetch …maven-3.9.7-bin.zip`): reintentá, o usá el otro host oficial: `export MVNW_REPOURL=https://repo1.maven.org/maven2`.
+- **Maven Central puede dar 429** (`Failed to fetch …maven-3.9.7-bin.zip`): reintentá, o usá el espejo de Google. Para el wrapper: `export MVNW_REPOURL=https://maven-central.storage-download.googleapis.com/maven2`. Para las dependencias: un `settings.xml` fuera del repo con un `<mirror>` de `central` a esa misma URL y `export MAVEN_ARGS="-s /ruta/settings.xml"`.
 - **La rama viene asignada** (`claude/…`): ver `docs/agents/implementer.md` §4.
 
 ## Problemas del entorno

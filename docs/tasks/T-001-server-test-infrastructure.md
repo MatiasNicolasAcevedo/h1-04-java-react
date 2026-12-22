@@ -1,5 +1,5 @@
 # T-001 · Set up server test infrastructure (Testcontainers + JaCoCo)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-001-server-test-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: [ADR 0002](../adr/0002-testcontainers-postgresql-for-tests.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -38,13 +38,18 @@
 6. Actualizar TESTING.md (referencias reales) y STATUS.md (cobertura de base).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh server` → `server: ✅ build ✅ tests (N run, 0 failed, 0 errors, …)` sin `server/.env`.
-- [ ] `./mvnw -B -q verify` genera `server/target/site/jacoco/jacoco.xml` y falla si la cobertura baja del umbral (probado bajando el umbral a mano y volviendo).
-- [ ] `HealthCheckIT` cubre health, login OK y login 401.
-- [ ] TESTING.md y STATUS.md actualizados con la cobertura de base y el umbral.
+- [x] `./scripts/verify.sh server` → `server: ✅ build ✅ tests (N run, 0 failed, 0 errors, …)` sin `server/.env`.
+- [x] `./mvnw -B -q verify` genera `server/target/site/jacoco/jacoco.xml` y falla si la cobertura baja del umbral (probado bajando el umbral a mano y volviendo).
+- [x] `HealthCheckIT` cubre health, login OK y login 401.
+- [x] TESTING.md y STATUS.md actualizados con la cobertura de base y el umbral.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- **Testcontainers 1.21.4 en lugar de la 1.19.8 de Boot 3.3.1:** con Docker 29 la versión de Boot falla (`client version 1.32 is too old`, reproducido). Se pisa con la propiedad `testcontainers.version`; se puede quitar al subir Spring Boot.
+- `@IntegrationTest` junta toda la configuración: si los `*IT` la usan igual, comparten contexto y contenedor (el primero tarda ~25 s; los siguientes, ~1 s).
+- Los `*IT` corren con Surefire, en la misma JVM que el resto: `verify.sh` los cuenta y `-Dtest=` funciona sin configurar Failsafe.
+- El test de login no copia la contraseña del seed: le pone una propia al admin y `@Transactional` la deshace.
+- `ServerWakeUpScheduler` va simulado en los tests porque llama a producción al arrancar. Quitarlo de `IntegrationTest` en T-013.
+- Comprobado: con un `server/.env` lleno de valores inválidos los 4 tests pasan igual; subiendo el umbral a 0,99 `verify` falla; si el login responde 200 ante una contraseña incorrecta, `login_returns401_whenPasswordIsWrong` falla.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: #6 · Qué cambió: `pom.xml` (Testcontainers, JaCoCo, `*IT` en Surefire), configuración de test, docs · Tests agregados: `HealthCheckIT` (3) y `contextLoads` en verde · Cobertura de base: 24,3 % de líneas, umbral 24 % · Pendientes → nuevas tareas: —

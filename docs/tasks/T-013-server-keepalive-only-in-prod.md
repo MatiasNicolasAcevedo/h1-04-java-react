@@ -12,6 +12,7 @@ El ping solo corre si `app.keep-alive.enabled=true` (variable `KEEP_ALIVE_ENABLE
 
 ## Alcance
 - Incluye: `@ConditionalOnProperty(name = "app.keep-alive.enabled", havingValue = "true")` en la clase; propiedades `app.keep-alive.enabled=${KEEP_ALIVE_ENABLED:false}` y `app.keep-alive.url=${KEEP_ALIVE_URL:https://h1-04-java-react-qrtk.onrender.com}` en `application.properties`; logger SLF4J en vez de `System.out/err`; fila en `docs/SETUP.md` (variables).
+- Incluye también: quitar el `@MockBean(ServerWakeUpScheduler.class)` de `server/src/test/java/io/justina/server/IntegrationTest.java`, que existe solo por este problema.
 - **No incluye:** otras propiedades, `Dockerfile`, el endpoint de health.
 
 ## Leer antes
