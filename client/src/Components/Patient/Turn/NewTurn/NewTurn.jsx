@@ -159,8 +159,6 @@ const NewTurn = () => {
       appointmentDescription: "Consulta programada",
     };
 
-    console.log("Creating appointment with data:", appointmentData); // Log the appointment data
-
     try {
       await createAppointment(authData.token, appointmentData);
       setSuccess("Appointment created successfully!");

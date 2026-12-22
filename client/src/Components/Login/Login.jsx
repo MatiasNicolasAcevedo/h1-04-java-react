@@ -49,9 +49,6 @@ const Login = () => {
     event.preventDefault();
     setIsLoading(true);
 
-    console.log("Email:", email);
-    console.log("Password:", password);
-
     try {
       const data = await loginService(email, password);
       setIsLoading(false);

@@ -16,7 +16,6 @@ _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back t
 - T-025 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-025-server-jwt-subject-user-id.md)
 - T-026 · P0 · S · 🧠 frontera · El log no escribe contraseñas (🔴) → [tarea](tasks/T-026-server-stop-logging-passwords.md)
 - T-023 · P0 · S · 🧠 frontera · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) → [tarea](tasks/T-023-server-random-initial-password.md)
-- T-014 · P0 · S · 🤖 gratuito · Quitar `console.log` con credenciales y datos personales → [tarea](tasks/T-014-client-remove-credential-logs.md)
 - T-022 · P0 · S · 🤖 gratuito · `npm audit fix` dentro de los rangos actuales (35 → 18 vulnerabilidades) → [tarea](tasks/T-022-client-npm-audit-fix.md)
 
 ### Iteración 2 · Gate en verde y CI
@@ -84,6 +83,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-014 · Sin credenciales ni datos personales en la consola del navegador · 2026-12-22 · [PR #9](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/9)
 - T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
 - T-008 · Registro de admin solo para admins y contraseñas seed por variable · 2026-12-22 · [PR #7](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/7)
 - T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)

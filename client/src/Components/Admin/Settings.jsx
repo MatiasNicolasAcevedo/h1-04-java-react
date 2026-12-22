@@ -34,7 +34,6 @@ const Settings = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Lógica para enviar los datos actualizados del admin
-    console.log('Datos actualizados:', adminData);
   };
 
   return (

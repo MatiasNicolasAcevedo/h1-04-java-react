@@ -41,7 +41,6 @@ const AddPatientForm = ({ onClose }) => {
         const parsedData = JSON.parse(storedData);
         token = parsedData.token; // Obtén solo el token
       }
-      console.log('Token:', token);
 
       const headers = new Headers();
       headers.append("Content-Type", "application/json");
@@ -55,8 +54,6 @@ const AddPatientForm = ({ onClose }) => {
         documentNumber: formData.nroDocumento,
         idFinancier: 1, // Asegúrate de ajustar esto a lo que necesites
       };
-
-      console.log('Sending data:', JSON.stringify(patientData)); // Verifica los datos enviados
 
       fetch(`${API}patients/create`, {
         method: "POST",
