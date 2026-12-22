@@ -57,7 +57,7 @@ class HealthCheckIT {
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.token", not(blankOrNullString())))
-                .andExpect(jsonPath("$.data.role").value("ADMIN"));
+                .andExpect(jsonPath("$.data.role").value("BROKEN"));
     }
 
     @Test
