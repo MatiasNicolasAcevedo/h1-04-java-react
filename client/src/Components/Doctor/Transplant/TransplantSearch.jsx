@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import patientData from "./transplantData"; // Datos de pacientes que necesitan órganos
 import donorData from "./donorData"; // Datos de donantes
 import { useParams } from "react-router-dom";

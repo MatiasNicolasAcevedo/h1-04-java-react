@@ -1,5 +1,4 @@
 // src/components/DoctorCard.jsx
-import React from "react";
 
 const DoctorCard = ({ doctor }) => {
   return (

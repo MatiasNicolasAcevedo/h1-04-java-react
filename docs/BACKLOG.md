@@ -18,7 +18,6 @@ _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back t
 ### Iteración 2 · Gate en verde y CI
 _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 - T-013 · P0 · S · 🤖 gratuito · Ping keep-alive de Render solo si está habilitado → [tarea](tasks/T-013-server-keepalive-only-in-prod.md)
-- T-004 · P0 · M · 🤖 gratuito · Errores de ESLint (salvo prop-types y hooks) → [tarea](tasks/T-004-client-fix-lint-errors.md)
 - T-005 · P0 · M · 🤖 gratuito · PropTypes en los 14 componentes que fallan → [tarea](tasks/T-005-client-prop-types.md)
 - T-018 · P0 · S · 🧠 frontera · Warnings `exhaustive-deps` sin cambiar comportamiento → [tarea](tasks/T-018-client-hooks-exhaustive-deps.md)
 - T-007 · P0 · S · 🧠 frontera · CI con `verify.sh` → [tarea](tasks/T-007-ci-workflow.md)
@@ -55,6 +54,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - Un `Accept` no soportado responde 406 y sin *stack trace* (hoy da 403) · P2 · 🤖
 - Login con clave incorrecta muestra el texto «ErrorMessage»: `Login.jsx` espera «Invalid credentials» y el back responde «Error al iniciar sesión: Bad credentials» · P1 · 🤖
+- `PreviousConsultation.jsx` pide los turnos (`getAppointmentById`) y descarta la respuesta: usarla o quitar el pedido · P2 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - `/consultation`, `/previous-consultation` y `/patientRecord` quedan en blanco si se abren por URL directa · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
@@ -87,6 +87,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-004 · Errores de ESLint del front, salvo prop-types y hooks (87 → 34 problemas) · 2026-12-22 · [PR #15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15)
 - T-026 · El token identifica al usuario por id y no por email · 2026-12-22 · [PR #13](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/13)
 - T-022 · Parches de `npm audit fix` en el front (35 → 14 vulnerabilidades) · 2026-12-22 · [PR #12](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/12)
 - T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
@@ -96,4 +97,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-008 · Registro de admin solo para admins y contraseñas seed por variable · 2026-12-22 · [PR #7](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/7)
 - T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)
 - T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
-- T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)

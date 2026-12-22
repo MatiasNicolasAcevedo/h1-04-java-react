@@ -9,7 +9,6 @@ import agregarReceta from "../../../Assets/Imgs/agregarReceta.svg";
 import "./queryCompletion.css";
 
 const QueryCompletion = () => {
-  const [isFocused, setIsFocused] = useState(false);
   const [showPopUp, setShowPopUp] = useState(false);
   const navigate = useNavigate();
 

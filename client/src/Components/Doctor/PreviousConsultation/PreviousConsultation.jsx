@@ -13,25 +13,17 @@ import DoctorContext from "../../../context/DoctorContext";
 import { useContext, useEffect, useState } from "react";
 
 const PreviousConsultation = () => {
-  const [activeTab, setActiveTab] = useState("Motivo de la cita");
   const location = useLocation();
   const { patient } = location.state || {};
-  const [isOpen, setIsOpen] = useState([]);
   const [showVerificando, setShowVerificando] = useState(false);
 
   const { fetchPatientById, authData } = useContext(DoctorContext);
   const [patientData, setPatientData] = useState([]);
-  const [error, setError] = useState(null);
-  const [dataAppointments, setDataAppointments] = useState([]);
 
   useEffect(() => {
     const handleGetAppointment = async () => {
       try {
-        let datAppointment = await getAppointmentById(
-          authData.token,
-          authData.id
-        );
-        setDataAppointments(datAppointment);
+        await getAppointmentById(authData.token, authData.id);
       } catch (error) {
         console.error(error);
         throw new Error("Failed to fetch appointments");
@@ -46,11 +38,8 @@ const PreviousConsultation = () => {
       if (authData && patient) {
         try {
           const data = await fetchPatientById(patient.id);
-          setPatientData(data.patient.treatments);
-          setIsOpen(Array(data.patient.treatments.length).fill(false));
-          setError(null);
+          setPatientData(data.patient.treatments ?? []);
         } catch (error) {
-          setError(error.message);
           setPatientData([]);
           console.log(error);
         }

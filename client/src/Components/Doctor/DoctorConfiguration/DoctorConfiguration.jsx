@@ -13,7 +13,6 @@ const DoctorConfiguration = () => {
   const [personalData, setPersonalData] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [patientData, setPatientData] = useState(null);
-  const [error, setError] = useState(null);
   const [isOpen, setIsOpen] = useState(Array(2).fill(false));
 
   const toggleDropdown = (index) => {
@@ -34,10 +33,7 @@ const DoctorConfiguration = () => {
           const data = await fetchDoctorById(authData.id);
 
           setPatientData(data.doctor.user);
-
-          setError(null);
         } catch (error) {
-          setError(error.message);
           console.log(error);
           setPatientData(null);
         }

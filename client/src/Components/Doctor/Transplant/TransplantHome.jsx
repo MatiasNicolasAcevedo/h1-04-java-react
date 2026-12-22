@@ -1,4 +1,3 @@
-import React from "react";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import data from "./transplantData";
 import img from "../../../Assets/Imgs/userProfileIMG.png";
