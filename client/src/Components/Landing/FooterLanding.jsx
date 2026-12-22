@@ -190,12 +190,13 @@ const FooterLanding = () => {
             <div className="grid grid-cols-2 gap-4 ">
               {teamMembers.map((member) => (
                 <a
+                  key={member.name}
                   href={member.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-2 text-blue-500 hover:scale-105 transition-transform duration-300"
                 >
-                  <div key={member.name} className="flex flex-col md:flex-row text-[#8163b0] bg-[#fceade] items-center p-2 border border-[#ea526f] rounded-lg">
+                  <div className="flex flex-col md:flex-row text-[#8163b0] bg-[#fceade] items-center p-2 border border-[#ea526f] rounded-lg">
                     <img
                       src={member.avatar || 'https://via.placeholder.com/150'}
                       alt={`${member.name}'s avatar`}

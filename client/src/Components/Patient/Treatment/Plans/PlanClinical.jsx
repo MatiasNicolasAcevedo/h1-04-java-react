@@ -47,11 +47,11 @@ const PlanClinical = () => {
               <h3>Insuficiencia Renal Crónica</h3>
               <br />
               <p>
-                La  enfermedad renal crónica o insuficiencia renal crónica se
-                diagnostica mediante la medida en una muestra de sangre de los
+                La enfermedad renal crónica o insuficiencia renal crónica se
+                diagnostica mediante la medida en una muestra de sangre de los
                 niveles de creatinina y de urea o BUN, que son las principales
                 toxinas que eliminan nuestros riñones. Además, se realizan
-                analíticas de la orina para conocer exactamente la cantidad y la
+                analíticas de la orina para conocer exactamente la cantidad y la
                 calidad de orina que se elimina. Con estos resultados, se
                 calcula el porcentaje global de funcionamiento de los riñones
                 (Filtrado Glomerular (FG)) que va a determinar el grado de su

@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import { ThemeProvider } from "styled-components";
 import { useEffect, useRef, useState } from "react";
 import ChatBot from "react-simple-chatbot";
