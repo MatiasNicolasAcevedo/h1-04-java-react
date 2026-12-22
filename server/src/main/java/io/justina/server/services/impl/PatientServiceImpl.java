@@ -10,6 +10,7 @@ import io.justina.server.exceptions.PatientNotFoundException;
 import io.justina.server.exceptions.RegistrationException;
 import io.justina.server.repositories.*;
 import io.justina.server.services.PatientService;
+import io.justina.server.util.PasswordGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -43,8 +44,6 @@ public class PatientServiceImpl implements PatientService {
 
     @Autowired
     private EmailService emailService;
-
-    private final String DEFAULT_PASSWORD = "12345Aa*";
 
     @Override
     public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
@@ -80,9 +79,11 @@ public class PatientServiceImpl implements PatientService {
                     .postalCode(patientRequestDTO.getPostalCode())
                     .build();
 
+            String initialPassword = PasswordGenerator.generate();
+
             User user = User.builder()
                     .email(patientRequestDTO.getEmail())
-                    .password(passwordEncoder.encode(DEFAULT_PASSWORD))
+                    .password(passwordEncoder.encode(initialPassword))
                     .firstName(patientRequestDTO.getFirstName())
                     .lastName(patientRequestDTO.getLastName())
                     .birthDate(patientRequestDTO.getBirthDate())
@@ -112,7 +113,7 @@ public class PatientServiceImpl implements PatientService {
 
             patient = patientRepository.save(patient);
 
-            sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), DEFAULT_PASSWORD);
+            sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), initialPassword);
 
             return new PatientResponseDTO(patient);
         } catch (Exception e) {

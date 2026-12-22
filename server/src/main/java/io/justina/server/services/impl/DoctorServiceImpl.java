@@ -12,6 +12,7 @@ import io.justina.server.enumerations.Specialty;
 import io.justina.server.exceptions.*;
 import io.justina.server.repositories.*;
 import io.justina.server.services.DoctorService;
+import io.justina.server.util.PasswordGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -44,8 +45,6 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Autowired
     private EmailService emailService;
-
-    private final String DEFAULT_PASSWORD = "12345Aa*";
 
     @Override
     public DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequestDTO) throws RoleNotFoundException, LicenceNumberAlreadyExistsException, EmailAlreadyExistsException, DocumentNumberAlreadyExistsException {
@@ -84,9 +83,11 @@ public class DoctorServiceImpl implements DoctorService {
                 .postalCode(doctorRequestDTO.getPostalCode())
                 .build();
 
+        String initialPassword = PasswordGenerator.generate();
+
         User user = User.builder()
                 .email(doctorRequestDTO.getEmail())
-                .password(passwordEncoder.encode(DEFAULT_PASSWORD))
+                .password(passwordEncoder.encode(initialPassword))
                 .firstName(doctorRequestDTO.getFirstName())
                 .lastName(doctorRequestDTO.getLastName())
                 .birthDate(doctorRequestDTO.getBirthDate())
@@ -111,7 +112,7 @@ public class DoctorServiceImpl implements DoctorService {
 
         doctor = doctorRepository.save(doctor);
 
-        sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), DEFAULT_PASSWORD);
+        sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), initialPassword);
 
         return new DoctorResponseDTO(doctor);
     }
