@@ -18,7 +18,6 @@ import checkImgSuccess from "../../../../Assets/Imgs/checkImgSuccess.svg";
 // import checkImgVerify from "../../../../Assets/Imgs/checkImgError.svg";
 import Spinner from "../../../../helpers/atoms/Spinner";
 import PatientHeader from "../../PatientHeader/PatientHeader";
-import Calendar from "../../../../helpers/atoms/Calendar";
 import CalendarTurn from "./CalendarTurn";
 
 const daysOfWeek = [
@@ -44,7 +43,6 @@ const NewTurn = () => {
   const [availableHours, setAvailableHours] = useState([]);
   const [doctor, setDoctor] = useState(null);
   const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
   const [showVerificando, setShowVerificando] = useState();
   const navigate = useNavigate();
 
@@ -161,7 +159,6 @@ const NewTurn = () => {
 
     try {
       await createAppointment(authData.token, appointmentData);
-      setSuccess("Appointment created successfully!");
       setShowVerificando(true);
     } catch (err) {
       setError(`Failed to create appointment: ${err.message}`);

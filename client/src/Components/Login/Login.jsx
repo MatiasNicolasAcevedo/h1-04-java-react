@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { login as loginService } from "../../services/authService";
 import Alert from "../../helpers/atoms/Alert";
 import InputComponent from "../../helpers/atoms/InputComponent";
-import LinkComponent from "../../helpers/atoms/LinkComponent";
 import ButtonComponent from "../../helpers/atoms/ButtonComponent";
 import logo from "../../Assets/Imgs/logo.png";
 import AuthContext from "../../context/DoctorContext";

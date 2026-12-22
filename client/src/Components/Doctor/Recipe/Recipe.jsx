@@ -1,11 +1,9 @@
 import { useState } from "react";
 import InputComponent from "../../../helpers/atoms/InputComponent";
-import SuccesModal from "../../Modals/SucessModal";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import { useNavigate } from "react-router-dom";
 
 export default function Recipe() {
-  const [showVerificando, setShowVerificando] = useState(false);
   const [remedio, setRemedio] = useState("");
   const [tamano, setTamano] = useState("");
   const [dosis, setDosis] = useState("");

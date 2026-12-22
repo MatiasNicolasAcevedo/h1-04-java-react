@@ -1,5 +1,5 @@
 # T-004 · Fix ESLint errors other than react/prop-types
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-004-client-fix-lint-errors` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (esfuerzo M)
@@ -32,14 +32,15 @@
 4. Correr el comando del paso 1 y `npm run build` al final.
 
 ## Criterios de aceptación
-- [ ] El comando del Objetivo sale con código 0.
-- [ ] `npm run lint` solo reporta `react/prop-types` y `react-hooks/exhaustive-deps` (`npm run lint 2>&1 | grep -E "error|warning" | grep -vE "react/prop-types|exhaustive-deps" | grep -v problems` vacío).
-- [ ] `npm run build` pasa.
-- [ ] `git diff --stat` solo toca archivos de `client/src/` y el tablero/STATUS/tarea.
-- [ ] `./scripts/verify.sh client` sin regresiones (el lint baja de 87 problemas).
+- [x] El comando del Objetivo sale con código 0.
+- [x] `npm run lint` solo reporta `react/prop-types` y `react-hooks/exhaustive-deps` (`npm run lint 2>&1 | grep -E "error|warning" | grep -vE "react/prop-types|exhaustive-deps" | grep -v problems` vacío).
+- [x] `npm run build` pasa.
+- [x] `git diff --stat` solo toca archivos de `client/src/` y el tablero/STATUS/tarea.
+- [x] `./scripts/verify.sh client` sin regresiones (el lint baja de 87 problemas).
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- En `PreviousConsultation.jsx` se quitaron estados que nadie leía, pero se conservó el pedido `getAppointmentById` para no cambiar el comportamiento.
+- `PlanGim.jsx` y `PlanNutrition.jsx` ya declaran sus `propTypes`: sin la directiva no aparece ningún error nuevo, así que en T-005 no necesitan cambios.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- PR: [#15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15) · Qué cambió: `npm run lint` baja de 87 a 34 problemas (31 `react/prop-types`, 3 `exhaustive-deps`) · Tests agregados: — (el front no tiene infraestructura hasta T-006) · Pendientes → 1 línea en el backlog

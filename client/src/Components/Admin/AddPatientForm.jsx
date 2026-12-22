@@ -67,7 +67,7 @@ const AddPatientForm = ({ onClose }) => {
           }
           throw new Error('Network response was not ok.');
         })
-        .then(result => {
+        .then(() => {
           setModal({
             isOpen: true,
             message: 'Paciente guardado con éxito. Se ha enviado un correo con las credenciales a' + patientData.email,

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import useSpeechRecognition from "../../../hooks/useSpeechRecognition";
 import speak from "../../../Assets/Imgs/speak.png";
 import DoctorContext from "../../../context/DoctorContext";

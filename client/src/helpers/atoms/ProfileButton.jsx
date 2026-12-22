@@ -7,8 +7,6 @@
   <ProfileButton text='Laboratorio' />
 </div>;
 
-import React from "react";
-
 export default function ProfileButton(props) {
   return (
     <div className='bg-slate-400 py-4 text-center px-4 text-lg font-semibold w-[48%]'>

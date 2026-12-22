@@ -7,13 +7,13 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Foco
 - Último PR de tarea: [#14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14) (T-013); lo revisa un 🧠 en otra sesión y se mergea con la revisión aprobada. La iteración 1 ya está completa en `main`.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** T-004 · Errores de ESLint (salvo prop-types y hooks) · **ejecuta: 🤖 agente gratuito (IntelliJ)**
+- **Próximo paso:** T-005 · PropTypes en los 14 componentes que fallan · **ejecuta: 🤖 agente gratuito (IntelliJ)**
 - **Qué hacer:** abrí un chat nuevo del agente de IntelliJ y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 75 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 75 tests, necesita Docker · client: build ✅, lint 34 → T-005, T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
@@ -22,7 +22,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 2 de 3 · 1/6 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 2 de 3 · 2/6 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -41,7 +41,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14
+- 2026-12-22 · 🧠 Claude Code · implementó T-004 · el lint del front baja de 87 a 34 problemas, sin cambios de comportamiento · PR #15
 - 2026-12-22 · 🧠 Claude Code · implementó T-026 · el token vale solo para la cuenta que lo pidió, aunque cambien los emails; al deployar hay que volver a entrar · PR #13
 - 2026-12-22 · 🧠 Claude Code · implementó T-022 · dependencias del front con parches: 35 → 14 vulnerabilidades, sin cambios visibles · PR #12
 - 2026-12-22 · 🧠 Claude Code · implementó T-025 · los logs del back ya no guardan contraseñas, tokens ni datos de pacientes · PR #11
-- 2026-12-22 · 🧠 Claude Code · implementó T-023 · cada doctor o paciente nuevo recibe por email su propia contraseña aleatoria · PR #10

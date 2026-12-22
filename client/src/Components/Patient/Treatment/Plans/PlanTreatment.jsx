@@ -27,7 +27,7 @@ const contentMap = {
             Utilice una máscara quirúrgica al realizar un intercambio.
             Revise cuidadosamente cada bolsa de solución en busca de señales de contaminación.
             Limpie la zona del catéter con un antiséptico todos los días.
-            Revise el orificio de salida en busca de hinchazón, sangrado o señales de infección. Llame a su proveedor de inmediato si tiene fiebre u otras señales de infección.
+            Revise el orificio de salida en busca de hinchazón, sangrado o señales de infección. Llame a su proveedor de inmediato si tiene fiebre u otras señales de infección.
         `
     }
 };

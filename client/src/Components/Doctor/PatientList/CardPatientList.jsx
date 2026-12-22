@@ -1,6 +1,5 @@
 /* eslint-disable react/prop-types */
-import { Link, useNavigate } from "react-router-dom";
-import img from "../../../Assets/Imgs/doctorFooter3.png";
+import { useNavigate } from "react-router-dom";
 import { getImageById } from "../../../Assets/images";
 
 export default function CardPatientList(props) {
