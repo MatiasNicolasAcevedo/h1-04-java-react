@@ -7,14 +7,14 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Foco
 - Último PR de tarea: [#19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19) (T-015); la revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** T-012 · Dependabot · **ejecuta: 🤖 agente gratuito (IntelliJ)** (o 🧠, si sigue en Claude Code)
-- **Qué hacer:** abrí un chat nuevo del agente de IntelliJ y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`» (en Claude Code: «/tarea»).
+- **Próximo paso:** T-006 · Infraestructura de tests del front · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
 | verify.sh | server ✅ · client ✅ | server: 82 tests, necesita Docker · client: build ✅, lint ✅ |
-| CI en main | `ci.yml` corre `verify.sh` en cada push y PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
+| CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 1 crítica, 9 altas (14 en total) | T-022 bajó de 35 a 14 · la crítica es del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
@@ -22,7 +22,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 2 de 3 · 5/6 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 2 de 3 completa (6/6), sigue la 3 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -34,14 +34,15 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 3 | Variables en Render | Antes de deployar: `SEED_DEFAULT_PASSWORD` nueva; confirmar que `SECRET` no es el valor de `server/.env.example`, que es público; y borrar los logs viejos si se puede, porque guardan contraseñas. Si querés que Render no se duerma: `KEEP_ALIVE_ENABLED=true` (sin ella ya no hay ping) | el deploy |
 | 4 | Botones de login demo en producción | Dejarlos ocultos (así quedó). Para mostrarlos: definir `VITE_DEMO_PASSWORD` al compilar, sabiendo que cualquiera la puede leer | nada |
 | 5 | Historial del equipo | Copiar al fork las 2 ramas del original como tags (comandos en T-021): hoy la autoría de ~430 commits vive solo allá | nada |
-| 6 | Protección de `main` | Completar [T-011](tasks/T-011-owner-branch-protection.md): faltan squash único y marcar como requeridos `verify` y `conventional-title` | nada |
+| 6 | Protección de `main` | Completar [T-011](tasks/T-011-owner-branch-protection.md): faltan squash único y marcar como requeridos `verify` y `conventional-title`. Hoy exige 1 aprobación, que no podés darte en tus propios PR: bajarla a 0 | nada |
 | 7 | Chatbot (`react-simple-chatbot`) | Quitarlo: está abandonado y arrastra vulnerabilidades | P1 |
 | 8 | ADR 0001 y 0003 | Aceptar ambos | P1 |
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
+| 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-22 · 🧠 Claude Code · implementó T-015 · los tests dejan escrito cómo responde hoy el login, antes de cambiar permisos y errores · PR #19
+- 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
 - 2026-12-22 · 🧠 Claude Code · implementó T-007 · cada PR y `main` corren `verify.sh` en GitHub; vuelve a funcionar el control del título · PR #18
 - 2026-12-22 · 🧠 Claude Code · implementó T-018 · el lint del front pasa y `verify.sh` queda en verde · PR #17
 - 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14
-- 2026-12-22 · 🧠 Claude Code · implementó T-005 · los componentes que fallaban declaran sus `propTypes`; quedan 3 warnings de lint · PR #16

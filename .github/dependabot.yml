@@ -1,0 +1,37 @@
+# Weekly PRs with grouped minor/patch updates (see CONTRIBUTING.md §8).
+# This repository is a fork: updates only start once the owner enables them in
+# Settings → Advanced Security → Dependabot version updates.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /server
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: "build(server)" }
+    groups:
+      server-minor-patch: { update-types: [minor, patch] }
+    ignore:
+      # Major versions are tasks of their own, never a Dependabot PR.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # These minors are breaking and move together in one task (docs/adr/0003).
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "io.jsonwebtoken:*"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "org.springdoc:*"
+        update-types: ["version-update:semver-minor"]
+  - package-ecosystem: npm
+    directory: /client
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: "build(client)" }
+    groups:
+      client-minor-patch: { update-types: [minor, patch] }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    commit-message: { prefix: "ci" }
