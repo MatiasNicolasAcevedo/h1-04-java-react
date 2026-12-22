@@ -53,6 +53,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente · P1 · 🤖
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `JwtFilter` maneja los tokens corruptos (hoy la excepción llega al log de Tomcat) · P1 · 🤖
+- Un `Accept` no soportado responde 406 y sin *stack trace* (hoy da 403) · P2 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - `/consultation`, `/previous-consultation` y `/patientRecord` quedan en blanco si se abren por URL directa · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
