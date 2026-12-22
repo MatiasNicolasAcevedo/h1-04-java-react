@@ -11,7 +11,7 @@ Los flujos críticos 1 y 2 (login por rol, acceso sin token) no tienen tests (au
 Un test de integración documenta cómo responde hoy la API de autenticación, para detectar cambios no intencionales.
 
 ## Alcance
-- Incluye: `AuthFlowIT` con MockMvc (`@SpringBootTest` + `@AutoConfigureMockMvc`), reutilizando la configuración de Testcontainers de T-001.
+- Incluye: `AuthFlowIT` con MockMvc, anotado con `@IntegrationTest` (de T-001).
 - **No incluye:** cambiar código de `src/main` (si algo te parece un bug, anotalo en "Notas" y como línea de backlog; el test fija lo actual).
 
 ## Leer antes

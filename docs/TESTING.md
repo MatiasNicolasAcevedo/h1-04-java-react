@@ -27,7 +27,7 @@ Estado hoy: back con infraestructura lista (4 tests, 24 % de líneas), front 0, 
 - **Nombres:** `XServiceTest`, `XControllerTest`, `XRepositoryTest`, `XIT` (integración con Testcontainers); front `x.test.jsx`; E2E `e2e/<flujo>.spec.js`.
 - **Estructura:** Arrange / Act / Assert separados por una línea en blanco. Un comportamiento por test.
 - **Nombre del test = comportamiento:** `createDoctor_returns400_whenEmailIsInvalid`, `it('redirects a patient to /patient after login')`.
-- **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`).
+- **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`). Ojo: `@Transactional` en el test puede ocultar errores de carga *lazy* y de commit; en flujos de escritura, sumá un caso sin él que limpie lo que crea.
 - **Archivos de referencia** (copiá su estilo; se crean en las tareas de infraestructura):
   - integración back: `server/src/test/java/io/justina/server/HealthCheckIT.java`, con la anotación `@IntegrationTest` (usarla siempre igual: así todos los `*IT` comparten contexto y contenedor)
   - controller: `LoginControllerTest` (T-015)
