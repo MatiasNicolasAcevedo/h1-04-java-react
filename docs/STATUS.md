@@ -5,10 +5,10 @@ _Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesió
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9 → #10 → #11**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #10 y al #11 les falta la revisión independiente; el #7 y el #8 siguen en borrador.
+- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9 → #10 → #11**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #11 le falta la revisión independiente; el #7 y el #8 siguen en borrador.
 - **Antes de mergear el #7:** definir `SEED_DEFAULT_PASSWORD` en Render, o suspender el servicio.
-- **Próximo paso:** revisar los PR #10 (T-023) y #11 (T-025), uno por sesión · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Seguí `docs/agents/reviewer.md` para el PR #10» (y otra para el #11).
+- **Próximo paso:** revisar el PR #11 (T-025) · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Seguí `docs/agents/reviewer.md` para el PR #11».
 - **Después:** T-022 (🤖), y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
