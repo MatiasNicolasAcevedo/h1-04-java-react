@@ -1,5 +1,5 @@
 # T-022 · Apply npm audit fix within current version ranges
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `build/T-022-npm-audit-fix` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo) · S, solo cambia el lockfile
