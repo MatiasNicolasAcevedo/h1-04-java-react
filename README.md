@@ -169,8 +169,6 @@ Resultado esperado: `VITE v5... ready` y `Local: http://localhost:5173/`. Abrí 
 
 Resultado esperado: un resumen `server: ... client: ...` y `RESULT: ✅ PASS`.
 
-> ⚠️ Hoy falla el front: ESLint marca errores ([T-018](docs/tasks/T-018-client-hooks-exhaustive-deps.md)). El build de ambas partes sí pasa.
-
 **9. Apagar todo.** `Ctrl+C` en las terminales del back y del front, y desde la raíz del repo:
 
 ```bash
