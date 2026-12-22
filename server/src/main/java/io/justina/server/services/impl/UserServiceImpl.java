@@ -23,6 +23,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -165,6 +166,17 @@ public class UserServiceImpl implements UserService {
                 user.getPassword(),
                 user.getAuthorities()
         );
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<UserDetails> loadUserById(Long id) {
+        return userRepository.findById(id)
+                .map(user -> new org.springframework.security.core.userdetails.User(
+                        user.getId().toString(),
+                        user.getPassword(),
+                        user.getAuthorities()
+                ));
     }
 
     private UserResponseDTO mapUserToDTO(User user) {

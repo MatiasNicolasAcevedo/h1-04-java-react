@@ -13,7 +13,7 @@
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
-- T-026 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-026-server-jwt-subject-user-id.md)
+- (completa: 10/10)
 
 ### Iteración 2 · Gate en verde y CI
 _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
@@ -48,12 +48,13 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Vite 5 → 7/8, React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
-- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
+- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
-- Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente · P1 · 🤖
+- Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
+- Emails en UTF-8: `EmailService` crea el `MimeMessageHelper` sin indicarlo y las «ñ» y tildes pueden llegar mal · P2 · 🤖
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
-- `JwtFilter` maneja los tokens corruptos (hoy la excepción llega al log de Tomcat) · P1 · 🤖
 - Un `Accept` no soportado responde 406 y sin *stack trace* (hoy da 403) · P2 · 🤖
+- Login con clave incorrecta muestra el texto «ErrorMessage»: `Login.jsx` espera «Invalid credentials» y el back responde «Error al iniciar sesión: Bad credentials» · P1 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - `/consultation`, `/previous-consultation` y `/patientRecord` quedan en blanco si se abren por URL directa · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
@@ -68,6 +69,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Separar `AuthContext` de `DoctorContext`; cliente HTTP único · P2 · 🧠
 - Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
 - Impedir el login de usuarios desactivados (`User.isEnabled()` ignora `isActive`); **después de T-009**: hoy cualquiera puede desactivar cuentas · P1 · 🧠
+- `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) y de `deleteUser` (admin) · P2 · 🤖
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Rate limiting del login · P2 · 🧠
 - JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
@@ -85,6 +87,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-026 · El token identifica al usuario por id y no por email · 2026-12-22 · [PR #13](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/13)
 - T-022 · Parches de `npm audit fix` en el front (35 → 14 vulnerabilidades) · 2026-12-22 · [PR #12](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/12)
 - T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
 - T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
@@ -94,4 +97,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)
 - T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
-- T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)

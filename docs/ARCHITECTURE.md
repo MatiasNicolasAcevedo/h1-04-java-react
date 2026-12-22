@@ -28,7 +28,7 @@ sequenceDiagram
   participant Svc as Service
   participant R as Repository
   B->>F: GET /v1/api/patients/getPatientById/1<br/>Authorization: Bearer <jwt>
-  F->>F: valida firma HS256 y expiración (2 h), carga el usuario por email
+  F->>F: valida firma HS256 y expiración (2 h), carga el usuario por id
   F->>SC: SecurityContext autenticado
   SC->>Ctl: authenticated() (sin control por rol)
   Ctl->>Svc: DTO validado (@Valid)
@@ -41,7 +41,8 @@ sequenceDiagram
 ## Autenticación
 1. `POST /v1/api/auth/login` (público) con email y contraseña → `LoginServiceImpl` autentica con `AuthenticationManager` (BCrypt) → devuelve `{ data: { token, role, id }, message }`.
 2. El front guarda `authData` en `localStorage` y redirige según `role` (`DOCTOR` → `/doctorPatient`, `PATIENT` → `/patient`, `ADMIN` → `/admin`).
-3. Cada request lleva `Authorization: Bearer <jwt>`; `JwtFilter` (`config/jwt/JwtFilter.java`) arma el `SecurityContext`.
+3. Cada request lleva `Authorization: Bearer <jwt>`; `JwtFilter` (`config/jwt/JwtFilter.java`) arma el `SecurityContext`. El `subject` del token es el **id del usuario** (`usuario.id`, no el `id` de doctor o paciente que devuelve el login) y nunca el email, que puede cambiar de cuenta; `authentication.getName()` devuelve ese id.
+   Un token vencido, mal firmado, con el formato viejo, de un usuario borrado o emitido antes del último arranque del back no autentica: 403 en los endpoints protegidos. Lo del arranque es porque `create-drop` recrea la base y puede repetir ids; se quita cuando haya migraciones ([ADR 0001](adr/0001-postgresql-as-only-database.md)).
 4. Públicos: `/v1/api/auth/login`, `/v1/api/render/*`, Swagger (`config/security/SecurityConfig.java`). `POST /v1/api/auth/admin-register` exige rol ADMIN.
 5. `/v1/api/users/**`: cada usuario accede solo a su cuenta y un ADMIN a todas (`@PreAuthorize` + `config/security/UserAccess`). ⚠️ El resto todavía no autoriza por rol: cualquier usuario autenticado accede (T-009). La restricción por rol hoy existe solo en el front (`Router/PrivateRoute.jsx`).
 

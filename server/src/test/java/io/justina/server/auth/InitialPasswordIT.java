@@ -136,6 +136,6 @@ class InitialPasswordIT {
 
     private String bearerTokenOf(String email) {
         User user = userRepository.findByEmail(email).orElseThrow();
-        return "Bearer " + jwtService.getToken(user, email);
+        return "Bearer " + jwtService.getToken(user);
     }
 }
