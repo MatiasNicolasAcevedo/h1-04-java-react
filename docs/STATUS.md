@@ -1,19 +1,19 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-013_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-018_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14) (T-013); lo revisa un 🧠 en otra sesión y se mergea con la revisión aprobada. La iteración 1 ya está completa en `main`.
+- Último PR de tarea: [#17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17) (T-018); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada. La iteración 1 ya está completa en `main`.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** T-018 · Warnings `exhaustive-deps` sin cambiar comportamiento · **ejecuta: 🧠 modelo de frontera**
+- **Próximo paso:** T-007 · CI con `verify.sh` · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 75 tests, necesita Docker · client: build ✅, lint 3 warnings → T-018 |
+| verify.sh | server ✅ · client ✅ | server: 75 tests, necesita Docker · client: build ✅, lint ✅ |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
@@ -40,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-018 · el lint del front pasa y `verify.sh` queda en verde · PR #17
 - 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14
 - 2026-12-22 · 🧠 Claude Code · implementó T-005 · los componentes que fallaban declaran sus `propTypes`; quedan 3 warnings de lint · PR #16
 - 2026-12-22 · 🧠 Claude Code · implementó T-004 · el lint del front baja de 87 a 34 problemas, sin cambios de comportamiento · PR #15
 - 2026-12-22 · 🧠 Claude Code · implementó T-026 · el token vale solo para la cuenta que lo pidió, aunque cambien los emails; al deployar hay que volver a entrar · PR #13
-- 2026-12-22 · 🧠 Claude Code · implementó T-022 · dependencias del front con parches: 35 → 14 vulnerabilidades, sin cambios visibles · PR #12

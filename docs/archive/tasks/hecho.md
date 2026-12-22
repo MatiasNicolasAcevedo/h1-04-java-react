@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-008 · Registro de admin solo para admins y contraseñas seed por variable · 2026-12-22 · [PR #7](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/7)
 - T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)
 - T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)

@@ -47,7 +47,7 @@ const PreviousConsultation = () => {
     };
 
     loadPatientData();
-  }, [authData, patient]);
+  }, [authData, patient, fetchPatientById]);
 
   const navigate = useNavigate();
 

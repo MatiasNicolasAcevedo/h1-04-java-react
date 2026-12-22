@@ -1,5 +1,5 @@
 # T-018 · Fix the 3 react-hooks/exhaustive-deps warnings without changing behavior
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-018-hooks-exhaustive-deps` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -24,12 +24,13 @@ Los 3 warnings desaparecen y los efectos se ejecutan las mismas veces que hoy.
 - Si T-006 ya está mergeada: un test por componente que cuente las llamadas a la API con MSW (1 llamada al montar). Si no, verificación manual en el navegador (pestaña Network: sin requests repetidas) documentada en el PR.
 
 ## Criterios de aceptación
-- [ ] `npm run lint 2>&1 | grep -c exhaustive-deps` → `0`.
-- [ ] Ningún loop de requests (test o evidencia manual).
-- [ ] `./scripts/verify.sh client` sin regresiones.
+- [x] `npm run lint 2>&1 | grep -c exhaustive-deps` → `0`.
+- [x] Ningún loop de requests (test o evidencia manual).
+- [x] `./scripts/verify.sh client` sin regresiones.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Las funciones inestables nacen en `client/src/context/DoctorContext.jsx`, que no estaba en "Archivos previstos": ahí `fetchPatientById` y `fetchDoctorById` usan `useCallback` y solo cambian con la sesión. No se silenció la regla.
+- Pedidos contados en el navegador con la API simulada, `main` contra la rama: las 3 pantallas hacen los mismos. El inicio del paciente y su configuración bajan de 2 a 1 pedido de datos del paciente al cargar.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17) · Qué cambió: `npm run lint` sin problemas y `verify.sh` en verde · Tests agregados: — (el front no tiene infraestructura hasta T-006) · Pendientes → 2 líneas en el backlog

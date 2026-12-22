@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect, useCallback } from "react";
 import { fetchDoctors, getDoctorById } from "../services/doctorServices";
 import { getPatientById } from "../services/patientServices";
 
@@ -54,7 +54,8 @@ export const DoctorProvider = ({ children }) => {
     }
   }, [authData]);
 
-  const fetchPatientById = async (id) => {
+  // Stable between renders, so effects that depend on them only re-run when authData changes
+  const fetchPatientById = useCallback(async (id) => {
     if (!authData) {
       throw new Error("No authentication data available");
     }
@@ -68,9 +69,9 @@ export const DoctorProvider = ({ children }) => {
       }
       throw error;
     }
-  };
+  }, [authData]);
 
-  const fetchDoctorById = async (id) => {
+  const fetchDoctorById = useCallback(async (id) => {
     if (!authData) {
       throw new Error("No authentication data available");
     }
@@ -84,7 +85,7 @@ export const DoctorProvider = ({ children }) => {
       }
       throw error;
     }
-  };
+  }, [authData]);
 
   return (
     <DoctorContext.Provider
