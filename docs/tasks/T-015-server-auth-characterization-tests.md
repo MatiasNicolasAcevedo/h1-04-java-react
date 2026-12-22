@@ -1,5 +1,5 @@
 # T-015 · Add characterization tests for login and protected endpoints
-- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (a pedido del dueño)
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (a pedido del dueño)
 - Fase: P0 Estabilizar
 - Rama: `test/T-015-auth-characterization-tests` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 · Spec/ADR: docs/TESTING.md §4 (caracterización)
 - Revisa: 🧠 modelo de frontera (seguridad)
@@ -30,12 +30,13 @@ Un test de integración documenta cómo responde hoy la API de autenticación, p
 5. `login_returns500_whenBodyIsInvalid`: `{"email":"bad","password":"x"}` → 500 (comportamiento actual, **es un bug**: T-017 lo cambia a 400 y actualiza este test). Comentario en el test que lo diga.
 
 ## Criterios de aceptación
-- [ ] `./mvnw -q test -Dtest='AuthFlowIT'` pasa (5 tests o más).
-- [ ] Romper a propósito el login (p. ej. cambiar `"token"` por `"tok"` en `LoginController`) hace fallar el caso 1 (probar y revertir; mencionarlo en el PR).
-- [ ] `./scripts/verify.sh server` verde y cobertura no baja.
+- [x] `./mvnw -q test -Dtest='AuthFlowIT'` pasa (5 tests o más).
+- [x] Romper a propósito el login (p. ej. cambiar `"token"` por `"tok"` en `LoginController`) hace fallar el caso 1 (probar y revertir; mencionarlo en el PR).
+- [x] `./scripts/verify.sh server` verde y cobertura no baja.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- El caso 4 usa el token que devuelve el login, no uno armado a mano. El caso 1 comprueba además que venga `data.id`, que usa el front.
+- `JwtIdentityIT` y `AdminRegisterIT` ya cubrían parte (login por rol, tokens inválidos); acá queda el flujo completo en un solo lugar.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19) · Qué cambió: solo tests · Tests agregados: `AuthFlowIT` (7 casos) · Pendientes → T-009 (403 → 401 sin token) y T-017 (500 → 400 con body inválido) actualizan sus casos

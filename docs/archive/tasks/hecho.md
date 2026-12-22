@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
 - T-008 · Registro de admin solo para admins y contraseñas seed por variable · 2026-12-22 · [PR #7](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/7)
 - T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)
 - T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
