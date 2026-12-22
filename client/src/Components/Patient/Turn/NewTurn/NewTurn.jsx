@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   createAppointment,
@@ -98,7 +98,7 @@ const NewTurn = () => {
     });
   }
 
-  const updateAvailableHours = async (selectedDoctor, day) => {
+  const updateAvailableHours = useCallback(async (selectedDoctor, day) => {
     if (selectedDoctor && day) {
       const allHours = selectedDoctor.schedule || [];
       const doctorAppointments = selectedDoctor.appointments
@@ -123,13 +123,13 @@ const NewTurn = () => {
       );
       setAvailableHours(available);
     }
-  };
+  }, [authData]);
 
   useEffect(() => {
     if (doctor && selectedDay) {
       updateAvailableHours(doctor, selectedDay);
     }
-  }, [doctor, selectedDay]);
+  }, [doctor, selectedDay, updateAvailableHours]);
 
   const handleProfesionalSelect = (prof) => {
     const selectedDoctor = doctors.doctors.find(

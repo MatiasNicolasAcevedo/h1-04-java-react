@@ -41,7 +41,7 @@ const DoctorConfiguration = () => {
     };
 
     loadPatientData();
-  }, []);
+  }, [authData, fetchDoctorById]);
 
   function log() {
     logout();
