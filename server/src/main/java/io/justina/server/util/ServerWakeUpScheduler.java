@@ -1,27 +1,37 @@
 package io.justina.server.util;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
+/** Keeps the free Render instance awake. Only exists where KEEP_ALIVE_ENABLED=true. */
 @Component
 @EnableScheduling
+@ConditionalOnProperty(name = "app.keep-alive.enabled", havingValue = "true")
 public class ServerWakeUpScheduler {
 
-    private final String serverUrl = "https://h1-04-java-react-qrtk.onrender.com"; // Tu URL del servidor Render
+    private static final Logger logger = LoggerFactory.getLogger(ServerWakeUpScheduler.class);
+
+    private final String healthUrl;
 
     private final RestTemplate restTemplate = new RestTemplate();
 
+    public ServerWakeUpScheduler(@Value("${app.keep-alive.url}") String serverUrl) {
+        this.healthUrl = serverUrl + "/v1/api/render/health";
+    }
+
     @Scheduled(fixedRate = 840000) // 14 minutos en milisegundos
     public void keepServerAlive() {
-        String healthUrl = serverUrl + "/v1/api/render/health";
-
         try {
             String result = restTemplate.getForObject(healthUrl, String.class);
-            System.out.println("Health Check Result: " + result);
+            logger.info("Health Check Result: {}", result);
         } catch (Exception e) {
-            System.err.println("Error al realizar el Health Check: " + e.getMessage());
+            logger.warn("Error al realizar el Health Check: {}", e.getMessage());
         }
     }
 
