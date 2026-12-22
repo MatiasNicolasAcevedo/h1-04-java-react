@@ -15,7 +15,7 @@ La API de GitHub muestra `main` como protegida, pero las reglas exactas no son v
    - Nombre `main`, *Enforcement status* **Active**, *Target branches* → *Include default branch*.
    - ✅ **Restrict deletions** · ✅ **Block force pushes** · ✅ **Require linear history**.
    - ✅ **Require a pull request before merging** · *Required approvals*: `0` mientras revisan agentes con la misma cuenta (la revisión va como comentario con veredicto); `1` si se agrega una cuenta bot/App revisora.
-   - ✅ **Require status checks to pass** · ✅ *Require branches to be up to date before merging* · agregar los checks **`conventional-title`** (ya existe, de `pr-title.yml`) y **`verify`** (cuando T-007 esté mergeada; `e2e` cuando exista T-010).
+   - ✅ **Require status checks to pass** · ✅ *Require branches to be up to date before merging* · agregar **`verify`** (cuando T-007 esté mergeada) y `e2e` (cuando exista T-010). ⚠️ **No agregues `conventional-title` mientras `pr-title.yml` dé `startup_failure`:** el check no se reporta y ningún PR se podría mergear.
    - *Bypass list*: vacía (o solo tu usuario para emergencias).
 3. Guardar.
 
@@ -23,7 +23,7 @@ Equivalente por CLI (opcional): `gh api -X PUT repos/MatiasNicolasAcevedo/h1-04-
 
 ## Criterios de aceptación
 - [ ] Un push directo a `main` es rechazado.
-- [ ] Un PR sin el check `conventional-title` en verde no se puede mergear.
+- [ ] Un PR sin los checks requeridos en verde no se puede mergear.
 - [ ] Solo aparece el botón *Squash and merge*.
 - [ ] Al mergear, la rama se borra sola.
 - [ ] Anotar en `docs/STATUS.md` (próximo PR que toque el tablero) que la protección está activa y qué checks exige.
