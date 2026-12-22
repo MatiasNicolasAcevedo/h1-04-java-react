@@ -4,10 +4,10 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-025
+> Próximo ID libre: T-026
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-025 · P0 · S · 🧠 frontera · Sin contraseñas, tokens ni datos personales en los logs del back → [tarea](tasks/T-025-server-no-secrets-in-logs.md)
 
 ## ✅ Listas (la cola)
 
@@ -50,7 +50,6 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 6 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
-- El login escribe email y contraseña en los logs del back (`org.springframework.web=DEBUG` + `@ToString` de `LoginRequestDTO`; reproducido en T-023) · P0 · 🧠
 - Logging DEBUG solo en perfil `dev`; logger en lugar de `System.out` · P1 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
