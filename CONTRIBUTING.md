@@ -59,9 +59,10 @@ La configura el dueño en GitHub (pasos exactos en [T-011](docs/tasks/T-011-owne
 Al cerrar cada fase del [ROADMAP](docs/ROADMAP.md): tag semántico `v0.x.0` y release en GitHub con notas generadas desde los títulos de los PR (`gh release create v0.1.0 --generate-notes`). `v1.0.0` al cerrar P3.
 
 ## 8. Dependencias
-- Dependabot (`.github/dependabot.yml`): Maven, npm y GitHub Actions, semanal, agrupando minor/patch. Como el repo es un fork, solo corre si el 👤 dueño lo habilita en *Settings → Advanced Security → Dependabot version updates*.
+- Dependabot (`.github/dependabot.yml`): Maven, npm y GitHub Actions, semanal; Maven y npm agrupan minor/patch. Como el repo es un fork, solo corre si el 👤 dueño lo habilita en *Settings → Advanced Security → Dependabot version updates*.
 - Excepción: las *minor* de Spring Boot, jjwt y springdoc no las propone Dependabot; van juntas en una tarea 🧠 ([ADR 0003](docs/adr/0003-upgrade-path-spring-boot.md)). Sus parches sí.
-- Versiones mayores: nunca en un PR de Dependabot directo; se convierten en tarea 🧠 con su red de tests.
+- Versiones mayores de Maven y npm: nunca en un PR de Dependabot directo; se convierten en tarea 🧠 con su red de tests.
+- Las GitHub Actions van sin agrupar e incluyen versiones mayores (los workflows usan tags como `@v7`): las revisa un 🧠.
 
 ## 9. Configuración de ejemplo
 - Todo archivo de configuración con valores por entorno tiene su `.example` commiteado y el archivo real en `.gitignore` (`AGENTS.md` §6).
