@@ -12,6 +12,7 @@ Validación inválida → 400 con la lista de campos y mensajes; ruta inexistent
 
 ## Alcance
 - Incluye: en `GlobalExceptionHandler`, handlers para `MethodArgumentNotValidException` (400, `errors: [{field, message}]`), `HandlerMethodValidationException` (400) y `NoResourceFoundException` (404); quitar `details` del handler genérico y loguear la excepción con SLF4J; actualizar el caso 5 de `AuthFlowIT` (500 → 400).
+- Ojo al loguear: el mensaje de un body inválido o un JSON mal formado contiene lo que mandó la persona (también la contraseña). Para esos casos registrá solo el tipo de error; `SensitiveDataLoggingIT` (T-025) cuida el login inválido.
 - **No incluye:** migrar a `ProblemDetail` (backlog P1), quitar los try/catch de los controllers, cambiar mensajes existentes de otros handlers.
 
 ## Leer antes

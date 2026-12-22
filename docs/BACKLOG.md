@@ -7,7 +7,7 @@
 > Próximo ID libre: T-026
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-025 · P0 · S · 🧠 frontera · Sin contraseñas, tokens ni datos personales en los logs del back → [tarea](tasks/T-025-server-no-secrets-in-logs.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -50,7 +50,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 6 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
-- Logging DEBUG solo en perfil `dev`; logger en lugar de `System.out` · P1 · 🤖
+- Logger en lugar de `System.out` y `printStackTrace` · P1 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
@@ -79,6 +79,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
 - T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
 - T-014 · Sin credenciales ni datos personales en la consola del navegador · 2026-12-22 · [PR #9](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/9)
 - T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
@@ -88,4 +89,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-019 · Alinear flujo de agentes y docs con el prompt de bootstrap v3 · 2026-10-10 · [PR #2](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/2), mergeado dentro del [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
-- T-000 · Auditoría inicial y harness para agentes · 2026-10-10 · [PR #1](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/1)

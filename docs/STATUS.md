@@ -1,36 +1,36 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-023_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-025_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9 → #10**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #9 y al #10 les falta la revisión independiente; el #7 y el #8 siguen en borrador.
+- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9 → #10 → #11**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #10 y al #11 les falta la revisión independiente; el #7 y el #8 siguen en borrador.
 - **Antes de mergear el #7:** definir `SEED_DEFAULT_PASSWORD` en Render, o suspender el servicio.
-- **Próximo paso:** revisar el PR #10 (T-023) · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Seguí `docs/agents/reviewer.md` para el PR #10».
+- **Próximo paso:** revisar los PR #10 (T-023) y #11 (T-025), uno por sesión · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Seguí `docs/agents/reviewer.md` para el PR #10» (y otra para el #11).
 - **Después:** T-022 (🤖), y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 44 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 56 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
-| Cobertura / E2E | back 43 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
+| Cobertura / E2E | back 44 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 2 críticas, 23 altas | en octubre: 0 críticas → T-022, el resto en P1 |
-| Seguridad | 🔴 reproducido 2026-12-22 en local | el login escribe la contraseña en los logs del back → backlog · un paciente ve los datos de todos los pacientes → T-009 · resueltos: registro de admin sin token (T-008) cambio de contraseñas ajenas (T-024) y contraseña inicial pública (T-023) |
+| Seguridad | 🔴 reproducido 2026-12-22 en local | un paciente ve los datos de todos los pacientes → T-009 · resueltos: registro de admin sin token (T-008), cambio de contraseñas ajenas (T-024), contraseña inicial pública (T-023) y contraseñas en los logs del back (T-025) |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 7/8 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 8/9 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
 
 | # | Decisión | Recomendación | Bloquea |
 |---|---|---|---|
-| 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta mergear T-008, T-024 y T-023**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
+| 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta mergear T-008, T-024, T-023 y T-025**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
 | 2 | Matriz de permisos por rol | Aceptar la propuesta de [T-009](tasks/T-009-server-role-based-authorization.md) | T-009 (iteración 3) |
 | 3 | Contraseñas seed en Render | Definir `SEED_DEFAULT_PASSWORD` con un valor nuevo **antes** de deployar T-008: sin ella el back no arranca | el deploy de T-008 |
 | 4 | Botones de login demo en producción | Dejarlos ocultos (así quedó). Para mostrarlos: definir `VITE_DEMO_PASSWORD` al compilar, sabiendo que cualquiera la puede leer | nada |
@@ -41,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-025 · los logs del back ya no guardan contraseñas, tokens ni datos de pacientes · PR #11
 - 2026-12-22 · 🧠 Claude Code · implementó T-023 · cada doctor o paciente nuevo recibe por email su propia contraseña aleatoria · PR #10
 - 2026-12-22 · 🧠 Claude Code · implementó T-014 (antes que T-023, sin código en común) · la consola del navegador ya no muestra credenciales ni datos personales · PR #9
 - 2026-12-22 · 🧠 Claude Code · implementó T-024 · `/users/**` solo para el propio usuario o un admin · PR #8
 - 2026-12-22 · 🧠 Claude Code · implementó T-008 · registro de admin solo para ADMIN, contraseñas seed por variable; aparecieron T-023 y T-024 · PR #7
-- 2026-12-22 · 🧠 Claude Code · implementó T-001 · tests del back con PostgreSQL real, `verify.sh server` en verde, cobertura de base 24 % · PR #6

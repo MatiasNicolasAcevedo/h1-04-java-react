@@ -1,5 +1,5 @@
 # T-025 · Keep passwords, tokens and personal data out of the server logs
-- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-025-no-secrets-in-logs` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-023 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva o sub-agente) + 👤 dueño
@@ -26,10 +26,16 @@ Con la configuración que se publica, ningún pedido deja en los logs contraseñ
 - `SensitiveDataToStringTest`: los `toString()` no muestran contraseña ni token.
 
 ## Criterios de aceptación
-- [ ] Los tests fallan antes del cambio y pasan después; `./scripts/verify.sh server` verde.
-- [ ] Con el back levantado en local y la configuración por defecto, los mismos pedidos no dejan contraseñas, tokens ni datos de pacientes en los logs.
-- [ ] Comprobado en local si `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO` alcanza como medida temporal en Render, e informado al dueño.
+- [x] Los tests fallan antes del cambio y pasan después; `./scripts/verify.sh server` verde.
+- [x] Con el back levantado en local y la configuración por defecto, los mismos pedidos no dejan contraseñas, tokens ni datos de pacientes en los logs.
+- [x] Comprobado en local si `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO` alcanza como medida temporal en Render, e informado al dueño.
 
 ## Notas de implementación
+- Tests primero: los 12 casos nuevos fallaban. El perfil de test ponía `web` y `security` en INFO, distinto de lo publicado, y por eso ningún test veía la falla: se quitaron esas dos líneas.
+- Qué se registraba (18 pedidos a la app levantada en local, buscando valores reconocibles en los logs): contraseñas de login, cambio de contraseña y registro de admin (válidas e inválidas), comienzo del token (Spring lo corta), historia clínica, datos de usuarios y emails. Con el cambio, nada de eso aparece.
+- Aparte de DEBUG, había otra fuga en nivel ERROR: al cambiar un email por uno ya usado, PostgreSQL devuelve el valor y Hibernate lo registra. Se evita con `logServerErrorDetail=false`.
+- **Medida temporal en Render** (probada en local sobre el código anterior): `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO` alcanza para contraseñas, tokens e historia clínica. Siguen saliendo el email de un login fallido y los parámetros de la URL; se van sumando `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY=INFO`. El email repetido solo se corrige con este PR.
+- Límite: si alguien vuelve a poner `web` en DEBUG, `@ToString.Exclude` tapa las contraseñas válidas, pero no las rechazadas por formato, el token ni los datos de pacientes.
 
 ## Resultado
+- PR: #11 · Qué cambió: `application.properties`, `toString()` de 4 DTOs y `User`, docs · Tests agregados: `SensitiveDataLoggingIT` (7), `SensitiveDataToStringTest` (5) · Pendientes → la respuesta de error de la API todavía repite la contraseña rechazada a quien la envió: T-017
