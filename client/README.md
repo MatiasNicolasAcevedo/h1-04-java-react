@@ -20,7 +20,15 @@ npm ci
 
 Resultado esperado: `added N packages` sin errores.
 
-**2. Levantar el servidor de desarrollo.**
+**2. Crear `client/.env`** (una sola vez).
+
+```bash
+cp .env.example .env
+```
+
+Resultado esperado: existe `client/.env`, ignorado por git.
+
+**3. Levantar el servidor de desarrollo.**
 
 ```bash
 npm run dev
@@ -28,9 +36,9 @@ npm run dev
 
 Resultado esperado: `Local: http://localhost:5173/`. Al abrirla se ve la landing de Justina.io.
 
-> ⚠️ Hoy el front llama a la API de producción (`https://h1-04-java-react-qrtk.onrender.com`), fija en `src/services/*.js`. Para usar el back local ver [T-003](../docs/tasks/T-003-client-api-base-url-from-env.md); el back local se levanta con los pasos 3–5 del [README raíz](../README.md#paso-a-paso).
+El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por defecto `http://localhost:8080`); en `npm run build`, la de `.env.production` (Render). El back local se levanta con los pasos 3–5 del [README raíz](../README.md#paso-a-paso).
 
-**3. Verificar.**
+**4. Verificar.**
 
 ```bash
 ../scripts/verify.sh client

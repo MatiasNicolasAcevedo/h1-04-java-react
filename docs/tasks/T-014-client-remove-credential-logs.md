@@ -11,8 +11,8 @@
 Ningún `console.log` del front imprime credenciales, tokens ni datos personales.
 
 ## Alcance
-- Incluye: **borrar** estas líneas: `src/App.jsx:8` (`authData`, incluye el token) · `src/Components/Login/Login.jsx:49-50` · `src/Components/Admin/AddPatientForm.jsx:43` (token) y `:58` (datos del paciente) · `src/Components/Admin/Settings.jsx:37` · `src/Components/Doctor/DoctorConfiguration/DoctorConfiguration.jsx:37` · `src/Components/Patient/Turn/NewTurn/NewTurn.jsx:162` · `src/Components/Patient/Turn/TurnCalendar/TurnCalendar.jsx:43` · `src/Components/Doctor/PatientRecord/TreatmentFollowUp/CardTreatmentFollowUp.jsx:9`. Si al borrar una línea queda una variable o import sin uso, borrarlo también (solo si `npm run lint` lo marca como nuevo).
-- **No incluye:** los `console.log(error)` (se quedan), la línea comentada `NewTurn.jsx:662`, `AddPatientForm.jsx:66` (solo status), agregar la regla `no-console` (backlog), cambiar lógica.
+- Incluye: **borrar** estas líneas: `src/App.jsx:8` (`authData`, incluye el token) · `src/Components/Login/Login.jsx:49-50` · `src/Components/Admin/AddPatientForm.jsx:44` (token) y `:59` (datos del paciente) · `src/Components/Admin/Settings.jsx:37` · `src/Components/Doctor/DoctorConfiguration/DoctorConfiguration.jsx:37` · `src/Components/Patient/Turn/NewTurn/NewTurn.jsx:162` · `src/Components/Patient/Turn/TurnCalendar/TurnCalendar.jsx:43` · `src/Components/Doctor/PatientRecord/TreatmentFollowUp/CardTreatmentFollowUp.jsx:9`. Si al borrar una línea queda una variable o import sin uso, borrarlo también (solo si `npm run lint` lo marca como nuevo).
+- **No incluye:** los `console.log(error)` (se quedan), la línea comentada `NewTurn.jsx:662`, `AddPatientForm.jsx:67` (solo status), agregar la regla `no-console` (backlog), cambiar lógica.
 
 ## Leer antes
 - Solo cada línea listada ±5 líneas (no abras `NewTurn.jsx` entero: 994 líneas).

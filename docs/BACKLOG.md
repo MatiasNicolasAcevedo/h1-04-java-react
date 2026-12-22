@@ -13,7 +13,6 @@
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede crearse un ADMIN sin token._
-- T-003 · P0 · S · 🤖 gratuito · URL de la API desde `VITE_API_URL` → [tarea](tasks/T-003-client-api-base-url-from-env.md)
 - T-002 · P0 · S · 🤖 gratuito · El back carga `server/.env` solo → [tarea](tasks/T-002-server-load-dotenv.md)
 - T-001 · P0 · M · 🧠 frontera · Infraestructura de tests del back (Testcontainers + JaCoCo) → [tarea](tasks/T-001-server-test-infrastructure.md)
 - T-008 · P0 · M · 🧠 frontera · Registro de admin solo para admins + contraseñas seed por env (🔴) → [tarea](tasks/T-008-server-secure-admin-register-and-seed-credentials.md)
@@ -76,12 +75,14 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
+- Fallar el build de producción del front si falta `VITE_API_URL` (hoy cae a `localhost:8080`) · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-019 · Alinear flujo de agentes y docs con el prompt de bootstrap v3 · 2026-10-10 · [PR #2](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/2), mergeado dentro del [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-000 · Auditoría inicial y harness para agentes · 2026-10-10 · [PR #1](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/1)

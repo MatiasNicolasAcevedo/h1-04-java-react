@@ -21,8 +21,15 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 - Generar un `SECRET` propio: `openssl rand -base64 48`.
 - Para emails reales con Gmail hace falta una *contraseña de aplicación* de la cuenta. Para imágenes, una cuenta de Cloudinary.
 
-### Front
-Hoy no usa variables (URL de la API fija). T-003 agrega `VITE_API_URL` en `client/.env.example`.
+### Front (`client/.env`, copiado de `client/.env.example`)
+
+| Nombre | Para qué | Valor local | Obligatoria |
+|---|---|---|---|
+| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | no (sin ella usa ese mismo valor) |
+
+- Se lee en un solo lugar: `client/src/services/api.js`.
+- `npm run build` usa `client/.env.production` (commiteado: la URL de Render es pública). Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.
+- Después de cambiar `client/.env` hay que reiniciar `npm run dev`.
 
 ## Correr sin Docker
 

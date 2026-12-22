@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API } from '../../services/api';
 
 const AddPatientForm = ({ onClose }) => {
   const [formData, setFormData] = useState({
@@ -57,7 +58,7 @@ const AddPatientForm = ({ onClose }) => {
 
       console.log('Sending data:', JSON.stringify(patientData)); // Verifica los datos enviados
 
-      fetch("https://h1-04-java-react-qrtk.onrender.com/v1/api/patients/create", {
+      fetch(`${API}patients/create`, {
         method: "POST",
         headers: headers,
         body: JSON.stringify(patientData),
