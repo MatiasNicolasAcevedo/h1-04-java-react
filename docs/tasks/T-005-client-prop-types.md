@@ -32,13 +32,13 @@
 
 ## Criterios de aceptación
 - [x] `npm run lint 2>&1 | grep -c "react/prop-types"` imprime `0` (las directivas existentes no se tocaron).
-- [x] `git diff main --stat` muestra solo los 14 archivos + tablero/STATUS/tarea. (Fueron 12, más una línea de docs en `AGENTS.md` y los README.)
+- [x] `git diff main --stat` muestra solo los 14 archivos + tablero/STATUS/tarea.
 - [x] `npm run build` pasa.
 - [x] `npm run dev` y abrir `/login` y `/`: sin warnings `Failed prop type` en la consola del navegador para esas pantallas (si no podés abrir un navegador, decilo en el PR).
 - [x] `./scripts/verify.sh client` sin regresiones.
 
 ## Notas de implementación
-- Fueron 12 componentes: `PlanGim.jsx` y `PlanNutrition.jsx` ya declaraban sus `propTypes`.
+- Fueron 12 componentes: `PlanGim.jsx` y `PlanNutrition.jsx` ya declaraban sus `propTypes`. Además de lo previsto se tocó una línea en `AGENTS.md` y los README, para que no queden desactualizados.
 - Los tipos salen del uso y de los DTO del back. `DoctorCard` y `HomeLayout` no se usan en ninguna pantalla.
 - Probado en el navegador con la API simulada: sin avisos `Failed prop type` nuevos. El de `ButtonComponent` ya estaba y va al backlog.
 
