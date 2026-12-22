@@ -7,13 +7,12 @@
 > Próximo ID libre: T-025
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-023 · P0 · S · 🧠 frontera · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) → [tarea](tasks/T-023-server-random-initial-password.md)
 
 ## ✅ Listas (la cola)
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
-- T-023 · P0 · S · 🧠 frontera · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) → [tarea](tasks/T-023-server-random-initial-password.md)
 - T-022 · P0 · S · 🤖 gratuito · `npm audit fix` dentro de los rangos actuales (35 → 18 vulnerabilidades) → [tarea](tasks/T-022-client-npm-audit-fix.md)
 
 ### Iteración 2 · Gate en verde y CI

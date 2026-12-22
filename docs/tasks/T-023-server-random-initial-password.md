@@ -1,5 +1,5 @@
 # T-023 · Give new doctors and patients a random initial password
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-023-random-initial-password` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva o sub-agente) + 👤 dueño
