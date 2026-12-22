@@ -10,7 +10,7 @@ flowchart LR
   S -- SMTP --> M[Gmail]
   S -- SDK --> CL[Cloudinary<br/>imágenes]
   C -. íconos en runtime .-> IC[api.iconify.design]
-  S -. ping cada 14 min .-> S
+  S -. ping cada 14 min, solo si está habilitado .-> S
 ```
 
 - **client** (`client/`): SPA sin SSR. Rutas por rol en `Router/Routers.jsx`; sesión en `context/DoctorContext.jsx` (`localStorage["authData"]`); HTTP en `services/*.js` (URL base en `services/api.js`, desde `VITE_API_URL`).
@@ -88,7 +88,7 @@ erDiagram
 | Recetas | `/v1/api/medical-prescriptions` | CRUD + deactivate | ninguna |
 | Catálogos | `/v1/api/{medications,laboratories,financiers,institutions,roles}` | CRUD + deactivate | ninguna |
 | Imágenes | `/v1/api/images/upload` | subida a Cloudinary | ninguna |
-| Health | `/v1/api/render/health` | público, texto plano | ninguna (lo usa `ServerWakeUpScheduler`) |
+| Health | `/v1/api/render/health` | público, texto plano | ninguna (lo usa `ServerWakeUpScheduler`, si está habilitado) |
 
 Convención: rutas con verbo (`/getAllDoctors`), respuestas `Map` con `message` + dato.
 

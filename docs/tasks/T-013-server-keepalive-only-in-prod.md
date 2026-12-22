@@ -1,5 +1,5 @@
 # T-013 · Run the Render keep-alive ping only when enabled by property
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-013-keepalive-only-in-prod` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca configuración)
@@ -32,13 +32,15 @@ El ping solo corre si `app.keep-alive.enabled=true` (variable `KEEP_ALIVE_ENABLE
 3. Agregar las propiedades y la fila de SETUP. Mencionar en el PR: **el dueño debe definir `KEEP_ALIVE_ENABLED=true` en Render**.
 
 ## Criterios de aceptación
-- [ ] `ServerWakeUpSchedulerIT` (2 casos) pasa; `./scripts/verify.sh server` verde; cobertura no baja.
-- [ ] Arrancando en local, `.dev-logs/server.log` no contiene `Health Check Result` ni `Error al realizar el Health Check`.
-- [ ] `grep -n "System\.\(out\|err\)" server/src/main/java/io/justina/server/util/ServerWakeUpScheduler.java` sin resultados.
-- [ ] El PR indica la variable que hay que configurar en Render.
+- [x] `ServerWakeUpSchedulerIT` (2 casos) pasa; `./scripts/verify.sh server` verde; cobertura no baja.
+- [x] Arrancando en local, `.dev-logs/server.log` no contiene `Health Check Result` ni `Error al realizar el Health Check`.
+- [x] `grep -n "System\.\(out\|err\)" server/src/main/java/io/justina/server/util/ServerWakeUpScheduler.java` sin resultados.
+- [x] El PR indica la variable que hay que configurar en Render.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- El caso "habilitado" levanta un servidor HTTP local y apunta `app.keep-alive.url` ahí: con la URL por defecto, el test llamaría a producción al arrancar. De paso comprueba que el ping llega a `/v1/api/render/health`.
+- Sin el `@MockBean`, el test por defecto comprueba que el bean no existe: antes del cambio fallaba.
+- Al deployar, sin `KEEP_ALIVE_ENABLED=true` en Render el ping deja de correr y el plan gratuito puede dormir el back.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: #14 · Qué cambió: el ping depende de `KEEP_ALIVE_ENABLED` (apagado por defecto), la URL sale de `KEEP_ALIVE_URL` y los mensajes van al logger · Tests agregados: `ServerWakeUpSchedulerIT` (2 casos) · Pendientes → nuevas tareas: ninguna; 👤 definir la variable en Render si se quiere el ping
