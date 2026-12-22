@@ -15,6 +15,7 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 | `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí |
 | `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) |
+| `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) |
 
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
 - Alternativa sin archivo (así funciona Render): exportar las variables en la shell.
@@ -26,8 +27,9 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 | Nombre | Para qué | Valor local | Obligatoria |
 |---|---|---|---|
 | `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | no (sin ella usa ese mismo valor) |
+| `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) |
 
-- Se lee en un solo lugar: `client/src/services/api.js`.
+- `VITE_API_URL` se lee en un solo lugar: `client/src/services/api.js`.
 - `npm run build` usa `client/.env.production` (commiteado: la URL de Render es pública). Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.
 - Después de cambiar `client/.env` hay que reiniciar `npm run dev`.
 
@@ -43,7 +45,7 @@ y usar el mismo `server/.env`. Con MySQL 8 también funciona cambiando `DB_URL` 
 
 ## Datos de ejemplo
 - `spring.jpa.hibernate.ddl-auto=create-drop`: **cada arranque borra y recrea el esquema** y vuelve a cargar el seed (`server/.../data/`). Para "resetear datos", reiniciá el back.
-- Usuarios: `admin1..5@admin.com`, `doctor1@doctor.com` (y otros doctores), `juan@patient.com`, `maria@patient.com`, `carlos@patient.com`, … Contraseñas: en `DataLoaderAdmin.java`, `DataLoaderDoctor.java` y `DataLoaderPatient.java` (línea con `passwordEncoder.encode`).
+- Usuarios: `admin1..5@admin.com`, `doctor1@doctor.com` (y otros doctores), `juan@patient.com`, `maria@patient.com`, `carlos@patient.com`, … Contraseña de todos: `SEED_DEFAULT_PASSWORD` de `server/.env`.
 - No hay turnos de ejemplo (loader comentado).
 
 ## IDE

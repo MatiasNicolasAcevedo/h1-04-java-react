@@ -133,10 +133,10 @@ curl http://localhost:8080/v1/api/render/health
 
 Debe responder `Server is awake and running!`. La documentación de la API queda en http://localhost:8080/swagger-ui/index.html.
 
-**6. Iniciar sesión con un usuario de prueba** (terminal 2, desde la raíz del repo). Usuarios de ejemplo: `admin1@admin.com` (admin), `doctor1@doctor.com` (doctor) y `juan@patient.com` (paciente). Las contraseñas de ejemplo están en el código del seed (`server/src/main/java/io/justina/server/data/DataLoader*.java`) y no se copian en la documentación. Este comando las lee de ahí y prueba el login del admin:
+**6. Iniciar sesión con un usuario de prueba** (terminal 2, desde la raíz del repo). Usuarios de ejemplo: `admin1@admin.com` (admin), `doctor1@doctor.com` (doctor) y `juan@patient.com` (paciente). Todos usan la contraseña de `SEED_DEFAULT_PASSWORD`, en `server/.env`. Este comando la lee de ahí y prueba el login del admin:
 
 ```bash
-PASS=$(sed -n 's/.*encode("\([^"]*\)").*/\1/p' server/src/main/java/io/justina/server/data/DataLoaderAdmin.java) && curl -s -X POST http://localhost:8080/v1/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin1@admin.com\",\"password\":\"$PASS\"}"
+PASS=$(sed -n 's/^SEED_DEFAULT_PASSWORD=//p' server/.env) && curl -s -X POST http://localhost:8080/v1/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin1@admin.com\",\"password\":\"$PASS\"}"
 ```
 
 Resultado esperado: un JSON con `"message":"Welcome to Justina.io"`, `"role":"ADMIN"` y un `token`.
@@ -187,7 +187,7 @@ docker compose down -v
 
 - Corré los comandos en **Git Bash** o **WSL** (los scripts `scripts/*.sh` son de bash). Docker Desktop debe estar abierto.
 - En PowerShell o CMD el paso 5 es: `.\mvnw.cmd spring-boot:run` y el paso 3 es `copy server\.env.example server\.env`. ⚠️ No verificado en Windows.
-- El paso 6 usa `sed`: en PowerShell copiá la contraseña desde `DataLoaderAdmin.java` (línea con `passwordEncoder.encode`) o usá Swagger UI.
+- El paso 6 usa `sed`: en PowerShell copiá la contraseña de `server/.env` o usá Swagger UI.
 
 ### Problemas frecuentes
 
@@ -195,6 +195,7 @@ docker compose down -v
 |---|---|---|
 | `./mvnw: Permission denied` | El wrapper perdió el permiso de ejecución | `chmod +x server/mvnw` |
 | `Cannot load driver class: ${DB_DRIVER_CLASS_NAME}` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar desde `server/` (paso 5) |
+| `Could not resolve placeholder 'SEED_DEFAULT_PASSWORD'` | Tu `server/.env` es anterior a esa variable | Copiarla de `server/.env.example`. Para ver los botones de demo del login, copiar también `VITE_DEMO_PASSWORD` de `client/.env.example` a `client/.env` |
 | `Connection to localhost:5432 refused` | La base no está levantada | `docker compose up -d --wait db` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Hay otro PostgreSQL local en el 5432 | Detenerlo (p. ej. `sudo service postgresql stop`) o cambiar el puerto en `docker-compose.yml` (`"5433:5432"`) y en `DB_URL` de `server/.env` |
 | `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o arrancar el back con `SERVER_PORT=8081 ./mvnw spring-boot:run` y cambiar `VITE_API_URL` en `client/.env` |
