@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, useParams } from "react-router-dom";
 import data from "./transplantData";
 import img from "../../../Assets/Imgs/userProfileIMG.png";

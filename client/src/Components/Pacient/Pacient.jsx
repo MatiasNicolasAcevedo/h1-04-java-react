@@ -1,7 +1,5 @@
-import React from "react";
 import ProfileButton from "../../helpers/atoms/ProfileButton";
 import ButtonComponent from "../../helpers/atoms/ButtonComponent";
-import IconComponent from "../../helpers/atoms/IconComponent";
 
 export default function Pacient() {
   const name = "Julie Smith";
@@ -15,7 +13,7 @@ export default function Pacient() {
             className='w-10'
             src='https://static-00.iconduck.com/assets.00/profile-circle-icon-2048x2048-cqe5466q.png'
             alt=''
-            srcset=''
+            srcSet=''
           />
           <h3>{name}</h3>
           <p className='mt-2'>Informacion Relevante</p>
@@ -36,7 +34,7 @@ export default function Pacient() {
             className='w-16'
             src='https://static-00.iconduck.com/assets.00/profile-circle-icon-2048x2048-cqe5466q.png'
             alt=''
-            srcset=''
+            srcSet=''
           />
           Grabar sesion
         </div>

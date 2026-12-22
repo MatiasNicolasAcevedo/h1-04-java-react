@@ -1,12 +1,5 @@
 import { useState } from "react";
 
-// Función para formatear la fecha
-const formatDate = (dateString) => {
-  const date = new Date(dateString);
-  const options = { day: "2-digit", month: "long", year: "numeric" };
-  return date.toLocaleDateString("es-ES", options);
-};
-
 const CardMedicalHistory = ({ history, patient }) => {
   const [viewDetails, setViewDetails] = useState(false);
 

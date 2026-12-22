@@ -6,15 +6,10 @@ import SpeechRecognition from "./SpeechRecognition";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import SuccesModal from "../../Modals/SucessModal";
 import "./consultation.css";
-import {
-  formatHour,
-  translateDay,
-  translateAppointmentType,
-} from "../../../utils/hourMapping";
+import { translateAppointmentType } from "../../../utils/hourMapping";
 import MainRecords from "../PatientRecords/MainRecords";
 
 const Consultation = () => {
-  const [isFocused, setIsFocused] = useState(false);
   const [showVerificando, setShowVerificando] = useState(false);
 
   const location = useLocation();

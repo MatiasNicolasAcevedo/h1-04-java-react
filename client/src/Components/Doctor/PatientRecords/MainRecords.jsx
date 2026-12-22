@@ -1,4 +1,3 @@
-import React from "react";
 import consultation1 from "../../../Assets/Imgs/imgConsultation1.svg";
 import consultation2 from "../../../Assets/Imgs/imgConsultation2.svg";
 import consultation3 from "../../../Assets/Imgs/imgConsultation3.svg";
