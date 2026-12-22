@@ -1,5 +1,6 @@
 package io.justina.server.controllers;
 
+import io.justina.server.config.security.UserAccess;
 import io.justina.server.dtos.request.DoctorRequestDTO;
 import io.justina.server.dtos.request.DoctorUpdateRequestDTO;
 import io.justina.server.dtos.response.DoctorResponseDTO;
@@ -15,6 +16,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
@@ -22,13 +25,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.ANY_ROLE;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/doctors")
 @Tag(name = "Doctor", description = "Endpoints to manage doctors")
 public class DoctorController {
 
     @Autowired
     private DoctorService doctorService;
+
+    @Autowired
+    private UserAccess userAccess;
 
     @PostMapping("/create")
     @Operation(summary = "Create a new doctor", description = "Creates a new doctor in the system")
@@ -63,11 +73,12 @@ public class DoctorController {
     }
 
     @GetMapping("/getDoctorById/{doctorId}")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get doctor by ID", description = "Retrieve detailed information about a doctor by their ID")
-    public ResponseEntity<Map<String, Object>> getDoctorById(@PathVariable Long doctorId) {
+    public ResponseEntity<Map<String, Object>> getDoctorById(@PathVariable Long doctorId, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            DoctorResponseDTO doctor = doctorService.getDoctorById(doctorId);
+            DoctorResponseDTO doctor = visibleTo(authentication, doctorService.getDoctorById(doctorId));
             response.put("doctor", doctor);
             return ResponseEntity.ok(response);
         } catch (DoctorNotFoundException e) {
@@ -80,11 +91,14 @@ public class DoctorController {
     }
 
     @GetMapping("/getAllDoctors")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get all doctors", description = "Retrieve a list of all doctors in the system")
-    public ResponseEntity<Map<String, Object>> getAllDoctors() {
+    public ResponseEntity<Map<String, Object>> getAllDoctors(Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            List<DoctorResponseDTO> doctors = doctorService.getAllDoctors();
+            List<DoctorResponseDTO> doctors = doctorService.getAllDoctors().stream()
+                    .map(doctor -> visibleTo(authentication, doctor))
+                    .toList();
             response.put("doctors", doctors);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
@@ -94,6 +108,7 @@ public class DoctorController {
     }
 
     @PutMapping("/updateDoctor/{doctorId}")
+    @PreAuthorize(ADMIN + " or @userAccess.isDoctor(#doctorId, authentication)")
     @Operation(summary = "Update a doctor", description = "Update information of an existing doctor by ID")
     public ResponseEntity<Map<String, Object>> updateDoctor(@PathVariable Long doctorId, @Valid @RequestBody DoctorUpdateRequestDTO doctorUpdateRequestDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -125,6 +140,12 @@ public class DoctorController {
             response.put("message", "Internal server error");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
+    }
+
+    /** Everyone may look up doctors to book, but only an admin and the doctor see their personal data and patients. */
+    private DoctorResponseDTO visibleTo(Authentication authentication, DoctorResponseDTO doctor) {
+        boolean full = userAccess.isAdmin(authentication) || userAccess.isSelf(doctor.getUser().getId(), authentication);
+        return full ? doctor : doctor.publicProfile();
     }
 
 }

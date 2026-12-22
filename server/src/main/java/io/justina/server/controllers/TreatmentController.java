@@ -14,12 +14,17 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.STAFF;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/treatments")
 @Tag(name = "Treatment", description = "Endpoints to manage treatments")
 public class TreatmentController {
@@ -28,6 +33,7 @@ public class TreatmentController {
     private TreatmentService treatmentService;
 
     @PostMapping("/addTreatmentToPatient")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Create and associate treatment with a patient", description = "Creates a new treatment and associates it with an existing patient by ID")
     public ResponseEntity<Map<String, Object>> createTreatmentAndAssociateWithPatient(@Valid @RequestBody CreateTreatmentDTO createTreatmentDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -42,6 +48,7 @@ public class TreatmentController {
     }
 
     @GetMapping("/getTreatmentById/{treatmentId}")
+    @PreAuthorize(STAFF + " or @userAccess.isPatientOfTreatment(#treatmentId, authentication)")
     @Operation(summary = "Get treatment by ID", description = "Retrieve detailed information about a treatment by its ID")
     public ResponseEntity<Map<String, Object>> getTreatmentById(@PathVariable Long treatmentId) {
         Map<String, Object> response = new HashMap<>();
@@ -59,6 +66,7 @@ public class TreatmentController {
     }
 
     @GetMapping("/getAllTreatments")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Get all treatments", description = "Retrieve a list of all treatments in the system")
     public ResponseEntity<Map<String, Object>> getAllTreatments() {
         Map<String, Object> response = new HashMap<>();
@@ -73,6 +81,7 @@ public class TreatmentController {
     }
 
     @PutMapping("/updateTreatment/{treatmentId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Update a treatment", description = "Update information of an existing treatment by ID")
     public ResponseEntity<Map<String, Object>> updateTreatment(@PathVariable Long treatmentId, @Valid @RequestBody TreatmentRequestDTO treatmentRequestDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -90,6 +99,7 @@ public class TreatmentController {
     }
 
     @DeleteMapping("/deactivateTreatment/{treatmentId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Deactivate a treatment", description = "Deactivate a treatment from the system by ID")
     public ResponseEntity<Map<String, Object>> deactivateTreatment(@PathVariable Long treatmentId) {
         Map<String, Object> response = new HashMap<>();
@@ -107,6 +117,7 @@ public class TreatmentController {
     }
 
     @PutMapping("/addMedicalPrescription/{treatmentId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Add a medical prescription to a treatment", description = "Associates an existing medical prescription to a treatment")
     public ResponseEntity<Map<String, Object>> addMedicalPrescriptionToTreatment(
             @PathVariable Long treatmentId,

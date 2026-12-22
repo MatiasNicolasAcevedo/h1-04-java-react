@@ -41,5 +41,19 @@ public class DoctorResponseDTO {
         this.user = new UserResponseDTO(doctor.getUser());
     }
 
+    /** What anyone needs to book with this doctor: no personal data, and busy hours without who takes them. */
+    public DoctorResponseDTO publicProfile() {
+        return DoctorResponseDTO.builder()
+                .doctorId(doctorId)
+                .specialties(specialties)
+                .licenceNumber(licenceNumber)
+                .financierName(financierName)
+                .workdays(workdays)
+                .schedule(schedule)
+                .appointments(appointments.stream().map(AppointmentResponseDTO::busyHour).toList())
+                .user(user.publicProfile())
+                .build();
+    }
+
 }
 

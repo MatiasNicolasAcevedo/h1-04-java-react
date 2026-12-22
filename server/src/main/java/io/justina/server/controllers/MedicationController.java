@@ -10,10 +10,15 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.ANY_ROLE;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/medications")
 @Tag(name = "Medication", description = "Endpoints to manage medications")
 public class MedicationController {
@@ -33,6 +38,7 @@ public class MedicationController {
     }
 
     @GetMapping("/getMedicationById/{id}")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get medication by ID", description = "Retrieve detailed information about a medication by its ID")
     public ResponseEntity<MedicationResponseDTO> getMedicationById(@PathVariable Long id) {
         try {
@@ -46,6 +52,7 @@ public class MedicationController {
     }
 
     @GetMapping("/getAllMedications")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get all medications", description = "Retrieve a list of all medications in the system")
     public ResponseEntity<List<MedicationResponseDTO>> getAllMedications() {
         try {
