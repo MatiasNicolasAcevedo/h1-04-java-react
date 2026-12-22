@@ -16,6 +16,8 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 | `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) |
 | `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) |
+| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min para que Render no lo duerma. Solo para el deploy en Render | `false` | no (sin ella no hay ping) |
+| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | no (sin ella usa la URL del deploy en Render) |
 
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
 - Alternativa sin archivo (así funciona Render): exportar las variables en la shell.

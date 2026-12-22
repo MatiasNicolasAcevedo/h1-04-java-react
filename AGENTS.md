@@ -123,7 +123,6 @@ Hoy `verify.sh server` pasa (necesita Docker) y `verify.sh client` falla por lin
 
 ## 11. Gotchas del entorno
 - `ddl-auto=create-drop`: cada arranque del back borra la base y recarga el seed.
-- `ServerWakeUpScheduler` hace ping a Render cada 14 min, también en local (hasta T-013).
 - Si `./mvnw` da *Permission denied*: `chmod +x server/mvnw`.
 - Docker Hub y Maven Central pueden devolver 429 en entornos compartidos: reintentar, o ver `docs/SETUP.md` § Claude Code en la nube.
 - En Claude Code en la nube `gh pr …` no funciona y Docker arranca apagado: mismos pasos, en `docs/SETUP.md` § Claude Code en la nube.
