@@ -1,6 +1,6 @@
 <h1 align="center">💓 Justina.io</h1>
 
-<p align="center">Plataforma web para la gestión médica de pacientes trasplantados y la coordinación entre pacientes, doctores e instituciones.<br>MVP creado por el equipo <b>h1-04-java-react</b> en la hackatón de <a href="https://www.nocountry.tech/">No Country</a>.</p>
+<p align="center">Plataforma web para la gestión médica de pacientes trasplantados y la coordinación entre pacientes, doctores e instituciones.<br>MVP creado por el equipo <b>h1-04-java-react</b> en la hackatón de <a href="https://www.nocountry.tech/">No Country</a>.<br><sub>Fork de <a href="https://github.com/No-Country-simulation/h1-04-java-react">No-Country-simulation/h1-04-java-react</a>, donde está el historial completo de commits del equipo.</sub></p>
 
 <p align="center">
   <img alt="Java 17+" src="https://img.shields.io/badge/Java-17%2B-007396?logo=openjdk&logoColor=white">
@@ -215,6 +215,8 @@ _Verificado el 2026-10-10 en Linux (Ubuntu 24.04) con Java 21.0.12, Node 22.22.0
 ## Cómo se trabaja en el proyecto
 
 El repo está preparado para desarrollo asistido por agentes de IA: [AGENTS.md](AGENTS.md) es el punto de entrada para cualquier agente, y el flujo de ramas, commits y PRs está en [CONTRIBUTING.md](CONTRIBUTING.md). El tablero de tareas vive en [docs/BACKLOG.md](docs/BACKLOG.md).
+
+Para retomar con Claude Code: `/estado` dice en qué quedó y qué sigue; `/tarea` hace la próxima tarea y deja el PR listo para mergear.
 
 ## Diseño y enlaces
 

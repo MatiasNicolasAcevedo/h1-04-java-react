@@ -1,6 +1,6 @@
 # Protocolo: implementar una tarea
 
-**Lo usan:** 🤖 agente gratuito (IntelliJ) y 🧠 modelo de frontera. Sos el agente implementador. **Una tarea por sesión.** Seguí estos pasos en orden; no te saltees ninguno. Los comandos con `gh` tienen su alternativa **sin `gh`** (caso típico del 🤖: solo `git` en la terminal del IDE).
+**Lo usan:** 🤖 agente gratuito (IntelliJ) y 🧠 modelo de frontera. Sos el agente implementador. **Una tarea por sesión.** Seguí estos pasos en orden; no te saltees ninguno. Los comandos con `gh` tienen su alternativa **sin `gh`** (caso típico del 🤖: solo `git` en la terminal del IDE). **En Claude Code en la nube** `gh pr` no funciona: usá los equivalentes `gh api` de `docs/SETUP.md` § Claude Code en la nube.
 
 ## 1. Orientarte (sin escribir código)
 - Leé `AGENTS.md`, `docs/STATUS.md` y `docs/BACKLOG.md`.
@@ -17,7 +17,7 @@
 
 ## 4. Tomar la tarea
 - **La primera** de "✅ Listas". **Si no te corresponde** (es 🧠 y sos el 🤖, o es 👤): no la tomes **ni saltees a la siguiente**; avisá con el formato de "Traspasos" (paso 11) y terminá.
-- **Antes de cualquier commit**, creá la rama exacta de la tarea: `git switch -c <tipo>/T-NNN-slug`.
+- **Antes de cualquier commit**, creá la rama exacta de la tarea: `git switch -c <tipo>/T-NNN-slug`. Si la plataforma ya te asignó una (`claude/…` en la nube), usá esa: lo que marca la tarea como tomada es el PR en draft que la nombra.
 - Mové la tarea a "🔨 En curso / en revisión" en `docs/BACKLOG.md` y poné `Estado: En curso` en su archivo. Commit `docs(board): start T-NNN` + `git push -u origin <rama>`.
 - **PR en draft** con el template (`.github/pull_request_template.md`), título = Conventional Commit:
   - Con `gh`: `gh pr create --draft --title "<tipo>(<alcance>): <descripción>" --body-file .github/pull_request_template.md` y completá "Tarea".

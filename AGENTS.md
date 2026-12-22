@@ -13,6 +13,8 @@ docs/     estado, tablero, tareas, specs, ADRs, auditorías, protocolos de agent
 docker-compose.yml   solo PostgreSQL para desarrollo (app completa → T-020)
 ```
 
+**Es un fork** de `No-Country-simulation/h1-04-java-react` (el repo del equipo). Todo se trabaja acá: los PR van contra `main` de `MatiasNicolasAcevedo/h1-04-java-react`, nunca contra el original.
+
 ### Ejecutores
 Cada tarea, revisión o paso dice quién lo hace:
 
@@ -31,7 +33,8 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 > **Próximo paso:** T-NNN · <título> · **ejecuta: 🤖 agente gratuito (IntelliJ)** | **🧠 modelo de frontera** | **👤 dueño**
 > **Qué hacer:** abrí <un chat nuevo del agente de IntelliJ | una sesión nueva de Claude Code | GitHub → …> y escribí: «<frase exacta>»
 
-- Frase para el 🤖: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`» (o `reviewer.md` para el PR #N). Para el 🧠: «Seguí `docs/agents/implementer.md`».
+- **Atajos en Claude Code:** `/estado` (en qué quedamos) · `/tarea` (próxima tarea completa, con revisión por sub-agente; no mergea) · `/revisar N`. Equivalen a las frases largas.
+- Frase para el 🤖: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`» (o `reviewer.md` para el PR #N). Para el 🧠: `/tarea`, o «Seguí `docs/agents/implementer.md`».
 - Pasa **siempre** al 🧠: la primera de la cola es 🧠; una revisión que la matriz asigna a 🧠; el 🤖 escaló (2 intentos fallidos, decisión de diseño o algo fuera de alcance); hace falta una auditoría.
 
 ## 2. Stack (versiones reales)
@@ -124,4 +127,6 @@ Hoy `verify.sh` falla (T-001, T-004, T-005, T-018): mirá `docs/STATUS.md` → S
 - El front tiene la URL de producción fija en `client/src/services/*.js` (hasta T-003).
 - `ServerWakeUpScheduler` hace ping a Render cada 14 min, también en local (hasta T-013).
 - Si `./mvnw` da *Permission denied*: `chmod +x server/mvnw`.
-- Docker Hub puede devolver 429 en entornos compartidos: reintentar o `docker login`.
+- Docker Hub y Maven Central pueden devolver 429 en entornos compartidos: reintentar, o ver `docs/SETUP.md` § Claude Code en la nube.
+- En Claude Code en la nube `gh pr …` no funciona y Docker arranca apagado: mismos pasos, en `docs/SETUP.md` § Claude Code en la nube.
+- `/v1/api/render/health` responde ~2 s antes de que termine el seed: un login inmediato puede fallar.

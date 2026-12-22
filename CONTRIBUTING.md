@@ -25,6 +25,7 @@ Refs: T-NNN
 - Prohibido: `wip`, `fix`, `cambios`, `update` a secas.
 
 ## 3. Pull requests
+- **Siempre contra este fork:** base `MatiasNicolasAcevedo/h1-04-java-react` → `main`. GitHub y `gh` pueden proponer el repo original (`No-Country-simulation/…`) como destino: en la web revisá *base repository*; con `gh`, una sola vez por clon, `gh repo set-default MatiasNicolasAcevedo/h1-04-java-react`.
 - **Un PR por tarea**, chico (orientativo < ~400 líneas sin lockfiles ni generados). Si crece, partí la tarea.
 - **El título es un Conventional Commit** (lo valida `.github/workflows/pr-title.yml`): se mergea con **squash** y queda como commit en `main`.
 - Se abre **en draft apenas se crea la rama** (la tarea queda tomada y visible) y pasa a *Ready for review* con `./scripts/verify.sh` sin regresiones y la descripción completa.
@@ -43,7 +44,7 @@ Todo PR lo revisa un agente **en una sesión nueva** siguiendo [docs/agents/revi
 
 - La tarea indica en "Revisa" quién revisa, y la respuesta final de quien implementó dice exactamente qué abrir y qué escribir (formato "Traspasos").
 - Máximo **2 rondas** de cambios; después se escala a 🧠 o al 👤.
-- **Revisión con sub-agente (solo a pedido explícito del dueño para ese PR):** el 🧠 lanza un sub-agente con contexto limpio que sigue `reviewer.md`, publica su veredicto en el PR y, si pide cambios, el 🧠 los corrige en la misma rama y relanza la revisión (máx. 2 rondas; después escala al 👤).
+- **Revisión con sub-agente (solo a pedido explícito del dueño para ese PR; `/tarea` cuenta como ese pedido):** el 🧠 lanza un sub-agente con contexto limpio que sigue `reviewer.md`, publica su veredicto en el PR y, si pide cambios, el 🧠 los corrige en la misma rama y relanza la revisión (máx. 2 rondas; después escala al 👤).
 - **Limitación de GitHub:** con la misma cuenta no se puede aprobar formalmente el propio PR. La revisión se publica como **comentario** con veredicto explícito en la primera línea: `APROBADO`, `CAMBIOS REQUERIDOS` o `ESCALAR A 🧠/DUEÑO`. Sin `gh` (🤖), el revisor deja el texto y el 👤 lo pega.
 
 ## 5. Merge

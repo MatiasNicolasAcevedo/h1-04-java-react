@@ -66,6 +66,25 @@ Ejecutores y traspasos: `AGENTS.md` §1. Matriz de revisión: `CONTRIBUTING.md` 
 - Lee `CLAUDE.md` → `@AGENTS.md`. `.claude/settings.json` permite sin preguntar los comandos seguros (verify, tests, lint, `git status/diff/log/show`, `gh pr view/list/diff/checks`) y niega push forzado, push a `main` y leer `.env`.
 - **GitHub:** `gh` CLI autenticado (`gh auth login`) o MCP de GitHub. Con una sola cuenta no se puede aprobar el propio PR: la revisión es un comentario con veredicto. Opcional: cuenta bot o GitHub App solo para revisar.
 - Compactar: `/compact` con la instrucción de `AGENTS.md` §5.
+- Atajos del repo (`.claude/skills/`): `/estado`, `/tarea [T-NNN]`, `/revisar N`.
+
+### Claude Code en la nube
+Diferencias con una compu propia (comprobadas el 2026-12-22, salvo lo marcado):
+- **`gh pr …` responde 403** (usa GraphQL). Equivalentes REST:
+
+| En vez de | Usá |
+|---|---|
+| `gh pr list` | `gh api 'repos/{owner}/{repo}/pulls?state=open' --jq '.[].html_url, .[].head.ref'` |
+| `gh pr view N` | `gh api 'repos/{owner}/{repo}/pulls/N'` y `gh api 'repos/{owner}/{repo}/issues/N/comments'` |
+| `gh pr diff N` / `checkout N` | `git fetch origin <rama>` + `git diff origin/main...origin/<rama>` / `git switch <rama>` |
+| `gh pr checks N` | `gh api 'repos/{owner}/{repo}/commits/<sha>/check-runs' --jq '.check_runs[].name, .check_runs[].conclusion'` |
+| `gh pr create --draft` | `gh api 'repos/{owner}/{repo}/pulls' -f title='…' -f head='<rama>' -f base=main -F draft=true -F body=@cuerpo.md` ⚠️ sin probar |
+| `gh pr ready N` | `gh api -X POST 'repos/{owner}/{repo}/pulls/N/ccr/ready_for_review'` ⚠️ sin probar |
+| `gh pr comment N` | `gh api 'repos/{owner}/{repo}/issues/N/comments' -F body=@review.md` ⚠️ sin probar |
+
+- **Docker arranca apagado:** corré `dockerd` en segundo plano antes de `docker compose` o de Testcontainers.
+- **Maven Central puede dar 429** (`Failed to fetch …maven-3.9.7-bin.zip`): reintentá, o usá el otro host oficial: `export MVNW_REPOURL=https://repo1.maven.org/maven2`.
+- **La rama viene asignada** (`claude/…`): ver `docs/agents/implementer.md` §4.
 
 ## Problemas del entorno
 Ver la tabla del [README](../README.md#problemas-frecuentes). Además:

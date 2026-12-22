@@ -7,6 +7,7 @@
 - **Modo sub-agente:** si un 🧠 te lanzó como sub-agente, trabajá solo con lo que dice este archivo, el repo y el PR (no asumas nada de la sesión que te lanzó) y devolvé el veredicto con el formato del paso 4.
 
 ## 1. Leer
+_En Claude Code en la nube, reemplazá `gh pr …` por los equivalentes de `docs/SETUP.md` § Claude Code en la nube._
 - `AGENTS.md`, `CONTRIBUTING.md`, `docs/TESTING.md`.
 - El PR: `gh pr view N` (descripción y comentarios) y el diff completo: `gh pr diff N`.
   - **Sin `gh`:** `git fetch origin <rama>` y `git diff main...origin/<rama>` (la descripción te la pasa el dueño o la ves en GitHub).
@@ -20,7 +21,7 @@
 
 ## 3. Revisar, en este orden
 1. **Criterios de aceptación:** uno por uno, ¿se cumplen de verdad? ¿Hay un test o comando que lo demuestre?
-2. **Alcance y rama:** ¿tocó algo de "No incluye" o fuera de la tarea? ¿Cambios sin explicar? ¿La rama se llama igual que en la tarea?
+2. **Alcance y rama:** ¿tocó algo de "No incluye" o fuera de la tarea? ¿Cambios sin explicar? ¿La rama se llama igual que en la tarea (o `claude/…` si vino de la nube)? ¿El PR apunta a `main` de este fork?
 3. **Tests:** ¿cubren el cambio y el caso de error? ¿Fallarían si el código estuviera mal (probá romper una línea si dudás)? ¿Hay tests borrados, deshabilitados, debilitados o sin asserts? ¿Bajó la cobertura o el umbral?
 4. **Corrección:** bugs, casos borde, nulls, transacciones, manejo de errores, concurrencia.
 5. **Seguridad:** secretos, `.env`, validación de entrada, autorización, datos sensibles en logs o en la consola del navegador.

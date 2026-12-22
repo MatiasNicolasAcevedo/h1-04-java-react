@@ -23,7 +23,7 @@ Rama: `docs/audit-AAAA-MM-DD` · PR en draft desde el primer commit: `docs: peri
 
 ## Bloque C · Replanificar y ajustar
 8. **Resolver lo bloqueado:** decisiones pendientes del dueño ya respondidas (escribí el ADR si corresponde) y tareas `🧠` prioritarias. Cada una en su propia rama y PR, idealmente en su propia sesión con `implementer.md`.
-9. **Replanificar:** repriorizar; refinar "📥 Backlog" → "✅ Listas" hasta tener 5–10 tareas, la mayoría 🤖, cumpliendo la Definición de Listo (template `docs/agents/templates/task.md`); partir tareas grandes; actualizar `docs/ROADMAP.md`; si se cerró una fase, proponer release (`v0.x.0`).
+9. **Replanificar:** repriorizar; refinar "📥 Backlog" → "✅ Listas" en iteraciones de 5–7 tareas con un resultado visible y un punto sano para pausar (la actual y la siguiente alcanzan), la mayoría 🤖, cumpliendo la Definición de Listo (template `docs/agents/templates/task.md`); partir tareas grandes; actualizar `docs/ROADMAP.md`; si se cerró una fase, proponer release (`v0.x.0`).
 10. **Ajustar el sistema:** si el 🤖 agente gratuito o el revisor fallaron repetidamente en algo, o las sesiones tuvieron que compactar seguido (señal de tareas demasiado grandes), mejorá `AGENTS.md`, plantillas o protocolos sin pasar sus límites de tamaño (AGENTS ≤ 150 líneas, protocolos ≤ 80, STATUS ≤ 60, BACKLOG ≤ 120).
 
 ## Cerrar
