@@ -8,5 +8,6 @@ Solo lo específico del front. Lo general está en [../AGENTS.md](../AGENTS.md).
 - Muchas pantallas usan **datos de ejemplo** (`src/Components/Patient/Treatment/data.js`, `Doctor/Transplant/*Data.js`, `Admin/Appointments.jsx`): no asumas que vienen del back.
 - La URL de la API sale de `VITE_API_URL` y se lee solo en `src/services/api.js`: importá `API` de ahí, nunca escribas la URL.
 - Comandos (desde `client/`): `npm ci` · `npm run dev` · `npm run lint` · `npm run build` · gate: `../scripts/verify.sh client`.
-- Tests: todavía no hay; la infraestructura (Vitest + Testing Library + MSW) llega con T-006.
+- Tests (Vitest + Testing Library + MSW): junto al componente, `X.test.jsx`; copiá `src/Components/Login/Login.test.jsx`. Usá `renderWithProviders` (`src/test/`) y los handlers de `src/test/msw/handlers.js`; para otra respuesta, `server.use(...)` en el test. Un pedido sin handler falla.
+- Un solo test: `npx vitest run src/ruta/X.test.jsx -t "nombre"` · todos: `npm test` · con cobertura y umbral (lo que corre el gate): `npm run test:coverage`.
 - Archivo grande: `src/Components/Patient/Turn/NewTurn/NewTurn.jsx` (994 líneas): nunca lo leas completo.

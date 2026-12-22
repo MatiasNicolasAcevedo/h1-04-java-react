@@ -44,7 +44,7 @@ El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por d
 ../scripts/verify.sh client
 ```
 
-Resultado esperado: `client: ✅ deps ✅ lint ... ✅ build` y `RESULT: ✅ PASS`.
+Resultado esperado: `client: ✅ deps ✅ lint ✅ tests ✅ build` y `RESULT: ✅ PASS`.
 
 ## Scripts
 
@@ -54,8 +54,10 @@ Resultado esperado: `client: ✅ deps ✅ lint ... ✅ build` y `RESULT: ✅ PAS
 | `npm run build` | Build de producción en `dist/` |
 | `npm run preview` | Sirve `dist/` para probar el build |
 | `npm run lint` | ESLint (falla con cualquier warning) |
+| `npm test` | Tests con Vitest; la API se simula con MSW, no hace falta el back |
+| `npm run test:coverage` | Tests + cobertura en `coverage/`; falla si baja del umbral |
 
-Los tests (`npm test`, Vitest) llegan con [T-006](../docs/tasks/T-006-client-test-infrastructure.md).
+Un solo archivo de tests: `npx vitest run src/Components/Login/Login.test.jsx`. Cómo escribirlos: [docs/TESTING.md](../docs/TESTING.md).
 
 ## Estructura
 
@@ -68,6 +70,7 @@ src/
   Components/<Área>/        pantallas: Admin, Doctor, Patient, Landing, Login, ...
   helpers/atoms/            componentes reutilizables (botones, inputs, cards)
   hooks/                    useSpeechRecognition
+  test/                     preparación de los tests: MSW y renderWithProviders
   Assets/                   imágenes y PDFs
 ```
 
