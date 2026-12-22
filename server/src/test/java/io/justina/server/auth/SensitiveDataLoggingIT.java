@@ -58,7 +58,7 @@ class SensitiveDataLoggingIT {
 
     @BeforeEach
     void createToken() {
-        bearerToken = "Bearer " + jwtService.getToken(user(ADMIN), ADMIN);
+        bearerToken = "Bearer " + jwtService.getToken(user(ADMIN));
     }
 
     @Test

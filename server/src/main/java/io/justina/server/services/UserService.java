@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
+import java.util.Optional;
 
 public interface UserService extends UserDetailsService {
 
@@ -31,5 +32,8 @@ public interface UserService extends UserDetailsService {
     void deleteUser(Long id);
     void deactivateUser(Long id);
     UserDetails loadUserByUsername(String email) throws UsernameNotFoundException;
+
+    /** The user a token belongs to. Its username is the id, not the email, which can change. */
+    Optional<UserDetails> loadUserById(Long id);
 
 }

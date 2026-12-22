@@ -8,7 +8,6 @@ import io.justina.server.entities.Patient;
 import io.justina.server.entities.User;
 import io.justina.server.repositories.DoctorRepository;
 import io.justina.server.repositories.PatientRepository;
-import io.justina.server.repositories.UserRepository;
 import io.justina.server.services.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,9 +17,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class LoginServiceImpl implements LoginService {
-
-    @Autowired
-    private UserRepository userRepository;
 
     @Autowired
     private JwtService jwtService;
@@ -37,10 +33,11 @@ public class LoginServiceImpl implements LoginService {
     @Override
     public LoginResponseDTO login(LoginRequestDTO loginRequest) throws AuthenticationException {
         try {
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
-            User userDetails = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow();
-            String email = loginRequest.getEmail();
-            String token = jwtService.getToken(userDetails, email);
+            // The account whose password was checked: looking it up again by email could find another one
+            User userDetails = (User) authenticationManager
+                    .authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()))
+                    .getPrincipal();
+            String token = jwtService.getToken(userDetails);
             String role = userDetails.getRole().getName();
 
             Long id = null;
