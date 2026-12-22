@@ -1,5 +1,5 @@
 # T-024 · Restrict user endpoints to admins and the user themselves
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-024-restrict-user-endpoints` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-008 · Spec/ADR: primeras dos filas de la matriz de [T-009](T-009-server-role-based-authorization.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva o sub-agente) + 👤 dueño
@@ -27,13 +27,17 @@ En `/v1/api/users/**`, cada usuario ve y edita solo lo suyo; un ADMIN, todo.
 - ADMIN → permitido.
 
 ## Criterios de aceptación
-- [ ] `UserAccessIT` cubre los 9 endpoints; falla antes del cambio y pasa después.
-- [ ] Un 403 devuelve 403 y no 500.
-- [ ] `./scripts/verify.sh server` verde; cobertura no baja.
-- [ ] El front no cambia: no usa `/v1/api/users/**` (`grep -rn "users/" client/src/services`).
+- [x] `UserAccessIT` cubre los 9 endpoints; falla antes del cambio y pasa después.
+- [x] Un 403 devuelve 403 y no 500.
+- [x] `./scripts/verify.sh server` verde; cobertura no baja.
+- [x] El front no cambia: no usa `/v1/api/users/**` (`grep -rn "users/" client/src/services`).
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Tests primero: 10 de 21 casos de `UserAccessIT` fallaban, incluido el cambio de contraseña del admin con el token de un paciente.
+- `UserAccess.isSelf` compara por email, porque el usuario autenticado que arma `JwtFilter` no lleva el id. Sirve para las reglas "solo propio" de T-009.
+- `GlobalExceptionHandler` responde 403 a `AccessDeniedException`; sin eso, el handler genérico lo convertía en 500.
+- `deleteUser` y `deactivateUser` son solo de ADMIN, también sobre la cuenta propia.
+- Encontrado de paso (backlog): un usuario desactivado puede seguir iniciando sesión.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: #8 · Qué cambió: `UserController`, `SecurityConfig` (`@EnableMethodSecurity`), `UserAccess`, `GlobalExceptionHandler`, docs · Tests agregados: `UserAccessIT` (21 casos) · Pendientes → backlog: impedir el login de usuarios desactivados

@@ -78,7 +78,7 @@ Ejecutores y traspasos: `AGENTS.md` §1. Matriz de revisión: `CONTRIBUTING.md` 
 - Atajos del repo (`.claude/skills/`): `/estado`, `/tarea [T-NNN]`, `/revisar N`.
 
 ### Claude Code en la nube
-Diferencias con una compu propia (comprobadas el 2026-12-22, salvo lo marcado):
+Diferencias con una compu propia (comprobadas el 2026-12-22):
 - **`gh pr …` responde 403** (usa GraphQL). Equivalentes REST:
 
 | En vez de | Usá |
@@ -89,7 +89,7 @@ Diferencias con una compu propia (comprobadas el 2026-12-22, salvo lo marcado):
 | `gh pr checks N` | `gh api 'repos/{owner}/{repo}/commits/<sha>/check-runs' --jq '.check_runs[].name, .check_runs[].conclusion'` |
 | `gh pr create --draft` | `gh api 'repos/{owner}/{repo}/pulls' -f title='…' -f head='<rama>' -f base=main -F draft=true -F body=@cuerpo.md` |
 | `gh pr ready N` | `gh api -X POST 'repos/{owner}/{repo}/pulls/N/ccr/ready_for_review'` |
-| `gh pr comment N` | `gh api 'repos/{owner}/{repo}/issues/N/comments' -F body=@review.md` ⚠️ sin probar |
+| `gh pr comment N` | `gh api 'repos/{owner}/{repo}/issues/N/comments' -F body=@review.md` |
 
 - **Docker arranca apagado:** corré `dockerd` en segundo plano antes de `docker compose` o de Testcontainers.
 - **Maven Central puede dar 429** (`Failed to fetch …maven-3.9.7-bin.zip`): reintentá, o usá el espejo de Google. Para el wrapper: `export MVNW_REPOURL=https://maven-central.storage-download.googleapis.com/maven2`. Para las dependencias: un `settings.xml` fuera del repo con un `<mirror>` de `central` a esa misma URL y `export MAVEN_ARGS="-s /ruta/settings.xml"`.

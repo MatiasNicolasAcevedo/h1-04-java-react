@@ -1,28 +1,29 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-003, T-002, T-001 y T-008_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-024_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- PR de tarea abierto (máx. 1): ninguno.
-- **Próximo paso:** T-024 · Cada usuario ve y edita solo su cuenta (🔴) · **ejecuta: 🧠 modelo de frontera**
+- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #7 y al #8 les falta la revisión independiente.
+- **Antes de mergear el #7:** definir `SEED_DEFAULT_PASSWORD` en Render, o suspender el servicio.
+- **Próximo paso:** T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** en Claude Code, sesión nueva y `/tarea`.
-- **Después:** T-023 → T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
+- **Después:** T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 11 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 32 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
-| Cobertura / E2E | back 28 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
+| Cobertura / E2E | back 34 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 2 críticas, 23 altas | en octubre: 0 críticas → T-022, el resto en P1 |
-| Seguridad | 🔴 reproducido 2026-12-22 en local | un paciente puede cambiarle la contraseña a un admin → T-024 · las cuentas nuevas nacen con una contraseña pública → T-023 · un paciente lista a todos → T-009 · registro de admin sin token: resuelto en T-008 |
+| Seguridad | 🔴 reproducido 2026-12-22 en local | las cuentas nuevas nacen con una contraseña pública → T-023 · un paciente ve los datos de todos los pacientes → T-009 · resueltos: registro de admin sin token (T-008) y cambio de contraseñas ajenas (T-024) |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 4/8 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 5/8 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -40,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-024 · `/users/**` solo para el propio usuario o un admin · PR #8
 - 2026-12-22 · 🧠 Claude Code · implementó T-008 · registro de admin solo para ADMIN, contraseñas seed por variable; aparecieron T-023 y T-024 · PR #7
 - 2026-12-22 · 🧠 Claude Code · implementó T-001 · tests del back con PostgreSQL real, `verify.sh server` en verde, cobertura de base 24 % · PR #6
 - 2026-12-22 · 🧠 Claude Code · implementó T-002 · el back lee `server/.env` solo; `dev.sh` probado de punta a punta · PR #5
 - 2026-12-22 · 🧠 Claude Code · implementó T-003 · URL de la API configurable; login desde la pantalla en local · PR #4
-- 2026-12-22 · 🧠 Claude Code · cerró la etapa (T-021) · fork confirmado, hallazgos reverificados, cola en 3 iteraciones, atajos `/estado` `/tarea` `/revisar`, `verify.sh` sin falso ✅ · PR #3 (incluye el #2)
