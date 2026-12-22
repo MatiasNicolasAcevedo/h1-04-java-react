@@ -75,6 +75,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
+- Fallar el build de producción del front si falta `VITE_API_URL` (hoy cae a `localhost:8080`) · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
