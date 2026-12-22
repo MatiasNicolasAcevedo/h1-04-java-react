@@ -8,6 +8,8 @@ import io.justina.server.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
@@ -79,6 +81,20 @@ class SensitiveDataLoggingIT {
     @Test
     void loginWithInvalidFormat_logsNoCredentials(CapturedOutput output) throws Exception {
         login("unknown@example.com", INVALID_PASSWORD);
+
+        assertThat(output.getAll()).doesNotContain(INVALID_PASSWORD, "unknown@example.com");
+    }
+
+    /** The error handler cannot write its JSON, so Spring falls back to a resolver that logs the rejected value. */
+    @ParameterizedTest
+    @ValueSource(strings = {"\"" + INVALID_PASSWORD + "\"", INVALID_PASSWORD}) // Invalid format and malformed JSON
+    void rejectedLoginThatDoesNotAcceptJson_logsNoCredentials(String password, CapturedOutput output) throws Exception {
+        String body = "{\"email\": \"unknown@example.com\", \"password\": %s}".formatted(password);
+
+        mockMvc.perform(post("/v1/api/auth/login")
+                .accept(MediaType.APPLICATION_XML)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
 
         assertThat(output.getAll()).doesNotContain(INVALID_PASSWORD, "unknown@example.com");
     }
