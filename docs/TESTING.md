@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (32 tests, 34 % de líneas), front 0, E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-006 (front) y T-010 (E2E).
+Estado hoy: back con infraestructura lista (44 tests, 43 % de líneas), front 0, E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-006 (front) y T-010 (E2E).
 
 ## 1. Pirámide y herramientas
 

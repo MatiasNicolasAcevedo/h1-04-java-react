@@ -20,6 +20,7 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
 - Alternativa sin archivo (así funciona Render): exportar las variables en la shell.
 - Generar un `SECRET` propio: `openssl rand -base64 48`.
+- La contraseña inicial de un doctor o paciente nuevo es aleatoria y viaja solo en el email de bienvenida. Sin email configurado nadie la conoce: un admin fija otra con `PUT /v1/api/users/updateUserPassword/{id}`.
 - Para emails reales con Gmail hace falta una *contraseña de aplicación* de la cuenta. Para imágenes, una cuenta de Cloudinary.
 
 ### Front (`client/.env`, copiado de `client/.env.example`)
