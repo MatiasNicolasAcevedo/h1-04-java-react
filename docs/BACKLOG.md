@@ -23,7 +23,6 @@ _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
 - T-006 · P0 · M · 🧠 frontera · Infraestructura de tests del front (Vitest + RTL + MSW) → [tarea](tasks/T-006-client-test-infrastructure.md)
 - T-016 · P0 · S · 🤖 gratuito · `PrivateRoute` redirige sin sesión → [tarea](tasks/T-016-client-private-route-redirect.md)
-- T-015 · P0 · S · 🤖 gratuito · Tests de caracterización de login y endpoints protegidos → [tarea](tasks/T-015-server-auth-characterization-tests.md)
 - T-017 · P0 · M · 🤖 gratuito · 400/404 correctos y sin filtrar detalles en errores → [tarea](tasks/T-017-server-error-responses.md)
 - T-010 · P0 · M · 🧠 frontera · E2E Playwright + `scripts/e2e.sh` → [tarea](tasks/T-010-e2e-infrastructure.md)
 - T-020 · P0 · M · 🧠 frontera · Contenerizar la app completa y completar el harness → [tarea](tasks/T-020-containerize-full-app-and-complete-harness.md)
@@ -88,6 +87,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
 - T-012 · Dependabot para Maven, npm y GitHub Actions (falta que el dueño lo habilite) · 2026-12-22 · [PR #20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20)
 - T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)
 - T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)
@@ -97,4 +97,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-026 · El token identifica al usuario por id y no por email · 2026-12-22 · [PR #13](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/13)
 - T-022 · Parches de `npm audit fix` en el front (35 → 14 vulnerabilidades) · 2026-12-22 · [PR #12](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/12)
 - T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
-- T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
