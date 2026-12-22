@@ -78,8 +78,8 @@ Diferencias con una compu propia (comprobadas el 2026-12-22, salvo lo marcado):
 | `gh pr view N` | `gh api 'repos/{owner}/{repo}/pulls/N'` y `gh api 'repos/{owner}/{repo}/issues/N/comments'` |
 | `gh pr diff N` / `checkout N` | `git fetch origin <rama>` + `git diff origin/main...origin/<rama>` / `git switch <rama>` |
 | `gh pr checks N` | `gh api 'repos/{owner}/{repo}/commits/<sha>/check-runs' --jq '.check_runs[].name, .check_runs[].conclusion'` |
-| `gh pr create --draft` | `gh api 'repos/{owner}/{repo}/pulls' -f title='…' -f head='<rama>' -f base=main -F draft=true -F body=@cuerpo.md` ⚠️ sin probar |
-| `gh pr ready N` | `gh api -X POST 'repos/{owner}/{repo}/pulls/N/ccr/ready_for_review'` ⚠️ sin probar |
+| `gh pr create --draft` | `gh api 'repos/{owner}/{repo}/pulls' -f title='…' -f head='<rama>' -f base=main -F draft=true -F body=@cuerpo.md` |
+| `gh pr ready N` | `gh api -X POST 'repos/{owner}/{repo}/pulls/N/ccr/ready_for_review'` |
 | `gh pr comment N` | `gh api 'repos/{owner}/{repo}/issues/N/comments' -F body=@review.md` ⚠️ sin probar |
 
 - **Docker arranca apagado:** corré `dockerd` en segundo plano antes de `docker compose` o de Testcontainers.

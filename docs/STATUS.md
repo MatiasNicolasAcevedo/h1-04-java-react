@@ -40,6 +40,6 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-22 · 🧠 Claude Code · cerró la etapa (T-021) · fork confirmado, hallazgos reverificados, cola en 3 iteraciones, atajos `/estado` `/tarea` `/revisar`, `verify.sh` sin falso ✅ · incluye los commits de T-019
-- 2026-10-10 · 🧠 Claude Code · implementó T-019 · docs y protocolos alineados con v3 (ejecutores, traspasos, sin `gh`), T-020 especificada · PR #2
+- 2026-12-22 · 🧠 Claude Code · cerró la etapa (T-021) · fork confirmado, hallazgos reverificados, cola en 3 iteraciones, atajos `/estado` `/tarea` `/revisar`, `verify.sh` sin falso ✅ · PR #3 (incluye el #2)
+- 2026-10-10 · 🧠 Claude Code · implementó T-019 · docs y protocolos alineados con v3 (ejecutores, traspasos, sin `gh`), T-020 especificada · PR #2 (cerrado: entró con el #3)
 - 2026-10-10 · Claude (frontera) · auditó T-000 · auditoría inicial, harness (`verify.sh`, `dev.sh`, compose), README verificado, 18 tareas P0 · PR #1

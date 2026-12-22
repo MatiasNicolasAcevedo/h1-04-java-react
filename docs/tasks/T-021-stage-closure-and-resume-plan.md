@@ -50,5 +50,5 @@ git push origin archive/equipo-backend-2024 archive/equipo-frontend-2024
 ```
 
 ## Resultado
-- Qué cambió: `docs/STATUS.md`, `docs/BACKLOG.md`, `docs/ROADMAP.md`, protocolos, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `docs/SETUP.md` § Claude Code en la nube, `.claude/skills/`, `scripts/verify.sh` · Tests agregados: — · Pendientes → nuevas tareas: T-022
-- El PR de esta rama contiene los commits del PR #2: al mergearlo, cerrar el #2 sin mergear.
+- PR: #3 · Qué cambió: `docs/STATUS.md`, `docs/BACKLOG.md`, `docs/ROADMAP.md`, protocolos, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `docs/SETUP.md` § Claude Code en la nube, `.claude/skills/`, `scripts/verify.sh` · Tests agregados: — · Pendientes → nuevas tareas: T-022
+- El PR #3 contiene los commits del PR #2, que se cerró sin mergear.
