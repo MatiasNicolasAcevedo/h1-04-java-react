@@ -1,5 +1,5 @@
 # T-015 · Add characterization tests for login and protected endpoints
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (a pedido del dueño)
 - Fase: P0 Estabilizar
 - Rama: `test/T-015-auth-characterization-tests` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 · Spec/ADR: docs/TESTING.md §4 (caracterización)
 - Revisa: 🧠 modelo de frontera (seguridad)
