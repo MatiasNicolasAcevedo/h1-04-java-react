@@ -1,5 +1,5 @@
 # T-007 · Add CI workflow running verify on push and PR
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `ci/T-007-ci-workflow` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001, T-004, T-005, T-018 (verify en verde) · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -11,14 +11,14 @@ No hay CI (auditoría §4.8). Agregarlo mientras `verify.sh` falla dejaría `mai
 Cada push a `main` y cada PR corren `scripts/verify.sh` en GitHub Actions, con caché de Maven y npm y reportes de cobertura como artefacto.
 
 ## Alcance
-- Incluye: `.github/workflows/ci.yml`; badge de CI en `README.md`; en STATUS "CI en main".
+- Incluye: `.github/workflows/ci.yml`; badge de CI en `README.md`; en STATUS "CI en main". Agregado al hacerla: `pr-title.yml` con `pull_request` (daba `startup_failure`) y T-011 al día.
 - **No incluye:** E2E (T-010), deploy, Dependabot (T-012).
 
 ## Leer antes
 - `scripts/verify.sh` · `.github/workflows/pr-title.yml` (estilo)
 
 ## Archivos previstos
-- crear: `.github/workflows/ci.yml` · modificar: `README.md` (badge), `docs/STATUS.md`
+- crear: `.github/workflows/ci.yml` · modificar: `README.md` (badge), `docs/STATUS.md`, `.github/workflows/pr-title.yml`, `docs/tasks/T-011-owner-branch-protection.md`
 
 ## YAML propuesto (validar antes de commitear)
 ```yaml
@@ -60,14 +60,15 @@ jobs:
 - El workflow es la prueba: un PR de prueba con un test roto debe quedar en rojo (probarlo en una rama y descartar el commit).
 
 ## Criterios de aceptación
-- [ ] El job `verify` corre en este mismo PR y queda en verde.
-- [ ] Un commit temporal que rompe un test hace fallar el job (evidencia en el PR; luego se revierte).
-- [ ] Artefacto `verify-reports` con `jacoco/` disponible.
-- [ ] Badge de CI en el README apuntando a `ci.yml`.
-- [ ] Instrucción al dueño en el PR: agregar `verify` como check requerido (T-011).
+- [x] El job `verify` corre en este mismo PR y queda en verde.
+- [x] Un commit temporal que rompe un test hace fallar el job (evidencia en el PR; luego se revierte).
+- [x] Artefacto `verify-reports` con `jacoco/` disponible.
+- [x] Badge de CI en el README apuntando a `ci.yml`.
+- [x] Instrucción al dueño en el PR: agregar `verify` como check requerido (T-011).
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Diferencias con el YAML propuesto: acciones en su versión mayor actual (las v4 usan Node 20, sin soporte), checkout sin guardar credenciales, y en `main` no se cancelan corridas para que cada commit conserve su resultado.
+- `pr-title.yml` no arrancaba porque GitHub bloquea `pull_request_target` por defecto en repos públicos desde el 2026-12-02 ([anuncio](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/)). Con `pull_request` funciona y el token es de solo lectura. Contrapartida: el workflow sale de la rama del PR, así que un PR puede modificar su propio control; se ve en el diff. La acción, que es de un tercero, queda fijada por SHA.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- PR: [#18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18) · Qué cambió: `verify` y `conventional-title` corren en cada PR, y `verify` también en `main` · Tests agregados: — · Pendientes → 👤 marcar los dos checks como requeridos (T-011)

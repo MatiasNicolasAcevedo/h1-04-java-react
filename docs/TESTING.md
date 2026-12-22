@@ -30,7 +30,7 @@ Estado hoy: back con infraestructura lista (82 tests, 45 % de líneas), front 0,
 - **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`). Ojo: `@Transactional` en el test puede ocultar errores de carga *lazy* y de commit; en flujos de escritura, sumá un caso sin él que limpie lo que crea.
 - **Archivos de referencia** (copiá su estilo; se crean en las tareas de infraestructura):
   - integración back: `server/src/test/java/io/justina/server/HealthCheckIT.java`, con la anotación `@IntegrationTest` (usarla siempre igual: así todos los `*IT` comparten contexto y contenedor)
-  - flujo HTTP con token: `server/src/test/java/io/justina/server/auth/AuthFlowIT.java`
+  - flujo HTTP con token: `server/src/test/java/io/justina/server/auth/AuthFlowIT.java` (usa los usuarios del seed a propósito: probar que entran es su objetivo)
   - componente front: el primer test de T-006
 - **Un solo test:** back `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` · front `cd client && npx vitest run src/ruta/archivo.test.jsx -t "nombre"`.
 

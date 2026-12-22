@@ -2,8 +2,10 @@ name: PR title
 
 # PRs are squash-merged, so the title becomes the commit on main:
 # it must be a Conventional Commit (see CONTRIBUTING.md).
+# pull_request, not pull_request_target: GitHub blocks the latter by default in
+# public repositories since 2026-12-02, and reading the title needs no more access.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -13,7 +15,7 @@ jobs:
   conventional-title:
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@v5.5.3
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
