@@ -7,7 +7,7 @@
 > Próximo ID libre: T-025
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-023 · P0 · S · 🧠 frontera · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) → [tarea](tasks/T-023-server-random-initial-password.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -50,6 +50,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 6 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
+- El login escribe email y contraseña en los logs del back (`org.springframework.web=DEBUG` + `@ToString` de `LoginRequestDTO`; reproducido en T-023) · P0 · 🧠
 - Logging DEBUG solo en perfil `dev`; logger en lugar de `System.out` · P1 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
@@ -79,6 +80,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
 - T-014 · Sin credenciales ni datos personales en la consola del navegador · 2026-12-22 · [PR #9](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/9)
 - T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
 - T-008 · Registro de admin solo para admins y contraseñas seed por variable · 2026-12-22 · [PR #7](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/7)

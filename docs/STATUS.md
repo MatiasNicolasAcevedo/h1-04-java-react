@@ -1,29 +1,29 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-014_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-023_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #9 le falta la revisión independiente; el #7 y el #8 siguen en borrador.
+- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9 → #10**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #9 y al #10 les falta la revisión independiente; el #7 y el #8 siguen en borrador.
 - **Antes de mergear el #7:** definir `SEED_DEFAULT_PASSWORD` en Render, o suspender el servicio.
-- **Próximo paso:** T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** en Claude Code, sesión nueva y `/tarea`.
-- **Después:** T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
+- **Próximo paso:** revisar el PR #10 (T-023) · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Seguí `docs/agents/reviewer.md` para el PR #10».
+- **Después:** T-022 (🤖), y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 32 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 44 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
-| Cobertura / E2E | back 34 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
+| Cobertura / E2E | back 43 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 2 críticas, 23 altas | en octubre: 0 críticas → T-022, el resto en P1 |
-| Seguridad | 🔴 reproducido 2026-12-22 en local | las cuentas nuevas nacen con una contraseña pública → T-023 · un paciente ve los datos de todos los pacientes → T-009 · resueltos: registro de admin sin token (T-008) y cambio de contraseñas ajenas (T-024) |
+| Seguridad | 🔴 reproducido 2026-12-22 en local | el login escribe la contraseña en los logs del back → backlog · un paciente ve los datos de todos los pacientes → T-009 · resueltos: registro de admin sin token (T-008) cambio de contraseñas ajenas (T-024) y contraseña inicial pública (T-023) |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 6/8 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 7/8 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -41,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-023 · cada doctor o paciente nuevo recibe por email su propia contraseña aleatoria · PR #10
 - 2026-12-22 · 🧠 Claude Code · implementó T-014 (antes que T-023, sin código en común) · la consola del navegador ya no muestra credenciales ni datos personales · PR #9
 - 2026-12-22 · 🧠 Claude Code · implementó T-024 · `/users/**` solo para el propio usuario o un admin · PR #8
 - 2026-12-22 · 🧠 Claude Code · implementó T-008 · registro de admin solo para ADMIN, contraseñas seed por variable; aparecieron T-023 y T-024 · PR #7
 - 2026-12-22 · 🧠 Claude Code · implementó T-001 · tests del back con PostgreSQL real, `verify.sh server` en verde, cobertura de base 24 % · PR #6
-- 2026-12-22 · 🧠 Claude Code · implementó T-002 · el back lee `server/.env` solo; `dev.sh` probado de punta a punta · PR #5
