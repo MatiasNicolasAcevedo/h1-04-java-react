@@ -123,6 +123,7 @@ Hoy `verify.sh` falla (T-001, T-004, T-005, T-018): mirá `docs/STATUS.md` → S
 
 ## 11. Gotchas del entorno
 - `ddl-auto=create-drop`: cada arranque del back borra la base y recarga el seed.
+- Con `server/.env` y la DB levantada, `verify.sh` y `./mvnw test` se conectan a la base local y le borran las tablas: apagá el back antes y reinicialo después (hasta T-001).
 - `ServerWakeUpScheduler` hace ping a Render cada 14 min, también en local (hasta T-013).
 - Si `./mvnw` da *Permission denied*: `chmod +x server/mvnw`.
 - Docker Hub y Maven Central pueden devolver 429 en entornos compartidos: reintentar, o ver `docs/SETUP.md` § Claude Code en la nube.
