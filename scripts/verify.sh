@@ -36,17 +36,22 @@ run() {
 verify_server() {
   echo "server:"
   cd "$ROOT/server" || return 1
-  local build="✅ build" tests
+  local build="✅ build" tests marker="$LOG_DIR/.server-start"
+  touch "$marker"
   # 'verify' compiles, runs the tests and (once configured) the coverage check.
   if run "mvnw clean verify" "$LOG_DIR/server.log" ./mvnw -B -q clean verify; then
     tests="✅ tests"
   else
     FAILED=1
-    if grep -q "COMPILATION ERROR\|BUILD FAILURE.*compile" "$LOG_DIR/server.log"; then build="❌ build"; fi
     tests="❌ tests"
+    # Fresh classes are the proof that it compiled: Maven can die before that (e.g. a failed download).
+    if grep -q "COMPILATION ERROR" "$LOG_DIR/server.log" \
+      || [ -z "$(find target/classes -name '*.class' -newer "$marker" -print -quit 2>/dev/null)" ]; then
+      build="❌ build"; tests="⏭️ tests (not run)"
+    fi
   fi
   local reports=(target/surefire-reports/*.txt)
-  if [ -e "${reports[0]}" ]; then
+  if [ "$build" = "✅ build" ] && [ -e "${reports[0]}" ]; then
     local counts
     counts=$(grep -h "Tests run:" target/surefire-reports/*.txt \
       | awk -F'[ ,]+' '{r+=$3; f+=$5; e+=$7; s+=$9} END {printf "%d run, %d failed, %d errors, %d skipped", r, f, e, s}')
