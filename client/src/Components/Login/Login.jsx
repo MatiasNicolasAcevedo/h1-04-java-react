@@ -10,6 +10,9 @@ import AuthContext from "../../context/DoctorContext";
 import SuccesModal from "../../Components/Modals/SucessModal";
 import "./login.css"
 
+// Only set where the example data is public (client/.env.example)
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD;
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -78,15 +81,15 @@ const Login = () => {
   // Doctor account
   function doctor() {
     setEmail("doctor1@doctor.com");
-    setPassword("12345Aa*");
+    setPassword(DEMO_PASSWORD);
   }
   function patient() {
     setEmail("maria@patient.com");
-    setPassword("12345Aa*");
+    setPassword(DEMO_PASSWORD);
   }
   function admin() {
     setEmail("admin1@admin.com");
-    setPassword("12345Aa*");
+    setPassword(DEMO_PASSWORD);
   }
 
   const handleFocus = (field) => {
@@ -111,17 +114,19 @@ const Login = () => {
           />
         </a>
         
-        <div className='flex gap-5'>
-          <button onClick={() => doctor()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-            Doctor
-          </button>
-          <button onClick={() => patient()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-            Paciente
-          </button>
-          <button onClick={() => admin()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-            Admin
-          </button>
-        </div>
+        {DEMO_PASSWORD && (
+          <div className='flex gap-5'>
+            <button onClick={() => doctor()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
+              Doctor
+            </button>
+            <button onClick={() => patient()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
+              Paciente
+            </button>
+            <button onClick={() => admin()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
+              Admin
+            </button>
+          </div>
+        )}
         
         <div className='w-full max-w-md rounded-lg shadow-sm'>
           <div className='p-7 space-y-5'>

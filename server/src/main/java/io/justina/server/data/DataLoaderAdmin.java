@@ -10,6 +10,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import java.time.LocalDate;
 @Component
 @Order(10)
@@ -20,6 +21,9 @@ public class DataLoaderAdmin implements CommandLineRunner {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Value("${SEED_DEFAULT_PASSWORD}")
+    private String seedPassword;
 
     @Autowired
     private RoleRepository roleRepository;
@@ -69,7 +73,7 @@ public class DataLoaderAdmin implements CommandLineRunner {
 
         User user = User.builder()
                 .email(email)
-                .password(passwordEncoder.encode("12345Aa*"))
+                .password(passwordEncoder.encode(seedPassword))
                 .firstName(firstName)
                 .lastName(lastName)
                 .birthDate(birthDate)

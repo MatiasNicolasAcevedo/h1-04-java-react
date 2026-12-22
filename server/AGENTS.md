@@ -8,7 +8,7 @@ Solo lo específico del back. Lo general está en [../AGENTS.md](../AGENTS.md).
 - Tests: `./mvnw -q test` · uno solo: `./mvnw -q test -Dtest='NombreTest#metodo'` · gate: `../scripts/verify.sh server`.
 - Tests de integración (`*IT`): anotá la clase con `@IntegrationTest` (app completa + seed + PostgreSQL en contenedor + MockMvc) y copiá el estilo de `HealthCheckIT`. Necesitan Docker corriendo; no usan `server/.env` ni la DB del compose.
 - Cobertura: `./mvnw verify` la mide (`target/site/jacoco/index.html`) y falla si baja de `jacoco.line.minimum` (`pom.xml`). Ese número solo sube.
-- Seguridad: endpoints públicos en `config/security/SecurityConfig.java` (`publicEndpoints()`); el resto requiere `Authorization: Bearer <jwt>`. **No hay control por rol** todavía (T-009): no asumas que existe.
-- Seed: `data/MasterDataLoader.java` orquesta los `DataLoader*`; las contraseñas de ejemplo están ahí y no se copian en docs.
+- Seguridad: endpoints públicos en `config/security/SecurityConfig.java` (`publicEndpoints()`); el resto requiere `Authorization: Bearer <jwt>`. El usuario autenticado tiene la autoridad `ROLE_<rol>`, pero solo `admin-register` la exige: **el resto no controla el rol** todavía (T-009).
+- Seed: `data/MasterDataLoader.java` orquesta los `DataLoader*`; la contraseña de los usuarios de ejemplo sale de `SEED_DEFAULT_PASSWORD`; nunca escribas una en el código.
 - Archivos grandes: `services/impl/PatientServiceImpl.java` (346 líneas), `DoctorServiceImpl.java` (276), `controllers/PatientController.java` (230): leé por rangos.
 - Swagger UI: http://localhost:8080/swagger-ui/index.html · OpenAPI: `/v3/api-docs` (contrato de la API).

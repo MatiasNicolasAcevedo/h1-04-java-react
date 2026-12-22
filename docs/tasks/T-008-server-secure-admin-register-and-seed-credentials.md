@@ -1,5 +1,5 @@
 # T-008 · Restrict admin registration to admins and move seed passwords to env
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-008-secure-admin-register` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 (para los tests) · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -37,14 +37,18 @@ Solo un ADMIN autenticado puede registrar admins; las contraseñas seed salen de
 5. **Para el dueño (en el PR):** definir `SEED_DEFAULT_PASSWORD` con un valor nuevo en Render antes de deployar; los valores viejos siguen en el historial de git y quedan inválidos tras el deploy.
 
 ## Criterios de aceptación
-- [ ] `curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8080/v1/api/auth/admin-register -H 'Content-Type: application/json' -d '{}'` → `401` o `403` (no `200`/`400`).
-- [ ] `AdminRegisterIT` cubre los 4 casos y pasa; `./scripts/verify.sh server` en verde, cobertura no baja.
-- [ ] `grep -rn 'encode("' server/src/main/java/io/justina/server/data` sin resultados y `grep -n 'setPassword("' client/src/Components/Login/Login.jsx` sin resultados.
-- [ ] README paso 6 probado con el nuevo comando.
-- [ ] El PR lista la acción de rotación para el dueño.
+- [x] `curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8080/v1/api/auth/admin-register -H 'Content-Type: application/json' -d '{}'` → `401` o `403` (no `200`/`400`).
+- [x] `AdminRegisterIT` cubre los 4 casos y pasa; `./scripts/verify.sh server` en verde, cobertura no baja.
+- [x] `grep -rn 'encode("' server/src/main/java/io/justina/server/data` sin resultados y `grep -n 'setPassword("' client/src/Components/Login/Login.jsx` sin resultados.
+- [x] README paso 6 probado con el nuevo comando.
+- [x] El PR lista la acción de rotación para el dueño.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Tests primero: 6 de 7 fallaban antes del cambio (el registro sin token y como paciente o doctor daba 200).
+- En vivo con `dev.sh`: registro sin token → 403; la contraseña vieja → 401; README paso 6 y login de los 3 roles desde la pantalla, bien.
+- `SEED_DEFAULT_PASSWORD` no tiene valor por defecto a propósito: si falta, el back no arranca.
+- Los botones de demo se muestran solo si existe `VITE_DEMO_PASSWORD`. Vite también lee `client/.env` en el build de producción y la contraseña local terminaba en el bundle: `.env.production` la anula.
+- **Falta para cerrar el tema** (encontrado acá, fuera de alcance): T-024, un paciente puede cambiarle la contraseña a un admin; T-023, las cuentas nuevas nacen con una contraseña pública.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: #7 · Qué cambió: `SecurityConfig`, `User.getAuthorities()`, los 3 `DataLoader*`, `Login.jsx`, los `.example` y docs · Tests agregados: `AdminRegisterIT` (7 casos) · Cobertura: 24,3 % → 27,9 % · Pendientes → nuevas tareas: T-023, T-024

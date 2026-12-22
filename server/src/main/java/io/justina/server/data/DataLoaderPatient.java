@@ -6,6 +6,7 @@ import io.justina.server.enumerations.CivilStatus;
 import io.justina.server.enumerations.DocumentType;
 import io.justina.server.repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,6 +31,9 @@ public class DataLoaderPatient implements CommandLineRunner {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Value("${SEED_DEFAULT_PASSWORD}")
+    private String seedPassword;
 
     @Autowired
     private RoleRepository roleRepository;
@@ -91,7 +95,7 @@ public class DataLoaderPatient implements CommandLineRunner {
 
         User user = User.builder()
                 .email(email)
-                .password(passwordEncoder.encode("12345Aa*"))
+                .password(passwordEncoder.encode(seedPassword))
                 .firstName(firstName)
                 .lastName(lastName)
                 .birthDate(birthDate)
