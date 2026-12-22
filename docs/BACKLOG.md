@@ -13,7 +13,6 @@
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede crearse un ADMIN sin token._
-- T-001 · P0 · M · 🧠 frontera · Infraestructura de tests del back (Testcontainers + JaCoCo) → [tarea](tasks/T-001-server-test-infrastructure.md)
 - T-008 · P0 · M · 🧠 frontera · Registro de admin solo para admins + contraseñas seed por env (🔴) → [tarea](tasks/T-008-server-secure-admin-register-and-seed-credentials.md)
 - T-014 · P0 · S · 🤖 gratuito · Quitar `console.log` con credenciales y datos personales → [tarea](tasks/T-014-client-remove-credential-logs.md)
 - T-022 · P0 · S · 🤖 gratuito · `npm audit fix` dentro de los rangos actuales (35 → 18 vulnerabilidades) → [tarea](tasks/T-022-client-npm-audit-fix.md)
@@ -81,6 +80,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-001 · Infraestructura de tests del back · 2026-12-22 · [PR #6](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/6)
 - T-002 · El back carga `server/.env` solo · 2026-12-22 · [PR #5](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/5)
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)

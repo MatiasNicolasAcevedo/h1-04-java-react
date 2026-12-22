@@ -40,7 +40,7 @@ Debe responder `Server is awake and running!`. Swagger UI: http://localhost:8080
 ../scripts/verify.sh server
 ```
 
-Resultado esperado: `server: ✅ build ✅ tests (...)` y `RESULT: ✅ PASS`. ⚠️ Hoy falla: el test necesita una base de datos ([T-001](../docs/tasks/T-001-server-test-infrastructure.md)).
+Resultado esperado: `server: ✅ build ✅ tests (...)` y `RESULT: ✅ PASS`. Necesita Docker corriendo: los tests levantan su propio PostgreSQL.
 
 ## Comandos
 

@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back 1 test de contexto (falla sin DB), front 0, E2E 0. Esta guía define cómo se construye la red; la infraestructura llega con T-001 (back), T-006 (front) y T-010 (E2E).
+Estado hoy: back con infraestructura lista (4 tests, 24 % de líneas), front 0, E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-006 (front) y T-010 (E2E).
 
 ## 1. Pirámide y herramientas
 
@@ -27,9 +27,9 @@ Estado hoy: back 1 test de contexto (falla sin DB), front 0, E2E 0. Esta guía d
 - **Nombres:** `XServiceTest`, `XControllerTest`, `XRepositoryTest`, `XIT` (integración con Testcontainers); front `x.test.jsx`; E2E `e2e/<flujo>.spec.js`.
 - **Estructura:** Arrange / Act / Assert separados por una línea en blanco. Un comportamiento por test.
 - **Nombre del test = comportamiento:** `createDoctor_returns400_whenEmailIsInvalid`, `it('redirects a patient to /patient after login')`.
-- **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`.
+- **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`). Ojo: `@Transactional` en el test puede ocultar errores de carga *lazy* y de commit; en flujos de escritura, sumá un caso sin él que limpie lo que crea.
 - **Archivos de referencia** (copiá su estilo; se crean en las tareas de infraestructura):
-  - integración back: `server/src/test/java/io/justina/server/ServerApplicationTests.java` + el primer `*IT` de T-001
+  - integración back: `server/src/test/java/io/justina/server/HealthCheckIT.java`, con la anotación `@IntegrationTest` (usarla siempre igual: así todos los `*IT` comparten contexto y contenedor)
   - controller: `LoginControllerTest` (T-015)
   - componente front: el primer test de T-006
 - **Un solo test:** back `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` · front `cd client && npx vitest run src/ruta/archivo.test.jsx -t "nombre"`.
@@ -51,7 +51,7 @@ Estado hoy: back 1 test de contexto (falla sin DB), front 0, E2E 0. Esta guía d
 Estado actual de cada uno: [auditoría §4.7](audits/2026-10-10-initial.md#47-testing-dimensión-central).
 
 ## 7. Roadmap de testing (antes de cualquier migración de versión)
-1. 🧠 T-001 — Back: JaCoCo con umbral de base, Testcontainers, `contextLoads` verde, primer `*IT`.
+1. ✅ T-001 — Back: JaCoCo con umbral de base (24 % de líneas), Testcontainers, `contextLoads` verde, primer `*IT`.
 2. 🧠 T-006 — Front: Vitest + RTL + MSW, `npm test`, primer test de ejemplo.
 3. 🧠 T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1.
 4. 🤖 Caracterización: T-015 (auth) y una tarea por controller/flujo crítico (backlog).
