@@ -50,7 +50,8 @@ public class JwtService {
                 return Optional.empty();
             }
             return Optional.of(Long.valueOf(claims.getSubject()));
-        } catch (JwtException | IllegalArgumentException e) { // The latter: empty token, or a subject that is not an id
+        } catch (JwtException | IllegalArgumentException | ClassCastException e) {
+            // IllegalArgument: empty token, or a subject that is not an id. ClassCast: the header is not a JSON object
             return Optional.empty();
         }
     }

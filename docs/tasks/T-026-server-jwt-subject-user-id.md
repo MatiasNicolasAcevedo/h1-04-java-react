@@ -38,4 +38,4 @@ Un token vale solo para la cuenta que lo pidió, cambie quien cambie de email.
 - `UserService.loadUserByUsername` quedó sin uso; no se quitó para no cambiar qué `UserDetailsService` ve Spring Security.
 
 ## Resultado
-- PR: #13 · Qué cambió: el token lleva el id del usuario, sin el email · Tests agregados: `JwtIdentityIT` (13 casos; 12 fallan sobre el código anterior) · Pendientes → nuevas tareas: ninguna; se sumaron al backlog 3 observaciones de las revisiones de los PR 8, 10 y 12, y se amplió una con la del PR 11.
+- PR: #13 · Qué cambió: el token lleva el id del usuario, sin el email · Tests agregados: `JwtIdentityIT` (15 casos; 13 fallan sobre el código anterior) · Pendientes → nuevas tareas: ninguna; se sumaron al backlog 3 observaciones de las revisiones de los PR 8, 10 y 12, y se amplió una con la del PR 11.

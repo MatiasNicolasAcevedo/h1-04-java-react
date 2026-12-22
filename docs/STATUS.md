@@ -14,7 +14,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 71 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 73 tests, necesita Docker · client: build ✅, lint 87 → T-004, T-005, T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |

@@ -136,8 +136,13 @@ class JwtIdentityIT {
         getWith(token, "/getAllUsers").andExpect(status().isForbidden());
     }
 
+    @Test
+    void tokenWithoutIssueDate_returns403() throws Exception {
+        getWith(sign(tokenOf(user(ADMIN).getId()).setIssuedAt(null)), "/getAllUsers").andExpect(status().isForbidden());
+    }
+
     @ParameterizedTest
-    @ValueSource(strings = {"garbage", "a.b.c", " "})
+    @ValueSource(strings = {"garbage", "a.b.c", " ", "WzFd.e30.eA"})
     void malformedToken_returns403(String token) throws Exception {
         getWith(token, "/getAllUsers").andExpect(status().isForbidden());
     }
