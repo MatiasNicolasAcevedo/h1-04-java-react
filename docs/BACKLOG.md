@@ -13,8 +13,7 @@
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
-- T-025 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-025-server-jwt-subject-user-id.md)
-- T-026 · P0 · S · 🧠 frontera · El log no escribe contraseñas (🔴) → [tarea](tasks/T-026-server-stop-logging-passwords.md)
+- T-026 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-026-server-jwt-subject-user-id.md)
 - T-022 · P0 · S · 🤖 gratuito · `npm audit fix` dentro de los rangos actuales (35 → 18 vulnerabilidades) → [tarea](tasks/T-022-client-npm-audit-fix.md)
 
 ### Iteración 2 · Gate en verde y CI
@@ -52,7 +51,10 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 6 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
-- Logger en lugar de `System.out` y niveles por perfil · P1 · 🤖
+- Logger en lugar de `System.out` y niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente · P1 · 🤖
+- Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
+- `JwtFilter` maneja los tokens corruptos (hoy la excepción llega al log de Tomcat) · P1 · 🤖
+- "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
@@ -82,6 +84,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)
 - T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos · 2026-12-22 · [PR #10](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/10)
 - T-014 · Sin credenciales ni datos personales en la consola del navegador · 2026-12-22 · [PR #9](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/9)
 - T-024 · Cada usuario ve y edita solo su cuenta en `/users/**` · 2026-12-22 · [PR #8](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/8)
@@ -91,4 +94,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-003 · El front lee la URL de la API de `VITE_API_URL` · 2026-12-22 · [PR #4](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/4)
 - T-021 · Cierre de etapa: verificación, cola en iteraciones y atajos de Claude Code · 2026-12-22 · [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
 - T-019 · Alinear flujo de agentes y docs con el prompt de bootstrap v3 · 2026-10-10 · [PR #2](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/2), mergeado dentro del [PR #3](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/3)
-- T-000 · Auditoría inicial y harness para agentes · 2026-10-10 · [PR #1](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/1)

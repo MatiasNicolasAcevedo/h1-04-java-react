@@ -10,6 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 public class LoginResponseDTO {
 
+    @ToString.Exclude
     String token;
     String role;
     Long id;

@@ -21,6 +21,7 @@ public class RegisterRequestDTO {
     @NotBlank(message = "Password is required.")
     @Size(min = 8, max = 60, message = "Password must be between 8 and 60 characters.")
     @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]+$", message = "Password must contain at least one uppercase letter, one number, and one special character.")
+    @ToString.Exclude
     private String password;
 
     @NotBlank(message = "First name is required.")
