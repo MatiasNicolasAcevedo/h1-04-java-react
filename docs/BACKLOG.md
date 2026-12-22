@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-006 · P0 · M · 🧠 frontera · Infraestructura de tests del front (Vitest + RTL + MSW) → [tarea](tasks/T-006-client-test-infrastructure.md)
 
 ## ✅ Listas (la cola)
 
@@ -21,7 +21,6 @@ _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 
 ### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
 _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
-- T-006 · P0 · M · 🧠 frontera · Infraestructura de tests del front (Vitest + RTL + MSW) → [tarea](tasks/T-006-client-test-infrastructure.md)
 - T-016 · P0 · S · 🤖 gratuito · `PrivateRoute` redirige sin sesión → [tarea](tasks/T-016-client-private-route-redirect.md)
 - T-015 · P0 · S · 🤖 gratuito · Tests de caracterización de login y endpoints protegidos → [tarea](tasks/T-015-server-auth-characterization-tests.md)
 - T-017 · P0 · M · 🤖 gratuito · 400/404 correctos y sin filtrar detalles en errores → [tarea](tasks/T-017-server-error-responses.md)
