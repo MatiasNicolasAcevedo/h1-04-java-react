@@ -6,7 +6,6 @@ import { useState } from "react";
 
 const CardTreatmentFollowUp = ({ name }) => {
   const [showVerificando, setShowVerificando] = useState(false);
-  console.log(showVerificando);
 
   return (
     <div

@@ -39,10 +39,6 @@ export default function TurnCalendar() {
     fetchAppointments();
   }, [authLoading, authData]);
 
-  useEffect(() => {
-    console.log(appointments);
-  }, [appointments]);
-
   if (loading || authLoading) return <Spinner/>;
   if (error) return <p>Error: {error}</p>;
 

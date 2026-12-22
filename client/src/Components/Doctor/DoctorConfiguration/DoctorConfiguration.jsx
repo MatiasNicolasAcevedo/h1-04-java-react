@@ -34,7 +34,6 @@ const DoctorConfiguration = () => {
           const data = await fetchDoctorById(authData.id);
 
           setPatientData(data.doctor.user);
-          console.log(patientData);
 
           setError(null);
         } catch (error) {
