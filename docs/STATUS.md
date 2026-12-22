@@ -1,14 +1,14 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-003_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-003 y T-002_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: tests, CI y cerrar dos fallas de seguridad 🔴. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
 - PR de tarea abierto (máx. 1): ninguno.
-- **Próximo paso:** T-002 · El back carga `server/.env` solo · **ejecuta: 🤖 agente gratuito (IntelliJ)** o 🧠
-- **Qué hacer:** en Claude Code, sesión nueva y `/tarea`; en IntelliJ, chat nuevo y «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`».
-- **Después:** T-001 → T-008 → T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
+- **Próximo paso:** T-001 · Infraestructura de tests del back · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** en Claude Code, sesión nueva y `/tarea`.
+- **Después:** T-008 → T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
@@ -22,7 +22,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 1/6 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 2/6 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -40,6 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-002 · el back lee `server/.env` solo; `dev.sh` probado de punta a punta · PR #5
 - 2026-12-22 · 🧠 Claude Code · implementó T-003 · URL de la API configurable; login desde la pantalla en local · PR #4
 - 2026-12-22 · 🧠 Claude Code · cerró la etapa (T-021) · fork confirmado, hallazgos reverificados, cola en 3 iteraciones, atajos `/estado` `/tarea` `/revisar`, `verify.sh` sin falso ✅ · PR #3 (incluye el #2)
 - 2026-10-10 · 🧠 Claude Code · implementó T-019 · docs y protocolos alineados con v3 (ejecutores, traspasos, sin `gh`), T-020 especificada · PR #2 (cerrado: entró con el #3)

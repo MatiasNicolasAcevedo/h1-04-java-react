@@ -23,7 +23,7 @@ Resultado esperado: `Container justina-db Healthy`.
 **2. Arrancar** (desde `server/`).
 
 ```bash
-./mvnw spring-boot:run "-Dspring-boot.run.arguments=--spring.config.import=optional:file:.env[.properties]"
+./mvnw spring-boot:run
 ```
 
 Resultado esperado: `Started ServerApplication in ... seconds`. Comprobalo con:
@@ -46,7 +46,7 @@ Resultado esperado: `server: ✅ build ✅ tests (...)` y `RESULT: ✅ PASS`. �
 
 | Comando (desde `server/`) | Qué hace |
 |---|---|
-| `./mvnw spring-boot:run "-Dspring-boot.run.arguments=..."` | Arranca la API en el puerto 8080 (ver paso 2) |
+| `./mvnw spring-boot:run` | Arranca la API en el puerto 8080 y lee `server/.env` |
 | `./mvnw -q -DskipTests package` | Genera `target/server-0.0.1-SNAPSHOT.jar` |
 | `./mvnw -q test` | Corre los tests |
 | `./mvnw -q test -Dtest='NombreTest#metodo'` | Corre un solo test |

@@ -77,7 +77,7 @@ Hoy `verify.sh` falla (T-001, T-004, T-005, T-018): mirá `docs/STATUS.md` → S
 
 ## 6. Configuración
 - **Regla:** todo archivo de configuración con valores por entorno tiene su **versión de ejemplo commiteada** (`*.example`) y el archivo real está en `.gitignore`.
-- Hoy: `server/.env.example` → `cp server/.env.example server/.env` (lo lee el back con el argumento de README paso 5, hasta T-002). Front: `client/.env.example` → `client/.env` (`VITE_API_URL`); el build usa `client/.env.production`, commiteado porque la URL es pública.
+- Hoy: `server/.env.example` → `cp server/.env.example server/.env` (el back lo lee solo si arranca desde `server/`). Front: `client/.env.example` → `client/.env` (`VITE_API_URL`); el build usa `client/.env.production`, commiteado porque la URL es pública.
 - Los valores de ejemplo son inventados, válidos para local y coherentes con `docker-compose.yml`: alcanza con copiarlos sin editar.
 - **Al agregar o renombrar una variable**, en el mismo PR: su `.example` (con comentario), `docs/SETUP.md` (tabla de variables), README si cambia un paso y `docker-compose.yml` si la usa.
 - Nunca leas ni commitees el archivo real (`.env`); no copies valores reales en docs.
@@ -122,7 +122,6 @@ Hoy `verify.sh` falla (T-001, T-004, T-005, T-018): mirá `docs/STATUS.md` → S
 - Nunca commitear a `main`, forzar push ni mergear sin revisión aprobada.
 
 ## 11. Gotchas del entorno
-- El back **no** lee `server/.env` solo: arrancá con el argumento de README paso 5 o `./scripts/dev.sh` (hasta T-002).
 - `ddl-auto=create-drop`: cada arranque del back borra la base y recarga el seed.
 - `ServerWakeUpScheduler` hace ping a Render cada 14 min, también en local (hasta T-013).
 - Si `./mvnw` da *Permission denied*: `chmod +x server/mvnw`.

@@ -1,5 +1,5 @@
 # T-002 · Load server/.env automatically on startup
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `chore/T-002-server-load-dotenv` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca configuración)
@@ -31,14 +31,18 @@ Desde `server/`, `./mvnw spring-boot:run` (sin argumentos) arranca leyendo `serv
 3. En los docs listados, reemplazar el comando largo por `./mvnw spring-boot:run` (Windows: `.\mvnw.cmd spring-boot:run`) y borrar las notas que remiten a T-002.
 
 ## Criterios de aceptación
-- [ ] Con la DB levantada y `server/.env` creado: `cd server && ./mvnw spring-boot:run` arranca y `curl http://localhost:8080/v1/api/render/health` responde `Server is awake and running!`.
-- [ ] Sin `server/.env` el back sigue arrancando si las variables están exportadas en la shell (`set -a; . ./.env.example; set +a` y luego `./mvnw spring-boot:run`).
-- [ ] `./scripts/dev.sh` levanta todo y `Ctrl+C` apaga todo.
-- [ ] `grep -rn "spring-boot.run.arguments" README.md server AGENTS.md docs/SETUP.md scripts` no devuelve resultados (salvo el ejemplo de debugging si se conserva con otro propósito).
-- [ ] `./scripts/verify.sh` sin regresiones respecto de `main`.
+- [x] Con la DB levantada y `server/.env` creado: `cd server && ./mvnw spring-boot:run` arranca y `curl http://localhost:8080/v1/api/render/health` responde `Server is awake and running!`.
+- [x] Sin `server/.env` el back sigue arrancando si las variables están exportadas en la shell (`set -a; . ./.env.example; set +a` y luego `./mvnw spring-boot:run`).
+- [x] `./scripts/dev.sh` levanta todo y `Ctrl+C` apaga todo.
+- [x] `grep -rn "spring-boot.run.arguments" README.md server AGENTS.md docs/SETUP.md scripts` no devuelve resultados (salvo el ejemplo de debugging si se conserva con otro propósito).
+- [x] `./scripts/verify.sh` sin regresiones respecto de `main`.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Probado el 2026-12-22: con `server/.env` y sin argumentos arranca; sin el archivo y con las variables exportadas, también; una variable exportada le gana al archivo.
+- `./scripts/dev.sh` completo: levanta en ~13 s con las dependencias ya descargadas, login de los 3 roles desde la pantalla (cierra lo que quedaba de T-003) y `Ctrl+C` libera los puertos 8080, 5173 y 5432.
+- `SERVER_PORT` **no** funciona dentro de `server/.env`: Spring solo traduce ese formato para variables del sistema. Para cambiar el puerto hay que exportarla (README, "Problemas frecuentes").
+- Para T-001: si existe `server/.env`, ahora los tests también lo leen.
+- Fuera del alcance original, una línea: `.claude/worktrees/` en `.gitignore` (carpetas temporales de los sub-agentes revisores).
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- PR: #5 · Qué cambió: `application.properties` importa `server/.env`; `dev.sh` y los docs sin el argumento largo · Tests agregados: — (llegan con T-001) · Pendientes → nuevas tareas: —

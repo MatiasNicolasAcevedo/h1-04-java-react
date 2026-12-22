@@ -70,3 +70,6 @@ dist-ssr
 
 # Local dev logs (scripts/dev.sh)
 .dev-logs/
+
+# Sub-agent worktrees (Claude Code)
+.claude/worktrees/

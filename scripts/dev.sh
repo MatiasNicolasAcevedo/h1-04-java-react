@@ -54,9 +54,7 @@ echo "✅ PostgreSQL ready on localhost:5432"
 
 # 3. Server (loads server/.env; see docs/SETUP.md → Variables)
 echo "Starting server (log: .dev-logs/server.log)..."
-(cd "$ROOT/server" && exec ./mvnw -q -B spring-boot:run \
-  "-Dspring-boot.run.arguments=--spring.config.import=optional:file:.env[.properties]") \
-  >"$LOG_DIR/server.log" 2>&1 &
+(cd "$ROOT/server" && exec ./mvnw -q -B spring-boot:run) >"$LOG_DIR/server.log" 2>&1 &
 PIDS+=($!)
 wait_for "http://localhost:8080/v1/api/render/health" 180 "Server" "$LOG_DIR/server.log"
 
