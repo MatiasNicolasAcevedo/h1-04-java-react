@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-026
+> Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -14,6 +14,7 @@
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
 - T-025 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-025-server-jwt-subject-user-id.md)
+- T-026 · P0 · S · 🧠 frontera · El log no escribe contraseñas (🔴) → [tarea](tasks/T-026-server-stop-logging-passwords.md)
 - T-023 · P0 · S · 🧠 frontera · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) → [tarea](tasks/T-023-server-random-initial-password.md)
 - T-014 · P0 · S · 🤖 gratuito · Quitar `console.log` con credenciales y datos personales → [tarea](tasks/T-014-client-remove-credential-logs.md)
 - T-022 · P0 · S · 🤖 gratuito · `npm audit fix` dentro de los rangos actuales (35 → 18 vulnerabilidades) → [tarea](tasks/T-022-client-npm-audit-fix.md)
@@ -53,7 +54,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 6 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
-- Logging DEBUG solo en perfil `dev` (hoy escribe contraseñas en claro en el log); logger en lugar de `System.out` · **P0** · 🤖
+- Logger en lugar de `System.out` y niveles por perfil · P1 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠

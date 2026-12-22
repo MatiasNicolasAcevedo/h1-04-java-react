@@ -6,10 +6,10 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 
 ## Foco
 - PR de tarea abierto (máx. 1): ninguno.
-- **Antes de deployar en Render:** definir `SEED_DEFAULT_PASSWORD`; sin ella el back no arranca.
+- **Antes de deployar en Render**, definir ahí: `SEED_DEFAULT_PASSWORD` (sin ella el back no arranca) y `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO` (si no, el log guarda contraseñas, hasta T-026).
 - **Próximo paso:** T-025 · El token identifica al usuario por id y no por email (🔴) · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** en Claude Code, sesión nueva y `/tarea`.
-- **Después:** T-023 → T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
+- **Después:** T-026 → T-023 → T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
@@ -19,20 +19,20 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 34 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 2 críticas, 23 altas | en octubre: 0 críticas → T-022, el resto en P1 |
-| Seguridad | 🔴 reproducido 2026-12-22 en local | un usuario puede llegar a otra cuenta con un token viejo → T-025 · las cuentas nuevas nacen con una contraseña pública → T-023 · un paciente ve y modifica datos de otros pacientes y doctores → T-009 · resueltos: registro de admin sin token (T-008) y cambio de contraseñas ajenas (T-024) |
+| Seguridad | 🔴 reproducido 2026-12-22 en local | un usuario puede llegar a otra cuenta con un token viejo → T-025 · el log guarda contraseñas → T-026 · las cuentas nuevas nacen con una contraseña pública → T-023 · un paciente ve y modifica datos de otros pacientes y doctores → T-009 · resueltos: registro de admin sin token (T-008) y cambio de contraseñas ajenas (T-024) |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 5/9 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 5/10 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
 
 | # | Decisión | Recomendación | Bloquea |
 |---|---|---|---|
-| 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta publicar T-008, T-024, T-025 y T-023**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
+| 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta publicar T-008, T-024, T-025, T-026 y T-023**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
 | 2 | Matriz de permisos por rol | Aceptar la propuesta de [T-009](tasks/T-009-server-role-based-authorization.md) | T-009 (iteración 3) |
-| 3 | Contraseñas seed en Render | Definir `SEED_DEFAULT_PASSWORD` con un valor nuevo **antes** de deployar T-008: sin ella el back no arranca | el deploy de T-008 |
+| 3 | Variables en Render | Antes de deployar: `SEED_DEFAULT_PASSWORD` nueva, `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO` y confirmar que `SECRET` no es el valor de `server/.env.example`, que es público | el deploy |
 | 4 | Botones de login demo en producción | Dejarlos ocultos (así quedó). Para mostrarlos: definir `VITE_DEMO_PASSWORD` al compilar, sabiendo que cualquiera la puede leer | nada |
 | 5 | Historial del equipo | Copiar al fork las 2 ramas del original como tags (comandos en T-021): hoy la autoría de ~430 commits vive solo allá | nada |
 | 6 | Protección de `main` | Completar [T-011](tasks/T-011-owner-branch-protection.md): faltan squash único y checks requeridos | nada |
