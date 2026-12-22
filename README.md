@@ -120,10 +120,10 @@ cd server
 ```
 
 ```bash
-./mvnw spring-boot:run "-Dspring-boot.run.arguments=--spring.config.import=optional:file:.env[.properties]"
+./mvnw spring-boot:run
 ```
 
-Resultado esperado: el log termina con `Started ServerApplication in ... seconds`. El argumento hace que el back lea `server/.env` ([T-002](docs/tasks/T-002-server-load-dotenv.md) lo va a hacer automático). Cada arranque recrea la base y carga los datos de ejemplo.
+Resultado esperado: el log termina con `Started ServerApplication in ... seconds`. El back lee `server/.env` solo, siempre que lo arranques desde `server/`. Cada arranque recrea la base y carga los datos de ejemplo.
 
 Comprobalo desde otra terminal:
 
@@ -186,7 +186,7 @@ docker compose down -v
 ### Windows
 
 - Corré los comandos en **Git Bash** o **WSL** (los scripts `scripts/*.sh` son de bash). Docker Desktop debe estar abierto.
-- En PowerShell o CMD el paso 5 es: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--spring.config.import=optional:file:.env[.properties]"` y el paso 3 es `copy server\.env.example server\.env`. ⚠️ No verificado en Windows.
+- En PowerShell o CMD el paso 5 es: `.\mvnw.cmd spring-boot:run` y el paso 3 es `copy server\.env.example server\.env`. ⚠️ No verificado en Windows.
 - El paso 6 usa `sed`: en PowerShell copiá la contraseña desde `DataLoaderAdmin.java` (línea con `passwordEncoder.encode`) o usá Swagger UI.
 
 ### Problemas frecuentes
@@ -194,10 +194,10 @@ docker compose down -v
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `./mvnw: Permission denied` | El wrapper perdió el permiso de ejecución | `chmod +x server/mvnw` |
-| `Cannot load driver class: ${DB_DRIVER_CLASS_NAME}` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar con el argumento del paso 5, desde `server/` |
+| `Cannot load driver class: ${DB_DRIVER_CLASS_NAME}` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar desde `server/` (paso 5) |
 | `Connection to localhost:5432 refused` | La base no está levantada | `docker compose up -d --wait db` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Hay otro PostgreSQL local en el 5432 | Detenerlo (p. ej. `sudo service postgresql stop`) o cambiar el puerto en `docker-compose.yml` (`"5433:5432"`) y en `DB_URL` de `server/.env` |
-| `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o agregar `--server.port=8081` al argumento del paso 5 y cambiar `VITE_API_URL` en `client/.env` |
+| `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o arrancar el back con `SERVER_PORT=8081 ./mvnw spring-boot:run` y cambiar `VITE_API_URL` en `client/.env` |
 | `429 Too Many Requests` al bajar `postgres:16-alpine` | Límite de descargas anónimas de Docker Hub | `docker login`, o esperar y reintentar |
 | `release version 17 not supported` | Java menor a 17 | Instalar Java 21 (Prerrequisitos) |
 | El login en la pantalla falla o da error de CORS | El back no está levantado, `VITE_API_URL` apunta a otro lado o el front no corre en el puerto 5173 (el único local que acepta el CORS) | Revisar el paso 5 y `client/.env`, y reiniciar `npm run dev` después de cambiarlo |

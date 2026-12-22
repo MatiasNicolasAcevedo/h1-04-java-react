@@ -16,8 +16,8 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 | `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) |
 
-- Cómo se cargan: `application.properties:1` importa `optional:env.properties` **del classpath**, así que un archivo en `server/` no se lee solo. Por eso el arranque pasa `--spring.config.import=optional:file:.env[.properties]` (README paso 5, `scripts/dev.sh`). T-002 lo hace automático.
-- Alternativa: exportar las variables en la shell (`set -a; . ./.env; set +a` desde `server/`) y correr `./mvnw spring-boot:run` sin argumentos.
+- Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
+- Alternativa sin archivo (así funciona Render): exportar las variables en la shell.
 - Generar un `SECRET` propio: `openssl rand -base64 48`.
 - Para emails reales con Gmail hace falta una *contraseña de aplicación* de la cuenta. Para imágenes, una cuenta de Cloudinary.
 
@@ -47,11 +47,11 @@ y usar el mismo `server/.env`. Con MySQL 8 también funciona cambiando `DB_URL` 
 - No hay turnos de ejemplo (loader comentado).
 
 ## IDE
-- **IntelliJ IDEA:** abrir `server/` como proyecto Maven; SDK 21; habilitar *annotation processing* (Lombok). Run configuration de `ServerApplication` con *Environment variables* tomadas de `server/.env` (IntelliJ permite cargar un `.env` con el plugin EnvFile) o con *Program arguments* `--spring.config.import=optional:file:.env[.properties]` y *Working directory* `server/`.
-- **VS Code:** extensiones *Extension Pack for Java*, *Spring Boot Extension Pack*, *ESLint*, *Tailwind CSS IntelliSense*, *EditorConfig*. Para el back, en `launch.json`: `"args": "--spring.config.import=optional:file:.env[.properties]"`, `"cwd": "${workspaceFolder}/server"`.
+- **IntelliJ IDEA:** abrir `server/` como proyecto Maven; SDK 21; habilitar *annotation processing* (Lombok). Run configuration de `ServerApplication` con *Working directory* `server/`: así lee `server/.env`.
+- **VS Code:** extensiones *Extension Pack for Java*, *Spring Boot Extension Pack*, *ESLint*, *Tailwind CSS IntelliSense*, *EditorConfig*. Para el back, en `launch.json`: `"cwd": "${workspaceFolder}/server"`.
 
 ## Debugging
-- Back con debugger remoto: `./mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005" "-Dspring-boot.run.arguments=--spring.config.import=optional:file:.env[.properties]"` y conectar el IDE al puerto 5005.
+- Back con debugger remoto: `./mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"` y conectar el IDE al puerto 5005.
 - Logs: `application.properties` ya tiene DEBUG para web, Jackson y Security (mucho ruido). Logs de `dev.sh` en `.dev-logs/`.
 - Front: React DevTools; la sesión está en `localStorage["authData"]`.
 
