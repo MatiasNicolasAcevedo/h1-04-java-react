@@ -1,5 +1,5 @@
 # T-026 · Identify the JWT user by id instead of email
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-026-jwt-subject-user-id` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-024 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva o sub-agente) + 👤 dueño

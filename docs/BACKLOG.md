@@ -7,13 +7,12 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-026 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-026-server-jwt-subject-user-id.md)
 
 ## ✅ Listas (la cola)
 
 ### Iteración 1 · Usable en local y sin la puerta abierta
 _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
-- T-026 · P0 · S · 🧠 frontera · El token identifica al usuario por id y no por email (🔴) → [tarea](tasks/T-026-server-jwt-subject-user-id.md)
 
 ### Iteración 2 · Gate en verde y CI
 _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
