@@ -1,11 +1,13 @@
 # T-011 · Configure main branch protection (owner)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Agente: 👤 dueño (no lo hace un agente)
+- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 👤 dueño (no lo hace un agente)
 - Fase: P0 Estabilizar
 - Rama: — (configuración en GitHub) · Depende de: — (el check `verify` se agrega cuando exista T-007) · Spec/ADR: CONTRIBUTING §6
 - Revisa: —
 
 ## Por qué
 La API de GitHub muestra `main` como protegida, pero las reglas exactas no son visibles para los agentes (auditoría §4.9). El flujo de CONTRIBUTING asume PR obligatorio, CI requerido y squash.
+
+**Visto por API el 2026-12-22:** protección activa pero **sin checks requeridos**; *merge commits* y *rebase* siguen permitidos; las ramas no se borran al mergear; sin rulesets.
 
 ## Pasos (GitHub web)
 1. **Settings → General → Pull Requests:** desmarcar *Allow merge commits* y *Allow rebase merging*; dejar solo **Allow squash merging** con *Default commit message* = **Pull request title**. Marcar **Automatically delete head branches**.

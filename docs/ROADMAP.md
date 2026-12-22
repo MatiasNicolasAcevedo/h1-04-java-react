@@ -12,7 +12,7 @@ Fases e hitos. El detalle de tareas está en [BACKLOG.md](BACKLOG.md); el estado
 - [ ] Caracterización de los flujos críticos 1, 2 y 7 (`docs/TESTING.md` §6).
 - [ ] Protección de `main` configurada (T-011).
 
-**Tareas:** T-001 a T-017 (ver tablero).
+**Tareas:** tres iteraciones en el [tablero](BACKLOG.md), cada una con un punto sano para pausar: 1) usable en local y sin la puerta abierta · 2) gate en verde y CI · 3) datos protegidos por rol.
 
 ## P1 · Actualizar → `v0.2.0`
 **Objetivo:** dependencias y plataforma vigentes, en pasos chicos protegidos por la red de P0.
