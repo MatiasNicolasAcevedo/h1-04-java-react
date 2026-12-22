@@ -1,15 +1,15 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-024_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: cola de tareas, hasta T-014_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #7 y al #8 les falta la revisión independiente.
+- **PRs abiertos: pila #3 → #4 → #5 → #6 → #7 → #8 → #9**, a mergear en ese orden. Superan el máximo de 1, así que **no se toma otra tarea hasta mergearlos**. Al #9 le falta la revisión independiente; el #7 y el #8 siguen en borrador.
 - **Antes de mergear el #7:** definir `SEED_DEFAULT_PASSWORD` en Render, o suspender el servicio.
 - **Próximo paso:** T-023 · Contraseña inicial aleatoria para doctores y pacientes nuevos (🔴) · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** en Claude Code, sesión nueva y `/tarea`.
-- **Después:** T-014 → T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
+- **Después:** T-022, y ahí termina la iteración 1 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
@@ -23,7 +23,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 1 de 3 · 5/8 · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · iteración 1 de 3 · 6/8 · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -41,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-014 (antes que T-023, sin código en común) · la consola del navegador ya no muestra credenciales ni datos personales · PR #9
 - 2026-12-22 · 🧠 Claude Code · implementó T-024 · `/users/**` solo para el propio usuario o un admin · PR #8
 - 2026-12-22 · 🧠 Claude Code · implementó T-008 · registro de admin solo para ADMIN, contraseñas seed por variable; aparecieron T-023 y T-024 · PR #7
 - 2026-12-22 · 🧠 Claude Code · implementó T-001 · tests del back con PostgreSQL real, `verify.sh server` en verde, cobertura de base 24 % · PR #6
 - 2026-12-22 · 🧠 Claude Code · implementó T-002 · el back lee `server/.env` solo; `dev.sh` probado de punta a punta · PR #5
-- 2026-12-22 · 🧠 Claude Code · implementó T-003 · URL de la API configurable; login desde la pantalla en local · PR #4
