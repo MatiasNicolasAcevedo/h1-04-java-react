@@ -45,7 +45,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Spring Boot 3.3 → 3.5 (+ springdoc 2.8, jjwt 0.12) · P1 · 🧠 · [ADR 0003](adr/0003-upgrade-path-spring-boot.md)
 - Spring Boot 3.5 → 4.x con OpenRewrite · P1 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
-- Vite 5 → 7/8, React 18 → 19, React Router 7, ESLint 9 flat config · P1 · 🧠
+- Vite 5 → 7/8, React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate` · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
@@ -54,6 +54,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `JwtFilter` maneja los tokens corruptos (hoy la excepción llega al log de Tomcat) · P1 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
+- `/consultation`, `/previous-consultation` y `/patientRecord` quedan en blanco si se abren por URL directa · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
