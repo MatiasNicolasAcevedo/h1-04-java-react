@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 
 const CalendarTurn = ({ bgColor, textColor, onRangeChange }) => {
   const now = new Date();
@@ -133,6 +134,12 @@ const CalendarTurn = ({ bgColor, textColor, onRangeChange }) => {
       </div>
     </div>
   );
+};
+
+CalendarTurn.propTypes = {
+  bgColor: PropTypes.string,
+  textColor: PropTypes.string,
+  onRangeChange: PropTypes.func,
 };
 
 export default CalendarTurn;

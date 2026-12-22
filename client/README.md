@@ -44,7 +44,7 @@ El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por d
 ../scripts/verify.sh client
 ```
 
-Resultado esperado: `client: ✅ deps ✅ lint ... ✅ build` y `RESULT: ✅ PASS`. ⚠️ Hoy falla el lint ([T-004](../docs/tasks/T-004-client-fix-lint-errors.md), [T-005](../docs/tasks/T-005-client-prop-types.md)).
+Resultado esperado: `client: ✅ deps ✅ lint ... ✅ build` y `RESULT: ✅ PASS`. ⚠️ Hoy falla el lint ([T-018](../docs/tasks/T-018-client-hooks-exhaustive-deps.md)).
 
 ## Scripts
 

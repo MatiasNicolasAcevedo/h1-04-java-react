@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { API } from '../../services/api';
+import PropTypes from 'prop-types';
 
 const AddPatientForm = ({ onClose }) => {
   const [formData, setFormData] = useState({
@@ -268,5 +269,9 @@ const AddPatientForm = ({ onClose }) => {
     </div>
   );
 }
+
+AddPatientForm.propTypes = {
+  onClose: PropTypes.func.isRequired,
+};
 
 export default AddPatientForm;

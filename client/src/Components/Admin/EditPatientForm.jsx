@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 const EditPatientForm = ({ patient, onClose }) => {
   const [formData, setFormData] = useState(patient);
@@ -328,5 +329,10 @@ const EditPatientForm = ({ patient, onClose }) => {
     </div>
   );
 }
+
+EditPatientForm.propTypes = {
+  patient: PropTypes.object.isRequired,
+  onClose: PropTypes.func.isRequired,
+};
 
 export default EditPatientForm;

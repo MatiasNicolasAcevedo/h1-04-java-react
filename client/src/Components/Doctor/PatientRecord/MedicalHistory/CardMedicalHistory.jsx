@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 
 const CardMedicalHistory = ({ history, patient }) => {
   const [viewDetails, setViewDetails] = useState(false);
@@ -54,6 +55,17 @@ const CardMedicalHistory = ({ history, patient }) => {
       {viewDetails && <Details />}
     </div>
   );
+};
+
+CardMedicalHistory.propTypes = {
+  history: PropTypes.string,
+  patient: PropTypes.shape({
+    treatments: PropTypes.arrayOf(
+      PropTypes.shape({
+        medicalPrescriptions: PropTypes.array,
+      })
+    ).isRequired,
+  }).isRequired,
 };
 
 export default CardMedicalHistory;
