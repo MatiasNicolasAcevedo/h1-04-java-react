@@ -1,20 +1,20 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-004_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-005_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests, CI y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- PR de tarea abierto (máx. 1): [#15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15) (T-004).
+- PR de tarea abiertos: [#16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16) (T-005) y [#14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14) (T-013, solo back).
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** revisar el PR #15 (T-004) · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** en Claude Code, sesión nueva y «Seguí `docs/agents/reviewer.md` para el PR #15».
+- **Próximo paso:** revisar el PR #16 (T-005) · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** en Claude Code, sesión nueva y «Seguí `docs/agents/reviewer.md` para el PR #16».
 - **Después:** la primera de la cola en la iteración 2 ([tablero](BACKLOG.md)).
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ❌ esperable | server: 73 tests, necesita Docker · client: build ✅, lint 34 → T-005, T-018 |
+| verify.sh | server ✅ · client ❌ esperable | server: 73 tests, necesita Docker · client: build ✅, lint 3 warnings → T-018 |
 | CI en main | sin CI | → T-007 · el check del título (`pr-title.yml`) da `startup_failure` desde 2026-12-22 sin cambios nuestros: 👤 ver el motivo en GitHub → Actions |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
@@ -41,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-005 · los componentes que fallaban declaran sus `propTypes`; quedan 3 warnings de lint · PR #16
 - 2026-12-22 · 🧠 Claude Code · implementó T-004 · el lint del front baja de 87 a 34 problemas, sin cambios de comportamiento · PR #15
 - 2026-12-22 · 🧠 Claude Code · implementó T-026 · el token vale solo para la cuenta que lo pidió, aunque cambien los emails; al deployar hay que volver a entrar · PR #13
 - 2026-12-22 · 🧠 Claude Code · implementó T-022 · dependencias del front con parches: 35 → 14 vulnerabilidades, sin cambios visibles · PR #12
 - 2026-12-22 · 🧠 Claude Code · implementó T-025 · los logs del back ya no guardan contraseñas, tokens ni datos de pacientes · PR #11
-- 2026-12-22 · 🧠 Claude Code · implementó T-023 · cada doctor o paciente nuevo recibe por email su propia contraseña aleatoria · PR #10

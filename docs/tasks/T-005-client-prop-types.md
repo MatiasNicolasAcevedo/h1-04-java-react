@@ -1,5 +1,5 @@
 # T-005 · Declare PropTypes in the 14 components that fail react/prop-types
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-005-client-prop-types` (crearla desde `main` actualizado antes del primer commit) · Depende de: — (si T-004 ya se mergeó, partir de `main` actualizado) · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (esfuerzo M)
@@ -31,14 +31,16 @@
 3. Commits por grupo (`fix(client): add prop types to admin forms`, …).
 
 ## Criterios de aceptación
-- [ ] `npm run lint 2>&1 | grep -c "react/prop-types"` imprime `0` (las directivas existentes no se tocaron).
-- [ ] `git diff main --stat` muestra solo los 14 archivos + tablero/STATUS/tarea.
-- [ ] `npm run build` pasa.
-- [ ] `npm run dev` y abrir `/login` y `/`: sin warnings `Failed prop type` en la consola del navegador para esas pantallas (si no podés abrir un navegador, decilo en el PR).
-- [ ] `./scripts/verify.sh client` sin regresiones.
+- [x] `npm run lint 2>&1 | grep -c "react/prop-types"` imprime `0` (las directivas existentes no se tocaron).
+- [x] `git diff main --stat` muestra solo los 14 archivos + tablero/STATUS/tarea. (Fueron 12, más una línea de docs en `AGENTS.md` y los README.)
+- [x] `npm run build` pasa.
+- [x] `npm run dev` y abrir `/login` y `/`: sin warnings `Failed prop type` en la consola del navegador para esas pantallas (si no podés abrir un navegador, decilo en el PR).
+- [x] `./scripts/verify.sh client` sin regresiones.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Fueron 12 componentes: `PlanGim.jsx` y `PlanNutrition.jsx` ya declaraban sus `propTypes`.
+- Los tipos salen del uso y de los DTO del back. `DoctorCard` y `HomeLayout` no se usan en ninguna pantalla.
+- Probado en el navegador con la API simulada: sin avisos `Failed prop type` nuevos. El de `ButtonComponent` ya estaba y va al backlog.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- PR: [#16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16) · Qué cambió: `npm run lint` baja de 34 a 3 problemas (los `exhaustive-deps` de T-018) · Tests agregados: — (el front no tiene infraestructura hasta T-006) · Pendientes → 1 línea en el backlog
