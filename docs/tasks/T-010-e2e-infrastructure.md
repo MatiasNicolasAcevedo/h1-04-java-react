@@ -1,5 +1,5 @@
 # T-010 · Set up Playwright E2E smoke tests and scripts/e2e.sh
-- Estado: Bloqueada (espera T-002, T-003, T-007) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-010-e2e-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-002, T-003, T-007 · Spec/ADR: docs/TESTING.md §1 (E2E)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -21,6 +21,8 @@ Ningún test cubre los flujos de punta a punta (auditoría §4.7). En la auditor
 ## Archivos previstos
 - crear: `scripts/e2e.sh`, `e2e/package.json`, `e2e/package-lock.json`, `e2e/playwright.config.js`, `e2e/tests/login.spec.js`
 - modificar: `.github/workflows/ci.yml`, `docs/TESTING.md`, `AGENTS.md` (comando e2e), `README.md` (§ Tests), `.gitignore` (reportes)
+
+**Ojo:** `/v1/api/render/health` responde ~2 s antes de que termine el seed (comprobado el 2026-12-22: los primeros logins fallan). `e2e.sh` tiene que esperar a que funcione un login, no solo el health.
 
 ## Tests
 - `login.spec.js`: admin → `/admin`, doctor → `/doctorPatient`, paciente → `/patient`; credenciales inválidas → sigue en `/login` con mensaje; sin overflow horizontal en 375 px.

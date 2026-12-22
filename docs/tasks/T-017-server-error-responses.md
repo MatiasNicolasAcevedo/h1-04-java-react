@@ -1,5 +1,5 @@
 # T-017 · Return 400/404 for validation and unknown routes without leaking internals
-- Estado: Bloqueada (espera T-015) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-017-error-responses` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001, T-015 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (esfuerzo M y seguridad: fuga de detalles)

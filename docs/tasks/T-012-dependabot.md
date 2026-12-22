@@ -1,5 +1,5 @@
 # T-012 · Enable Dependabot for Maven, npm and GitHub Actions
-- Estado: Bloqueada (espera T-007: CI en verde) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `ci/T-012-dependabot` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-007 · Spec/ADR: CONTRIBUTING §8
 - Revisa: 🧠 modelo de frontera (toca CI)

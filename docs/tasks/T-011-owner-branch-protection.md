@@ -7,6 +7,8 @@
 ## Por qué
 La API de GitHub muestra `main` como protegida, pero las reglas exactas no son visibles para los agentes (auditoría §4.9). El flujo de CONTRIBUTING asume PR obligatorio, CI requerido y squash.
 
+**Visto por API el 2026-12-22:** protección activa pero **sin checks requeridos**; *merge commits* y *rebase* siguen permitidos; las ramas no se borran al mergear; sin rulesets.
+
 ## Pasos (GitHub web)
 1. **Settings → General → Pull Requests:** desmarcar *Allow merge commits* y *Allow rebase merging*; dejar solo **Allow squash merging** con *Default commit message* = **Pull request title**. Marcar **Automatically delete head branches**.
 2. **Settings → Rules → Rulesets → New branch ruleset** (o editar la regla existente en *Branches*):

@@ -1,5 +1,5 @@
 # T-008 · Restrict admin registration to admins and move seed passwords to env
-- Estado: Bloqueada (espera T-001) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-008-secure-admin-register` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 (para los tests) · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño

@@ -1,5 +1,5 @@
 # T-016 · Redirect unauthenticated users in PrivateRoute instead of loading forever
-- Estado: Bloqueada (espera T-006) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-016-private-route-redirect` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-006 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca el flujo de sesión)
