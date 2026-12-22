@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-013 · P0 · S · 🤖 gratuito · Ping keep-alive de Render solo si está habilitado → [tarea](tasks/T-013-server-keepalive-only-in-prod.md)
 
 ## ✅ Listas (la cola)
 
@@ -17,7 +17,6 @@ _Al terminar: iniciás sesión desde la pantalla contra tu back local, el back t
 
 ### Iteración 2 · Gate en verde y CI
 _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
-- T-013 · P0 · S · 🤖 gratuito · Ping keep-alive de Render solo si está habilitado → [tarea](tasks/T-013-server-keepalive-only-in-prod.md)
 - T-004 · P0 · M · 🤖 gratuito · Errores de ESLint (salvo prop-types y hooks) → [tarea](tasks/T-004-client-fix-lint-errors.md)
 - T-005 · P0 · M · 🤖 gratuito · PropTypes en los 14 componentes que fallan → [tarea](tasks/T-005-client-prop-types.md)
 - T-018 · P0 · S · 🧠 frontera · Warnings `exhaustive-deps` sin cambiar comportamiento → [tarea](tasks/T-018-client-hooks-exhaustive-deps.md)
