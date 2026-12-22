@@ -55,7 +55,7 @@ y usar el mismo `server/.env`. Con MySQL 8 también funciona cambiando `DB_URL` 
 
 ## Debugging
 - Back con debugger remoto: `./mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"` y conectar el IDE al puerto 5005.
-- Logs: `application.properties` ya tiene DEBUG para web, Jackson y Security (mucho ruido). Logs de `dev.sh` en `.dev-logs/`.
+- Logs: nivel INFO. Para ver más, arrancá con una variable, p. ej. `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=DEBUG` (pedidos y respuestas) o `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY=DEBUG` (401/403). **Solo en tu compu:** en DEBUG quedan escritos contraseñas inválidas, tokens y datos de pacientes. Logs de `dev.sh` en `.dev-logs/`.
 - Front: React DevTools; la sesión está en `localStorage["authData"]`.
 
 ## Agentes

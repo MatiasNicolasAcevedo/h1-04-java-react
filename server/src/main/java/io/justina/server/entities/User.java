@@ -30,6 +30,7 @@ public class User implements UserDetails {
     private String firstName;
     private String lastName;
     private String email;
+    @ToString.Exclude
     private String password;
     private LocalDate birthDate;
     private String phone;
