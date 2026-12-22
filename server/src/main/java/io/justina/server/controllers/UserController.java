@@ -14,6 +14,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.util.HashMap;
@@ -25,12 +26,16 @@ import java.util.Map;
 @Tag(name = "User", description = "Endpoints to manage users")
 public class UserController {
 
+    private static final String ADMIN_ONLY = "hasRole('ADMIN')";
+    private static final String ADMIN_OR_SELF = ADMIN_ONLY + " or @userAccess.isSelf(#id, authentication)";
+
     @Autowired
     private UserService userService;
 
     @GetMapping("/getUserById/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Get user by ID", description = "Retrieve detailed information about a user by their ID")
-    public ResponseEntity<Map<String, Object>> getUser(@PathVariable long id) {
+    public ResponseEntity<Map<String, Object>> getUser(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         try {
             UserResponseDTO userResponse = userService.findById(id);
@@ -46,6 +51,7 @@ public class UserController {
     }
 
     @GetMapping("/getAllUsers")
+    @PreAuthorize(ADMIN_ONLY)
     @Operation(summary = "Get all users", description = "Retrieve a list of all users in the system")
     public ResponseEntity<Map<String, Object>> getAllUsers() {
         Map<String, Object> response = new HashMap<>();
@@ -60,6 +66,7 @@ public class UserController {
     }
 
     @PutMapping("/updateUser/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Update a user", description = "Update information of an existing user by ID")
     public ResponseEntity<Map<String, Object>> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateUserRequestDTO requestDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -77,6 +84,7 @@ public class UserController {
     }
 
     @PutMapping("/updateUserPassword/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Update a user password", description = "Update password of an existing user by ID")
     public ResponseEntity<Map<String, Object>> updatePassword(@PathVariable Long id, @Valid @RequestBody UpdatePasswordRequestDTO newPassword) {
         Map<String, Object> response = new HashMap<>();
@@ -94,6 +102,7 @@ public class UserController {
     }
 
     @PutMapping("/updateUserEmail/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Update a user email", description = "Update email of an existing user by ID")
     public ResponseEntity<Map<String, Object>> updateEmail(@PathVariable Long id, @Valid @RequestBody UpdateEmailRequestDTO requestDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -111,6 +120,7 @@ public class UserController {
     }
 
     @PutMapping("/updateUserDocument/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Update a user document", description = "Update document of an existing user by ID")
     public ResponseEntity<Map<String, Object>> updateDocument(@PathVariable Long id, @Valid @RequestBody UpdateDocumentRequestDTO requestDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -131,6 +141,7 @@ public class UserController {
     }
 
     @PostMapping("/addDocumentImages/{id}")
+    @PreAuthorize(ADMIN_OR_SELF)
     @Operation(summary = "Add document images", description = "Upload document images for a user by ID")
     public ResponseEntity<Map<String, Object>> addImages(@PathVariable Long id, @RequestParam("images") List<MultipartFile> images) {
         Map<String, Object> response = new HashMap<>();
@@ -151,6 +162,7 @@ public class UserController {
     }
 
     @DeleteMapping("/deleteUser/{id}")
+    @PreAuthorize(ADMIN_ONLY)
     @Operation(summary = "Delete a user", description = "Delete a user from the system by ID")
     public ResponseEntity<Map<String, Object>> deleteUser(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
@@ -168,6 +180,7 @@ public class UserController {
     }
 
     @DeleteMapping("/deactivateUser/{id}")
+    @PreAuthorize(ADMIN_ONLY)
     @Operation(summary = "Deactivate a user", description = "Deactivate a user from the system by ID")
     public ResponseEntity<Map<String, Object>> deactivateUser(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();

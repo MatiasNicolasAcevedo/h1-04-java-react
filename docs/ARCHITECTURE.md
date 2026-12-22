@@ -43,7 +43,7 @@ sequenceDiagram
 2. El front guarda `authData` en `localStorage` y redirige según `role` (`DOCTOR` → `/doctorPatient`, `PATIENT` → `/patient`, `ADMIN` → `/admin`).
 3. Cada request lleva `Authorization: Bearer <jwt>`; `JwtFilter` (`config/jwt/JwtFilter.java`) arma el `SecurityContext`.
 4. Públicos: `/v1/api/auth/login`, `/v1/api/render/*`, Swagger (`config/security/SecurityConfig.java`). `POST /v1/api/auth/admin-register` exige rol ADMIN.
-5. ⚠️ Salvo `admin-register`, el back no autoriza por rol: cualquier usuario autenticado accede a todo (T-009). La restricción por rol hoy existe solo en el front (`Router/PrivateRoute.jsx`).
+5. `/v1/api/users/**`: cada usuario accede solo a su cuenta y un ADMIN a todas (`@PreAuthorize` + `config/security/UserAccess`). ⚠️ El resto todavía no autoriza por rol: cualquier usuario autenticado accede (T-009). La restricción por rol hoy existe solo en el front (`Router/PrivateRoute.jsx`).
 
 ## Modelo de datos principal
 
