@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (75 tests, 45 % de líneas), front con infraestructura lista (2 tests, 4 % de líneas), E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-010 (E2E).
+Estado hoy: back con infraestructura lista (82 tests, 45 % de líneas), front con infraestructura lista (2 tests, 4 % de líneas), E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-010 (E2E).
 
 ## 1. Pirámide y herramientas
 
@@ -30,7 +30,7 @@ Estado hoy: back con infraestructura lista (75 tests, 45 % de líneas), front co
 - **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`). Ojo: `@Transactional` en el test puede ocultar errores de carga *lazy* y de commit; en flujos de escritura, sumá un caso sin él que limpie lo que crea.
 - **Archivos de referencia** (copiá su estilo; se crean en las tareas de infraestructura):
   - integración back: `server/src/test/java/io/justina/server/HealthCheckIT.java`, con la anotación `@IntegrationTest` (usarla siempre igual: así todos los `*IT` comparten contexto y contenedor)
-  - controller: `LoginControllerTest` (T-015)
+  - flujo HTTP con token: `server/src/test/java/io/justina/server/auth/AuthFlowIT.java` (usa los usuarios del seed a propósito: probar que entran es su objetivo)
   - componente front: `client/src/Components/Login/Login.test.jsx`, con `renderWithProviders` (`client/src/test/`) y las respuestas de la API en `client/src/test/msw/handlers.js`
 - **Un solo test:** back `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` · front `cd client && npx vitest run src/ruta/archivo.test.jsx -t "nombre"`.
 

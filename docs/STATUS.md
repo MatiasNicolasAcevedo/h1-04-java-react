@@ -13,7 +13,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 75 tests, necesita Docker · client: build ✅, lint ✅, 2 tests |
+| verify.sh | server ✅ · client ✅ | server: 82 tests, necesita Docker · client: build ✅, lint ✅, 2 tests |
 | CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front 4 % (umbral 4 %) · sin E2E | → T-010 |
@@ -42,7 +42,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-22 · 🧠 Claude Code · implementó T-006 · el front tiene tests (Vitest) y el gate los corre con umbral de cobertura · PR #21
+- 2026-12-22 · 🧠 Claude Code · implementó T-015 · los tests dejan escrito cómo responde hoy el login, antes de cambiar permisos y errores · PR #19
 - 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
 - 2026-12-22 · 🧠 Claude Code · implementó T-007 · cada PR y `main` corren `verify.sh` en GitHub; vuelve a funcionar el control del título · PR #18
 - 2026-12-22 · 🧠 Claude Code · implementó T-018 · el lint del front pasa y `verify.sh` queda en verde · PR #17
-- 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14
