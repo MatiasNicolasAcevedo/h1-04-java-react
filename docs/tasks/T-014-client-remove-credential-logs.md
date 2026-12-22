@@ -1,5 +1,5 @@
 # T-014 · Remove console.log calls that print credentials or personal data
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-014-remove-credential-logs` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo) · S, solo borra líneas
