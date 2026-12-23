@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { createContext, useState, useEffect, useCallback } from "react";
+import { onSessionExpired } from "../services/api";
 import { fetchDoctors, getDoctorById } from "../services/doctorServices";
 import { getPatientById } from "../services/patientServices";
 
@@ -20,9 +21,11 @@ export const DoctorProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [notes, setNotes] = useState("");
   const [authData, setAuthData] = useState(readStoredAuthData);
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [recognizedText, setRecognizedText] = useState("");
 
   const login = (data) => {
+    setSessionExpired(false);
     setAuthData(data);
     localStorage.setItem("authData", JSON.stringify(data));
   };
@@ -33,19 +36,26 @@ export const DoctorProvider = ({ children }) => {
   };
 
   useEffect(() => {
+    onSessionExpired((token) => {
+      // A late answer to the previous session must not close the current one
+      if (token === authData?.token) {
+        setSessionExpired(true);
+        logout();
+      }
+    });
+    return () => onSessionExpired(() => {});
+  }, [authData]);
+
+  useEffect(() => {
     if (authData) {
       const getDoctors = async () => {
         setLoading(true);
         try {
           const data = await fetchDoctors(authData.token);
           setDoctors(data);
+          setError(null);
         } catch (error) {
-          if (error.message === "Error fetching doctor data") {
-            // Token might be invalid or expired
-            logout();
-          } else {
-            setError(error.message);
-          }
+          setError(error.message);
         } finally {
           setLoading(false);
         }
@@ -60,32 +70,14 @@ export const DoctorProvider = ({ children }) => {
     if (!authData) {
       throw new Error("No authentication data available");
     }
-    try {
-      const patientData = await getPatientById(authData.token, id);
-      return patientData;
-    } catch (error) {
-      if (error.message === "Error fetching patient data") {
-        // Token might be invalid or expired
-        logout();
-      }
-      throw error;
-    }
+    return getPatientById(authData.token, id);
   }, [authData]);
 
   const fetchDoctorById = useCallback(async (id) => {
     if (!authData) {
       throw new Error("No authentication data available");
     }
-    try {
-      const doctorData = await getDoctorById(authData.token, id);
-      return doctorData;
-    } catch (error) {
-      if (error.message === "Error fetching doctor data") {
-        // Token might be invalid or expired
-        logout();
-      }
-      throw error;
-    }
+    return getDoctorById(authData.token, id);
   }, [authData]);
 
   return (
@@ -95,6 +87,7 @@ export const DoctorProvider = ({ children }) => {
         loading,
         error,
         authData,
+        sessionExpired,
         login,
         logout,
         notes,
@@ -111,76 +104,3 @@ export const DoctorProvider = ({ children }) => {
 };
 
 export default DoctorContext;
-
-// import { createContext, useState, useEffect } from "react";
-// import { fetchDoctors } from "../services/doctorServices";
-
-// const DoctorContext = createContext();
-
-// export const DoctorProvider = ({ children }) => {
-//   const [doctors, setDoctors] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState(null);
-//   const [notes, setNotes] = useState("");
-//   const [authData, setAuthData] = useState(null);
-
-//   const login = (data) => {
-//     setAuthData(data);
-//     localStorage.setItem("authData", JSON.stringify(data));
-//   };
-
-//   const logout = () => {
-//     setAuthData(null);
-//     localStorage.removeItem("authData");
-//   };
-
-//   useEffect(() => {
-//     // Restaurar authData desde localStorage
-//     const storedAuthData = localStorage.getItem("authData");
-//     if (storedAuthData) {
-//       setAuthData(JSON.parse(storedAuthData));
-//     }
-//   }, []);
-
-//   useEffect(() => {
-//     if (authData) {
-//       const getDoctors = async () => {
-//         setLoading(true);
-//         try {
-//           const data = await fetchDoctors(authData.token);
-//           setDoctors(data);
-//         } catch (error) {
-//           if (error.message === "Error fetching doctor data") {
-//             // Token might be invalid or expired
-//             logout();
-//           } else {
-//             setError(error.message);
-//           }
-//         } finally {
-//           setLoading(false);
-//         }
-//       };
-
-//       getDoctors();
-//     }
-//   }, [authData]);
-
-//   return (
-//     <DoctorContext.Provider
-//       value={{
-//         doctors,
-//         loading,
-//         error,
-//         authData,
-//         login,
-//         logout,
-//         notes,
-//         setNotes,
-//       }}
-//     >
-//       {children}
-//     </DoctorContext.Provider>
-//   );
-// };
-
-// export default DoctorContext;

@@ -9,10 +9,11 @@ export const login = async (email, password) => {
     body: JSON.stringify({ email, password }),
   });
 
-  const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.message || "Error en la autenticación");
+    const error = new Error("Error en la autenticación");
+    error.status = response.status;
+    throw error;
   }
 
-  return data;
+  return response.json();
 };

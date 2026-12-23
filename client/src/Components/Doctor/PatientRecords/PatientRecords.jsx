@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import foldier from "../../../Assets/Imgs/foldier.svg";
 import anotaciones from "../../../Assets/Imgs/anotaciones.svg";
 import proximoTurno from "../../../Assets/Imgs/proximoTurno.svg";
@@ -13,6 +13,9 @@ const PatientRecords = () => {
   const [showVerificando, setShowVerificando] = useState(false);
   const location = useLocation();
   const { patient } = location.state || {};
+
+  // Opened by its address, there is no patient to show
+  if (!patient) return <Navigate to='/patientLists' replace />;
 
   return (
     <section className=''>

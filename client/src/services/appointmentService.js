@@ -1,11 +1,10 @@
-import { API } from './api';
+import { authFetch } from './api';
 
 export const createAppointment = async (token, appointmentData) => {
   try {
-    const response = await fetch(`${API}appointments/createAppointment`, {
+    const response = await authFetch(token, `appointments/createAppointment`, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(appointmentData)
@@ -24,11 +23,7 @@ export const createAppointment = async (token, appointmentData) => {
 };
 
 export const getAppointmentById = async (token, id) => {
-  const response = await fetch(`${API}appointments/getByPatientId/${id}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `appointments/getByPatientId/${id}`);
   if (!response.ok) {
     throw new Error('Error fetching doctor data');
   }
@@ -36,11 +31,7 @@ export const getAppointmentById = async (token, id) => {
 };
 
 export const getAppointmentByDoctor = async (token, id) => {
-  const response = await fetch(`${API}appointments/getByDoctorId/${id}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `appointments/getByDoctorId/${id}`);
   if (!response.ok) {
     throw new Error('Error fetching doctor data');
   }
@@ -48,11 +39,7 @@ export const getAppointmentByDoctor = async (token, id) => {
 };
 
 export const getAppointmentsByPatient = async (token, patientId) => {
-  const response = await fetch(`${API}appointments/getByPatientId/${patientId}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `appointments/getByPatientId/${patientId}`);
   if (!response.ok) {
     throw new Error('Error fetching patient appointments');
   }
@@ -62,10 +49,9 @@ export const getAppointmentsByPatient = async (token, patientId) => {
 
 export const deactivateAppointment = async (token, appointmentId) => {
   try {
-    const response = await fetch(`${API}appointments/deactivateAppointment/${appointmentId}`, {
+    const response = await authFetch(token, `appointments/deactivateAppointment/${appointmentId}`, {
       method: 'DELETE',
       headers: {
-        'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json'
       }
     });
