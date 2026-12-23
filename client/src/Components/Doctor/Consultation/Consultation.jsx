@@ -81,7 +81,8 @@ const Consultation = () => {
         </button>
       </section> */}
         <MainRecords patient={patient} />
-        <SpeechRecognition />
+        {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
+        <SpeechRecognition key={location.key} />
       </div>
       <div>
         <button className='start-consultation' onClick={handleSubmitNotes}>

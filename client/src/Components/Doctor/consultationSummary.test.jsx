@@ -1,8 +1,8 @@
 import { useContext } from 'react'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { Link, MemoryRouter, Route, Routes } from 'react-router-dom'
+import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import DoctorContext, { DoctorProvider } from '../../context/DoctorContext'
 import { server } from '../../test/msw/server'
 import Calendar from './Calendar/Calendar'
@@ -12,26 +12,38 @@ import Recipe from './Recipe/Recipe'
 import RecipeRegister from './Recipe/RecipeRegister'
 
 // The notes can only be written in a browser that recognizes speech, and it is checked when the page is imported
-vi.hoisted(() => {
-  window.webkitSpeechRecognition = class {
-    start() {}
-    stop() {}
+const microphone = vi.hoisted(() => {
+  const microphone = {
+    on: false,
+    start() { this.on = true },
+    stop() { this.on = false },
+    abort() { this.on = false },
+    hear(text) { if (this.on) this.onresult({ results: [[{ transcript: text }]] }) },
   }
+  window.webkitSpeechRecognition = function () { return microphone }
+  return microphone
 })
 
 const ana = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', image: 'ana.png' }
 const luis = { id: 8, name: 'Luis Paz', description: 'SURGERY', image: 'luis.png' }
 
 const Appointments = () => {
-  const { logout } = useContext(DoctorContext)
+  const { logout, notes, recognizedText } = useContext(DoctorContext)
   return (
     <>
       <h1>Turnos</h1>
       <Link to='/consultation' state={{ patient: luis }}>Atender a Luis</Link>
       <Link to='/query-completion'>Resumen</Link>
       <button onClick={logout}>Salir</button>
+      <output>{notes + recognizedText}</output>
     </>
   )
+}
+
+// Like choosing an older entry in the history of the browser
+const JumpToTheFirstPage = () => {
+  const navigate = useNavigate()
+  return <button onClick={() => navigate(-3)}>Ir al principio</button>
 }
 
 const startConsultation = () => {
@@ -39,6 +51,7 @@ const startConsultation = () => {
   render(
     <DoctorProvider>
       <MemoryRouter initialEntries={[{ pathname: '/consultation', state: { patient: ana } }]}>
+        <JumpToTheFirstPage />
         <Routes>
           <Route path='/doctorPatient' element={<Appointments />} />
           <Route path='/consultation' element={<Consultation />} />
@@ -109,12 +122,51 @@ describe('summary of a consultation', () => {
     expect(screen.queryByText('Presión normal')).not.toBeInTheDocument()
   })
 
+  it('does not mix the notes when jumping from one consultation to another', async () => {
+    startConsultation()
+    await finishConsultation('Presión normal')
+    await closeSummary()
+    await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
+    await userEvent.type(await screen.findByRole('textbox'), 'Dolor lumbar')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ir al principio' }))
+    expect(await screen.findByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
+    await finishConsultation()
+
+    expect(screen.getByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
+    expect(screen.queryByText('Dolor lumbar')).not.toBeInTheDocument()
+  })
+
+  it('shows what was dictated', async () => {
+    startConsultation()
+    await userEvent.click(await screen.findByRole('button', { name: 'Empezar.' }))
+    act(() => microphone.hear('Presión normal'))
+    await finishConsultation()
+
+    expect(screen.getByText('Presión normal')).toBeInTheDocument()
+  })
+
+  it('does not write for the next patient what the microphone heard after leaving', async () => {
+    startConsultation()
+    await userEvent.click(await screen.findByRole('button', { name: 'Empezar.' }))
+    await finishConsultation()
+    await closeSummary()
+    await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
+
+    act(() => microphone.hear('Sigue siendo de Ana'))
+
+    expect(screen.getByRole('textbox')).toHaveValue('')
+  })
+
   it('is forgotten when the doctor logs out', async () => {
     startConsultation()
     await finishConsultation('Presión normal')
     await closeSummary()
 
+    expect(screen.getByRole('status')).toHaveTextContent('Presión normal')
+
     await userEvent.click(screen.getByRole('button', { name: 'Salir' }))
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
     await userEvent.click(screen.getByRole('link', { name: 'Resumen' }))
 
     expect(screen.getByRole('heading', { name: 'Turnos' })).toBeInTheDocument()

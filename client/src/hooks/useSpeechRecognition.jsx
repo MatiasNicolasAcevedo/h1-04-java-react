@@ -18,6 +18,11 @@ const useSpeechRecognition = () => {
       recognition.stop();
       setListening(false);
     };
+    // Leaving with the microphone on must not add what is said later to the next patient
+    return () => {
+      recognition.onresult = null;
+      recognition.abort();
+    };
   }, []);
 
   const startListening = () => {

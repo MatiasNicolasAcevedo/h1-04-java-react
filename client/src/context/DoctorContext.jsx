@@ -35,6 +35,7 @@ export const DoctorProvider = ({ children }) => {
     setAuthData(null);
     // The next person to log in must not see the last consultation
     setNotes("");
+    setRecognizedText("");
     setConsultationPatient(null);
     localStorage.removeItem("authData");
   };
