@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-055 (T-054 está reservada: turnos con otros doctores)
+> Próximo ID libre: T-055
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -25,6 +25,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
 - Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
 - Swagger UI no permite probar `addDocumentImages`: no declara `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
+- `Appointment`, `Doctor` y `Patient` se incluyen entre sí en su `@ToString`: imprimir uno termina en `StackOverflowError`; excluir las relaciones · P3 · 🤖
 - Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
@@ -95,6 +96,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-054 · Un doctor no ve el motivo de los turnos con otros doctores · 2026-12-23 · [PR #54](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/54)
 - T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52)
 - T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
@@ -104,4 +106,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
-- T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)

@@ -46,6 +46,9 @@ public class PatientController {
     @Autowired
     private PatientFileService patientFileService;
 
+    @Autowired
+    private UserAccess userAccess;
+
     @PostMapping("/create")
     @Operation(summary = "Create a new patient", description = "Creates a new patient in the system")
     public ResponseEntity<Map<String, Object>> createPatient(@Valid @RequestBody PatientRequestDTO patientRequestDTO, BindingResult bindingResult) {
@@ -82,10 +85,10 @@ public class PatientController {
     @GetMapping("/getPatientById/{patientId}")
     @PreAuthorize(STAFF + OR_OWN_PATIENT)
     @Operation(summary = "Get patient by ID", description = "Retrieve detailed information about a patient by their ID")
-    public ResponseEntity<Map<String, Object>> getPatientById(@PathVariable Long patientId) {
+    public ResponseEntity<Map<String, Object>> getPatientById(@PathVariable Long patientId, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            PatientResponseDTO patient = patientService.getPatientById(patientId);
+            PatientResponseDTO patient = visibleTo(authentication, patientService.getPatientById(patientId));
             response.put("patient", patient);
             return ResponseEntity.ok(response);
         } catch (PatientNotFoundException e) {
@@ -100,10 +103,12 @@ public class PatientController {
     @GetMapping("/getAllPatients")
     @PreAuthorize(STAFF)
     @Operation(summary = "Get all patients", description = "Retrieve a list of all patients in the system")
-    public ResponseEntity<Map<String, Object>> getAllPatients() {
+    public ResponseEntity<Map<String, Object>> getAllPatients(Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            List<PatientResponseDTO> patients = patientService.getAllPatients();
+            List<PatientResponseDTO> patients = patientService.getAllPatients().stream()
+                    .map(patient -> visibleTo(authentication, patient))
+                    .toList();
             response.put("patients", patients);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
@@ -218,10 +223,10 @@ public class PatientController {
     @PutMapping("/addMedicalHistory/{patientId}")
     @PreAuthorize(STAFF)
     @Operation(summary = "Add medical history entry", description = "Add a new entry to the medical history of an existing patient by ID")
-    public ResponseEntity<Map<String, Object>> addMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody AddMedicalHistoryDTO addMedicalHistoryDTO) {
+    public ResponseEntity<Map<String, Object>> addMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody AddMedicalHistoryDTO addMedicalHistoryDTO, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            PatientResponseDTO updatedPatient = patientService.addMedicalHistory(patientId, addMedicalHistoryDTO);
+            PatientResponseDTO updatedPatient = visibleTo(authentication, patientService.addMedicalHistory(patientId, addMedicalHistoryDTO));
             response.put("patient", updatedPatient);
             return ResponseEntity.ok(response);
         } catch (PatientNotFoundException e) {
@@ -236,10 +241,10 @@ public class PatientController {
     @PutMapping("/updateMedicalHistory/{patientId}")
     @PreAuthorize(STAFF)
     @Operation(summary = "Update medical history", description = "Update medical history of an existing patient by ID")
-    public ResponseEntity<Map<String, Object>> updateMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody MedicalHistoryUpdateDTO medicalHistoryUpdateDTO) {
+    public ResponseEntity<Map<String, Object>> updateMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody MedicalHistoryUpdateDTO medicalHistoryUpdateDTO, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            PatientResponseDTO updatedPatient = patientService.updateMedicalHistory(patientId, medicalHistoryUpdateDTO);
+            PatientResponseDTO updatedPatient = visibleTo(authentication, patientService.updateMedicalHistory(patientId, medicalHistoryUpdateDTO));
             response.put("patient", updatedPatient);
             return ResponseEntity.ok(response);
         } catch (PatientNotFoundException e) {
@@ -254,10 +259,10 @@ public class PatientController {
     @PutMapping("/addPathology/{patientId}")
     @PreAuthorize(STAFF)
     @Operation(summary = "Add a pathology", description = "Add a new pathology to the existing list of pathologies for a patient by ID")
-    public ResponseEntity<Map<String, Object>> addPathology(@PathVariable Long patientId, @Valid @RequestBody AddPathologyDTO addPathologyDTO) {
+    public ResponseEntity<Map<String, Object>> addPathology(@PathVariable Long patientId, @Valid @RequestBody AddPathologyDTO addPathologyDTO, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            PatientResponseDTO updatedPatient = patientService.addPathology(patientId, addPathologyDTO);
+            PatientResponseDTO updatedPatient = visibleTo(authentication, patientService.addPathology(patientId, addPathologyDTO));
             response.put("patient", updatedPatient);
             return ResponseEntity.ok(response);
         } catch (PatientNotFoundException e) {
@@ -272,10 +277,10 @@ public class PatientController {
     @PutMapping("/updatePathologies/{patientId}")
     @PreAuthorize(STAFF)
     @Operation(summary = "Update pathologies", description = "Update pathologies of an existing patient by ID")
-    public ResponseEntity<Map<String, Object>> updatePathologies(@PathVariable Long patientId, @Valid @RequestBody PathologiesUpdateDTO pathologiesUpdateDTO) {
+    public ResponseEntity<Map<String, Object>> updatePathologies(@PathVariable Long patientId, @Valid @RequestBody PathologiesUpdateDTO pathologiesUpdateDTO, Authentication authentication) {
         Map<String, Object> response = new HashMap<>();
         try {
-            PatientResponseDTO updatedPatient = patientService.updatePathologies(patientId, pathologiesUpdateDTO);
+            PatientResponseDTO updatedPatient = visibleTo(authentication, patientService.updatePathologies(patientId, pathologiesUpdateDTO));
             response.put("patient", updatedPatient);
             return ResponseEntity.ok(response);
         } catch (PatientNotFoundException e) {
@@ -306,6 +311,11 @@ public class PatientController {
 
     private static ResponseEntity<Map<String, Object>> error(HttpStatus status, RuntimeException e) {
         return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(Map.of("message", e.getMessage()));
+    }
+
+    /** A doctor sees what their own appointments with the patient are about, but not those with other doctors. */
+    private PatientResponseDTO visibleTo(Authentication authentication, PatientResponseDTO patient) {
+        return userAccess.isDoctor(authentication) ? patient.forDoctor(UserAccess.userId(authentication)) : patient;
     }
 
 }

@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-052_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-054_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -13,7 +13,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 553 tests, necesita Docker · client: build ✅, lint ✅, 213 tests |
+| verify.sh | server ✅ · client ✅ | server: 560 tests, necesita Docker · client: build ✅, lint ✅, 213 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
 | Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 55 % (umbral 4 %) · E2E ✅ 11 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios que ve el paciente |
@@ -38,8 +38,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-054 · en la ficha del paciente, un doctor ve solo fecha, hora y estado de los turnos con otros doctores; antes también veía el motivo · PR #54
 - 2026-12-23 · 🧠 Claude Code · implementó T-052 · el paciente ve su tratamiento, su medicación y sus estudios de verdad; antes eran inventados, iguales para todos · PR #52
 - 2026-12-23 · 🧠 Claude Code · implementó T-053 · la app arranca con turnos de ejemplo alrededor del día de hoy; antes las agendas aparecían vacías · PR #53
 - 2026-12-23 · 🧠 Claude Code · implementó T-050 · el doctor puede cambiar la fecha y la hora de un turno; antes «Reagendar» solo avisaba que no estaba · PR #51
 - 2026-12-23 · 🧠 Claude Code · implementó T-051 · el inicio del paciente muestra su próximo turno real en lugar de actividades inventadas, y los turnos se ven igual en todos los roles · PR #50
-- 2026-12-23 · 🧠 Claude Code · implementó T-049 · la agenda del admin muestra los turnos de todos los doctores, por semana; antes eran inventados · PR #49
