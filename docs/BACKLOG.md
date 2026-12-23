@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-010 · P0 · M · 🧠 frontera · E2E Playwright + `scripts/e2e.sh` → [tarea](tasks/T-010-e2e-infrastructure.md) · PR en draft
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -83,8 +83,13 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
+- `PrivateRoute.jsx`: `<Navigate to='/' />` sin `replace`; el botón «Atrás» vuelve a la página privada y rebota otra vez a `/` · P2 · 🤖
+- `DoctorContext.jsx`: borrar la copia vieja del componente, comentada al final · P3 · 🤖
+- La agenda del admin es más ancha que la pantalla en 1280 px (2082 px) y corre toda la página: falta `min-w-0` en el `<main>` de `Admin.jsx`. Al arreglarlo, quitar el `if (isMobile)` de `e2e/tests/login.spec.js` · P2 · 🤖
+- La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)
@@ -94,4 +99,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)
 - T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)
 - T-013 · Ping keep-alive de Render solo si está habilitado · 2026-12-22 · [PR #14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14)
-- T-005 · PropTypes en los 12 componentes que fallaban (34 → 3 problemas de lint) · 2026-12-22 · [PR #16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16)

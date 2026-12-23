@@ -15,7 +15,7 @@ La API de GitHub muestra `main` como protegida, pero las reglas exactas no son v
    - Nombre `main`, *Enforcement status* **Active**, *Target branches* → *Include default branch*.
    - ✅ **Restrict deletions** · ✅ **Block force pushes** · ✅ **Require linear history**.
    - ✅ **Require a pull request before merging** · *Required approvals*: `0` mientras revisan agentes con la misma cuenta (la revisión va como comentario con veredicto); `1` si se agrega una cuenta bot/App revisora.
-   - ✅ **Require status checks to pass** · ✅ *Require branches to be up to date before merging* · agregar **`verify`** y **`conventional-title`** (se reportan en cada PR desde T-007) y `e2e` (cuando exista T-010). ⚠️ Un check requerido que no se reporta traba todos los PR: antes de agregarlo, comprobá que aparece en la pestaña *Checks* de un PR reciente.
+   - ✅ **Require status checks to pass** · ✅ *Require branches to be up to date before merging* · agregar **`verify`** y **`conventional-title`** (se reportan en cada PR desde T-007) y `e2e` (desde T-010). ⚠️ Un check requerido que no se reporta traba todos los PR: antes de agregarlo, comprobá que aparece en la pestaña *Checks* de un PR reciente.
    - *Bypass list*: vacía (o solo tu usuario para emergencias).
 3. Guardar.
 

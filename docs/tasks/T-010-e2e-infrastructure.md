@@ -1,5 +1,5 @@
 # T-010 · Set up Playwright E2E smoke tests and scripts/e2e.sh
-- Estado: En curso · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-010-e2e-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-002, T-003, T-007 · Spec/ADR: docs/TESTING.md §1 (E2E)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
@@ -28,13 +28,20 @@ Ningún test cubre los flujos de punta a punta (auditoría §4.7). En la auditor
 - `login.spec.js`: admin → `/admin`, doctor → `/doctorPatient`, paciente → `/patient`; credenciales inválidas → sigue en `/login` con mensaje; sin overflow horizontal en 375 px.
 
 ## Criterios de aceptación
-- [ ] `./scripts/e2e.sh` termina con código 0 en local (y ≠ 0 si se rompe la redirección, probado).
-- [ ] Corre en ambos viewports; screenshots y trazas solo en fallos.
-- [ ] Job `e2e` en CI en verde en este PR.
-- [ ] TESTING.md y AGENTS.md con el comando real.
+- [x] `./scripts/e2e.sh` termina con código 0 en local (y ≠ 0 si se rompe la redirección, probado).
+- [x] Corre en ambos viewports; screenshots y trazas solo en fallos.
+- [x] Job `e2e` en CI en verde en este PR.
+- [x] TESTING.md y AGENTS.md con el comando real.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Los tests viven en `e2e/` y no en `client/`: prueban back y front juntos, y así Playwright no entra en las dependencias del front ni en su `npm audit`.
+- `e2e.sh` reusa `dev.sh` para levantar todo, así no hay dos formas distintas de arrancar. Para eso se corrigió `dev.sh`: si se lo cortaba durante el arranque, seguía esperando al back.
+- La configuración sale siempre de los `.env.example`; `client/.env` y `server/.env` no cambian el resultado.
+- Los tests bloquean todo lo que no sea `localhost` (íconos, fuentes): el resultado no depende de internet.
+- Probado que falla: con la redirección del paciente rota, `e2e.sh` termina en 1; con una pantalla más ancha que el celular, también.
+- El control de ancho corre solo en 375 px, como pide la tarea. En 1280 px encontró un error real en la agenda del admin (la página mide 2082 px): quedó en el backlog.
+- Se sumó `e2e/` a Dependabot.
+- Sin verificar: Windows y macOS (todo se probó en Linux).
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26) · Qué cambió: `e2e/`, `scripts/e2e.sh`, job `e2e` en CI · Tests agregados: `login.spec.js` (4 tests × 2 tamaños) · Pendientes → nuevas tareas: ancho de la agenda del admin y agenda vacía los domingos (backlog)
