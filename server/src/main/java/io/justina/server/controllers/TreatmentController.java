@@ -5,8 +5,8 @@ import io.justina.server.dtos.request.CreateTreatmentDTO;
 import io.justina.server.dtos.request.TreatmentRequestDTO;
 import io.justina.server.dtos.response.TreatmentResponseDTO;
 import io.justina.server.exceptions.MedicalPrescriptionAlreadyAssignedException;
+import io.justina.server.exceptions.PatientNotFoundException;
 import io.justina.server.exceptions.ResourceNotFoundException;
-import io.justina.server.exceptions.TreatmentNotFoundException;
 import io.justina.server.services.TreatmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,6 +41,9 @@ public class TreatmentController {
             TreatmentResponseDTO newTreatmentResponse = treatmentService.createTreatmentAndAssociateWithPatient(createTreatmentDTO);
             response.put("treatment", newTreatmentResponse);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } catch (PatientNotFoundException e) {
+            response.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         } catch (Exception e) {
             response.put("message", "Internal server error");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
@@ -56,7 +59,7 @@ public class TreatmentController {
             TreatmentResponseDTO treatmentResponse = treatmentService.getTreatmentById(treatmentId);
             response.put("treatment", treatmentResponse);
             return ResponseEntity.ok(response);
-        } catch (TreatmentNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             response.put("message", "Treatment not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         } catch (Exception e) {
@@ -89,7 +92,7 @@ public class TreatmentController {
             TreatmentResponseDTO updatedTreatmentResponse = treatmentService.updateTreatment(treatmentId, treatmentRequestDTO);
             response.put("treatment", updatedTreatmentResponse);
             return ResponseEntity.ok(response);
-        } catch (TreatmentNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             response.put("message", "Treatment not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         } catch (Exception e) {
@@ -107,7 +110,7 @@ public class TreatmentController {
             treatmentService.deactivateTreatment(treatmentId);
             response.put("message", "Treatment deactivated successfully");
             return ResponseEntity.ok(response);
-        } catch (TreatmentNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             response.put("message", "Treatment not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         } catch (Exception e) {

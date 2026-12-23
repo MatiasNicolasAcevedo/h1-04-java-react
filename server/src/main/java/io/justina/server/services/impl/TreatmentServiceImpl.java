@@ -8,6 +8,7 @@ import io.justina.server.entities.MedicalPrescription;
 import io.justina.server.entities.Patient;
 import io.justina.server.entities.Treatment;
 import io.justina.server.exceptions.MedicalPrescriptionAlreadyAssignedException;
+import io.justina.server.exceptions.PatientNotFoundException;
 import io.justina.server.exceptions.ResourceNotFoundException;
 import io.justina.server.repositories.MedicalPrescriptionRepository;
 import io.justina.server.repositories.PatientRepository;
@@ -51,7 +52,7 @@ public class TreatmentServiceImpl implements TreatmentService {
 
         // Encontrar al paciente
         Patient patient = patientRepository.findById(createTreatmentDTO.getPatientId())
-                .orElseThrow(() -> new RuntimeException("Patient not found"));
+                .orElseThrow(() -> new PatientNotFoundException("Patient not found"));
 
         // Actualizar la lista de tratamientos del paciente
         if (patient.getTreatments() == null) {

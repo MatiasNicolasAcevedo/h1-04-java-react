@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -113,6 +114,33 @@ class PatientRecordIT {
 
         assertThat(record(PATHOLOGIES)).containsExactlyInAnyOrder("Asma", "Celiaquía");
         assertThat(record(HISTORY)).containsExactlyInAnyOrder("Trasplante renal en 2020", "Control anual");
+    }
+
+    /** The limit is for each entry, as when one is added, and not for how many there are. */
+    @ParameterizedTest
+    @CsvSource({"updateMedicalHistory, medicalHistory", "updatePathologies, pathologies"})
+    void replacingTheRecord_allows5000CharactersPerEntry(String path, String field) throws Exception {
+        String longest = "a".repeat(5000);
+        String body = "{\"%s\": [\"Asma\", \"%s\"]}";
+
+        put(path, patientId, body.formatted(field, longest)).andExpect(status().isOk());
+        put(path, patientId, body.formatted(field, longest + "a"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value(field + "[1]"));
+
+        assertThat(record("$.patient." + field)).containsExactlyInAnyOrder("Asma", longest);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"medicalHistory, Each medical history entry", "pathologies, Each pathology"})
+    void createPatient_rejectsAnEntryOver5000Characters(String field, String messageStart) throws Exception {
+        mockMvc.perform(request(HttpMethod.POST, "/v1/api/patients/create")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtService.getToken(user("admin1@admin.com")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"%s\": [\"%s\"]}".formatted(field, "a".repeat(5001))))
+
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString(messageStart + " must not exceed 5000 characters.")));
     }
 
     @ParameterizedTest
