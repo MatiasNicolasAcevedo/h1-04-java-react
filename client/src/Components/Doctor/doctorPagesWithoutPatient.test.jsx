@@ -8,6 +8,7 @@ import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
 import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
 import PatientRecords from './PatientRecords/PatientRecords'
+import Recipe from './Recipe/Recipe'
 import QueryCompletion from './QueryCompletion/QueryCompletion'
 import PreviousConsultation from './PreviousConsultation/PreviousConsultation'
 
@@ -23,6 +24,7 @@ const renderPage = (path, state) => {
           <Route path='/patientLists' element={<h1>Pacientes</h1>} />
           <Route path='/consultation' element={<Consultation />} />
           <Route path='/query-completion' element={<QueryCompletion />} />
+          <Route path='/doctorRecipe' element={<Recipe />} />
           <Route path='/doctorCalendar' element={<Calendar />} />
           <Route path='/previous-consultation' element={<PreviousConsultation />} />
           <Route path='/patientRecord' element={<PatientRecords />} />
@@ -53,6 +55,7 @@ describe('doctor pages that need a patient', () => {
     ['/previous-consultation', 'Turnos'],
     ['/query-completion', 'Turnos'],
     ['/doctorCalendar', 'Turnos'],
+    ['/doctorRecipe', 'Turnos'],
     ['/patientRecord', 'Pacientes'],
     ['/medicalHistory', 'Pacientes'],
   ])('%s without a patient goes to the list to choose one', async (path, list) => {
