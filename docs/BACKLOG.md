@@ -94,6 +94,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 - «Pacientes» del doctor junta por nombre y apellido: si dos pacientes se llaman igual, solo se ve uno (`PatientList.jsx`); hay que usar el id · P1 · 🤖
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
+- `/turn-calendar` se sale 16 px en pantallas de 320 px: ancho fijo de `Calendar.jsx` · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)

@@ -65,8 +65,23 @@ describe('the frame of the private pages', () => {
     expect(screen.getByRole('dialog', { name: '¿Tenés una urgencia?' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Llamar al 107' })).toHaveAttribute('href', 'tel:107')
     expect(screen.queryByText(/Llamando/)).not.toBeInTheDocument()
+  })
+
+  it('keeps the keyboard inside the urgency message, and returns it when closing', async () => {
+    renderPage(PatientLayout, '/patient')
+    const [urgency] = screen.getAllByRole('button', { name: 'Urgencia' })
+    await userEvent.click(urgency)
+
+    expect(screen.getByRole('link', { name: 'Llamar al 107' })).toHaveFocus()
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Cerrar' })).toHaveFocus()
+    await userEvent.tab()
+    expect(screen.getByRole('link', { name: 'Llamar al 107' })).toHaveFocus()
+    await userEvent.tab({ shift: true })
+    expect(screen.getByRole('button', { name: 'Cerrar' })).toHaveFocus()
 
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(urgency).toHaveFocus()
   })
 })

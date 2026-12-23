@@ -9,7 +9,7 @@ import DoctorContext from "../../context/DoctorContext";
 const isCurrent = ({ to, paths = [] }, pathname) =>
   [to, ...paths].some((path) => path === pathname || pathname.startsWith(`${path}/`));
 
-// Sections go to a route (`to`) or change what the page shows (`onClick` and `active`)
+// Sections go to a route (`to`) or open something over the page (`onClick`)
 const SectionLink = ({ section, active, className, children }) =>
   section.to ? (
     <Link to={section.to} aria-current={active ? "page" : undefined} className={className}>
@@ -27,7 +27,6 @@ const sectionShape = PropTypes.shape({
   to: PropTypes.string,
   paths: PropTypes.arrayOf(PropTypes.string),
   onClick: PropTypes.func,
-  active: PropTypes.bool,
 });
 
 SectionLink.propTypes = {
@@ -39,7 +38,7 @@ SectionLink.propTypes = {
 
 // The frame of every private page: side menu from 768 px, and top and bottom bars on phones.
 // `sections` are the main sections of the role, the same in both menus.
-const AppLayout = ({ sections, wide = false, children }) => {
+const AppLayout = ({ sections, children }) => {
   const { logout } = useContext(DoctorContext);
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
@@ -55,7 +54,7 @@ const AppLayout = ({ sections, wide = false, children }) => {
     navigate("/");
   };
 
-  const isActive = (section) => section.active ?? (section.to ? isCurrent(section, pathname) : false);
+  const isActive = (section) => Boolean(section.to) && isCurrent(section, pathname);
 
   return (
     <div className='min-h-screen md:pl-60'>
@@ -98,7 +97,7 @@ const AppLayout = ({ sections, wide = false, children }) => {
         </button>
       </header>
 
-      <main className={`mx-auto w-full px-4 pt-5 pb-24 md:px-8 md:py-8 ${wide ? "" : "max-w-2xl"}`}>{children}</main>
+      <main className='mx-auto w-full max-w-2xl px-4 pt-5 pb-24 md:px-8 md:py-8'>{children}</main>
 
       <nav
         aria-label='Menú principal'
@@ -126,7 +125,6 @@ const AppLayout = ({ sections, wide = false, children }) => {
 
 AppLayout.propTypes = {
   sections: PropTypes.arrayOf(sectionShape).isRequired,
-  wide: PropTypes.bool,
   children: PropTypes.node,
 };
 
