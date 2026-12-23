@@ -26,7 +26,7 @@ const closeMessage = (page) => page.mouse.click(5, 5) // outside of it
 
 let api, doctorId, patientId
 
-// The example data has no appointments: the consultation needs one
+// The examples depend on the day: the consultation needs an appointment of today
 test.beforeEach(async ({ page, request }, testInfo) => {
   const { doctorEmail, patientName } = people[testInfo.project.name]
   const session = await openApi(request, doctorEmail)
@@ -40,8 +40,10 @@ test.beforeEach(async ({ page, request }, testInfo) => {
   })
   const today = await page.evaluate(() => new Date().toLocaleDateString('sv')) // 2026-12-23
   const { doctor } = await api('get', `doctors/getDoctorById/${doctorId}`)
+  const { patient } = await api('get', `patients/getPatientById/${patientId}`)
+  const taken = [...doctor.appointments, ...patient.appointments]
   const appointmentHour = doctor.schedule.find((hour) =>
-    !doctor.appointments.some((a) => a.appointmentDate === today && a.appointmentHour === hour)
+    !taken.some((a) => a.appointmentDate === today && a.appointmentHour === hour)
   )
   await api('post', 'appointments/createAppointment', {
     doctorId, patientId, appointmentDate: today, appointmentHour, typeOfAppointment: 'FOLLOW_UP',
@@ -86,6 +88,8 @@ test('the doctor prescribes a medication in a treatment of the patient', async (
 })
 
 test('the doctor books the next appointment and saves the notes', async ({ page }) => {
+  const before = await api('get', `appointments/getByDoctorId/${doctorId}`)
+  const attended = (appointments) => appointments.filter((a) => a.status === 'ATTENDED').length
   const notes = `Presión normal ${Date.now()}`
   await page.getByLabel('Notas de la consulta').fill(notes)
   await page.getByRole('button', { name: 'Finalizar consulta' }).click()
@@ -98,7 +102,8 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   await page.getByRole('button', { name: 'Agendar', exact: true }).click()
   await expect(page.getByText('¡Turno agendado!')).toBeVisible()
   const appointments = await api('get', `appointments/getByDoctorId/${doctorId}`)
-  expect(appointments).toContainEqual(
+  const booked = appointments.filter((a) => !before.some((b) => b.appointmentId === a.appointmentId))
+  expect(booked).toContainEqual(
     expect.objectContaining({ patientId, typeOfAppointment: 'LAB', status: 'SCHEDULED' })
   )
   await closeMessage(page)
@@ -110,7 +115,7 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   expect(patient.medicalHistory).toContain(notes)
   const finished = await api('get', `appointments/getByDoctorId/${doctorId}`)
-  expect(finished.filter((a) => a.status === 'ATTENDED').length).toBeGreaterThan(0)
+  expect(attended(finished)).toBe(attended(before) + 1)
   await expect(page.getByText('Atendido').first()).toBeVisible()
 })
 

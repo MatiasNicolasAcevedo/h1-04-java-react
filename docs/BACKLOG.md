@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-052
+> Próximo ID libre: T-054
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -43,7 +43,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
-- Turnos de ejemplo en el seed: al arrancar, las agendas están vacías · P2 · 🧠
 - Test con servidor real del límite de subida (10 MB → 200, un byte más → 413); hoy se comprobó a mano · P3 · 🤖
 - La API acepta un número donde va una opción (`"type": 0` en `updateFile` se guarda como `LABORATORY`): evaluar rechazarlo en todos los enums · P3 · 🤖
 - «Estudios»: abrir «Corregir» o «Cargar estudio» con otro formulario a medio escribir descarta lo escrito sin avisar · P3 · 🤖
@@ -87,7 +86,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
-- Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
+- Nombres consistentes (`Pacient/`, `Weekk.jsx`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
 - Antes de volver a publicar (revisión del PR #31): con `CLIENT_URL` vacía el CORS rechaza todo sin avisar, y con barra final los emails enlazan a `//login`; `npm run build -- --mode staging` acepta la URL local de `client/.env`; `firebase.json` compila al desplegar y necesita `VITE_API_URL` exportada · P3 · 🧠
 - Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
@@ -95,6 +94,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
 - T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)
@@ -104,4 +104,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
 - T-042 · Spring Boot 3.5 → 4.2 · 2026-12-23 · [PR #43](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/43)
-- T-043 · Datos reales del paciente en las pantallas del doctor · 2026-12-23 · [PR #42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42)
