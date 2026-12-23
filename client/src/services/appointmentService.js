@@ -78,6 +78,20 @@ export const deactivateAppointment = async (token, appointmentId) => {
   }
 };
 
+export const updateAppointment = async (token, appointmentId, appointmentData) => {
+  const response = await authFetch(token, `appointments/updateAppointment/${appointmentId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(appointmentData)
+  });
+  if (!response.ok) {
+    const error = new Error('Error updating the appointment');
+    error.status = response.status;
+    throw error;
+  }
+  return await response.json();
+};
+
 export const attendAppointment = async (token, appointmentId) => {
   const response = await authFetch(token, `appointments/attendAppointment/${appointmentId}`, { method: 'PUT' });
   if (!response.ok) {
