@@ -45,4 +45,20 @@ public class PatientResponseDTO {
         this.user = new UserResponseDTO(patient.getUser());
     }
 
+    /** For a doctor: of the appointments with other doctors, only when they are, which booking needs. */
+    public PatientResponseDTO forDoctor(Long doctorUserId) {
+        appointments = appointments.stream()
+                .map(appointment -> appointment.getDoctor().getUser().getId().equals(doctorUserId) ? appointment : busyHour(appointment))
+                .toList();
+        return this;
+    }
+
+    private static Appointment busyHour(Appointment appointment) {
+        return Appointment.builder()
+                .appointmentDate(appointment.getAppointmentDate())
+                .appointmentHour(appointment.getAppointmentHour())
+                .status(appointment.getStatus())
+                .build();
+    }
+
 }

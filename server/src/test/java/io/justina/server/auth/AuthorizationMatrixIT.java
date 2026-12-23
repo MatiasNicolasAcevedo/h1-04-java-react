@@ -329,6 +329,63 @@ class AuthorizationMatrixIT {
         call("ADMIN", "GET", "/appointments/getByPatientId/{otherPatient}", "").andExpect(jsonPath("$", hasSize(1)));
     }
 
+    /** Booking needs when the patient is taken by other doctors, but not what for. */
+    @ParameterizedTest(name = "{0} {1}")
+    @MethodSource("requestsForThePatientRecord")
+    void patientRecord_showsADoctorOnlyWhenTheAppointmentsWithOthersAre(String method, String path, String body) throws Exception {
+        String appointment = "$.patient.appointments[0]";
+
+        call("DOCTOR", method, path, body)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.patient.appointments", hasSize(1)))
+                .andExpect(jsonPath(appointment + ".appointmentDate").value(APPOINTMENT_DATE.toString()))
+                .andExpect(jsonPath(appointment + ".appointmentHour").value("NINE_AM"))
+                .andExpect(jsonPath(appointment + ".status").value("SCHEDULED"))
+                .andExpect(jsonPath(appointment + ".id").isEmpty())
+                .andExpect(jsonPath(appointment + ".typeOfAppointment").isEmpty())
+                .andExpect(jsonPath(appointment + ".appointmentDescription").isEmpty())
+                .andExpect(jsonPath(appointment + ".createdAt").isEmpty())
+                .andExpect(jsonPath(appointment + ".updatedAt").isEmpty());
+        call("ADMIN", method, path, body)
+                .andExpect(jsonPath(appointment + ".typeOfAppointment").value("SURGERY"))
+                .andExpect(jsonPath(appointment + ".appointmentDescription").value("Private reason"));
+    }
+
+    static Stream<Arguments> requestsForThePatientRecord() {
+        return Stream.of(
+                arguments("GET", "/patients/getPatientById/{otherPatient}", ""),
+                arguments("PUT", "/patients/addMedicalHistory/{otherPatient}", "{\"medicalHistoryEntry\": \"New\"}"),
+                arguments("PUT", "/patients/updateMedicalHistory/{otherPatient}", "{\"medicalHistory\": [\"New\"]}"),
+                arguments("PUT", "/patients/addPathology/{otherPatient}", "{\"pathology\": \"New\"}"),
+                arguments("PUT", "/patients/updatePathologies/{otherPatient}", "{\"pathologies\": [\"New\"]}"));
+    }
+
+    @Test
+    void patientRecord_showsInFullTheAppointmentsOfTheDoctorWhoAsks_andAllToThePatient() throws Exception {
+        Doctor otherDoctor = entityManager.find(Doctor.class, ids.get("otherDoctor"));
+        createAppointment(otherDoctor, entityManager.find(Patient.class, ids.get("ownPatient")));
+        entityManager.flush();
+        entityManager.clear();
+        String ownReasons = "$.patient.appointments[?(@.id == " + ids.get("ownAppointment") + ")].appointmentDescription";
+        String reasons = "$.patient.appointments[?(@.appointmentDescription == 'Private reason')]";
+
+        call("DOCTOR", "GET", "/patients/getPatientById/{ownPatient}", "")
+                .andExpect(jsonPath("$.patient.appointments", hasSize(2)))
+                .andExpect(jsonPath(ownReasons, contains("Private reason")))
+                .andExpect(jsonPath(reasons, hasSize(1)));
+        call("PATIENT", "GET", "/patients/getPatientById/{ownPatient}", "").andExpect(jsonPath(reasons, hasSize(2)));
+    }
+
+    @Test
+    void patientList_showsADoctorTheReasonsOfTheirOwnAppointmentsOnly() throws Exception {
+        String reasons = "$.patients[*].appointments[?(@.appointmentDescription == 'Private reason')]";
+
+        call("DOCTOR", "GET", "/patients/getAllPatients", "")
+                .andExpect(jsonPath("$.patients[*].appointments[*]", hasSize(2)))
+                .andExpect(jsonPath(reasons, hasSize(1)));
+        call("ADMIN", "GET", "/patients/getAllPatients", "").andExpect(jsonPath(reasons, hasSize(2)));
+    }
+
     /** Booking needs the busy hours of every doctor, but not who takes them. */
     @ParameterizedTest
     @MethodSource("callersAndDoctorsOfOthers")
