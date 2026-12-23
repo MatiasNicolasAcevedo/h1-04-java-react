@@ -14,6 +14,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import static org.hamcrest.Matchers.blankOrNullString;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -55,10 +56,10 @@ class AuthFlowIT {
     }
 
     @Test
-    void protectedEndpoint_returns403_withoutToken() throws Exception {
+    void protectedEndpoint_returns401_withoutToken() throws Exception {
         mockMvc.perform(get(PROTECTED))
 
-                .andExpect(status().isForbidden()); // T-009 may turn it into 401
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -72,12 +73,12 @@ class AuthFlowIT {
                 .andExpect(jsonPath("$.doctors").isNotEmpty());
     }
 
-    /** A bug, kept here as it is today: T-017 turns it into a 400 and updates this test. */
     @Test
-    void login_returns500_whenBodyIsInvalid() throws Exception {
+    void login_returns400_whenBodyIsInvalid() throws Exception {
         login("bad", "x")
 
-                .andExpect(status().isInternalServerError());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[*].field", hasItems("email", "password")));
     }
 
     private ResultActions login(String email, String password) throws Exception {

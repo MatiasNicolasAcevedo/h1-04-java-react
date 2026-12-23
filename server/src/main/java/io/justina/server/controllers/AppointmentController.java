@@ -1,5 +1,6 @@
 package io.justina.server.controllers;
 
+import io.justina.server.config.security.UserAccess;
 import io.justina.server.dtos.request.AppointmentRequestDTO;
 import io.justina.server.dtos.response.AppointmentResponseDTO;
 import io.justina.server.exceptions.ConflictException;
@@ -13,21 +14,34 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.STAFF;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/appointments")
 @Tag(name = "Appointment", description = "Endpoints to manage appointments")
 public class AppointmentController {
 
+    private static final String OR_OWN_APPOINTMENT = " or @userAccess.isDoctorOfAppointment(#appointmentId, authentication)"
+            + " or @userAccess.isPatientOfAppointment(#appointmentId, authentication)";
+
     @Autowired
     private AppointmentService appointmentService;
 
+    @Autowired
+    private UserAccess userAccess;
+
     @PostMapping("/createAppointment")
+    @PreAuthorize(STAFF + " or @userAccess.isPatient(#appointmentRequestDTO.patientId, authentication)")
     @Operation(summary = "Create a new appointment", description = "Creates a new appointment in the system")
     public ResponseEntity<Map<String, String>> createAppointment(@Valid @RequestBody AppointmentRequestDTO appointmentRequestDTO) {
         Map<String, String> response = new HashMap<>();
@@ -50,6 +64,7 @@ public class AppointmentController {
     }
 
     @PutMapping("/updateAppointment/{appointmentId}")
+    @PreAuthorize(ADMIN + " or @userAccess.isDoctorOfAppointment(#appointmentId, authentication)")
     @Operation(summary = "Update an appointment", description = "Update information of an existing appointment by ID")
     public ResponseEntity<AppointmentResponseDTO> updateAppointment(@PathVariable Long appointmentId, @Valid @RequestBody AppointmentRequestDTO appointmentRequestDTO) {
         try {
@@ -63,6 +78,7 @@ public class AppointmentController {
     }
 
     @DeleteMapping("/deactivateAppointment/{appointmentId}")
+    @PreAuthorize(ADMIN + OR_OWN_APPOINTMENT)
     @Operation(summary = "Deactivate an appointment", description = "Deactivate an appointment from the system by ID")
     public ResponseEntity<Map<String, Object>> deactivateAppointment(@PathVariable Long appointmentId) {
         Map<String, Object> response = new HashMap<>();
@@ -80,6 +96,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/getAppointmentById/{appointmentId}")
+    @PreAuthorize(ADMIN + OR_OWN_APPOINTMENT)
     @Operation(summary = "Get appointment by ID", description = "Retrieve detailed information about an appointment by its ID")
     public ResponseEntity<AppointmentResponseDTO> getAppointmentById(@PathVariable Long appointmentId) {
         try {
@@ -93,6 +110,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/getByDoctorId/{doctorId}")
+    @PreAuthorize(ADMIN + " or @userAccess.isDoctor(#doctorId, authentication)")
     @Operation(summary = "Get appointments by doctor ID", description = "Retrieve a list of all appointments for a specific doctor by their ID")
     public ResponseEntity<List<AppointmentResponseDTO>> getAppointmentsByDoctorId(@PathVariable Long doctorId) {
         try {
@@ -104,10 +122,13 @@ public class AppointmentController {
     }
 
     @GetMapping("/getByPatientId/{patientId}")
-    @Operation(summary = "Get appointments by patient ID", description = "Retrieve a list of all appointments for a specific patient by their ID")
-    public ResponseEntity<List<AppointmentResponseDTO>> getAppointmentsByPatientId(@PathVariable Long patientId) {
+    @PreAuthorize(STAFF + " or @userAccess.isPatient(#patientId, authentication)")
+    @Operation(summary = "Get appointments by patient ID", description = "Retrieve a list of the appointments of a specific patient by their ID. A doctor gets only their own")
+    public ResponseEntity<List<AppointmentResponseDTO>> getAppointmentsByPatientId(@PathVariable Long patientId, Authentication authentication) {
         try {
-            List<AppointmentResponseDTO> appointments = appointmentService.getAppointmentsByPatientId(patientId);
+            List<AppointmentResponseDTO> appointments = userAccess.isDoctor(authentication)
+                    ? appointmentService.getAppointmentsByPatientIdAndDoctorUserId(patientId, UserAccess.userId(authentication))
+                    : appointmentService.getAppointmentsByPatientId(patientId);
             return ResponseEntity.ok(appointments);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);

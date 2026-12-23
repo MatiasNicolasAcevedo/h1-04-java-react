@@ -43,4 +43,14 @@ public class AppointmentResponseDTO {
         this.isActive  = appointment.getIsActive();
     }
 
+    /** When the doctor is taken, without who or why. */
+    public AppointmentResponseDTO busyHour() {
+        return AppointmentResponseDTO.builder()
+                .doctorId(doctorId)
+                .appointmentDay(appointmentDay)
+                .appointmentHour(appointmentHour)
+                .isActive(isActive)
+                .build();
+    }
+
 }

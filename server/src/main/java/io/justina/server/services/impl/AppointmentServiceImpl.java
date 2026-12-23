@@ -115,6 +115,12 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
+    public List<AppointmentResponseDTO> getAppointmentsByPatientIdAndDoctorUserId(Long patientId, Long doctorUserId) {
+        List<Appointment> appointments = appointmentRepository.findByPatientIdAndDoctorUserId(patientId, doctorUserId);
+        return appointments.stream().map(AppointmentResponseDTO::new).collect(Collectors.toList());
+    }
+
+    @Override
     public List<AppointmentResponseDTO> getAllAppointments() {
         List<Appointment> appointments = appointmentRepository.findAll();
         return appointments.stream()

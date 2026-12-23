@@ -6,4 +6,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TreatmentRepository extends JpaRepository<Treatment, Long> {
+
+    boolean existsByIdAndPatientUserId(Long id, Long userId);
+
+    boolean existsByMedicalPrescriptionsIdAndPatientUserId(Long prescriptionId, Long userId);
+
 }

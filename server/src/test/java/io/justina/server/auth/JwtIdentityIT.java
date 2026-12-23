@@ -92,59 +92,59 @@ class JwtIdentityIT {
     }
 
     @Test
-    void tokenInTheFormerFormat_returns403() throws Exception {
+    void tokenInTheFormerFormat_returns401() throws Exception {
         String token = sign(tokenOf(user(ADMIN).getId()).setSubject(ADMIN).claim("email", ADMIN));
 
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test
-    void expiredToken_returns403() throws Exception {
+    void expiredToken_returns401() throws Exception {
         String token = sign(tokenOf(user(ADMIN).getId()).setExpiration(Date.from(Instant.now().minusSeconds(1))));
 
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test
-    void tokenSignedWithAnotherKey_returns403() throws Exception {
+    void tokenSignedWithAnotherKey_returns401() throws Exception {
         Key anotherKey = Keys.secretKeyFor(SignatureAlgorithm.HS256);
         String token = tokenOf(user(ADMIN).getId()).signWith(anotherKey).compact();
 
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test
-    void unsignedToken_returns403() throws Exception {
-        getWith(tokenOf(user(ADMIN).getId()).compact(), "/getAllUsers").andExpect(status().isForbidden());
+    void unsignedToken_returns401() throws Exception {
+        getWith(tokenOf(user(ADMIN).getId()).compact(), "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test
-    void tokenOfADeletedUser_returns403() throws Exception {
+    void tokenOfADeletedUser_returns401() throws Exception {
         String token = logIn(ADMIN);
         userRepository.delete(user(ADMIN));
         userRepository.flush();
 
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     /** Every start recreates the database (ddl-auto=create-drop), so the same id may be someone else afterwards. */
     @Test
-    void tokenIssuedBeforeTheApplicationStarted_returns403() throws Exception {
+    void tokenIssuedBeforeTheApplicationStarted_returns401() throws Exception {
         Instant beforeStart = Instant.ofEpochMilli(applicationContext.getStartupDate()).minusSeconds(1);
         String token = sign(tokenOf(user(ADMIN).getId()).setIssuedAt(Date.from(beforeStart)));
 
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test
-    void tokenWithoutIssueDate_returns403() throws Exception {
-        getWith(sign(tokenOf(user(ADMIN).getId()).setIssuedAt(null)), "/getAllUsers").andExpect(status().isForbidden());
+    void tokenWithoutIssueDate_returns401() throws Exception {
+        getWith(sign(tokenOf(user(ADMIN).getId()).setIssuedAt(null)), "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"garbage", "a.b.c", " ", "WzFd.e30.eA"})
-    void malformedToken_returns403(String token) throws Exception {
-        getWith(token, "/getAllUsers").andExpect(status().isForbidden());
+    void malformedToken_returns401(String token) throws Exception {
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
     @Test

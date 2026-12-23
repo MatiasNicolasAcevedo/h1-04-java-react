@@ -1,0 +1,47 @@
+# Permisos por rol
+
+Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../tasks/T-009-server-role-based-authorization.md). La prueba `server/src/test/java/io/justina/server/auth/AuthorizationMatrixIT.java`, endpoint por endpoint y rol por rol.
+
+## Matriz
+"Propio" = el recurso es de quien hace el pedido.
+
+| Recurso | ADMIN | DOCTOR | PATIENT |
+|---|---|---|---|
+| users: listar, borrar, desactivar | ✅ | ❌ | ❌ |
+| users/{id}: ver, editar | ✅ | propio | propio |
+| doctors: listar, ver | ✅ | ✅ (1) | ✅ (1) |
+| doctors: editar | ✅ | propio | ❌ |
+| doctors: crear, desactivar | ✅ | ❌ | ❌ |
+| patients: listar | ✅ | ✅ | ❌ |
+| patients/{id}: ver ficha, historia y archivos | ✅ | ✅ | propio |
+| patients: subir archivos (2), editar historia y patologías | ✅ | ✅ | ❌ |
+| patients: crear, editar datos (2), desactivar | ✅ | ❌ | ❌ |
+| appointments: crear | ✅ | ✅ | solo para sí |
+| appointments: listar todos | ✅ | ❌ | ❌ |
+| appointments/{id}: ver, cancelar (2) | ✅ | propios | propios |
+| appointments/{id}: modificar (2) | ✅ | propios | ❌ |
+| appointments de un doctor | ✅ | propios | ❌ |
+| appointments de un paciente | ✅ | ✅, solo los que tiene con él (3) | propios |
+| treatments, medical-prescriptions: listar, crear, editar, desactivar | ✅ | ✅ | ❌ |
+| treatments/{id}, medical-prescriptions/{id}: ver | ✅ | ✅ | propios |
+| medications, laboratories, financiers, institutions: ver | ✅ | ✅ | ✅ |
+| idem: crear, editar, desactivar | ✅ | ❌ | ❌ |
+| roles, images (2), admin-register | ✅ | ❌ | ❌ |
+
+Los roles sin pantallas (`LABORATORY`, `FINANCIER`, `PHARMACY`, `PARENT_GUARDIAN`, `HEALTH_CENTER`) no acceden a nada.
+
+## Casos que la propuesta no definía
+Se tomó la opción más restrictiva que no rompe ninguna pantalla actual. El dueño puede cambiarlas.
+
+1. **Doctores vistos por otros:** pedir turno necesita los horarios ocupados, así que se ven el día y la hora, pero no el paciente, el motivo ni el tipo de turno. Tampoco el email, teléfono, documento, domicilio ni nacimiento del doctor. Esos campos van en `null`; un admin y el propio doctor los ven.
+2. **Acciones sin fila en la propuesta:** modificar o cancelar un turno, editar los datos generales de un paciente, subir archivos a su ficha y subir imágenes.
+3. **Turnos de un paciente pedidos por un doctor:** «Pre-Consulta» los pide, por eso responde 200 con los propios en lugar de 403. La ficha del paciente incluye además día, hora, tipo y descripción de todos sus turnos, sin decir con qué doctor.
+
+## Respuestas
+- Sin token, o con uno inválido o vencido: 401.
+- Con token y sin permiso: 403, exista o no el recurso.
+
+## Cómo se implementa
+- `SecurityConfig` solo deja pasar a los 3 roles. Cada controller lleva `@PreAuthorize(ADMIN)` en la clase y cada método que abre el acceso declara su regla: **un endpoint nuevo queda solo para ADMIN hasta que se diga otra cosa**.
+- Reglas en `config/security/AccessRules`, chequeos de "propio" en `config/security/UserAccess`. Ojo: el token lleva el id de **usuario**, no el de doctor o paciente.
+- Al agregar un endpoint: su regla, su fila acá y su caso en `AuthorizationMatrixIT`.

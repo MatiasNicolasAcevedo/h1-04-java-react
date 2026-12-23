@@ -40,9 +40,9 @@ class AdminRegisterIT {
     private String seedPassword;
 
     @Test
-    void register_returns403AndCreatesNobody_withoutToken() throws Exception {
+    void register_returns401AndCreatesNobody_withoutToken() throws Exception {
         mockMvc.perform(registerRequest())
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
 
         assertThat(userRepository.findByEmail(NEW_ADMIN)).isEmpty();
     }

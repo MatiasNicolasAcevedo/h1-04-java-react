@@ -28,5 +28,7 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
     Doctor findByUser(User user);
 
+    boolean existsByIdAndUserId(Long id, Long userId);
+
 }
 

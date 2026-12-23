@@ -40,4 +40,15 @@ public class UserResponseDTO {
         this.address = user.getAddress();
     }
 
+    public UserResponseDTO publicProfile() {
+        return UserResponseDTO.builder()
+                .id(id)
+                .firstName(firstName)
+                .lastName(lastName)
+                .institutionName(institutionName)
+                .role(role)
+                .isActive(isActive)
+                .build();
+    }
+
 }

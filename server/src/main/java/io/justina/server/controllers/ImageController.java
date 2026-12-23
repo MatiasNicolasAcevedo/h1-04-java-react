@@ -3,12 +3,15 @@ package io.justina.server.controllers;
 import io.justina.server.helpers.ImageHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
+
+import static io.justina.server.config.security.AccessRules.ADMIN;
 
 /**
  * ImageController es un controlador REST de Spring que proporciona
@@ -17,6 +20,7 @@ import java.io.IOException;
  * Utiliza ImageHelper para manejar la lógica de la subida de imágenes.
  */
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/images")
 public class ImageController {
 
