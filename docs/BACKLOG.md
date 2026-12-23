@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-051 (T-048: diseño de las pantallas del doctor · T-050: «Reagendar»)
+> Próximo ID libre: T-051 (T-050 está reservada: «Reagendar»)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -97,6 +97,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)
+- T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48)
 - T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
@@ -105,4 +106,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-043 · Datos reales del paciente en las pantallas del doctor · 2026-12-23 · [PR #42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42)
 - T-041 · La receta del doctor se guarda en un tratamiento del paciente · 2026-12-23 · [PR #41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41)
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
-- T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)

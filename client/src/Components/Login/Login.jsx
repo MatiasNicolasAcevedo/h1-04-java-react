@@ -20,7 +20,6 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [focus, setFocus] = useState({ email: false, password: false });
   const [showVerificando, setShowVerificando] = useState(false);
 
   const navigate = useNavigate();
@@ -76,14 +75,6 @@ const Login = () => {
     setPassword(DEMO_PASSWORD);
   }
 
-  const handleFocus = (field) => {
-    setFocus((prevFocus) => ({ ...prevFocus, [field]: true }));
-  };
-
-  const handleBlur = (field) => {
-    setFocus((prevFocus) => ({ ...prevFocus, [field]: false }));
-  };
-
 
   return (
     <div className='flex flex-col items-center justify-center px-6 mx-auto mb-10 lg:py-0'>
@@ -124,9 +115,6 @@ const Login = () => {
                   placeholder='nombre@dominio.com'
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  hasFocus={focus.email}
-                  onFocus={() => handleFocus('email')}
-                  onBlur={() => handleBlur('email')}
                 />
                 
                 <InputComponent
@@ -136,9 +124,6 @@ const Login = () => {
                   disabled={isLoading}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  hasFocus={focus.password}
-                  onFocus={() => handleFocus('password')}
-                  onBlur={() => handleBlur('password')}
                 />
               </div>
 
@@ -169,16 +154,12 @@ const Login = () => {
       </div>
       {/* Modal Password */}
       { showVerificando && (
-        <>
-          <div className="overlay"></div>
-          <SuccesModal
-            title='No disponible'
-            text='Estamos trabajando en esta característica'
-            show={showVerificando}
-            onClose={() => setShowVerificando(false)}
-            none
-          />
-        </>
+        <SuccesModal
+          title='No disponible'
+          text='Estamos trabajando en esta característica'
+          show={showVerificando}
+          onClose={() => setShowVerificando(false)}
+        />
       ) }
     </div>
   );

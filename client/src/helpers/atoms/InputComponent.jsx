@@ -1,8 +1,9 @@
 import PropTypes from "prop-types";
-import { Icon } from "@iconify/react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { useState } from "react";
+import { FIELD_STYLE, LABEL_STYLE } from "./fieldStyle";
 
-const InputComponent = ({ name, label, type = "text", disabled, value, onChange, hasFocus, onFocus, onBlur }) => {
+const InputComponent = ({ name, label, type = "text", disabled, value, onChange }) => {
   const [togglePasswordVisibility, setTogglePasswordVisibility] = useState(false);
   const typeComputed = type === "password" && togglePasswordVisibility ? "text" : type;
 
@@ -18,29 +19,23 @@ const InputComponent = ({ name, label, type = "text", disabled, value, onChange,
           id={name}
           type={typeComputed}
           disabled={disabled}
-          className={`w-full border-2 border-secondary rounded-md py-2 px-3 transition-colors duration-200 ${hasFocus ? 'border-secondary ring-2 ring-secondary' : 'border-gray-300'}`}
+          className={`${FIELD_STYLE} ${type === "password" ? "pr-12" : ""}`}
           value={value}
           onChange={onChange}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          style={{borderRadius:"10px"}}
         />
         
         {type === "password" && (
           <button
             type='button'
-            tabIndex='-1'
             disabled={disabled}
-            aria-label='password-visibility-toggle'
-            className={`absolute top-0 right-0 p-1 m-2.5 rounded-full  border-transparent font-semibold bg-white focus:outline-none transition-all ${
-              disabled ? "text-gray-400" : "text-gray-500 hover:bg-gray-100"
-            }`}
+            aria-label={togglePasswordVisibility ? "Ocultar lo escrito" : "Ver lo escrito"}
+            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-[10px] text-gray-600 hover:text-gray-800'
             onClick={handleToggleVisibility}
           >
             {togglePasswordVisibility ? (
-              <Icon icon='mdi:eye' className='w-4 h-4' />
+              <FiEye className='w-5 h-5' aria-hidden='true' />
             ) : (
-              <Icon icon='mdi:eye-off' className='w-4 h-4' />
+              <FiEyeOff className='w-5 h-5' aria-hidden='true' />
             )}
           </button>
         )}
@@ -56,13 +51,10 @@ InputComponent.propTypes = {
   disabled: PropTypes.bool,
   value: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
-  hasFocus: PropTypes.bool,
-  onFocus: PropTypes.func,
-  onBlur: PropTypes.func
 };
 
 const TextTitle = ({ name, label }) => (
-  <label htmlFor={name} className='block text-sm font-medium'>
+  <label htmlFor={name} className={LABEL_STYLE}>
     {label}
   </label>
 );

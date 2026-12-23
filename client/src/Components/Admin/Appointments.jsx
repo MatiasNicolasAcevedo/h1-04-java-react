@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import DoctorContext from "../../context/DoctorContext";
 import Alert from "../../helpers/atoms/Alert";
 import AppointmentStatus from "../../helpers/atoms/AppointmentStatus";
+import { FIELD_STYLE, LABEL_STYLE } from "../../helpers/atoms/fieldStyle";
 import Spinner from "../../helpers/atoms/Spinner";
 import WeekAgenda from "../../helpers/atoms/WeekAgenda";
 import { getAllAppointments } from "../../services/appointmentService";
@@ -64,13 +65,9 @@ const Appointments = () => {
     if (error) return <Alert type='error' message={error} />;
     return (
       <>
-        <label className='block mb-4 text-sm font-semibold text-gray-800'>
-          Médico
-          <select
-            value={doctorId}
-            onChange={(event) => setDoctorId(event.target.value)}
-            className='block w-full h-11 mt-1 px-3 bg-white font-normal border border-gray-300 rounded-[10px]'
-          >
+        <label className='block mb-4'>
+          <span className={LABEL_STYLE}>Médico</span>
+          <select value={doctorId} onChange={(event) => setDoctorId(event.target.value)} className={FIELD_STYLE}>
             <option value=''>Todos</option>
             {doctorsOf(appointments).map(([id, name]) => (
               <option key={id} value={id}>{name}</option>

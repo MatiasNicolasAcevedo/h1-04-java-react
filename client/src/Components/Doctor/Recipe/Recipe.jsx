@@ -2,12 +2,15 @@ import { useCallback, useContext, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import { getMedications } from "../../../services/prescriptionServices";
+import Button from "../../../helpers/atoms/Button";
+import { FIELD_STYLE, LABEL_STYLE } from "../../../helpers/atoms/fieldStyle";
 import Alert from "../../../helpers/atoms/Alert";
 import FieldError from "../../../helpers/atoms/FieldError";
 import InputComponent from "../../../helpers/atoms/InputComponent";
 import SelectComponent from "../../../helpers/atoms/SelectComponent";
 import Spinner from "../../../helpers/atoms/Spinner";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import PatientBanner from "../PatientBanner/PatientBanner";
 
 const NEW_TREATMENT = "new";
 
@@ -133,55 +136,66 @@ export default function Recipe() {
   if (status === "error")
     return (
       <div>
-        <DoctorHeader text={"Receta medica"} />
+        <DoctorHeader text={"Receta médica"} />
         <Alert type='error' message='No pudimos cargar los medicamentos y tratamientos. Probá de nuevo en unos minutos.' />
-        <button onClick={loadOptions} className='start-consultation'>
+        <Button onClick={loadOptions} className='mt-5'>
           Reintentar
-        </button>
+        </Button>
       </div>
     );
 
   return (
-    <div className='flex flex-col justify-between h-full'>
+    <div>
       <div>
-        <DoctorHeader text={"Receta medica"} />
-        <h2 className='font-bold mb-3'>{patient.name}</h2>
-        <div className='bg-white rounded-[10px] p-5 shadow-xl gap-4 flex flex-col mb-5'>
-          <SelectComponent label='Medicamento' {...fieldProps("medicationId")}>
-            {medications.map(({ medicationId, medicationName }) => (
-              <option key={medicationId} value={medicationId}>
-                {medicationName}
-              </option>
-            ))}
-          </SelectComponent>
-          <FieldError message={errors.medicationId} />
-          <InputComponent label='Dosis' {...fieldProps("dose")} />
-          <FieldError message={errors.dose} />
-          <InputComponent label='Frecuencia' {...fieldProps("frequency")} />
-          <FieldError message={errors.frequency} />
-          <InputComponent label='Duración' {...fieldProps("duration")} />
-          <FieldError message={errors.duration} />
+        <DoctorHeader text={"Receta médica"} />
+        <PatientBanner patient={patient} />
+        <div className='mb-5 flex flex-col gap-4 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'>
           <div>
-            <label htmlFor='extra' className='text-sm font-medium'>
+            <SelectComponent label='Medicamento' {...fieldProps("medicationId")}>
+              {medications.map(({ medicationId, medicationName }) => (
+                <option key={medicationId} value={medicationId}>
+                  {medicationName}
+                </option>
+              ))}
+            </SelectComponent>
+            <FieldError message={errors.medicationId} />
+          </div>
+          <div>
+            <InputComponent label='Dosis' {...fieldProps("dose")} />
+            <FieldError message={errors.dose} />
+          </div>
+          <div>
+            <InputComponent label='Frecuencia' {...fieldProps("frequency")} />
+            <FieldError message={errors.frequency} />
+          </div>
+          <div>
+            <InputComponent label='Duración' {...fieldProps("duration")} />
+            <FieldError message={errors.duration} />
+          </div>
+          <div>
+            <label htmlFor='extra' className={LABEL_STYLE}>
               Indicaciones extras
             </label>
             <textarea
               id='extra'
               {...fieldProps("extra")}
-              className='w-full border mt-0 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary-500'
+              rows={3}
+              className={FIELD_STYLE}
             />
             <FieldError message={errors.extra} />
           </div>
 
-          <SelectComponent label='Tratamiento' {...fieldProps("treatmentId")}>
-            {treatments.map(({ id, treatmentName }) => (
-              <option key={id} value={id}>
-                {treatmentName}
-              </option>
-            ))}
-            <option value={NEW_TREATMENT}>Nuevo tratamiento</option>
-          </SelectComponent>
-          <FieldError message={errors.treatmentId} />
+          <div>
+            <SelectComponent label='Tratamiento' {...fieldProps("treatmentId")}>
+              {treatments.map(({ id, treatmentName }) => (
+                <option key={id} value={id}>
+                  {treatmentName}
+                </option>
+              ))}
+              <option value={NEW_TREATMENT}>Nuevo tratamiento</option>
+            </SelectComponent>
+            <FieldError message={errors.treatmentId} />
+          </div>
           {previousPrescriptions.length > 0 && (
             <div className='text-sm'>
               <p className='font-medium'>Recetas de este tratamiento</p>
@@ -196,20 +210,19 @@ export default function Recipe() {
           )}
           {form.treatmentId === NEW_TREATMENT && (
             <>
-              <InputComponent label='Nombre del tratamiento' {...fieldProps("treatmentName")} />
-              <FieldError message={errors.treatmentName} />
-              <InputComponent label='Indicaciones del tratamiento' {...fieldProps("treatmentIndications")} />
-              <FieldError message={errors.treatmentIndications} />
+              <div>
+                <InputComponent label='Nombre del tratamiento' {...fieldProps("treatmentName")} />
+                <FieldError message={errors.treatmentName} />
+              </div>
+              <div>
+                <InputComponent label='Indicaciones del tratamiento' {...fieldProps("treatmentIndications")} />
+                <FieldError message={errors.treatmentIndications} />
+              </div>
             </>
           )}
         </div>
       </div>
-      <button
-        onClick={handleSubmit}
-        className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 text-center text-white'
-      >
-        Revisar receta
-      </button>
+      <Button onClick={handleSubmit}>Revisar receta</Button>
     </div>
   );
 }

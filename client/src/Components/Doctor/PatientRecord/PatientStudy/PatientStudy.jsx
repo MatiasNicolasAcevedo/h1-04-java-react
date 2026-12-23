@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import PropTypes from "prop-types";
 import DoctorContext from "../../../../context/DoctorContext";
+import Button from "../../../../helpers/atoms/Button";
 import Alert from "../../../../helpers/atoms/Alert";
 import { getPatientFiles, updatePatientFile, uploadPatientFile } from "../../../../services/patientServices";
 import PatientRecordPage from "../PatientRecordPage";
@@ -62,13 +63,9 @@ const Studies = ({ patientId, saved }) => {
           onCancel={() => setOpenForm(null)}
         />
       ) : (
-        <button
-          onClick={() => open(NEW)}
-          disabled={isBusy}
-          className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 mb-5 text-white'
-        >
+        <Button onClick={() => open(NEW)} disabled={isBusy} className='mb-5'>
           Cargar estudio
-        </button>
+        </Button>
       )}
       {notice && (
         <div className='mb-5'>
@@ -101,14 +98,15 @@ const Studies = ({ patientId, saved }) => {
         )
       )}
       {studies.length === 0 && <p>La ficha de este paciente no tiene estudios cargados.</p>}
-      <button
+      <Button
+        variant='link'
         onClick={() => setShowsRemoved(!showsRemoved)}
         disabled={isBusy}
         aria-expanded={showsRemoved}
-        className='text-blueColor font-bold mt-5'
+        className='mt-3'
       >
         {showsRemoved ? "Ocultar estudios quitados" : "Ver estudios quitados"}
-      </button>
+      </Button>
       {showsRemoved && (
         <RemovedStudies
           patientId={patientId}

@@ -1,8 +1,9 @@
 import PropTypes from "prop-types";
+import { FIELD_STYLE, LABEL_STYLE } from "./fieldStyle";
 
 const SelectComponent = ({ name, label, value, onChange, disabled, children }) => (
   <div>
-    <label htmlFor={name} className='block text-sm font-medium'>
+    <label htmlFor={name} className={LABEL_STYLE}>
       {label}
     </label>
     <select
@@ -10,7 +11,7 @@ const SelectComponent = ({ name, label, value, onChange, disabled, children }) =
       value={value}
       onChange={onChange}
       disabled={disabled}
-      className='w-full border-2 border-gray-300 bg-white rounded-[10px] py-2 px-3'
+      className={FIELD_STYLE}
     >
       <option value=''>Elegí una opción</option>
       {children}

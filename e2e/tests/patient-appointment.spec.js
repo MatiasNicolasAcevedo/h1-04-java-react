@@ -49,5 +49,7 @@ test('the patient books an appointment for a date, sees it and cancels it, and t
   await appointment.getByRole('button', { name: 'Cancelar turno' }).click()
   await page.getByRole('button', { name: 'Confirmar' }).click()
   await expect(page.getByText('Turno cancelado')).toBeVisible()
+  await page.getByRole('button', { name: 'Aceptar' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(appointment).toHaveCount(0)
 })

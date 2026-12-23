@@ -97,7 +97,7 @@ describe('record of the patient, seen by the doctor', () => {
   })
 
   it.each([
-    ['Historia Clinica', 'Cirugía en 2019'],
+    ['Historia clínica', 'Cirugía en 2019'],
     ['Medicación', 'Losartán'],
     ['Tratamiento', 'Hipertensión'],
     ['Estudios', 'Hemograma'],
