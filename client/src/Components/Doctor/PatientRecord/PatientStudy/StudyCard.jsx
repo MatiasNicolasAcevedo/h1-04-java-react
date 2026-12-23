@@ -6,8 +6,8 @@ import Alert from "../../../../helpers/atoms/Alert";
 import { downloadPatientFile, removePatientFile } from "../../../../services/patientServices";
 import { FILE_TYPES, saveFile } from "../../../../utils/files";
 import { studyShape } from "../../../../utils/studies";
-import RecordCard from "../RecordCard";
-import StudyDetails from "./StudyDetails";
+import RecordCard from "../../../PatientRecord/RecordCard";
+import StudyDetails from "../../../PatientRecord/StudyDetails";
 import { NOT_IN_RECORD } from "./StudyForm";
 
 // `change` runs a change to the studies, and `isBusy` says that there is one in progress

@@ -1,6 +1,6 @@
 import { getPatientById } from "../../../../services/patientServices";
 import PatientRecordPage from "../PatientRecordPage";
-import RecordCard from "../RecordCard";
+import RecordCard from "../../../PatientRecord/RecordCard";
 
 const loadHistory = async (token, id) => (await getPatientById(token, id)).patient.medicalHistory || [];
 

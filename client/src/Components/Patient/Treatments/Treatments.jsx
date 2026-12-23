@@ -12,11 +12,11 @@ const Treatments = () => (
     <PatientHeader text='Tratamiento' />
     <div className='grid grid-cols-2 gap-4 sm:grid-cols-3'>
       <Tile label='Tratamiento' image={treatment} tone='teal' to='/treatment-treatment' />
-      <Tile label='Historia clínica' image={medicalHistory} tone='teal' to='/treatment-clinical-history' />
       <Tile label='Estudios' image={studies} tone='purple' to='/treatment-studies' />
       <Tile label='Medicación' image={medication} tone='teal' to='/treatment-medication' />
       <Tile label='Actividad física' image={exercise} tone='orange' to='/treatment-physical-activity' />
       <Tile label='Nutrición' image={nutrition} tone='pink' to='/treatment-nutrition' />
+      <Tile label='Historia clínica' image={medicalHistory} />
     </div>
   </section>
 );

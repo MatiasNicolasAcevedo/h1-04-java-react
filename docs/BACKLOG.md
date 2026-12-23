@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-052 (T-050 está reservada: «Reagendar»)
+> Próximo ID libre: T-053 (T-050 está reservada: «Reagendar»)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -61,7 +61,8 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
-- Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
+- Planes de ejercicio y de comidas del paciente en la API (hoy son un ejemplo avisado) · P2 · 🧠
+- «Historia clínica» para el paciente: decidir si ve las notas de sus consultas, que la API ya le permite leer · P2 · decisión del dueño
 - Spec de trasplante cruzado (`CrossTransplant` sin endpoints) · P2 · 🧠
 - Recuperar contraseña (endpoint + email) · P2 · 🧠
 - Mailpit en docker-compose para probar emails en local · P2 · 🤖
@@ -95,6 +96,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · #PRNUM
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
 - T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)
 - T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48)
@@ -104,4 +106,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
 - T-042 · Spring Boot 3.5 → 4.2 · 2026-12-23 · [PR #43](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/43)
 - T-043 · Datos reales del paciente en las pantallas del doctor · 2026-12-23 · [PR #42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42)
-- T-041 · La receta del doctor se guarda en un tratamiento del paciente · 2026-12-23 · [PR #41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41)
