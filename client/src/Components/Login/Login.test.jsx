@@ -43,20 +43,30 @@ describe('Login', () => {
     expect(sentCredentials).toEqual({ email: 'doctor@example.com', password: 'any-password' })
   })
 
-  it('shows an error and stays on the page when the credentials are invalid', async () => {
-    server.use(
-      http.post('*/v1/api/auth/login', () =>
-        HttpResponse.json({ message: 'Error al iniciar sesión: Bad credentials' }, { status: 401 })
-      )
-    )
+  it.each([
+    ['the credentials are wrong', 401, 'Error al iniciar sesión: Bad credentials'],
+    ['the API rejects the format of the password', 400, 'Validation failed'],
+  ])('says the email or the password is wrong when %s', async (_case, status, message) => {
+    server.use(http.post('*/v1/api/auth/login', () => HttpResponse.json({ message }, { status })))
     renderLogin()
 
     await submitCredentials('doctor@example.com', 'wrong-password')
 
-    // Current text, pending a readable one (docs/BACKLOG.md)
-    expect(await screen.findByRole('alert')).toHaveTextContent('ErrorMessage')
+    expect(await screen.findByRole('alert')).toHaveTextContent('El email o la contraseña no son correctos.')
     expect(screen.getByRole('button', { name: 'Continuar' })).toBeEnabled()
     expect(screen.queryByRole('heading', { name: 'Pacientes del doctor' })).not.toBeInTheDocument()
     expect(localStorage.getItem('authData')).toBeNull()
+  })
+
+  it.each([
+    ['there is no connection', () => HttpResponse.error()],
+    ['the server fails', () => new HttpResponse(null, { status: 500 })],
+  ])('asks to try again later when %s', async (_case, resolver) => {
+    server.use(http.post('*/v1/api/auth/login', resolver))
+    renderLogin()
+
+    await submitCredentials('doctor@example.com', 'any-password')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos iniciar tu sesión')
   })
 })

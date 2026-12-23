@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { API } from '../../services/api';
+import { authFetch } from '../../services/api';
 import PropTypes from 'prop-types';
 
 const AddPatientForm = ({ onClose }) => {
@@ -43,9 +43,6 @@ const AddPatientForm = ({ onClose }) => {
         token = parsedData.token; // Obtén solo el token
       }
 
-      const headers = new Headers();
-      headers.append("Content-Type", "application/json");
-      headers.append("Authorization", `Bearer ${token}`);
 
       const patientData = {
         firstName: formData.nombre,
@@ -56,9 +53,9 @@ const AddPatientForm = ({ onClose }) => {
         idFinancier: 1, // Asegúrate de ajustar esto a lo que necesites
       };
 
-      fetch(`${API}patients/create`, {
+      authFetch(token, 'patients/create', {
         method: "POST",
-        headers: headers,
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(patientData),
       })
         .then(response => {

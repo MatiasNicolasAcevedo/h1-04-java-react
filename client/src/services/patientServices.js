@@ -1,13 +1,9 @@
-import { API } from './api';
+import { authFetch } from './api';
 
 export const getPatientById = async (token, id) => {
-  const response = await fetch(`${API}patients/getPatientById/${id}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `patients/getPatientById/${id}`);
   if (!response.ok) {
-    throw new Error('Error fetching doctor data');
+    throw new Error('Error fetching patient data');
   }
   return await response.json();
 };

@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import SpeechRecognition from "./SpeechRecognition";
@@ -22,6 +22,9 @@ const Consultation = () => {
     setNotes(recognizedText);
     navigate("/query-completion");
   };
+
+  // Opened by its address, there is no patient to show
+  if (!patient) return <Navigate to='/doctorPatient' replace />;
 
   return (
     <div className='consultation flex flex-col justify-between'>
@@ -76,7 +79,7 @@ const Consultation = () => {
           <p>Medicación</p>
         </button>
       </section> */}
-        <MainRecords />
+        <MainRecords patient={patient} />
         <SpeechRecognition />
       </div>
       <div>

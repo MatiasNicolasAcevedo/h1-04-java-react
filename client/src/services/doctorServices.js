@@ -1,11 +1,7 @@
-import { API } from './api';
+import { authFetch } from './api';
 
 export const fetchDoctors = async (token) => {
-  const response = await fetch(`${API}doctors/getAllDoctors`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `doctors/getAllDoctors`);
   if (!response.ok) {
     throw new Error('Error fetching doctor data');
   }
@@ -13,11 +9,7 @@ export const fetchDoctors = async (token) => {
 };
 
 export const getDoctorById = async (token, id) => {
-  const response = await fetch(`${API}doctors/getDoctorById/${id}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
+  const response = await authFetch(token, `doctors/getDoctorById/${id}`);
   if (!response.ok) {
     throw new Error('Error fetching doctor data');
   }
