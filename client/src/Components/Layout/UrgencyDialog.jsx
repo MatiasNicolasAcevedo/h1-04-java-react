@@ -4,10 +4,11 @@ import Dialog from "../../helpers/atoms/Dialog";
 
 // The app cannot call anyone by itself: it says so and gives the number of the medical emergencies of Argentina
 const UrgencyDialog = ({ onClose }) => (
-  <Dialog title='¿Tenés una urgencia?' onClose={onClose}>
-    <p className='mt-2 text-gray-600'>
-      Llamá al 107, el número de emergencias médicas. Justina no hace la llamada ni avisa a tu médico.
-    </p>
+  <Dialog
+    title='¿Tenés una urgencia?'
+    text='Llamá al 107, el número de emergencias médicas. Justina no hace la llamada ni avisa a tu médico.'
+    onClose={onClose}
+  >
     <a
       href='tel:107'
       className='mt-6 flex items-center justify-center gap-2 rounded-[10px] bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-800'

@@ -104,7 +104,7 @@ describe('doctor pages that need a patient', () => {
   it('opens the history of the patient in the consultation, not of whoever has the id of the doctor', async () => {
     renderPage('/consultation', { patient })
 
-    await userEvent.click(await screen.findByRole('link', { name: /Historia Clinica/ }))
+    await userEvent.click(await screen.findByRole('link', { name: /Historia clínica/ }))
 
     expect(await screen.findByText('Historia del paciente 7')).toBeInTheDocument()
     expect(requestedIds).toEqual(['7'])

@@ -1,44 +1,17 @@
+import PropTypes from "prop-types";
 import consultation1 from "../../../Assets/Imgs/imgConsultation1.svg";
 import consultation2 from "../../../Assets/Imgs/imgConsultation2.svg";
 import consultation3 from "../../../Assets/Imgs/imgConsultation3.svg";
 import consultation4 from "../../../Assets/Imgs/imgConsultation4.svg";
-import { Link } from "react-router-dom";
-import PropTypes from "prop-types";
+import Tile from "../../../helpers/atoms/Tile";
+
 export default function MainRecords({ patient }) {
   return (
-    <div className='flex flex-wrap gap-5'>
-      <Link
-        to={"/medicalHistory"}
-        state={{ patient }}
-        className='treatmentsStylesDoctor bg-[#03A8AB26] text-[#03A8AB]'
-      >
-        <img src={consultation2} alt='Historia Clinica' />
-        <p>Historia Clinica</p>
-      </Link>
-      <Link
-        to={"/treatmentFollowUp"}
-        state={{ patient }}
-        className='treatmentsStylesDoctor bg-[#FF8A5B26] text-[#FF8A5B]'
-      >
-        <img className='text-red-600' src={consultation1} alt='Tratamiento' />
-        <p>Tratamiento</p>
-      </Link>
-      <Link
-        to={"/patientStudy"}
-        state={{ patient }}
-        className='treatmentsStylesDoctor bg-[#8163B026] text-[#8163B0]'
-      >
-        <img src={consultation3} alt='Estudios' />
-        <p>Estudios</p>
-      </Link>
-      <Link
-        to={"/patientMedication"}
-        state={{ patient }}
-        className='treatmentsStylesDoctor bg-[#EA526F26] text-[#EA526F]'
-      >
-        <img className='text-[#EA526F]' src={consultation4} alt='Medicación' />
-        <p>Medicación</p>
-      </Link>
+    <div className='grid grid-cols-2 gap-4'>
+      <Tile to='/medicalHistory' state={{ patient }} tone='teal' image={consultation2} label='Historia clínica' />
+      <Tile to='/treatmentFollowUp' state={{ patient }} tone='orange' image={consultation1} label='Tratamiento' />
+      <Tile to='/patientStudy' state={{ patient }} tone='purple' image={consultation3} label='Estudios' />
+      <Tile to='/patientMedication' state={{ patient }} tone='pink' image={consultation4} label='Medicación' />
     </div>
   );
 }

@@ -4,10 +4,11 @@ import PropTypes from "prop-types";
 const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])";
 
 // A message over the page. The keyboard stays inside until it closes, and then returns to where it was
-const Dialog = ({ title, onClose, children }) => {
+const Dialog = ({ title, text, onClose, children }) => {
   const box = useRef(null);
   const close = useRef(onClose);
   const titleId = useId();
+  const textId = useId();
 
   useEffect(() => {
     close.current = onClose;
@@ -47,12 +48,18 @@ const Dialog = ({ title, onClose, children }) => {
         role='dialog'
         aria-modal='true'
         aria-labelledby={titleId}
+        aria-describedby={text ? textId : undefined}
         tabIndex={-1}
-        className='w-full max-w-sm max-h-full overflow-y-auto rounded-[10px] bg-white p-6 text-center shadow-lg'
+        className='flex w-full max-w-sm max-h-full flex-col overflow-y-auto rounded-[10px] bg-white p-6 text-center shadow-lg'
       >
         <h2 id={titleId} className='text-xl font-semibold text-gray-800'>
           {title}
         </h2>
+        {text && (
+          <p id={textId} className='mt-2 text-gray-600'>
+            {text}
+          </p>
+        )}
         {children}
       </div>
     </div>
@@ -61,6 +68,7 @@ const Dialog = ({ title, onClose, children }) => {
 
 Dialog.propTypes = {
   title: PropTypes.string.isRequired,
+  text: PropTypes.string,
   onClose: PropTypes.func.isRequired,
   children: PropTypes.node,
 };

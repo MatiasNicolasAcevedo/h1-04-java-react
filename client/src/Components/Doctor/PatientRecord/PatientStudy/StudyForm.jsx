@@ -1,7 +1,9 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
+import Button from "../../../../helpers/atoms/Button";
 import Alert from "../../../../helpers/atoms/Alert";
 import FieldError from "../../../../helpers/atoms/FieldError";
+import { LABEL_STYLE } from "../../../../helpers/atoms/fieldStyle";
 import InputComponent from "../../../../helpers/atoms/InputComponent";
 import SelectComponent from "../../../../helpers/atoms/SelectComponent";
 import { today } from "../../../../utils/dates";
@@ -97,11 +99,11 @@ const StudyForm = ({ study, save, isBusy, onSaved, onCancel }) => {
       onSubmit={handleSubmit}
       noValidate
       aria-label={isNew ? "Cargar estudio" : `Corregir ${study.name}`}
-      className='bg-white rounded-[10px] p-5 shadow-xl gap-4 flex flex-col mb-5'
+      className='mb-5 flex flex-col gap-4 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'
     >
       {isNew && (
         <div>
-          <label htmlFor='file' className='block text-sm font-medium'>
+          <label htmlFor='file' className={LABEL_STYLE}>
             Archivo (PDF, PNG o JPG, hasta {MAX_FILE_MB} MB)
           </label>
           <input
@@ -110,7 +112,7 @@ const StudyForm = ({ study, save, isBusy, onSaved, onCancel }) => {
             accept={ACCEPTED.join(",")}
             disabled={isSaving}
             onChange={(event) => change("file", event.target.files[0] || null)}
-            className='w-full mt-1 text-sm'
+            className='w-full text-sm file:mr-3 file:rounded-[10px] file:border-0 file:bg-brand-soft file:px-4 file:py-2.5 file:font-semibold file:text-brand-dark'
           />
           <FieldError message={errors.file} />
         </div>
@@ -134,16 +136,12 @@ const StudyForm = ({ study, save, isBusy, onSaved, onCancel }) => {
         <FieldError message={errors.type} />
       </div>
       {failure && <Alert type='error' message={failure} />}
-      <button
-        type='submit'
-        disabled={isBusy || isSaving}
-        className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 text-white'
-      >
+      <Button type='submit' disabled={isBusy || isSaving}>
         {isSaving ? "Guardando..." : isNew ? "Guardar estudio" : "Guardar cambios"}
-      </button>
-      <button type='button' onClick={onCancel} disabled={isSaving} className='text-blueColor font-bold'>
+      </Button>
+      <Button variant='secondary' onClick={onCancel} disabled={isSaving}>
         Cancelar
-      </button>
+      </Button>
     </form>
   );
 };

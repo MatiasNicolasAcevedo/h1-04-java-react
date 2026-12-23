@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import DoctorContext from "../../../../context/DoctorContext";
+import Button from "../../../../helpers/atoms/Button";
 import Alert from "../../../../helpers/atoms/Alert";
 import { getRemovedPatientFiles, restorePatientFile } from "../../../../services/patientServices";
 import { formatDate, localDay } from "../../../../utils/dates";
@@ -56,7 +57,7 @@ const RemovedStudies = ({ patientId, change, isBusy, onRestored }) => {
           <Alert type='error' message={failure} />
         </div>
       )}
-      {!studies && (failure ? <button onClick={load} className='text-blueColor font-bold'>Reintentar</button> : <p>Cargando...</p>)}
+      {!studies && (failure ? <Button variant='link' onClick={load}>Reintentar</Button> : <p>Cargando...</p>)}
       {studies?.length === 0 && <p>No hay estudios quitados.</p>}
       {studies?.map((study) => (
         <RecordCard key={study.id} title={study.name}>
@@ -64,14 +65,15 @@ const RemovedStudies = ({ patientId, change, isBusy, onRestored }) => {
           <p className='text-sm'>
             Quitado el {formatDate(localDay(study.removedAt))} por {study.removedBy}
           </p>
-          <button
+          <Button
+            variant='link'
             onClick={() => handleRestore(study.id)}
             disabled={isBusy}
             aria-label={`Restaurar ${study.name}`}
-            className='text-blueColor font-bold mt-2'
+            className='mt-1'
           >
             {restoring === study.id ? "Restaurando..." : "Restaurar"}
-          </button>
+          </Button>
         </RecordCard>
       ))}
     </section>

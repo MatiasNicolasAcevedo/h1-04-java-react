@@ -1,16 +1,16 @@
 import { useContext, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
-import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import PatientBanner from "../PatientBanner/PatientBanner";
 import Alert from "../../../helpers/atoms/Alert";
+import Button from "../../../helpers/atoms/Button";
 import { attendAppointment } from "../../../services/appointmentService";
 import { addMedicalHistory } from "../../../services/patientServices";
 import SuccesModal from "../../Modals/SucessModal";
 import agendarTurno from "../../../Assets/Imgs/agendarTurno.svg";
 import agregarReceta from "../../../Assets/Imgs/agregarReceta.svg";
 import { translateAppointmentType } from "../../../utils/hourMapping";
-import "./queryCompletion.css";
 
 const QueryCompletion = () => {
   const [showPopUp, setShowPopUp] = useState(false);
@@ -76,60 +76,41 @@ const QueryCompletion = () => {
   if (!patient) return <Navigate to='/doctorPatient' replace />;
 
   return (
-    <div className=' query-completion flex flex-col justify-between h-full'>
-      <div>
-        <DoctorHeader text={"Recomendaciones y recetas"} />
+    <section>
+      <DoctorHeader text='Cierre de la consulta' />
+      <PatientBanner patient={patient} detail={translateAppointmentType(patient.description)} />
 
-        <section className='header'>
-          <div>
-            <img src={patient.image || profileDoctor} alt={patient.name} />
-          </div>
-          <div className='detailsHeader'>
-            <h2>{patient.name}</h2>
-            <p>{translateAppointmentType(patient.description)}</p>
-          </div>
-        </section>
-
-        <section className='mt-10'>
-          <p>Resumen de la consulta</p>
-          <div className='queryNotes bg-white min-h-36'>
-            <h2>Notas...</h2>
-            <p>{savedNotes || notes || "No hay notas para guardar."}</p>
-          </div>
-        </section>
+      <div className='mb-5 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'>
+        <h3 className='font-semibold text-gray-800'>Resumen de la consulta</h3>
+        <p className='mt-2 whitespace-pre-line break-words text-gray-700'>{savedNotes || notes || "No hay notas para guardar."}</p>
       </div>
-      <div>
-        <section className='footer-query-buttons'>
-          <Link to='/doctorCalendar' className='B'>
-            <img src={agendarTurno} alt='AgendarTurno' />
-            Agendar turno
-          </Link>
-          <Link to='/doctorRecipe' className='A'>
-            <img src={agregarReceta} alt='agregarReceta' />
-            Agregar receta
-          </Link>
-        </section>
 
-        {error && (
-          <div className='mt-4'>
-            <Alert type='error' message={error} />
-          </div>
-        )}
-        <button
-          className='start-consultation'
-          onClick={handleFinish}
-          disabled={savingNotes}
-        >
-          {savingNotes ? "Guardando..." : hasNotes ? "Guardar notas y terminar" : "Terminar"}
-        </button>
+      <div className='mb-4 grid gap-4 sm:grid-cols-2'>
+        <Button variant='secondary' to='/doctorCalendar'>
+          <img src={agendarTurno} alt='' />
+          Agendar turno
+        </Button>
+        <Button variant='secondary' to='/doctorRecipe'>
+          <img src={agregarReceta} alt='' />
+          Agregar receta
+        </Button>
       </div>
+
+      {error && (
+        <div className='mb-4'>
+          <Alert type='error' message={error} />
+        </div>
+      )}
+      <Button onClick={handleFinish} disabled={savingNotes}>
+        {savingNotes ? "Guardando..." : hasNotes ? "Guardar notas y terminar" : "Terminar"}
+      </Button>
       <SuccesModal
-        title={"Listo!"}
-        text={"Las notas quedaron guardadas en la historia clínica."}
+        title='¡Listo!'
+        text='Las notas quedaron guardadas en la historia clínica.'
         show={showPopUp}
         onClose={handleCloseModal}
       />
-    </div>
+    </section>
   );
 };
 

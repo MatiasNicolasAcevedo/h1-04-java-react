@@ -84,7 +84,7 @@ const saveSummary = async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
   await screen.findByText('Las notas quedaron guardadas en la historia clínica.')
   // The message closes by clicking outside of it
-  await userEvent.click(screen.getByText('Listo!').closest('.fixed'))
+  await userEvent.click(screen.getByText('¡Listo!').closest('.fixed'))
   expect(await screen.findByRole('heading', { name: 'Turnos' })).toBeInTheDocument()
 }
 
@@ -151,7 +151,7 @@ describe('summary of a consultation', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos guardar las notas')
-    expect(screen.queryByText('Listo!')).not.toBeInTheDocument()
+    expect(screen.queryByText('¡Listo!')).not.toBeInTheDocument()
     expect(screen.getByText('Presión normal')).toBeInTheDocument()
 
     await saveSummary()
@@ -220,14 +220,14 @@ describe('summary of a consultation', () => {
 
     await userEvent.dblClick(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
 
-    expect(await screen.findByText('Listo!')).toBeInTheDocument()
+    expect(await screen.findByText('¡Listo!')).toBeInTheDocument()
     expect(savedNotes).toHaveLength(1)
   })
 
   it('keeps the notes when looking at the medical history and coming back', async () => {
     startConsultation()
     await userEvent.type(await screen.findByRole('textbox'), 'Presión normal')
-    await userEvent.click(screen.getByRole('link', { name: /Historia Clinica/ }))
+    await userEvent.click(screen.getByRole('link', { name: /Historia clínica/ }))
 
     await userEvent.click(await screen.findByRole('button', { name: 'Volver' }))
 
@@ -364,7 +364,7 @@ describe('summary of a consultation', () => {
 
   it('shows what was dictated', async () => {
     startConsultation()
-    await userEvent.click(await screen.findByRole('button', { name: 'Empezar.' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Dictar las notas' }))
     act(() => microphone.hear('Presión normal'))
     await finishConsultation()
 
@@ -373,7 +373,7 @@ describe('summary of a consultation', () => {
 
   it('does not write for the next patient what the microphone heard after leaving', async () => {
     startConsultation()
-    await userEvent.click(await screen.findByRole('button', { name: 'Empezar.' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Dictar las notas' }))
     await finishConsultation()
     await closeSummary()
     await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))

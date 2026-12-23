@@ -4,6 +4,7 @@ import img2 from "./patients/2.png";
 import img3 from "./patients/3.png";
 import img4 from "./patients/4.png";
 import img5 from "./patients/5.png";
+import noPhoto from "./Imgs/userProfileIMG.png";
 
 const imageMapping = {
   2: img1,
@@ -14,6 +15,5 @@ const imageMapping = {
   // Agrega más mapeos según los IDs
 };
 
-export const getImageById = (id) => {
-  return imageMapping[id] || "path/to/defaultImage.png"; // Imagen por defecto si no se encuentra un mapeo
-};
+// Whoever has no photo gets a neutral figure
+export const getImageById = (id) => imageMapping[id] || noPhoto;
