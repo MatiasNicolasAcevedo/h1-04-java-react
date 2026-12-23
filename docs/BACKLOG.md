@@ -4,10 +4,10 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-036
+> Próximo ID libre: T-037
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-035 · Spring Boot 3.3 → 3.5 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -58,10 +58,9 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
 - Impedir que se desactive al último admin · P2 · 🧠
-- Ver, editar o desactivar un tratamiento o una receta que no existe da 500 en lugar de 404: el servicio lanza `ResourceNotFoundException` y los controllers capturan otra (actualizar el caso 5 de `TreatmentFlowIT`, de T-033) · P1 · 🤖
-- Crear un tratamiento para un paciente que no existe da 500 en lugar de 404 (actualizar el caso de `TreatmentFlowIT`) · P1 · 🤖
-- Crear o editar una receta no valida los datos: a `MedicalPrescriptionController` le falta `@Valid`, y un campo vacío o con números se guarda (o da 500 si falta) · P1 · 🤖
-- El límite de 5000 al reemplazar la historia clínica o las patologías (`MedicalHistoryUpdateDTO`, `PathologiesUpdateDTO`) cuenta entradas, no caracteres · P2 · 🤖
+- Un tratamiento con números en las indicaciones o en el nombre no se puede editar: `TreatmentRequestDTO` los rechaza, aunque al crearlo las indicaciones sí los aceptan. Permitirlos, como en las recetas (T-036) · P1 · 🤖
+- `addDocumentImages` con 51 imágenes o más da 413: Tomcat limita a 50 las partes de un envío (desde T-035). Avisarlo con un mensaje claro o subir el límite · P3 · 🤖
+- `verify.sh` puede contar de más si un log guardado en los reportes contiene `<testcase ` (solo afecta el número que muestra) · P3 · 🤖
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖
@@ -84,6 +83,8 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
+- T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
 - T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
@@ -92,4 +93,3 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
 - T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)
 - T-028 · Sesión vencida, mensajes del login, botón Atrás y pantallas del doctor sin paciente · 2026-12-22 · [PR #27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27)
-- T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)

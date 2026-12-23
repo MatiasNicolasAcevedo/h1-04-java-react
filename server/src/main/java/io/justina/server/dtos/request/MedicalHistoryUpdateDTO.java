@@ -12,7 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 public class MedicalHistoryUpdateDTO {
 
-    @Size(max = 5000, message = "Medical history must not exceed 5000 characters.")
-    private List<String> medicalHistory;
+    private List<@Size(max = 5000, message = "Each medical history entry must not exceed 5000 characters.") String> medicalHistory;
 
 }

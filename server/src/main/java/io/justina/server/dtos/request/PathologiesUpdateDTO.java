@@ -12,7 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 public class PathologiesUpdateDTO {
 
-    @Size(max = 5000, message = "Pathologies must not exceed 5000 characters.")
-    private List<String> pathologies;
+    private List<@Size(max = 5000, message = "Each pathology must not exceed 5000 characters.") String> pathologies;
 
 }

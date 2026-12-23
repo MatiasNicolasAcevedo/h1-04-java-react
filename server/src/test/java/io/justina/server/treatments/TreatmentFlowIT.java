@@ -15,6 +15,9 @@ import io.justina.server.repositories.TreatmentRepository;
 import io.justina.server.repositories.UserRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -32,7 +35,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** How a doctor gives a patient a treatment and its prescriptions. It records today's answers, even the odd ones. */
+/** How a doctor gives a patient a treatment and its prescriptions. */
 @IntegrationTest
 @Transactional
 class TreatmentFlowIT {
@@ -77,13 +80,15 @@ class TreatmentFlowIT {
         assertThat(treatmentRepository.existsByIdAndPatientUserId(id(response, "$.treatment.id"), patientUser.getId())).isTrue();
     }
 
-    /** Without a test transaction, which would hide whether the service rolls back. 500 is today's answer: it should be 404. */
+    /** Without a test transaction, which would hide whether the service rolls back. */
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
-    void addTreatmentToPatient_returns500AndSavesNothing_whenThePatientDoesNotExist() throws Exception {
+    void addTreatmentToPatient_returns404AndSavesNothing_whenThePatientDoesNotExist() throws Exception {
         long treatmentsBefore = treatmentRepository.count();
 
-        addTreatment(MISSING_ID).andExpect(status().isInternalServerError());
+        addTreatment(MISSING_ID)
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Patient not found"));
 
         assertThat(treatmentRepository.count()).isEqualTo(treatmentsBefore);
     }
@@ -165,13 +170,76 @@ class TreatmentFlowIT {
                 .andExpect(jsonPath("$.treatment.medicalPrescriptions[*].id", not(empty())));
     }
 
-    /** Known bug, in docs/BACKLOG.md: it should be 404, but the controller catches another exception. Update this test with the fix. */
-    @Test
-    void getTreatmentById_returns500_whenItDoesNotExist() throws Exception {
-        call(HttpMethod.GET, "/treatments/getTreatmentById/" + MISSING_ID, "")
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', quoteCharacter = '`', value = {
+            "GET    | getTreatmentById    | {}",
+            "PUT    | updateTreatment     | {\"treatmentName\": \"Control renal\", \"indications\": \"Reposo y dieta\"}",
+            "DELETE | deactivateTreatment | {}"
+    })
+    void returns404_whenTheTreatmentDoesNotExist(String method, String path, String body) throws Exception {
+        call(HttpMethod.valueOf(method), "/treatments/" + path + "/" + MISSING_ID, body)
 
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.message").value("Internal server error"));
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Treatment not found"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"GET, getMedicalPrescriptionById", "PUT, updateMedicalPrescription", "DELETE, deactivateMedicalPrescription"})
+    void returns404_whenThePrescriptionDoesNotExist(String method, String path) throws Exception {
+        call(HttpMethod.valueOf(method), "/medical-prescriptions/" + path + "/" + MISSING_ID, prescriptionBody("500mg", anyMedication().getId()))
+
+                .andExpect(status().isNotFound());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"POST", "PUT"})
+    void savePrescription_returns404_whenTheMedicationDoesNotExist(String method) throws Exception {
+        savePrescription(method, unassignedPrescription(), prescriptionBody("500mg", MISSING_ID))
+
+                .andExpect(status().isNotFound());
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', quoteCharacter = '`', value = {
+            "POST | doseSize      | {\"doseSize\": \" \", \"doseFrequency\": \"Cada 8 horas\", \"indications\": \"En ayunas\", \"medicationId\": 1}",
+            "POST | doseFrequency | {\"doseSize\": \"500mg\", \"doseFrequency\": \"\", \"indications\": \"En ayunas\", \"medicationId\": 1}",
+            "POST | indications   | {\"doseSize\": \"500mg\", \"doseFrequency\": \"Cada 8 horas\", \"medicationId\": 1}",
+            "POST | medicationId  | {\"doseSize\": \"500mg\", \"doseFrequency\": \"Cada 8 horas\", \"indications\": \"En ayunas\"}",
+            "PUT  | doseSize      | {\"doseSize\": \" \", \"doseFrequency\": \"Cada 8 horas\", \"indications\": \"En ayunas\", \"medicationId\": 1}"
+    })
+    void savePrescription_returns400AndSavesNothing_whenAFieldIsEmpty(String method, String field, String body) throws Exception {
+        MedicalPrescription prescription = unassignedPrescription();
+        long prescriptionsBefore = medicalPrescriptionRepository.count();
+
+        savePrescription(method, prescription, body)
+
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[*].field", hasItem(field)));
+        assertThat(medicalPrescriptionRepository.count()).isEqualTo(prescriptionsBefore);
+        assertThat(prescription.getDoseSize()).isEqualTo("Un comprimido");
+    }
+
+    /** Doses as doctors write them, the ones in the seed included. */
+    @ParameterizedTest
+    @ValueSource(strings = {"500mg", "1.2g", "1/2 comprimido", "0,9 %", "2 comprimidos (1 g)"})
+    void savePrescription_acceptsDosesWithNumbers(String doseSize) throws Exception {
+        String body = prescriptionBody(doseSize, anyMedication().getId());
+
+        savePrescription("POST", null, body).andExpect(status().isCreated()).andExpect(jsonPath("$.doseSize").value(doseSize));
+        savePrescription("PUT", unassignedPrescription(), body).andExpect(status().isOk()).andExpect(jsonPath("$.doseSize").value(doseSize));
+    }
+
+    /** Indications are free text, as in a treatment. */
+    @ParameterizedTest
+    @ValueSource(strings = {"POST", "PUT"})
+    void savePrescription_acceptsAnySymbolInTheIndications(String method) throws Exception {
+        String indications = "Si la fiebre es > 38°: 1 más; si no, «reposo» + agua";
+        String body = prescriptionBody("500mg", anyMedication().getId()).replace("Con las comidas", indications);
+
+        savePrescription(method, unassignedPrescription(), body)
+
+                .andExpect(status().is2xxSuccessful())
+                .andExpect(jsonPath("$.indications").value(indications));
     }
 
     private ResultActions addTreatment(Long patientId) throws Exception {
@@ -184,6 +252,18 @@ class TreatmentFlowIT {
         return call(HttpMethod.PUT, "/treatments/addMedicalPrescription/" + treatmentId, """
                 {"medicalPrescriptionId": %d}
                 """.formatted(prescriptionId));
+    }
+
+    private ResultActions savePrescription(String method, MedicalPrescription existing, String body) throws Exception {
+        return method.equals("POST")
+                ? call(HttpMethod.POST, "/medical-prescriptions/createMedicalPrescription", body)
+                : call(HttpMethod.PUT, "/medical-prescriptions/updateMedicalPrescription/" + existing.getId(), body);
+    }
+
+    private static String prescriptionBody(String doseSize, Long medicationId) {
+        return """
+                {"doseSize": "%s", "doseFrequency": "Cada 8 horas", "indications": "Con las comidas", "medicationId": %d}
+                """.formatted(doseSize, medicationId);
     }
 
     private ResultActions call(HttpMethod method, String path, String body) throws Exception {

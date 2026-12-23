@@ -2,10 +2,11 @@ package io.justina.server.controllers;
 
 import io.justina.server.dtos.request.MedicalPrescriptionRequestDTO;
 import io.justina.server.dtos.response.MedicalPrescriptionResponseDTO;
-import io.justina.server.exceptions.MedicalPrescriptionNotFoundException;
+import io.justina.server.exceptions.ResourceNotFoundException;
 import io.justina.server.services.MedicalPrescriptionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,10 +29,12 @@ public class MedicalPrescriptionController {
     @PostMapping("/createMedicalPrescription")
     @PreAuthorize(STAFF)
     @Operation(summary = "Create a medical prescription", description = "Create a new medical prescription in the system")
-    public ResponseEntity<MedicalPrescriptionResponseDTO> createMedicalPrescription(@RequestBody MedicalPrescriptionRequestDTO medicalPrescriptionRequestDTO) {
+    public ResponseEntity<MedicalPrescriptionResponseDTO> createMedicalPrescription(@Valid @RequestBody MedicalPrescriptionRequestDTO medicalPrescriptionRequestDTO) {
         try {
             MedicalPrescriptionResponseDTO newMedicalPrescriptionResponse = medicalPrescriptionService.createMedicalPrescription(medicalPrescriptionRequestDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(newMedicalPrescriptionResponse);
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }
@@ -44,7 +47,7 @@ public class MedicalPrescriptionController {
         try {
             MedicalPrescriptionResponseDTO medicalPrescriptionResponse = medicalPrescriptionService.getMedicalPrescriptionId(medicalPrescriptionId);
             return ResponseEntity.ok(medicalPrescriptionResponse);
-        } catch (MedicalPrescriptionNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
@@ -66,11 +69,11 @@ public class MedicalPrescriptionController {
     @PutMapping("/updateMedicalPrescription/{medicalPrescriptionId}")
     @PreAuthorize(STAFF)
     @Operation(summary = "Update a medical prescription", description = "Update information of an existing medical prescription by ID")
-    public ResponseEntity<MedicalPrescriptionResponseDTO> updateMedicalPrescription(@PathVariable Long medicalPrescriptionId, @RequestBody MedicalPrescriptionRequestDTO medicalPrescriptionRequestDTO) {
+    public ResponseEntity<MedicalPrescriptionResponseDTO> updateMedicalPrescription(@PathVariable Long medicalPrescriptionId, @Valid @RequestBody MedicalPrescriptionRequestDTO medicalPrescriptionRequestDTO) {
         try {
             MedicalPrescriptionResponseDTO updatedMedicalPrescriptionResponse = medicalPrescriptionService.updateMedicalPrescription(medicalPrescriptionId, medicalPrescriptionRequestDTO);
             return ResponseEntity.ok(updatedMedicalPrescriptionResponse);
-        } catch (MedicalPrescriptionNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
@@ -84,7 +87,7 @@ public class MedicalPrescriptionController {
         try {
             medicalPrescriptionService.deactivateMedicalPrescription(medicalPrescriptionId);
             return ResponseEntity.ok("Medical prescription deactivate successfully");
-        } catch (MedicalPrescriptionNotFoundException e) {
+        } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Medical prescription not found");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An unexpected error occurred");
