@@ -31,6 +31,14 @@ export const getAppointmentById = async (token, id) => {
   return await response.json();
 };
 
+export const getAllAppointments = async (token) => {
+  const response = await authFetch(token, `appointments/getAll`);
+  if (!response.ok) {
+    throw new Error('Error fetching the appointments');
+  }
+  return await response.json();
+};
+
 export const getAppointmentByDoctor = async (token, id) => {
   const response = await authFetch(token, `appointments/getByDoctorId/${id}`);
   if (!response.ok) {

@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
 - T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)
 - T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
 - T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
