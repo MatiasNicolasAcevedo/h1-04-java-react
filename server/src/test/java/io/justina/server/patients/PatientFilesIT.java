@@ -14,19 +14,26 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -182,7 +189,108 @@ class PatientFilesIT {
 
         upload(missing, PDF, "Estudio", TODAY, "OTHER")
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Patient not found"));
+        change(get("/v1/api/patients/getRemovedFiles/" + missing)).andExpect(status().isNotFound());
         list(missing).andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Patient not found"));
+    }
+
+    @Test
+    void update_changesTheDetailsAndKeepsTheContent() throws Exception {
+        Long fileId = idOf(upload(juan, PDF, "Analisis", "2026-03-10", "OTHER"));
+
+        update(juan, fileId, " Análisis de sangre ", "2026-03-11", "LABORATORY")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.file.name").value("Análisis de sangre"));
+
+        list(juan)
+                .andExpect(jsonPath("$.files[*].name", contains("Análisis de sangre")))
+                .andExpect(jsonPath("$.files[0].date").value("2026-03-11"))
+                .andExpect(jsonPath("$.files[0].type").value("LABORATORY"));
+        download("juan@patient.com", juan, fileId).andExpect(content().bytes(PDF));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"'  ', 2026-03-10, name", "Estudio, 9999-01-01, date"})
+    void update_returns400_whenAFieldIsInvalid(String name, String date, String field) throws Exception {
+        Long fileId = idOf(upload(juan, PDF, "Original", TODAY, "OTHER"));
+
+        update(juan, fileId, name, date, "OTHER")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[*].field", contains(field)));
+
+        list(juan).andExpect(jsonPath("$.files[*].name", contains("Original")));
+    }
+
+    @Test
+    void remove_hidesTheStudyFromEveryone_andKeepsWhoAndWhen() throws Exception {
+        Long fileId = idOf(upload(juan, PDF, "De otra persona", TODAY, "OTHER"));
+        upload(juan, PDF, "Propio", TODAY, "OTHER");
+        Instant before = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+
+        change(delete(fileUrl("removeFile", juan, fileId))).andExpect(status().isOk());
+
+        list(juan).andExpect(jsonPath("$.files[*].name", contains("Propio")));
+        for (String email : new String[]{"doctor1@doctor.com", "juan@patient.com"}) {
+            download(email, juan, fileId).andExpect(status().isNotFound());
+        }
+        User doctor = user("doctor1@doctor.com");
+        String json = change(get("/v1/api/patients/getRemovedFiles/" + juan))
+                .andExpect(jsonPath("$.files[*].name", contains("De otra persona")))
+                .andExpect(jsonPath("$.files[0].removedBy").value(doctor.getFirstName() + " " + doctor.getLastName()))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(Instant.parse(JsonPath.read(json, "$.files[0].removedAt"))).isBetween(before, Instant.now());
+    }
+
+    @Test
+    void restore_putsTheStudyBackWithItsContent() throws Exception {
+        Long fileId = idOf(upload(juan, PDF, "Análisis", TODAY, "OTHER"));
+        change(delete(fileUrl("removeFile", juan, fileId)));
+
+        change(put(fileUrl("restoreFile", juan, fileId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.file.name").value("Análisis"));
+
+        list(juan).andExpect(jsonPath("$.files[*].name", contains("Análisis")));
+        change(get("/v1/api/patients/getRemovedFiles/" + juan)).andExpect(jsonPath("$.files", empty()));
+        download("juan@patient.com", juan, fileId).andExpect(content().bytes(PDF));
+    }
+
+    @Test
+    void changes_return404_whenTheStudyIsNotInThatState() throws Exception {
+        Long fileId = idOf(upload(juan, PDF, "Análisis", TODAY, "OTHER"));
+
+        change(put(fileUrl("restoreFile", juan, fileId))).andExpect(status().isNotFound());
+        change(delete(fileUrl("removeFile", juan, fileId))).andExpect(status().isOk());
+
+        change(delete(fileUrl("removeFile", juan, fileId))).andExpect(status().isNotFound());
+        update(juan, fileId, "Otro", TODAY, "OTHER").andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("File not found"));
+    }
+
+    @Test
+    void changes_return404_whenTheFileBelongsToAnotherPatient() throws Exception {
+        Long fileOfMaria = idOf(upload(maria, PDF, "De María", TODAY, "OTHER"));
+        Long removedOfMaria = idOf(upload(maria, PDF, "Quitado", TODAY, "OTHER"));
+        change(delete(fileUrl("removeFile", maria, removedOfMaria)));
+
+        update(juan, fileOfMaria, "Otro", TODAY, "OTHER").andExpect(status().isNotFound());
+        change(delete(fileUrl("removeFile", juan, fileOfMaria))).andExpect(status().isNotFound());
+        change(put(fileUrl("restoreFile", juan, removedOfMaria))).andExpect(status().isNotFound());
+
+        change(get("/v1/api/patients/getRemovedFiles/" + juan)).andExpect(jsonPath("$.files", empty()));
+        list(maria).andExpect(jsonPath("$.files[*].name", contains("De María")));
+    }
+
+    private ResultActions update(Long patientId, Long fileId, String name, String date, String type) throws Exception {
+        return change(put(fileUrl("updateFile", patientId, fileId)).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\": \"%s\", \"date\": \"%s\", \"type\": \"%s\"}".formatted(name, date, type)));
+    }
+
+    private static String fileUrl(String action, Long patientId, Long fileId) {
+        return "/v1/api/patients/" + action + "/" + patientId + "/" + fileId;
+    }
+
+    private ResultActions change(MockHttpServletRequestBuilder request) throws Exception {
+        return mockMvc.perform(request.header(HttpHeaders.AUTHORIZATION, tokenOf("doctor1@doctor.com")));
     }
 
     private ResultActions upload(Long patientId, byte[] file, String name, String date, String type) throws Exception {

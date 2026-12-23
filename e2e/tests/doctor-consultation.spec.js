@@ -127,7 +127,7 @@ test('the doctor sees the real record of the patient', async ({ page }) => {
   await goBack()
 })
 
-test('the doctor adds a study to the record of the patient and downloads it', async ({ page }) => {
+test('the doctor adds a study to the record of the patient, downloads it, corrects it, removes it and restores it', async ({ page }) => {
   // Without accents: where the system has no UTF-8 locale, Chromium replaces the whole name of the download
   const name = `Hemograma ${Date.now()}`
   const study = Buffer.from('%PDF-1.7 study')
@@ -148,4 +148,20 @@ test('the doctor adds a study to the record of the patient and downloads it', as
   const download = await downloading
   expect(download.suggestedFilename()).toBe(`${name}.pdf`)
   expect(await readFile(await download.path())).toEqual(study)
+
+  const corrected = `${name} completo`
+  await page.getByRole('button', { name: `Corregir ${name}` }).click()
+  await page.getByLabel('Nombre del estudio').fill(corrected)
+  await page.getByRole('button', { name: 'Guardar cambios' }).click()
+  await expect(page.getByText(`Los datos de «${corrected}» quedaron corregidos.`)).toBeVisible()
+
+  await page.getByRole('button', { name: `Quitar ${corrected}` }).click()
+  await expect(page.getByText(`«${corrected}» ya no está en la ficha.`)).toBeVisible()
+  const { files } = await api('get', `patients/getPatientFiles/${patientId}`)
+  expect(files.map((file) => file.name)).not.toContain(corrected)
+  await page.getByRole('button', { name: 'Ver estudios quitados' }).click()
+  await page.getByRole('button', { name: `Restaurar ${corrected}` }).click()
+  await expect(page.getByText(`«${corrected}» volvió a la ficha del paciente.`)).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('button', { name: `Descargar ${corrected}` })).toBeVisible()
 })
