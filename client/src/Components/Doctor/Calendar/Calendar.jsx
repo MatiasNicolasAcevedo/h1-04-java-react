@@ -1,29 +1,25 @@
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import { createAppointment } from "../../../services/appointmentService";
-import { activeAppointments } from "../../../utils/appointments";
 import { formatLongDate } from "../../../utils/dates";
 import { appointmentTypes, formatHour, translateAppointmentType } from "../../../utils/hourMapping";
 import Alert from "../../../helpers/atoms/Alert";
-import Button from "../../../helpers/atoms/Button";
 import AppointmentPicker from "../../../helpers/atoms/AppointmentPicker";
+import Button from "../../../helpers/atoms/Button";
 import Spinner from "../../../helpers/atoms/Spinner";
 import { FIELD_STYLE, LABEL_STYLE } from "../../../helpers/atoms/fieldStyle";
 import SuccesModal from "../../Modals/SucessModal";
 import checkImgSuccess from "../../../Assets/Imgs/checkImgSuccess.svg";
+import useBookingHours from "../../../hooks/useBookingHours";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import PatientBanner from "../PatientBanner/PatientBanner";
 
 export default function CalendarDoctor() {
-  const { authData, consultationPatient: patient, fetchDoctorById, fetchPatientById } =
-    useContext(DoctorContext);
-  const [doctor, setDoctor] = useState(null);
-  const [busy, setBusy] = useState([]);
+  const { authData, consultationPatient: patient } = useContext(DoctorContext);
   const [date, setDate] = useState(null);
   const [hour, setHour] = useState(null);
   const [type, setType] = useState("FOLLOW_UP");
-  const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState(null);
   const [booked, setBooked] = useState(false);
@@ -31,35 +27,7 @@ export default function CalendarDoctor() {
 
   const doctorId = authData?.id;
   const patientId = patient?.id;
-
-  const loadHours = useCallback(async () => {
-    if (!doctorId || !patientId) return;
-    setLoading(true);
-    try {
-      // The record of the patient has the appointments with every doctor
-      const [doctorData, patientData] = await Promise.all([
-        fetchDoctorById(doctorId),
-        fetchPatientById(patientId),
-      ]);
-      setDoctor(doctorData.doctor);
-      setBusy(
-        activeAppointments([
-          ...doctorData.doctor.appointments,
-          ...patientData.patient.appointments,
-        ])
-      );
-    } catch (err) {
-      console.error(err);
-      setDoctor(null);
-      setError("No pudimos cargar tus horarios. Probá de nuevo en unos minutos.");
-    } finally {
-      setLoading(false);
-    }
-  }, [doctorId, patientId, fetchDoctorById, fetchPatientById]);
-
-  useEffect(() => {
-    loadHours();
-  }, [loadHours]);
+  const { doctor, busy, loading, loadHours } = useBookingHours(patientId, setError);
 
   const handleBook = async () => {
     setError(null);

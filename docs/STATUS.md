@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-051_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-050_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -13,10 +13,10 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 544 tests, necesita Docker · client: build ✅, lint ✅, 193 tests |
+| verify.sh | server ✅ · client ✅ | server: 544 tests, necesita Docker · client: build ✅, lint ✅, 204 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
-| Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 46 % (umbral 4 %) · E2E ✅ 9 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor; y el turno que pide y cancela el paciente, que también ve el admin |
+| Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 49 % (umbral 4 %) · E2E ✅ 10 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin |
 | Dependencias (npm) | 🔴 3 críticas, 9 altas (21 en total); sin las de desarrollo, 0 críticas y 9 altas | T-022 bajó de 35 a 14 y T-006 sumó 7, todas de herramientas de test que no llegan a la app · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
 | Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026, T-027 y T-030 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
@@ -38,8 +38,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-050 · el doctor puede cambiar la fecha y la hora de un turno; antes «Reagendar» solo avisaba que no estaba · PR #51
 - 2026-12-23 · 🧠 Claude Code · implementó T-051 · el inicio del paciente muestra su próximo turno real en lugar de actividades inventadas, y los turnos se ven igual en todos los roles · PR #50
 - 2026-12-23 · 🧠 Claude Code · implementó T-049 · la agenda del admin muestra los turnos de todos los doctores, por semana; antes eran inventados · PR #49
 - 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #48
 - 2026-12-23 · 🧠 Claude Code · implementó T-046 · los turnos tienen fecha y estado «atendido»; antes eran «lunes a las 9» y ocupaban el horario para siempre · PR #46
-- 2026-12-23 · 🧠 Claude Code · implementó T-047 · paciente y doctor comparten menú, encabezado y colores, y «Urgencia» ya no simula una llamada · PR #47
