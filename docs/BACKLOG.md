@@ -26,12 +26,12 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
 - Swagger UI no permite probar `addDocumentImages` ni `uploadFile`: no declaran `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
 - Test de `uploadFile` + `getPatientFiles`: guarda los bytes en la base, no usa Cloudinary y se prueba sin red · P2 · 🤖
-- Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()` · P3 · 🧠
+- Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
-- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
+- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL y `javax.mail-api` · P1 · 🤖
 - Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖

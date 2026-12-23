@@ -41,7 +41,8 @@ El back corre en Spring Boot 4.2 sin cambios visibles para el front.
   - El 413 dice «Content Too Large» en vez de «Payload Too Large».
   - `OPTIONS` suma el encabezado `Accept-Query`.
   - Cambian encabezados de caché y descarga de Swagger.
-  - En YAML, que el front no pide, cambia el orden de los campos.
+  - En YAML, que el front no usa, `use-jackson2-defaults` no tiene efecto: los horarios salen como `AvailableHours.NINE_AM(time=09:00)`, enviar `NINE_AM` da 400, las fechas salen como texto y cambia el orden de los campos.
+  - La redirección de `/logout`, que el front no usa, ahora es relativa (la encontró la revisión).
   - Cuando faltan varios campos al crear un doctor o un paciente, el mensaje los nombra en otro orden.
 - La imagen de producción (`server/Dockerfile`) también compila y arranca, en Java 17. En la nube, las imágenes se construyeron agregando el certificado y el proxy del entorno, fuera del repo.
 
