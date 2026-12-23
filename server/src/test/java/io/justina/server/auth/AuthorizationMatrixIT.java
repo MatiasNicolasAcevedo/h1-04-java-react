@@ -30,6 +30,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.method.HandlerMethod;
@@ -386,7 +387,7 @@ class AuthorizationMatrixIT {
         return mockMvc.perform(caller.equals(NOBODY) ? request : as(caller, request));
     }
 
-    private <T extends MockHttpServletRequestBuilder> T as(String caller, T request) {
+    private <T extends AbstractMockHttpServletRequestBuilder<?>> T as(String caller, T request) {
         request.header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtService.getToken(user(CALLERS.get(caller))));
         return request;
     }

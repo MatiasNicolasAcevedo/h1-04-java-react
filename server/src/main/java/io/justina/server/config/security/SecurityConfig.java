@@ -15,9 +15,6 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
-import org.springframework.security.web.util.matcher.OrRequestMatcher;
-import org.springframework.security.web.util.matcher.RequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -36,8 +33,8 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults()) // The filter of CorsConfig: preflights have no token, and a 401 needs its headers
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(publicEndpoints()).permitAll()
-                        .requestMatchers(new AntPathRequestMatcher("/v1/api/auth/admin-register/**")).hasRole("ADMIN")
+                        .requestMatchers("/swagger-ui/**", "/v1/api/auth/login", "/v3/api-docs/**", "/v1/api/render/*").permitAll()
+                        .requestMatchers("/v1/api/auth/admin-register/**").hasRole("ADMIN")
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll() // Or every error would answer 401
                         // Roles without screens have no access. Each controller narrows this down with @PreAuthorize
                         .anyRequest().hasAnyRole("ADMIN", "DOCTOR", "PATIENT"))
@@ -49,15 +46,6 @@ public class SecurityConfig {
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
-    }
-
-    private RequestMatcher publicEndpoints() {
-        return new OrRequestMatcher(
-                new AntPathRequestMatcher("/swagger-ui/**"),
-                new AntPathRequestMatcher("/v1/api/auth/login"),
-                new AntPathRequestMatcher("/v3/api-docs/**"),
-                new AntPathRequestMatcher("/v1/api/render/*")
-        );
     }
 
 }
