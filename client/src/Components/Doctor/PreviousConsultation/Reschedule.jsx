@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import DoctorContext from "../../../context/DoctorContext";
 import Alert from "../../../helpers/atoms/Alert";
@@ -18,8 +18,17 @@ const Reschedule = ({ appointmentId, patientId, onDone, onCancel }) => {
   const [error, setError] = useState(null);
   const { doctor, busy, loading, loadHours } = useBookingHours(patientId, setError);
 
+  const isOpen = useRef(false);
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+    };
+  }, []);
+
   const appointment = doctor?.appointments.find((one) => one.appointmentId === appointmentId);
   const isPending = appointment?.status === "SCHEDULED";
+  const isNoLongerPending = Boolean(doctor) && !isPending;
 
   const handleSave = async () => {
     setError(null);
@@ -33,6 +42,8 @@ const Reschedule = ({ appointmentId, patientId, onDone, onCancel }) => {
         typeOfAppointment: appointment.typeOfAppointment,
         appointmentDescription: appointment.appointmentDescription,
       });
+      // Who left while it was being saved must not be brought back
+      if (!isOpen.current) return;
       // The API also accepts changes to a cancelled one, which stays cancelled
       if (status === "SCHEDULED") onDone(chosen);
       else loadHours();
@@ -52,7 +63,7 @@ const Reschedule = ({ appointmentId, patientId, onDone, onCancel }) => {
 
   if (loading) return <Spinner />;
 
-  const message = doctor && !isPending ? NO_LONGER_PENDING : error;
+  const message = isNoLongerPending ? NO_LONGER_PENDING : error;
 
   return (
     <section aria-label='Reagendar el turno' className='flex flex-col gap-5'>
@@ -88,9 +99,13 @@ const Reschedule = ({ appointmentId, patientId, onDone, onCancel }) => {
             {isSaving ? "Guardando..." : "Confirmar el cambio"}
           </Button>
         )}
-        <Button variant='secondary' onClick={onCancel} disabled={isSaving}>
-          {isPending ? "Dejarlo como está" : "Volver al turno"}
-        </Button>
+        {isNoLongerPending ? (
+          <Button to='/doctorPatient'>Volver a la agenda</Button>
+        ) : (
+          <Button variant='secondary' onClick={onCancel} disabled={isSaving}>
+            Dejarlo como está
+          </Button>
+        )}
       </div>
     </section>
   );

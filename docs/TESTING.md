@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (544 tests, 82 % de líneas), front con infraestructura lista (193 tests, 47 % de líneas), E2E con infraestructura lista (10 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
+Estado hoy: back con infraestructura lista (544 tests, 82 % de líneas), front con infraestructura lista (196 tests, 47 % de líneas), E2E con infraestructura lista (10 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
 
 ## 1. Pirámide y herramientas
 

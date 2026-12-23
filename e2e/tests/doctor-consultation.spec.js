@@ -115,6 +115,9 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
 })
 
 test('the doctor moves an appointment to another date', async ({ page }) => {
+  const scheduled = async () =>
+    (await api('get', `appointments/getByDoctorId/${doctorId}`)).filter((a) => a.status === 'SCHEDULED')
+  const before = await scheduled()
   await page.goto('/doctorPatient')
   await page.getByRole('button', { name: /Pendiente/ }).first().click()
   await page.getByRole('button', { name: 'Reagendar' }).click()
@@ -130,13 +133,12 @@ test('the doctor moves an appointment to another date', async ({ page }) => {
   await page.reload()
   await expect(page.getByText(date, { exact: true })).toBeVisible()
   await expect(page.getByText(/^Vas a poder iniciar la consulta el/)).toBeVisible()
-  await page.getByRole('button', { name: 'Volver' }).click()
-  await page.getByRole('button', { name: 'Semana siguiente' }).waitFor()
-  const appointments = await api('get', `appointments/getByDoctorId/${doctorId}`)
-  const dayNumber = date.match(/\d+/)[0].padStart(2, '0')
-  expect(appointments).toContainEqual(
-    expect.objectContaining({ patientId, status: 'SCHEDULED', appointmentDate: expect.stringMatching(new RegExp(`-${dayNumber}$`)) })
-  )
+  const after = await scheduled()
+  const moved = after.filter((a) => before.some((b) => b.appointmentId === a.appointmentId && b.appointmentDate !== a.appointmentDate))
+  expect(after).toHaveLength(before.length)
+  expect(moved).toHaveLength(1)
+  const longDate = new Date(`${moved[0].appointmentDate}T12:00`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long' })
+  expect(date).toContain(longDate)
 })
 
 test('the doctor sees the real record of the patient', async ({ page }) => {

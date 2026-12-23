@@ -34,4 +34,4 @@ El doctor cambia la fecha y la hora de un turno suyo desde «Pre-Consulta», ent
 - Se borró `previousConsultation.css`, sin uso.
 
 ## Resultado
-- PR: [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51) · Qué cambió: «Reagendar» funciona · Tests: 8 más en el front y 1 E2E · Pendientes: aviso al paciente (backlog)
+- PR: [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51) · Qué cambió: «Reagendar» funciona · Tests: 11 más en el front y 1 E2E · Pendientes: aviso al paciente (backlog)

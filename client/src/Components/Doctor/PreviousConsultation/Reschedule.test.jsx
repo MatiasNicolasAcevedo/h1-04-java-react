@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom'
 import { DoctorProvider } from '../../../context/DoctorContext'
 import { fixToday } from '../../../test/fixedToday'
 import { server } from '../../../test/msw/server'
@@ -46,7 +46,8 @@ const openAppointment = (changes = {}) => {
     <DoctorProvider>
       <MemoryRouter initialEntries={[{ pathname: '/previous-consultation', state: { patient: { ...patient, ...changes } } }]}>
         <Routes>
-          <Route path='/previous-consultation' element={<PreviousConsultation />} />
+          <Route path='/previous-consultation' element={<><Link to='/doctorPatient'>Turnos</Link><PreviousConsultation /></>} />
+          <Route path='/doctorPatient' element={<h1>Agenda</h1>} />
         </Routes>
       </MemoryRouter>
     </DoctorProvider>
@@ -54,6 +55,13 @@ const openAppointment = (changes = {}) => {
 }
 const press = async (name) => userEvent.click(await screen.findByRole('button', { name }))
 const offeredHours = () => screen.getAllByRole('button', { name: /[AP]M$/ }).map((button) => button.textContent)
+
+// An answer that arrives when the test says so
+const heldAnswer = () => {
+  let release
+  const held = new Promise((resolve) => { release = resolve })
+  return { release, answer: async (body) => { await held; return moved(body) } }
+}
 
 describe('rescheduling an appointment', () => {
   fixToday()
@@ -124,14 +132,16 @@ describe('rescheduling an appointment', () => {
     expect(screen.queryByText('¡Turno reagendado!')).not.toBeInTheDocument()
   })
 
-  it('does not offer dates when the patient had already cancelled it', async () => {
-    apiAnswers([{ ...current, status: 'CANCELLED' }])
+  it.each(['CANCELLED', 'ATTENDED'])('only offers the agenda when it was already %s', async (status) => {
+    apiAnswers([{ ...current, status }])
     openAppointment()
 
     await press('Reagendar')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('ya no se puede reagendar')
     expect(screen.queryByRole('button', { name: monday })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Volver a la agenda' }))
+    expect(screen.getByRole('heading', { name: 'Agenda' })).toBeInTheDocument()
   })
 
   it('does not say it was moved when the patient cancelled it meanwhile', async () => {
@@ -161,6 +171,41 @@ describe('rescheduling an appointment', () => {
 
     expect(await screen.findByRole('button', { name: monday })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('is saved once, with the choice that was confirmed', async () => {
+    apiAnswers()
+    const { release, answer } = heldAnswer()
+    const requests = updateAnswers(answer)
+    openAppointment()
+    await press('Reagendar')
+    await press(monday)
+    await press('10:00 AM')
+
+    await userEvent.dblClick(screen.getByRole('button', { name: 'Confirmar el cambio' }))
+    await press('2:00 PM')
+    release()
+
+    expect(await screen.findByText(/^Ana Gómez: lunes 28 de diciembre, 10:00 AM\./)).toBeInTheDocument()
+    expect(requests).toHaveLength(1)
+  })
+
+  it('does not bring back a doctor who left while it was being saved', async () => {
+    apiAnswers()
+    const { release, answer } = heldAnswer()
+    const requests = updateAnswers(answer)
+    openAppointment()
+    await press('Reagendar')
+    await press(monday)
+    await press('10:00 AM')
+    await press('Confirmar el cambio')
+    await waitFor(() => expect(requests).toHaveLength(1))
+
+    await userEvent.click(screen.getByRole('link', { name: 'Turnos' }))
+    release()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+
+    expect(screen.getByRole('heading', { name: 'Agenda' })).toBeInTheDocument()
   })
 
   it('is not offered for an attended appointment', async () => {
