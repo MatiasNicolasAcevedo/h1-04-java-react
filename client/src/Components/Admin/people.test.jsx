@@ -139,7 +139,7 @@ describe('patients of the admin', () => {
   it.each([
     ['the email is repeated', () => HttpResponse.json({ message: 'Email already exists.' }, { status: 400 }), 'Ya hay una cuenta con este correo.'],
     ['the API rejects it', () => HttpResponse.json({ message: 'could not execute statement' }, { status: 400 }), /^No se guardó\. Revisá los datos/],
-    ['the server fails', failed, 'No pudimos guardar. Probá de nuevo en unos minutos.'],
+    ['the server fails', failed, /ya estén en otra cuenta, también de otro rol\. Si no es eso, probá de nuevo/],
     ['the connection is cut', () => HttpResponse.error(), /puede que se haya guardado/],
   ])('keeps what was written and says what happened when %s', async (_case, respond, message) => {
     answer('post', 'patients/create', respond)

@@ -20,9 +20,10 @@ const REPEATED = {
 
 const failureMessage = (status) => {
   if (!status) return "Se cortó la conexión y puede que se haya guardado: buscá a la persona en la lista antes de probar otra vez.";
+  // Also a 500: it is the answer when a new doctor repeats the email or the document of someone with another role
   return status < 500
     ? "No se guardó. Revisá los datos: puede que el correo o el documento ya estén en otra cuenta."
-    : "No pudimos guardar. Probá de nuevo en unos minutos.";
+    : "No se guardó. Puede que el correo o el documento ya estén en otra cuenta, también de otro rol. Si no es eso, probá de nuevo en unos minutos.";
 };
 
 // The account of a new person. `extra` has the empty fields of one role, `validateExtra` checks them and `renderExtra` shows them
