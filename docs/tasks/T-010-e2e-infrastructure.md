@@ -39,9 +39,9 @@ Ningún test cubre los flujos de punta a punta (auditoría §4.7). En la auditor
 - La configuración sale siempre de los `.env.example`; `client/.env` y `server/.env` no cambian el resultado.
 - Los tests bloquean todo lo que no sea `localhost` (íconos, fuentes): el resultado no depende de internet.
 - Probado que falla: con la redirección del paciente rota, `e2e.sh` termina en 1; con una pantalla más ancha que el celular, también.
-- El control de ancho corre solo en 375 px, como pide la tarea. En 1280 px encontró un error real en la agenda del admin (la página mide 2082 px): quedó en el backlog.
+- El control de ancho corre en los dos tamaños y encontró un error real: la agenda del admin era más ancha que la pantalla (2082 px en 1280; en 375 px, 394 en CI, según la fuente instalada). Se corrigió acá con una clase (`min-w-0` en el `<main>` de `Admin.jsx`) porque sin eso el job no queda en verde: ahora se desplaza la tabla y no la página.
 - Se sumó `e2e/` a Dependabot.
 - Sin verificar: Windows y macOS (todo se probó en Linux).
 
 ## Resultado
-- PR: [#26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26) · Qué cambió: `e2e/`, `scripts/e2e.sh`, job `e2e` en CI · Tests agregados: `login.spec.js` (4 tests × 2 tamaños) · Pendientes → nuevas tareas: ancho de la agenda del admin y agenda vacía los domingos (backlog)
+- PR: [#26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26) · Qué cambió: `e2e/`, `scripts/e2e.sh`, job `e2e` en CI y ancho de la agenda del admin · Tests agregados: `login.spec.js` (4 tests × 2 tamaños) · Pendientes → nuevas tareas: agenda del admin vacía los domingos en el celular (backlog)

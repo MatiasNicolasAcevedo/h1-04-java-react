@@ -30,7 +30,6 @@ const login = async (page, email, secret) => {
   await page.getByRole('button', { name: 'Continuar' }).click()
 }
 
-// Only on mobile: at 1280 px the admin agenda is wider than the screen (docs/BACKLOG.md).
 // Compared with the configured size: on mobile, window.innerWidth grows with the content
 const expectNoHorizontalOverflow = async (page) => {
   const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
@@ -38,19 +37,19 @@ const expectNoHorizontalOverflow = async (page) => {
 }
 
 for (const { role, email, url, content } of roles) {
-  test(`redirects the ${role} to ${url} after login`, async ({ page, isMobile }) => {
+  test(`redirects the ${role} to ${url} after login`, async ({ page }) => {
     await login(page, email, password)
 
     await expect(page).toHaveURL(url)
     await expect(content(page)).toBeVisible()
-    if (isMobile) await expectNoHorizontalOverflow(page)
+    await expectNoHorizontalOverflow(page)
   })
 }
 
-test('shows an error and stays on the login page when the credentials are invalid', async ({ page, isMobile }) => {
+test('shows an error and stays on the login page when the credentials are invalid', async ({ page }) => {
   await login(page, 'doctor1@doctor.com', 'wrong-password')
 
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(page).toHaveURL('/login')
-  if (isMobile) await expectNoHorizontalOverflow(page)
+  await expectNoHorizontalOverflow(page)
 })

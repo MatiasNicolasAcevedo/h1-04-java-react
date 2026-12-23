@@ -87,7 +87,6 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 - `PrivateRoute.jsx`: `<Navigate to='/' />` sin `replace`; el botón «Atrás» vuelve a la página privada y rebota otra vez a `/` · P2 · 🤖
 - `DoctorContext.jsx`: borrar la copia vieja del componente, comentada al final · P3 · 🤖
-- La agenda del admin es más ancha que la pantalla en 1280 px (2082 px) y corre toda la página: falta `min-w-0` en el `<main>` de `Admin.jsx`. Al arreglarlo, quitar el `if (isMobile)` de `e2e/tests/login.spec.js` · P2 · 🤖
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
