@@ -149,6 +149,18 @@ describe('record of the patient, seen by the doctor', () => {
     expect(entries).toEqual(records[7].medicalHistory)
   })
 
+  it.each([
+    ['/medicalHistory', { medicalHistory: null }, 'La historia clínica de este paciente no tiene entradas.'],
+    ['/patientMedication', { treatments: null }, 'Este paciente no tiene medicación activa.'],
+    ['/patientMedication', { treatments: [{ id: 1, medicalPrescriptions: null }] }, 'Este paciente no tiene medicación activa.'],
+    ['/treatmentFollowUp', { treatments: null }, 'Este paciente no tiene tratamientos activos.'],
+  ])('%s accepts a record with missing lists: %j', async (path, patient, message) => {
+    server.use(http.get('*/v1/api/patients/getPatientById/:id', () => HttpResponse.json({ patient })))
+    renderPage(path)
+
+    expect(await screen.findByText(message)).toBeInTheDocument()
+  })
+
   it('downloads a study with the type of its content', async () => {
     // jsdom does not have it
     const createObjectURL = vi.fn(() => 'blob:study')
@@ -208,6 +220,8 @@ describe('record of the patient, seen by the doctor', () => {
     renderPage('/medicalHistory')
     await screen.findByText('Cirugía en 2019')
 
+    // The answer for Juan never arrives, so what is seen is what there was before it
+    server.use(http.get('*/v1/api/patients/getPatientById/8', () => new Promise(() => {})))
     await userEvent.click(screen.getByRole('button', { name: 'Ver a Juan' }))
 
     expect(screen.getByRole('heading', { name: 'Juan Pérez' })).toBeInTheDocument()

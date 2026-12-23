@@ -47,7 +47,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
 - Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
 - Cargar estudios desde una pantalla, con nombre, fecha y tipo: la API guarda solo el contenido del archivo y ninguna pantalla los sube, así que «Estudios» sale vacío · P1 · 🧠
-- Las entradas de la historia clínica no tienen fecha ni autor · P1 · 🧠
+- Las entradas de la historia clínica no tienen fecha ni autor, y la base no garantiza su orden ni el de los archivos (falta `@OrderColumn` en `Patient.java`) · P1 · 🧠
 - «Pre-Consulta» muestra como «Motivo de la cita» los tratamientos del paciente, no el motivo del turno (`PreviousConsultation.jsx`) · P2 · 🤖
 - Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠

@@ -37,4 +37,4 @@ Esas pantallas muestran lo que la API tiene del paciente atendido, y dicen qué 
 - Se borraron los componentes, estilos e imágenes que quedaron sin uso.
 
 ## Resultado
-- PR: [#42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42) · Qué cambió: las cuatro pantallas muestran datos reales · Tests: 20 más en el front y 1 E2E · Pendientes: cargar estudios desde una pantalla (backlog)
+- PR: [#42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42) · Qué cambió: las cuatro pantallas muestran datos reales · Tests: 24 más en el front y 1 E2E · Pendientes: cargar estudios desde una pantalla (backlog)
