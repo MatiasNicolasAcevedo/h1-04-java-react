@@ -38,7 +38,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · implementó T-050 · el doctor puede cambiar la fecha y la hora de un turno; antes «Reagendar» solo avisaba que no estaba · PR #50
+- 2026-12-23 · 🧠 Claude Code · implementó T-050 · el doctor puede cambiar la fecha y la hora de un turno; antes «Reagendar» solo avisaba que no estaba · PR #51
 - 2026-12-23 · 🧠 Claude Code · implementó T-049 · la agenda del admin muestra los turnos de todos los doctores, por semana; antes eran inventados · PR #49
 - 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #48
 - 2026-12-23 · 🧠 Claude Code · implementó T-046 · los turnos tienen fecha y estado «atendido»; antes eran «lunes a las 9» y ocupaban el horario para siempre · PR #46
