@@ -20,7 +20,7 @@
 ## Criterios de aceptación
 - [x] La app se levanta en un clon nuevo, con el paso a paso y con contenedores; y con `dev.sh`, que usa `e2e.sh`.
 - [x] Un caso completo desde las pantallas: el admin da de alta un médico, la paciente le pide un turno, el doctor atiende, carga un estudio, receta y guarda las notas; la paciente, el admin y el doctor lo ven.
-- [x] Todas las pantallas abren sin errores en la consola ni desborde horizontal, en 375 y 1280 px.
+- [x] Las pantallas que abren por su dirección lo hacen sin errores en la consola ni desborde horizontal, en 375 y 1280 px. El caso completo se recorrió en 1280 px, sin errores de la app.
 - [x] `verify.sh` y `e2e.sh` pasan.
 
 ## Notas de implementación

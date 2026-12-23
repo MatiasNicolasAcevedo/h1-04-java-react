@@ -81,7 +81,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Newsletter de la landing: guardar los correos (hoy dice «Próximamente») · P3 · 🧠
 - Si el navegador corta un pedido, el back lo registra como `ERROR Unexpected error`: tratar aparte `AsyncRequestNotUsableException` (`GlobalExceptionHandler`) · P3 · 🤖
 - Overflow horizontal de la landing en 768 px · P3 · 🤖
-- Lazy routes para bajar el bundle de 549 kB · P3 · 🤖
+- Lazy routes para bajar el bundle de 547 kB · P3 · 🤖
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
