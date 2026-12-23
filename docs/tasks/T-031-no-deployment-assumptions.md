@@ -29,4 +29,4 @@ Ninguna dirección pública escrita en el código: se definen al publicar, y si 
 - `verify.sh` compila con la dirección local, porque solo comprueba que compile.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) · Qué cambió: ver Alcance · Tests agregados: 5 · Pendientes: ninguno
+- PR: [#31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31) · Qué cambió: ver Alcance · Tests agregados: 5 · Pendientes: ninguno
