@@ -34,4 +34,4 @@ Las pantallas del doctor usan las mismas piezas, y se nota qué funciona y qué 
 - Los íconos de `Alert` no se veían (dependían de un script que la app no carga).
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: las pantallas del doctor comparten piezas y textos · Tests: 13 más en el front · Pendientes: pantallas del paciente y administración
+- PR: [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48) · Qué cambió: las pantallas del doctor comparten piezas y textos · Tests: 13 más en el front · Pendientes: pantallas del paciente y administración

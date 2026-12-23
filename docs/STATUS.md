@@ -39,7 +39,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Turnos con fecha | Sumarles fecha y un estado «atendido»: hoy son «lunes a las 9», sin semana, y el horario queda ocupado hasta que alguien cancele el turno | la agenda real del doctor y del paciente |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #PRNUM
+- 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #48
 - 2026-12-23 · 🧠 Claude Code · implementó T-047 · paciente y doctor comparten menú, encabezado y colores, y «Urgencia» ya no simula una llamada · PR #47
 - 2026-12-23 · 🧠 Claude Code · implementó T-045 · un estudio cargado por error se puede corregir, quitar de la ficha y restaurar · PR #45
 - 2026-12-23 · 🧠 Claude Code · implementó T-044 · el doctor carga estudios en la ficha del paciente, con nombre, fecha y tipo; antes «Estudios» salía siempre vacío · PR #44
