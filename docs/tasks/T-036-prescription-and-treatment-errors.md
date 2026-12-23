@@ -20,7 +20,7 @@ Una receta incompleta no se guarda, lo que no existe responde 404 y el límite d
 
 ## Tests
 - `TreatmentFlowIT`: los dos casos que fijaban el 500 pasan a esperar 404; se suman recetas con campos vacíos, dosis con números y los demás 404.
-- `PatientRecordIT`: 5000 caracteres por entrada se aceptan y 5001 no, al reemplazar y al dar de alta.
+- `PatientRecordIT`: 5000 caracteres por entrada se aceptan y 5001 no, al reemplazar; al dar de alta se prueba el rechazo de 5001.
 
 ## Criterios de aceptación
 - [x] `cd server && ./mvnw -q test -Dtest='TreatmentFlowIT,PatientRecordIT'` pasa, y los casos nuevos de error fallan con el código anterior.
@@ -28,10 +28,10 @@ Una receta incompleta no se guarda, lo que no existe responde 404 y el límite d
 - [x] `./scripts/verify.sh` pasa y la cobertura no baja.
 
 ## Notas de implementación
-- **Decisión:** las reglas de la receta existían pero nunca se aplicaban, y prohibían los números. Aplicadas tal cual, `500mg` (así están las del seed) habría dado 400. Ahora aceptan letras, números, espacios y `, . : / % ( ) -`.
+- **Decisión:** las reglas de la receta existían pero nunca se aplicaban, y prohibían los números. Aplicadas tal cual, `500mg` (así están las del seed) habría dado 400. Ahora la dosis y la frecuencia aceptan letras, números, espacios y `, . : / % ( ) -`; las indicaciones son texto libre, como en los tratamientos.
 - El límite es por entrada, igual que en `addMedicalHistory`; el mensaje lo aclara.
 - Un 404 en recetas va sin cuerpo, como ya estaba previsto en ese controller.
 - Se borraron `TreatmentNotFoundException` y `MedicalPrescriptionNotFoundException`: nadie las lanzaba, y esa era la causa del 500.
 
 ## Resultado
-- PR: [#36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36) · Qué cambió: validación, 404 y límite · Tests: 21 más (450 en el back) · Pendientes: los del backlog
+- PR: [#36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36) · Qué cambió: validación, 404 y límite · Tests: 23 más (452 en el back) · Pendientes: los del backlog

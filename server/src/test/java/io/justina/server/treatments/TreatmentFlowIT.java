@@ -229,6 +229,19 @@ class TreatmentFlowIT {
         savePrescription("PUT", unassignedPrescription(), body).andExpect(status().isOk()).andExpect(jsonPath("$.doseSize").value(doseSize));
     }
 
+    /** Indications are free text, as in a treatment. */
+    @ParameterizedTest
+    @ValueSource(strings = {"POST", "PUT"})
+    void savePrescription_acceptsAnySymbolInTheIndications(String method) throws Exception {
+        String indications = "Si la fiebre es > 38°: 1 más; si no, «reposo» + agua";
+        String body = prescriptionBody("500mg", anyMedication().getId()).replace("Con las comidas", indications);
+
+        savePrescription(method, unassignedPrescription(), body)
+
+                .andExpect(status().is2xxSuccessful())
+                .andExpect(jsonPath("$.indications").value(indications));
+    }
+
     private ResultActions addTreatment(Long patientId) throws Exception {
         return call(HttpMethod.POST, "/treatments/addTreatmentToPatient", """
                 {"treatmentName": "Control renal", "indications": "Reposo y dieta", "patientId": %d}

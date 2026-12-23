@@ -23,7 +23,6 @@ public class MedicalPrescriptionRequestDTO {
 
     @NotBlank(message = "Indications are required.")
     @Size(max = 255, message = "Indications must not exceed 255 characters.")
-    @Pattern(regexp = "^[\\p{L}\\p{N}\\s,.:/%()-]+$", message = "Indications should only contain letters, numbers, spaces, and common punctuation.")
     private String indications;
 
     @NotNull(message = "Medication ID is required.")
