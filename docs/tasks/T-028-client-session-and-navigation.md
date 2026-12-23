@@ -37,4 +37,4 @@ Cada caso termina en una pantalla que se entiende, y nunca en los datos de otro 
 - `PreviousConsultation` pedía los turnos con el id del doctor como si fuera de paciente y descartaba la respuesta: se quitó el pedido.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) · Qué cambió: ver Alcance · Tests agregados: 15 · Pendientes → backlog: `QueryCompletion` muestra siempre «Laura Gomez»
+- PR: [#27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27) · Qué cambió: ver Alcance · Tests agregados: 15 · Pendientes → backlog: `QueryCompletion` muestra siempre «Laura Gomez»

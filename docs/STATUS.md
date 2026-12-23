@@ -5,7 +5,7 @@ _Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesió
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y terminar la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) (T-028); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- Último PR de tarea: [#27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27) (T-028); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
 - **Próximo paso:** T-010 · E2E Playwright + `scripts/e2e.sh` · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-22 · 🧠 Claude Code · implementó T-028 · la sesión vencida se cierra y lo explica; el login dice qué pasó; el doctor ya no ve pantallas en blanco ni la historia de otro paciente · PR #NN
+- 2026-12-22 · 🧠 Claude Code · implementó T-028 · la sesión vencida se cierra y lo explica; el login dice qué pasó; el doctor ya no ve pantallas en blanco ni la historia de otro paciente · PR #27
 - 2026-12-22 · 🧠 Claude Code · implementó T-027 · subir una imagen ya no crea ni modifica archivos en el servidor · PR #25
 - 2026-12-22 · 🧠 Claude Code · implementó T-016 · sin sesión, las páginas privadas llevan al inicio en vez de quedar en «Loading...» · PR #24
 - 2026-12-22 · 🧠 Claude Code · implementó T-006 · el front tiene tests (Vitest) y el gate los corre con umbral de cobertura · PR #21
