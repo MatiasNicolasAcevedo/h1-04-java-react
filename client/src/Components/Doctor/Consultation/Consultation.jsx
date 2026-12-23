@@ -90,7 +90,7 @@ const Consultation = () => {
       </section> */}
         <MainRecords patient={patient} />
         {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
-        <SpeechRecognition key={location.key} />
+        <SpeechRecognition key={location.key} consultationKey={location.key} />
       </div>
       <div>
         {error && <Alert type='error' message={error} />}

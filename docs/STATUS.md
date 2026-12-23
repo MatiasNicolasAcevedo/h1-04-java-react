@@ -14,7 +14,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 472 tests, necesita Docker · client: build ✅, lint ✅, 56 tests |
+| verify.sh | server ✅ · client ✅ | server: 472 tests, necesita Docker · client: build ✅, lint ✅, 61 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
 | Cobertura / E2E | back 81 % de líneas (umbral 24 %) · front 27 % (umbral 4 %) · E2E ✅ 5 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno y las notas del doctor |

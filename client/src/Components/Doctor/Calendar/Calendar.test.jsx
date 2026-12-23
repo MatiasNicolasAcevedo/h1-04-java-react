@@ -127,5 +127,38 @@ describe('next appointment chosen by the doctor', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar tus horarios')
     expect(screen.queryByRole('button', { name: 'Lunes' })).not.toBeInTheDocument()
+
+    apiAnswers()
+    await choose('Reintentar')
+
+    expect(await screen.findByRole('button', { name: 'Lunes' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('books once when Agendar is clicked twice', async () => {
+    apiAnswers()
+    const requests = bookingAnswers(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 30))
+      return created()
+    })
+    openCalendar()
+    await choose('Lunes')
+    await choose('9:00 AM')
+
+    await userEvent.dblClick(screen.getByRole('button', { name: 'Agendar' }))
+
+    expect(await screen.findByText('¡Turno agendado!')).toBeInTheDocument()
+    expect(requests).toHaveLength(1)
+  })
+
+  it('asks for the hour again when the day changes', async () => {
+    apiAnswers()
+    openCalendar()
+    await choose('Lunes')
+    await choose('9:00 AM')
+
+    await choose('Viernes')
+
+    expect(screen.queryByRole('button', { name: 'Agendar' })).not.toBeInTheDocument()
   })
 })

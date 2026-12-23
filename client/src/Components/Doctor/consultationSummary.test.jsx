@@ -7,6 +7,7 @@ import DoctorContext, { DoctorProvider } from '../../context/DoctorContext'
 import { server } from '../../test/msw/server'
 import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
+import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
 import QueryCompletion from './QueryCompletion/QueryCompletion'
 import Recipe from './Recipe/Recipe'
 import RecipeRegister from './Recipe/RecipeRegister'
@@ -56,6 +57,7 @@ const startConsultation = () => {
           <Route path='/doctorPatient' element={<Appointments />} />
           <Route path='/consultation' element={<Consultation />} />
           <Route path='/query-completion' element={<QueryCompletion />} />
+          <Route path='/medicalHistory' element={<MedicalHistory />} />
           <Route path='/doctorCalendar' element={<Calendar />} />
           <Route path='/doctorRecipe' element={<Recipe />} />
           <Route path='/doctorRecipeRegister' element={<RecipeRegister />} />
@@ -137,6 +139,56 @@ describe('summary of a consultation', () => {
 
     await saveSummary()
     expect(savedNotes).toEqual([['7', 'Presión normal']])
+  })
+
+  it('saves the notes once when the button is clicked twice', async () => {
+    server.use(
+      http.put('*/v1/api/patients/addMedicalHistory/:id', async ({ request }) => {
+        savedNotes.push(await request.json())
+        await new Promise((resolve) => setTimeout(resolve, 30))
+        return HttpResponse.json({ patient: {} })
+      })
+    )
+    startConsultation()
+    await finishConsultation('Presión normal')
+
+    await userEvent.dblClick(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+
+    expect(await screen.findByText('Listo!')).toBeInTheDocument()
+    expect(savedNotes).toHaveLength(1)
+  })
+
+  it('keeps the notes when looking at the medical history and coming back', async () => {
+    startConsultation()
+    await userEvent.type(await screen.findByRole('textbox'), 'Presión normal')
+    await userEvent.click(screen.getByRole('link', { name: /Historia Clinica/ }))
+
+    await userEvent.click(await screen.findByRole('button', { name: /Historial Medico/ }))
+
+    expect(await screen.findByRole('textbox')).toHaveValue('Presión normal')
+    await finishConsultation()
+    expect(screen.getByText('Presión normal')).toBeInTheDocument()
+  })
+
+  it('keeps the notes that could not be saved when going back to the consultation, and forgets the saved ones', async () => {
+    server.use(
+      http.put('*/v1/api/patients/addMedicalHistory/:id', () => new HttpResponse(null, { status: 500 }), { once: true })
+    )
+    const goBack = () => userEvent.click(screen.getByRole('button', { name: /Recomendaciones y recetas/ }))
+    startConsultation()
+    await finishConsultation('Presión normal')
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+    await screen.findByRole('alert')
+
+    await goBack()
+    expect(await screen.findByRole('textbox')).toHaveValue('Presión normal')
+
+    await finishConsultation(' y estable')
+    await saveSummary()
+    expect(savedNotes).toEqual([['7', 'Presión normal y estable']])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ir al principio' }))
+    expect(await screen.findByRole('textbox')).toHaveValue('')
   })
 
   it('asks to shorten notes longer than what the API accepts before leaving the consultation', async () => {
@@ -232,8 +284,11 @@ describe('summary of a consultation', () => {
     startConsultation()
     await finishConsultation('Presión normal')
     await saveSummary()
+    await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
+    await userEvent.type(await screen.findByRole('textbox'), 'Dolor lumbar')
+    await userEvent.click(screen.getByRole('button', { name: /Consulta$/ }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Presión normal')
+    expect(screen.getByRole('status')).toHaveTextContent('Dolor lumbar')
 
     await userEvent.click(screen.getByRole('button', { name: 'Salir' }))
     expect(screen.getByRole('status')).toBeEmptyDOMElement()

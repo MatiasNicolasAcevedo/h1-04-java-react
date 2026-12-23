@@ -1,9 +1,10 @@
+/* eslint-disable react/prop-types */
 import { useContext, useEffect, useState } from "react";
 import useSpeechRecognition from "../../../hooks/useSpeechRecognition";
 import speak from "../../../Assets/Imgs/speak.png";
 import DoctorContext from "../../../context/DoctorContext";
 
-export default function SpeechRecognition() {
+export default function SpeechRecognition({ consultationKey }) {
   const {
     text: recognizedText,
     listening,
@@ -12,14 +13,18 @@ export default function SpeechRecognition() {
     hasRecognitionSupport,
   } = useSpeechRecognition();
 
-  const [text, setText] = useState("");
+  const { recognizedText: draft, setRecognizedText, draftKey, setDraftKey } = useContext(DoctorContext);
 
-  const { setRecognizedText } = useContext(DoctorContext);
+  // Coming back to the same consultation keeps what was written
+  const [text, setText] = useState(draftKey === consultationKey ? draft : "");
 
-  // The notes on screen start empty: forget the ones from the previous patient too
+  // Another consultation starts empty: forget the notes of the previous patient
   useEffect(() => {
-    setRecognizedText("");
-  }, [setRecognizedText]);
+    if (draftKey !== consultationKey) {
+      setRecognizedText("");
+      setDraftKey(consultationKey);
+    }
+  }, [draftKey, consultationKey, setRecognizedText, setDraftKey]);
 
   useEffect(() => {
     if (recognizedText) {

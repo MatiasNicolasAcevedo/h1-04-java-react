@@ -175,6 +175,18 @@ export default function CalendarDoctor() {
         </div>
       )}
 
+      {!doctor && (
+        <button
+          onClick={() => {
+            setError(null);
+            loadHours();
+          }}
+          className='start-consultation'
+        >
+          Reintentar
+        </button>
+      )}
+
       {selectedHour && (
         <button onClick={handleBook} disabled={isSaving} className='start-consultation'>
           {isSaving ? "Agendando..." : "Agendar"}

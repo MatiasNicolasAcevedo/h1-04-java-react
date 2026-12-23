@@ -18,7 +18,7 @@ const QueryCompletion = () => {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const { authData, notes, setNotes, consultationPatient: patient } = useContext(DoctorContext);
+  const { authData, notes, setNotes, setRecognizedText, consultationPatient: patient } = useContext(DoctorContext);
 
   const hasNotes = notes.trim() !== "";
 
@@ -33,8 +33,10 @@ const QueryCompletion = () => {
     try {
       await addMedicalHistory(authData.token, patient.id, notes.trim());
       setSavedNotes(notes);
-      // Coming back to this page must not save them twice, nor touch the notes of another consultation
-      setNotes((current) => (current === notes ? "" : current));
+      // Coming back must not save them twice, nor touch the notes of another consultation
+      const forgetSaved = (current) => (current === notes ? "" : current);
+      setNotes(forgetSaved);
+      setRecognizedText(forgetSaved);
       setShowPopUp(true);
     } catch (err) {
       console.error(err);
@@ -76,7 +78,8 @@ const QueryCompletion = () => {
         </section>
       </div>
       <div>
-        <section className='footer-query-buttons'>
+        {/* Leaving in the middle of saving could end up saving the notes twice */}
+        <section className={`footer-query-buttons ${isSaving ? "invisible" : ""}`}>
           <Link to='/doctorCalendar' className='B'>
             <img src={agendarTurno} alt='AgendarTurno' />
             Agendar turno

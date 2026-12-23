@@ -37,7 +37,8 @@ El turno y las notas quedan guardados, y el aviso de éxito aparece solo si la A
 - El turno que se está atendiendo sigue activo, así que su día y hora no se ofrecen. Darlo por atendido necesita una decisión (backlog).
 - El paciente puede leer su historia clínica por la API (matriz de permisos), así que también estas notas. Hoy ninguna pantalla del paciente las muestra.
 - El límite de 5000 caracteres se avisa antes de salir de la consulta, donde todavía se pueden acortar.
+- La revisión encontró que las notas se borraban al salir de la consulta y volver (ya pasaba antes). Ahora se conservan mientras sea la misma consulta, y se olvidan al guardarlas, al abrir otra o al cerrar la sesión.
 - El seed no tiene turnos: el E2E crea el suyo por la API, con un doctor y un paciente distintos en escritorio y en celular.
 
 ## Resultado
-- PR: [#40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40) · Qué cambió: el turno y las notas se guardan de verdad · Tests: 10 más en el front y 1 E2E · Pendientes: la receta (T-041)
+- PR: [#40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40) · Qué cambió: el turno y las notas se guardan de verdad · Tests: 15 más en el front y 1 E2E · Pendientes: la receta (T-041)
