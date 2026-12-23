@@ -15,7 +15,7 @@ const Treatment = ({ treatment }) => {
     <RecordCard title={treatment.treatmentName}>
       <p>{treatment.indications}</p>
       <p>Medicación: {medications.length > 0 ? medications.join(", ") : "sin recetas activas"}</p>
-      <p className='text-sm text-[#5A5555]'>Desde el {formatDate(treatment.startDate)}</p>
+      <p className='mt-1 text-sm text-gray-600'>Desde el {formatDate(treatment.startDate)}</p>
     </RecordCard>
   );
 };
@@ -31,7 +31,7 @@ const TreatmentFollowUp = () => (
       const previous = treatments.filter(({ active }) => active === false);
       return (
         <>
-          <h3 className='mb-3'>Tratamientos actuales</h3>
+          <h3 className='mb-3 font-semibold text-gray-800'>Tratamientos actuales</h3>
           {current.length > 0 ? (
             current.map((treatment) => <Treatment key={treatment.id} treatment={treatment} />)
           ) : (
@@ -39,13 +39,13 @@ const TreatmentFollowUp = () => (
           )}
           {previous.length > 0 && (
             <>
-              <h3 className='mb-3'>Tratamientos anteriores</h3>
+              <h3 className='mb-3 font-semibold text-gray-800'>Tratamientos anteriores</h3>
               {previous.map((treatment) => (
                 <Treatment key={treatment.id} treatment={treatment} />
               ))}
             </>
           )}
-          <p className='text-sm text-[#5A5555]'>
+          <p className='mt-1 text-sm text-gray-600'>
             La adherencia, la alimentación y la actividad física del paciente todavía no se registran.
           </p>
         </>

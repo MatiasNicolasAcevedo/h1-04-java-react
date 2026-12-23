@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import PropTypes from "prop-types";
 import DoctorContext from "../../../../context/DoctorContext";
+import Button from "../../../../helpers/atoms/Button";
 import Alert from "../../../../helpers/atoms/Alert";
 import { downloadPatientFile, removePatientFile } from "../../../../services/patientServices";
 import { FILE_TYPES, saveFile } from "../../../../utils/files";
@@ -8,8 +9,6 @@ import { studyShape } from "../../../../utils/studies";
 import RecordCard from "../RecordCard";
 import StudyDetails from "./StudyDetails";
 import { NOT_IN_RECORD } from "./StudyForm";
-
-const linkStyle = "text-blueColor font-bold";
 
 // `change` runs a change to the studies, and `isBusy` says that there is one in progress
 const StudyCard = ({ patientId, study, change, isBusy, onEdit, onRemoved }) => {
@@ -55,15 +54,15 @@ const StudyCard = ({ patientId, study, change, isBusy, onEdit, onRemoved }) => {
     <RecordCard title={name}>
       <StudyDetails study={study} />
       <div className='flex flex-wrap gap-x-6 mt-2'>
-        <button onClick={handleDownload} disabled={!!working} aria-label={`Descargar ${name}`} className={linkStyle}>
+        <Button variant='link' onClick={handleDownload} disabled={!!working} aria-label={`Descargar ${name}`}>
           {working === "download" ? "Descargando..." : "Descargar"}
-        </button>
-        <button onClick={onEdit} disabled={isBusy || !!working} aria-label={`Corregir ${name}`} className={linkStyle}>
+        </Button>
+        <Button variant='link' onClick={onEdit} disabled={isBusy || !!working} aria-label={`Corregir ${name}`}>
           Corregir
-        </button>
-        <button onClick={handleRemove} disabled={isBusy || !!working} aria-label={`Quitar ${name}`} className={linkStyle}>
+        </Button>
+        <Button variant='link' onClick={handleRemove} disabled={isBusy || !!working} aria-label={`Quitar ${name}`}>
           {working === "remove" ? "Quitando..." : "Quitar"}
-        </button>
+        </Button>
       </div>
       {failure && <Alert type='error' message={failure} />}
     </RecordCard>

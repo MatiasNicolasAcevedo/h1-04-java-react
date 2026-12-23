@@ -26,6 +26,17 @@ El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral
 - Lo que se toca mide al menos 40 px y es un `<button>` o un `<a>`, con nombre accesible; el foco del teclado se ve siempre.
 - Íconos de `react-icons/fi`: vienen con la app y no dependen de internet.
 
+## Piezas (`client/src/helpers/atoms/`)
+| Para | Pieza |
+|---|---|
+| Acción principal (una por pantalla), secundaria o enlace | `Button` con `variant` |
+| Acceso a una sección; sin `to`, dice «Próximamente» | `Tile`, con el color del área en `tone` |
+| Persona en una lista | `PersonCard` |
+| Paciente del que trata la pantalla (doctor) | `Components/Doctor/PatientBanner` |
+| Campos | `InputComponent`, `SelectComponent`, `FieldError`; para otros, `fieldStyle.js` |
+| Mensaje en la pantalla / encima de ella | `Alert` / `SucessModal`, que usa `Dialog` |
+| Datos de ejemplo | `SampleDataNotice`, siempre que la pantalla no use datos reales |
+
 ## Textos
 - Español rioplatense, con tildes y sin mayúsculas sostenidas: «Cerrar sesión», «Historia clínica», «Trasplante».
 - Una pantalla nunca dice que hizo algo que no hizo: si todavía no está, lo aclara.

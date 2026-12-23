@@ -22,7 +22,7 @@ const Prescription = ({ prescription }) => (
     <p>Frecuencia: {prescription.doseFrequency}</p>
     <p>Indicaciones: {prescription.indications}</p>
     <p>Tratamiento: {prescription.treatmentName}</p>
-    <p className='text-sm text-[#5A5555]'>Recetada el {formatDate(prescription.datePrescription)}</p>
+    <p className='mt-1 text-sm text-gray-600'>Recetada el {formatDate(prescription.datePrescription)}</p>
   </RecordCard>
 );
 
@@ -37,7 +37,7 @@ const PatientMedication = () => (
       const previous = prescriptions.filter(({ active }) => !active);
       return (
         <>
-          <h3 className='mb-3'>Medicación actual</h3>
+          <h3 className='mb-3 font-semibold text-gray-800'>Medicación actual</h3>
           {current.length > 0 ? (
             current.map((prescription) => <Prescription key={prescription.id} prescription={prescription} />)
           ) : (
@@ -45,7 +45,7 @@ const PatientMedication = () => (
           )}
           {previous.length > 0 && (
             <>
-              <h3 className='mb-3'>Medicación anterior</h3>
+              <h3 className='mb-3 font-semibold text-gray-800'>Medicación anterior</h3>
               {previous.map((prescription) => (
                 <Prescription key={prescription.id} prescription={prescription} />
               ))}

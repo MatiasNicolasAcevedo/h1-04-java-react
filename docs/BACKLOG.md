@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-048 (T-046: turnos con fecha)
+> Próximo ID libre: T-049 (T-046: turnos con fecha)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -97,6 +97,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - `/turn-calendar` se sale 16 px en pantallas de 320 px: ancho fijo de `Calendar.jsx` · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · #PRNUM
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
@@ -106,4 +107,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
-- T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)

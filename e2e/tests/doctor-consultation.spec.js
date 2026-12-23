@@ -112,7 +112,7 @@ test('the doctor sees the real record of the patient', async ({ page }) => {
   const [treatment] = patient.treatments
   const goBack = () => page.getByRole('button', { name: 'Volver' }).click()
 
-  await page.getByRole('link', { name: 'Historia Clinica' }).click()
+  await page.getByRole('link', { name: 'Historia clínica' }).click()
   await expect(page.getByText(patient.medicalHistory[0], { exact: true })).toBeVisible()
   await goBack()
 

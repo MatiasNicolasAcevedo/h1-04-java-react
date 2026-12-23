@@ -2,9 +2,11 @@ import { useContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { Navigate, useLocation } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
+import Button from "../../../helpers/atoms/Button";
 import Alert from "../../../helpers/atoms/Alert";
 import Spinner from "../../../helpers/atoms/Spinner";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import PatientBanner from "../PatientBanner/PatientBanner";
 
 const PatientData = ({ patientId, load, onRetry, children }) => {
   const { authData } = useContext(DoctorContext);
@@ -34,12 +36,9 @@ const PatientData = ({ patientId, load, onRetry, children }) => {
     return (
       <>
         <Alert type='error' message='No pudimos cargar los datos del paciente. Probá de nuevo en unos minutos.' />
-        <button
-          onClick={onRetry}
-          className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 mt-5 text-white'
-        >
+        <Button onClick={onRetry} className='mt-5'>
           Reintentar
-        </button>
+        </Button>
       </>
     );
   return children(result.data, patientId);
@@ -64,7 +63,7 @@ const PatientRecordPage = ({ title, load, children }) => {
   return (
     <section>
       <DoctorHeader text={title} />
-      <h2 className='font-bold mb-5'>{patient.name}</h2>
+      <PatientBanner patient={patient} />
       {/* The key starts again from "loading": the data of one patient is never seen under the name of another */}
       <PatientData
         key={`${patient.id}-${attempt}`}

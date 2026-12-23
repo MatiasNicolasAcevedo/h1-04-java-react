@@ -1,11 +1,11 @@
 import { useState } from "react";
-import patientData from "./transplantData"; // Datos de pacientes que necesitan órganos
-import donorData from "./donorData"; // Datos de donantes
-import { useParams } from "react-router-dom";
-import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import PropTypes from "prop-types";
 import img from "../../../Assets/Imgs/userProfileIMG.png";
+import PersonCard from "../../../helpers/atoms/PersonCard";
+import donorData from "./donorData";
+import TransplantPage from "./TransplantPage";
 
-// Función para verificar compatibilidad de tipo de sangre
+// Which blood each patient can receive
 const isCompatible = (bloodType1, bloodType2) => {
   const compatibleBloodTypes = {
     "O-": ["O-"],
@@ -20,175 +20,125 @@ const isCompatible = (bloodType1, bloodType2) => {
   return compatibleBloodTypes[bloodType1].includes(bloodType2);
 };
 
+const MIN_AGE = 0;
+const MAX_AGE = 100;
+const AGE_STEP = 10;
 
-export default function TransplantSearch() {
-  const { id } = useParams();
-  const patient = patientData[id];
+const Filter = ({ active, onClick, children }) => (
+  <button
+    type='button'
+    onClick={onClick}
+    aria-pressed={active}
+    className={`rounded-full border px-4 py-2.5 font-medium ${
+      active ? "border-brand bg-brand text-white" : "border-gray-300 bg-white text-gray-700 hover:border-brand"
+    }`}
+  >
+    {children}
+  </button>
+);
 
-  // Estado para manejar los filtros
-  const [filterByBloodType, setFilterByBloodType] = useState(true);
-  const [filterByOrgan, setFilterByOrgan] = useState(false);
-  const [filterByAge, setFilterByAge] = useState(false);
-  const [ageRange, setAgeRange] = useState([0, 100]);
+Filter.propTypes = {
+  active: PropTypes.bool.isRequired,
+  onClick: PropTypes.func.isRequired,
+  children: PropTypes.node.isRequired,
+};
 
-  // Filtrar donantes
-  const filteredDonors = donorData.filter((d) => {
-    let isValid = true;
+const AgeLimit = ({ label, value, min, max, onChange }) => (
+  <div className='flex items-center gap-3'>
+    <span className='text-sm text-gray-600'>{label}</span>
+    {[-AGE_STEP, AGE_STEP].map((step) => (
+      <button
+        key={step}
+        type='button'
+        onClick={() => onChange(value + step)}
+        disabled={value + step < min || value + step > max}
+        aria-label={`${step < 0 ? "Bajar" : "Subir"} la edad: ${label.toLowerCase()} ${value} años`}
+        className={`flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-lg font-semibold text-brand-dark disabled:opacity-40 ${
+          step > 0 ? "order-last" : ""
+        }`}
+      >
+        {step < 0 ? "−" : "+"}
+      </button>
+    ))}
+    <span className='w-16 text-center font-medium'>{value} años</span>
+  </div>
+);
 
-    // Filtrar por tipo de sangre
-    if (filterByBloodType) {
-      isValid = isCompatible(patient.tipo_sangre, d.tipo_sangre);
-    }
+AgeLimit.propTypes = {
+  label: PropTypes.string.isRequired,
+  value: PropTypes.number.isRequired,
+  min: PropTypes.number.isRequired,
+  max: PropTypes.number.isRequired,
+  onChange: PropTypes.func.isRequired,
+};
 
-    // Filtrar por órgano si se activa el filtro
-    if (filterByOrgan) {
-      isValid = isValid && d.organo_donante === patient.organo_necesario;
-    }
+const Donors = ({ patient }) => {
+  const [byBlood, setByBlood] = useState(true);
+  const [byOrgan, setByOrgan] = useState(false);
+  const [byAge, setByAge] = useState(false);
+  const [[from, to], setAges] = useState([MIN_AGE, MAX_AGE]);
 
-    // Filtrar por rango de edad si se activa el filtro
-    if (filterByAge) {
-      isValid = isValid && d.edad >= ageRange[0] && d.edad <= ageRange[1];
-    }
-
-    return isValid;
-  });
+  const donors = donorData.filter(
+    (donor) =>
+      (!byBlood || isCompatible(patient.tipo_sangre, donor.tipo_sangre)) &&
+      (!byOrgan || donor.organo_donante === patient.organo_necesario) &&
+      (!byAge || (donor.edad >= from && donor.edad <= to))
+  );
 
   return (
-    <div>
-      <DoctorHeader text={"Posibles donantes"} />
-      <h2 className='text-lg font-semibold mb-4'>Paciente</h2>
+    <>
+      <PersonCard
+        image={img}
+        name={patient.nombre}
+        details={[
+          `Edad: ${patient.edad} años · Grupo ${patient.tipo_sangre}`,
+          `Órgano necesario: ${patient.organo_necesario}`,
+        ]}
+      />
 
-      <div className='flex bg-[#ffffff] w-full shadow-lg items-center space-x-4 p-3 rounded-[10px] mb-2'>
-        <div className='text-white rounded-full w-14 h-14 flex items-center justify-center'>
-          <img src={img} alt='Patient' />
-        </div>
-        <div>
-          <div className='text-blue-600'>{patient.nombre}</div>
-
-          <div className='text-gray-500'>
-            <p className='text-sm'>Edad: {patient.edad}</p>
-
-            <p className='text-sm'>
-              Órgano necesario: {patient.organo_necesario}
-            </p>
-            <p className='text-sm'>Tipo de sangre: {patient.tipo_sangre}</p>
-          </div>
-        </div>
-      </div>
-
-      <h1 className='text-lg font-semibold mb-2'>Filtros</h1>
-      <div className='mb-4 flex gap-4'>
-        <button
-          onClick={() => setFilterByBloodType(!filterByBloodType)}
-          className={`shadow-lg rounded-lg px-4 py-2 ${
-            filterByBloodType ? "bg-blueColor text-white" : "bg-white "
-          }`}
-        >
-          Tipo de Sangre
-        </button>
-        <button
-          onClick={() => setFilterByOrgan(!filterByOrgan)}
-          className={`shadow-lg rounded-lg px-4 py-2 ${
-            filterByOrgan ? "bg-blueColor text-white" : "bg-white "
-          }`}
-        >
+      <h2 className='mb-3 mt-6 font-semibold text-gray-800'>Filtrar donantes por</h2>
+      <div className='flex flex-wrap gap-3'>
+        <Filter active={byBlood} onClick={() => setByBlood(!byBlood)}>
+          Grupo sanguíneo
+        </Filter>
+        <Filter active={byOrgan} onClick={() => setByOrgan(!byOrgan)}>
           Órgano
-        </button>
-        <button
-          onClick={() => setFilterByAge(!filterByAge)}
-          className={`shadow-lg rounded-lg px-4 py-2 ${
-            filterByAge ? "bg-blueColor text-white" : "bg-white "
-          }`}
-        >
+        </Filter>
+        <Filter active={byAge} onClick={() => setByAge(!byAge)}>
           Edad
-        </button>
+        </Filter>
       </div>
-
-      {filterByAge && (
-        <div className='mb-4'>
-          <label className='block font-semibold text-lg mb-2'>
-            Rango de Edad: {ageRange[0]} - {ageRange[1]}
-          </label>
-          <div className='flex items-center justify-evenly '>
-            <div className='flex items-center space-x-2'>
-              <button
-                onClick={() => {
-                  if (ageRange[0] > 0) {
-                    setAgeRange([ageRange[0] - 10, ageRange[1]]);
-                  }
-                }}
-                className='w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600'
-              >
-                -
-              </button>
-              <span>{ageRange[0]} años</span>
-              <button
-                onClick={() => {
-                  if (ageRange[0] < ageRange[1] - 10) {
-                    setAgeRange([ageRange[0] + 10, ageRange[1]]);
-                  }
-                }}
-                className='w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600'
-              >
-                +
-              </button>
-            </div>
-            <div className='flex items-center space-x-2'>
-              <button
-                onClick={() => {
-                  if (ageRange[1] > ageRange[0] + 10) {
-                    setAgeRange([ageRange[0], ageRange[1] - 10]);
-                  }
-                }}
-                className='w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600'
-              >
-                -
-              </button>
-              <span>{ageRange[1]} años</span>
-              <button
-                onClick={() => {
-                  if (ageRange[1] < 100) {
-                    setAgeRange([ageRange[0], ageRange[1] + 10]);
-                  }
-                }}
-                className='w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600'
-              >
-                +
-              </button>
-            </div>
-          </div>
+      {byAge && (
+        <div className='mt-4 flex flex-wrap gap-x-8 gap-y-3 rounded-[10px] border border-gray-200 bg-white p-4'>
+          <AgeLimit label='Desde' value={from} min={MIN_AGE} max={to - AGE_STEP} onChange={(age) => setAges([age, to])} />
+          <AgeLimit label='Hasta' value={to} min={from + AGE_STEP} max={MAX_AGE} onChange={(age) => setAges([from, age])} />
         </div>
       )}
 
-      <div>
-        <h2 className='text-lg font-semibold mb-4'>Donantes Compatibles</h2>
-        {filteredDonors.length > 0 ? (
-          filteredDonors.map((d, index) => (
-            <div
-              key={index}
-              className='flex bg-white w-full shadow-lg items-center space-x-4 p-3 rounded-[10px] mb-2'
-            >
-              <div className='text-white rounded-full w-14 h-14 flex items-center justify-center'>
-                <img src={img} alt='Donor' />
-              </div>
-              <div>
-                <div className='text-blue-600'>{d.nombre}</div>
-                <div className='text-gray-500'>
-                  <p className='text-sm'>Edad: {d.edad}</p>
-                  <p className='text-sm'>
-                    Órgano disponible: {d.organo_donante}
-                  </p>
-                  <p className='text-sm'>Tipo de sangre: {d.tipo_sangre}</p>
-                </div>
-              </div>
-            </div>
-          ))
-        ) : (
-          <p className='text-gray-500'>
-            No se encontraron donantes compatibles.
-          </p>
-        )}
+      <h2 className='mb-3 mt-6 font-semibold text-gray-800' aria-live='polite'>
+        Donantes ({donors.length})
+      </h2>
+      <div className='flex flex-col gap-3'>
+        {donors.map((donor) => (
+          <PersonCard
+            key={donor.nombre}
+            image={img}
+            name={donor.nombre}
+            details={[`Edad: ${donor.edad} años · Grupo ${donor.tipo_sangre}`, `Órgano disponible: ${donor.organo_donante}`]}
+          />
+        ))}
+        {donors.length === 0 && <p className='text-gray-600'>Ningún donante cumple con estos filtros.</p>}
       </div>
-    </div>
+    </>
   );
-}
+};
+
+Donors.propTypes = {
+  patient: PropTypes.object.isRequired,
+};
+
+const TransplantSearch = () => (
+  <TransplantPage title='Búsqueda de donantes'>{(patient) => <Donors patient={patient} />}</TransplantPage>
+);
+
+export default TransplantSearch;

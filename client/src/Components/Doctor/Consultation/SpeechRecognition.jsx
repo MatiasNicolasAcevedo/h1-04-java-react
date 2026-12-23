@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
 import { useContext, useEffect, useState } from "react";
 import useSpeechRecognition from "../../../hooks/useSpeechRecognition";
-import speak from "../../../Assets/Imgs/speak.png";
+import { FiMic, FiMicOff } from "react-icons/fi";
+import { FIELD_STYLE } from "../../../helpers/atoms/fieldStyle";
 import DoctorContext from "../../../context/DoctorContext";
 
 export default function SpeechRecognition({ consultationKey }) {
@@ -46,34 +47,31 @@ export default function SpeechRecognition({ consultationKey }) {
     }
   };
 
-  const bgColor = listening ? "bg-primary" : "bg-secondary";
-  const buttonText = listening ? "Escuchando..." : "Empezar.";
-
   return (
-    <div className='flex flex-col w-full'>
-      <div className='w-full flex flex-col p-5 bg-white rounded-xl boxCotent mb-4 mt-5'>
-        <label htmlFor='consultation-notes' className='font-semibold'>
-          Notas de la consulta
-        </label>
-        <textarea
-          id='consultation-notes'
-          value={text}
-          onChange={handleChange}
-          className='border-2 bg-white text-start rounded-xl resize-none mt-3 min-h-[15vh] mb-4'
-        ></textarea>
-      </div>
+    <div className='my-5 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'>
+      <label htmlFor='consultation-notes' className='mb-2 block font-semibold text-gray-800'>
+        Notas de la consulta
+      </label>
+      <textarea
+        id='consultation-notes'
+        value={text}
+        onChange={handleChange}
+        rows={6}
+        className={`${FIELD_STYLE} resize-y`}
+      ></textarea>
 
       {hasRecognitionSupport && (
-        <div className='flex-col flex justify-center items-center'>
-          <button onClick={toggleListening}>
-            <img
-              className={`w-10 ${bgColor} p-2 rounded-full boxCotent mb-0`}
-              src={speak}
-              alt={buttonText}
-            />
-          </button>
-          <p>{buttonText}</p>
-        </div>
+        <button
+          type='button'
+          onClick={toggleListening}
+          aria-pressed={listening}
+          className={`mt-3 flex items-center gap-2 rounded-full px-4 py-2.5 font-semibold ${
+            listening ? "bg-red-700 text-white" : "bg-brand-soft text-brand-dark"
+          }`}
+        >
+          {listening ? <FiMicOff aria-hidden='true' /> : <FiMic aria-hidden='true' />}
+          {listening ? "Escuchando... tocá para parar" : "Dictar las notas"}
+        </button>
       )}
     </div>
   );

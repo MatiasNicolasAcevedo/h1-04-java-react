@@ -14,7 +14,7 @@ const MedicalHistory = () => (
               <p>{entry}</p>
             </RecordCard>
           ))}
-          <p className='text-sm text-[#5A5555]'>Las entradas se guardan sin fecha ni autor.</p>
+          <p className='mt-1 text-sm text-gray-600'>Las entradas se guardan sin fecha ni autor.</p>
         </>
       ) : (
         <p>La historia clínica de este paciente no tiene entradas.</p>

@@ -48,7 +48,7 @@ const Dialog = ({ title, onClose, children }) => {
         aria-modal='true'
         aria-labelledby={titleId}
         tabIndex={-1}
-        className='w-full max-w-sm max-h-full overflow-y-auto rounded-[10px] bg-white p-6 text-center shadow-lg'
+        className='flex w-full max-w-sm max-h-full flex-col overflow-y-auto rounded-[10px] bg-white p-6 text-center shadow-lg'
       >
         <h2 id={titleId} className='text-xl font-semibold text-gray-800'>
           {title}
