@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-004 · Errores de ESLint del front, salvo prop-types y hooks (87 → 34 problemas) · 2026-12-22 · [PR #15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15)
 - T-026 · El token identifica al usuario por id y no por email · 2026-12-22 · [PR #13](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/13)
 - T-022 · Parches de `npm audit fix` en el front (35 → 14 vulnerabilidades) · 2026-12-22 · [PR #12](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/12)
 - T-025 · Sin contraseñas, tokens ni datos personales en los logs del back · 2026-12-22 · [PR #11](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/11)

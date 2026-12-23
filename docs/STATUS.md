@@ -1,19 +1,19 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-006_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-016_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y terminar la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21) (T-006); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- Último PR de tarea: [#24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24) (T-016); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
-- **Próximo paso:** T-016 · `PrivateRoute` redirige sin sesión · **ejecuta: 🤖 agente gratuito (IntelliJ)** (o 🧠, si sigue en Claude Code)
-- **Qué hacer:** abrí un chat nuevo del agente de IntelliJ y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`» (en Claude Code: «/tarea»).
+- **Próximo paso:** T-010 · E2E Playwright + `scripts/e2e.sh` · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 393 tests, necesita Docker · client: build ✅, lint ✅, 2 tests |
+| verify.sh | server ✅ · client ✅ | server: 393 tests, necesita Docker · client: build ✅, lint ✅, 6 tests |
 | CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 74 % de líneas (umbral 24 %) · front 4 % (umbral 4 %) · sin E2E | → T-010 |
@@ -40,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-016 · sin sesión, las páginas privadas llevan al inicio en vez de quedar en «Loading...» · PR #24
 - 2026-12-22 · 🧠 Claude Code · implementó T-006 · el front tiene tests (Vitest) y el gate los corre con umbral de cobertura · PR #21
 - 2026-12-22 · 🧠 Claude Code · implementó T-017 · los errores ya no repiten contraseñas ni muestran detalles internos; body inválido 400 y ruta inexistente 404 · PR #23
 - 2026-12-22 · 🧠 Claude Code · implementó T-009 · cada rol ve y modifica solo lo que le corresponde; un paciente ya no accede a datos de otros · PR #22
 - 2026-12-22 · 🧠 Claude Code · implementó T-015 · los tests dejan escrito cómo responde hoy el login, antes de cambiar permisos y errores · PR #19
-- 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
