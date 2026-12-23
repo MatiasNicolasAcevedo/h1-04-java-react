@@ -36,7 +36,7 @@ Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/RO
 |---|---|
 | Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 3.3.1, Spring Security + JWT (jjwt 0.11), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 2.2, Lombok, Maven 3.9 (wrapper) |
 | Front (`client/`) | React 18.3, Vite 5.3, React Router 6, Tailwind CSS 3.4, Formik, JavaScript |
-| Infra | Docker Compose (base de datos local). Hoy no hay nada desplegado |
+| Infra | Docker Compose (base de datos o app completa, en local). Hoy no hay nada desplegado |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -54,7 +54,42 @@ Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECT
 
 No hace falta instalar Maven ni PostgreSQL: se usan el wrapper `./mvnw` y un contenedor.
 
-### Inicio rápido
+Hay dos formas de levantarlo: la **opción A** solo necesita Git y Docker, y sirve para ver la app andando. La **opción B** usa Java y Node de tu compu, y es la cómoda para programar: los cambios del front se ven al guardar.
+
+### Configurar variables de entorno
+
+Los valores de ejemplo sirven tal cual para desarrollo local: alcanza con copiarlos.
+
+| Ejemplo | Copiar a | Quién lo lee | Qué contiene |
+|---|---|---|---|
+| `server/.env.example` | `server/.env` | el back, y el contenedor `server` | base de datos, clave del token, email, imágenes y contraseña de los usuarios de ejemplo |
+| `client/.env.example` | `client/.env` | Vite (el front), y el contenedor `client` | URL de la API y contraseña de los botones de demo |
+
+Qué es cada variable: [docs/SETUP.md](docs/SETUP.md#variables-de-entorno).
+
+### Opción A · Todo en contenedores
+
+Desde la raíz del repo ([clonado](#paso-a-paso) como en el paso 1):
+
+```bash
+cp server/.env.example server/.env
+```
+
+```bash
+cp client/.env.example client/.env
+```
+
+```bash
+docker compose --profile app up -d --build
+```
+
+**Resultado esperado:** la primera vez tarda unos minutos por las descargas. Después, `docker compose --profile app ps` muestra `db`, `server` y `client` con estado `Up`. A los ~20 s abrí http://localhost:5173/login y entrá con el botón **Doctor**, o con los usuarios del [paso 6](#paso-a-paso). La API queda en http://localhost:8080/swagger-ui/index.html.
+
+- Ver los logs del back: `docker compose logs -f server`.
+- Después de cambiar código, repetí el `up -d --build`.
+- Apagar todo y borrar los datos: `docker compose --profile app down -v` (sin `-v`, los datos de la base quedan).
+
+### Opción B · Inicio rápido con Java y Node
 
 Desde la raíz del repo:
 
@@ -62,7 +97,7 @@ Desde la raíz del repo:
 ./scripts/dev.sh
 ```
 
-**Resultado esperado:** al cabo de ~30 s (más la primera vez, por las descargas) aparece el cuadro `Justina.io running locally` con las URLs. Abrí http://localhost:5173. `Ctrl+C` apaga todo.
+**Resultado esperado:** al cabo de ~30 s (más la primera vez, por las descargas) aparece el cuadro `Justina.io running locally` con las URLs. Abrí http://localhost:5173. `Ctrl+C` apaga todo. Si la base quedó encendida, `./scripts/dev.sh --down` la apaga.
 
 ### Paso a paso
 
@@ -186,6 +221,7 @@ docker compose down -v
 
 - Corré los comandos en **Git Bash** o **WSL** (los scripts `scripts/*.sh` son de bash). Docker Desktop debe estar abierto.
 - En PowerShell o CMD el paso 5 es: `.\mvnw.cmd spring-boot:run` y el paso 3 es `copy server\.env.example server\.env`. ⚠️ No verificado en Windows.
+- Antes de clonar, `git config --global core.autocrlf input`: si Git convierte los fines de línea a CRLF, `mvnw` y los scripts fallan (también al construir la imagen de la opción A) con `bad interpreter` o `not found`. Si ya clonaste, cambialo y volvé a clonar.
 - El paso 6 usa `sed`: en PowerShell copiá la contraseña de `server/.env` o usá Swagger UI.
 
 ### Problemas frecuentes
@@ -209,7 +245,7 @@ _Verificado el 2026-10-10 en Linux (Ubuntu 24.04) con Java 21.0.12, Node 22.22.0
 
 ## Tests y calidad
 
-- `./scripts/verify.sh` es el control único: build + lint + tests del back y del front (`./scripts/verify.sh server` o `client` para una sola parte).
+- `./scripts/verify.sh` es el control único: build + lint + tests del back y del front (`./scripts/verify.sh --server` o `--client` para una sola parte). Los logs quedan en `.verify-logs/`.
 - `./scripts/e2e.sh` prueba la app completa en un navegador (Chromium), en tamaño escritorio y celular: levanta base, back y front, corre los tests y apaga todo. Necesita los puertos 8080 y 5173 libres, así que cerrá antes `dev.sh`. Si algo falla, el reporte queda en `e2e/playwright-report/index.html`.
 - Estrategia, herramientas y cómo correr un solo test: [docs/TESTING.md](docs/TESTING.md).
 

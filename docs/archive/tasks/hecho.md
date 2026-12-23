@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-009 · Permisos por rol en todos los endpoints · 2026-12-22 · [PR #22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22)
 - T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
 - T-012 · Dependabot para Maven, npm y GitHub Actions (falta que el dueño lo habilite) · 2026-12-22 · [PR #20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20)
 - T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)

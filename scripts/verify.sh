@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # verify.sh — the single pass/fail gate: build + lint + tests for server and client.
-# Usage: ./scripts/verify.sh [server|client]   (no argument = both)
+# Usage: ./scripts/verify.sh [--server|--client]   (no argument = both; server and client also work)
 # Output is short on purpose; full logs are kept in $LOG_DIR and printed only on failure.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LOG_DIR="${VERIFY_LOG_DIR:-${TMPDIR:-/tmp}/justina-verify}"
+LOG_DIR="${VERIFY_LOG_DIR:-$ROOT/.verify-logs}"
 TARGET="${1:-all}"
 mkdir -p "$LOG_DIR" && LOG_DIR="$(cd "$LOG_DIR" && pwd)"  # absolute: the script cd's into each part
 
@@ -33,6 +33,17 @@ run() {
   return 1
 }
 
+# hint <log-file>: prints the fix for the known environment problems, if the log shows one.
+hint() {
+  if grep -qE 'release version [0-9]+ not supported|invalid target release' "$1"; then
+    echo "  💡 This JDK is too old: use Java 21 (sdk env install; see README → Prerrequisitos)."
+  elif grep -q 'Could not find a valid Docker environment' "$1"; then
+    echo "  💡 The tests need Docker running (they start their own PostgreSQL)."
+  elif grep -qE 'Too Many Requests|status(Code| code)?:? 429' "$1"; then
+    echo "  💡 A download was rate limited: retry later (see docs/SETUP.md → Claude Code en la nube)."
+  fi
+}
+
 verify_server() {
   echo "server:"
   cd "$ROOT/server" || return 1
@@ -44,6 +55,7 @@ verify_server() {
   else
     FAILED=1
     tests="❌ tests"
+    hint "$LOG_DIR/server.log"
     # Fresh classes are the proof that it compiled: Maven can die before that (e.g. a failed download).
     if grep -q "COMPILATION ERROR" "$LOG_DIR/server.log" \
       || [ -z "$(find target/classes -name '*.class' -newer "$marker" -print -quit 2>/dev/null)" ]; then
@@ -57,7 +69,9 @@ verify_server() {
       | awk -F'[ ,]+' '{r+=$3; f+=$5; e+=$7; s+=$9} END {printf "%d run, %d failed, %d errors, %d skipped", r, f, e, s}')
     tests="$tests ($counts)"
   fi
-  SUMMARY_SERVER="server: $build $tests"
+  local jdk
+  jdk=$("${JAVA_HOME:+$JAVA_HOME/bin/}java" -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -n 1)
+  SUMMARY_SERVER="server: $build $tests [JDK ${jdk:-not found}]"
 }
 
 verify_client() {
@@ -82,10 +96,10 @@ verify_client() {
 }
 
 case "$TARGET" in
-  server) verify_server ;;
-  client) verify_client ;;
+  server|--server) verify_server ;;
+  client|--client) verify_client ;;
   all) verify_server; verify_client ;;
-  *) echo "usage: $0 [server|client]"; exit 2 ;;
+  *) echo "usage: $0 [--server|--client]"; exit 2 ;;
 esac
 
 echo "────────"

@@ -1,4 +1,4 @@
-// Base URL of the API. VITE_API_URL comes from client/.env (local) or client/.env.production (build).
+// Base URL of the API: from client/.env in development, exported for a build (see vite.config.js).
 const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 export const API = `${baseUrl}/v1/api/`;

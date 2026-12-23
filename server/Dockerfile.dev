@@ -1,0 +1,13 @@
+# Local development image (docker compose --profile app). Production uses Dockerfile.
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /app
+COPY . .
+# The cache mount keeps the Maven downloads between builds
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -q -B package -Dmaven.test.skip=true
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/target/server-0.0.1-SNAPSHOT.jar app.jar
+USER nobody
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

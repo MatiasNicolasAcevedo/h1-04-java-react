@@ -2,27 +2,27 @@
 _Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-031_
 
 ## En una línea
-MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y la última tarea de la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
+MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests. Las 3 iteraciones de la primera fase están completas y falta publicar `v0.1.0`.
 
 ## Foco
 - Último PR de tarea: [#31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31) (T-031); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para volver a publicar: [SETUP](SETUP.md#publicar-opcional).
-- **Próximo paso:** T-020 · Contenerizar la app completa y completar el harness · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
+- **Próximo paso:** cerrar la fase P0: repasar el criterio de salida de [ROADMAP](ROADMAP.md) y publicar `v0.1.0` · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Cerrá la fase P0 y publicá v0.1.0 según `CONTRIBUTING.md` §7».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
 | verify.sh | server ✅ · client ✅ | server: 409 tests, necesita Docker · client: build ✅, lint ✅, 38 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
-| Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
+| Levantar en local | ✅ 2026-12-23, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los dos casos |
 | Cobertura / E2E | back 74 % de líneas (umbral 24 %) · front 21 % (umbral 4 %) · E2E ✅ 4 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre solo el login por rol |
 | Dependencias (npm) | 🔴 3 críticas, 9 altas (21 en total) | T-022 bajó de 35 a 14 y T-006 sumó 7, todas de herramientas de test que no llegan a la app · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
 | Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026, T-027 y T-030 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
-P0 Estabilizar · iteración 3 de 3 en curso · ver [ROADMAP](ROADMAP.md)
+P0 Estabilizar · las 3 iteraciones completas; falta publicar `v0.1.0` · ver [ROADMAP](ROADMAP.md)
 
 ## Decisiones pendientes del dueño
 Con recomendación, para resolverlas rápido: en una sesión alcanza con «acepto las recomendaciones de STATUS» o con lo que quieras cambiar.
@@ -39,7 +39,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-23 · 🧠 Claude Code · implementó T-031 · se quitó la dirección de Render: el build pide la de la API, y el CORS y los emails usan `CLIENT_URL` · PR #31
+- 2026-12-23 · 🧠 Claude Code · implementó T-020 · la app completa se levanta solo con Docker; `verify.sh` y `dev.sh` completos · PR #28
 - 2026-12-23 · 🧠 Claude Code · implementó T-030 · un usuario desactivado ya no puede entrar ni seguir con la sesión abierta; el doble clic en «Confirmar» reserva una sola vez · PR #30
 - 2026-12-23 · 🧠 Claude Code · implementó T-029 · un turno cancelado ya no ocupa el horario ni aparece en las pantallas; no se puede mover un turno a un horario ocupado; «Nuevo turno» avisa si algo falla · PR #29
 - 2026-12-22 · 🧠 Claude Code · implementó T-028 · la sesión vencida se cierra y lo explica; el login dice qué pasó; el doctor ya no ve pantallas en blanco ni la historia de otro paciente · PR #27
-- 2026-12-23 · 🧠 Claude Code · implementó T-010 · el login de los 3 roles se prueba de punta a punta en un navegador, en local y en cada PR · PR #26

@@ -1,0 +1,5 @@
+.env
+env.properties
+target/
+.idea/
+.vscode/
