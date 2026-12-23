@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/MatiasNicolasAcevedo/h1-04-java-react/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MatiasNicolasAcevedo/h1-04-java-react/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Java 17+" src="https://img.shields.io/badge/Java-17%2B-007396?logo=openjdk&logoColor=white">
-  <img alt="Spring Boot 3.3" src="https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?logo=springboot&logoColor=white">
+  <img alt="Spring Boot 3.5" src="https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
   <img alt="Vite 5" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white">
   <img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
@@ -34,7 +34,7 @@ Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/RO
 
 | Parte | Tecnologías |
 |---|---|
-| Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 3.3.1, Spring Security + JWT (jjwt 0.11), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 2.2, Lombok, Maven 3.9 (wrapper) |
+| Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 3.5.16, Spring Security + JWT (jjwt 0.13), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 2.8, Lombok, Maven 3.9 (wrapper) |
 | Front (`client/`) | React 18.3, Vite 5.3, React Router 6, Tailwind CSS 3.4, Formik, JavaScript |
 | Infra | Docker Compose (base de datos o app completa, en local). Hoy no hay nada desplegado |
 
