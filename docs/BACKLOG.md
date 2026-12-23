@@ -4,24 +4,20 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-032
+> Próximo ID libre: T-036
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
 
 ## ✅ Listas (la cola)
 
-### Iteración 1 · Usable en local y sin la puerta abierta
-_Al terminar: iniciás sesión desde la pantalla contra tu back local, el back tiene tests y nadie puede hacerse ADMIN ni entrar a la cuenta de otro._
-- (completa: 10/10)
+### Iteración 4 · Red de tests para actualizar sin miedo
+_Al terminar: los flujos médicos tienen tests y el back corre en Spring Boot 3.5. Abre la fase P1._
+- T-033 · P1 · S · 🤖 gratuito · Tests de tratamientos y recetas → [tarea](tasks/T-033-treatment-characterization-tests.md)
+- T-034 · P1 · S · 🤖 gratuito · Tests de la ficha y la historia clínica → [tarea](tasks/T-034-patient-record-characterization-tests.md)
+- T-035 · P1 · M · 🧠 frontera · Spring Boot 3.3 → 3.5 (antes, el dueño acepta el ADR 0003: decisión 8 de STATUS) → [tarea](tasks/T-035-spring-boot-3-5.md)
 
-### Iteración 2 · Gate en verde y CI
-_Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
-- (completa: 6/6)
-
-### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
-_Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
-- (tareas completas; falta publicar la versión `v0.1.0`)
+_Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -30,9 +26,8 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - (vacío)
 
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
-- Caracterización por controller (doctors, patients, appointments, treatments) siguiendo `AuthFlowIT` · P0 · 🤖
+- Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
 - Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
-- Spring Boot 3.3 → 3.5 (+ springdoc 2.8, jjwt 0.12) · P1 · 🧠 · [ADR 0003](adr/0003-upgrade-path-spring-boot.md)
 - Spring Boot 3.5 → 4.x con OpenRewrite · P1 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
@@ -80,12 +75,14 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
+- Antes de volver a publicar (revisión del PR #31): con `CLIENT_URL` vacía el CORS rechaza todo sin avisar, y con barra final los emails enlazan a `//login`; `npm run build -- --mode staging` acepta la URL local de `client/.env`; `firebase.json` compila al desplegar y necesita `VITE_API_URL` exportada · P3 · 🧠
 - Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 - `Appointments.jsx:119`: en 375 px, los turnos con nombres largos se salen de su tarjeta, que tiene alto fijo · P2 · 🤖
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
@@ -95,4 +92,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
-- T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)

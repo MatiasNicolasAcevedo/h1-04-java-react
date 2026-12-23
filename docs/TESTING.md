@@ -55,13 +55,22 @@ Estado hoy: back con infraestructura lista (409 tests, 74 % de líneas), front c
 
 ## 6. Flujos críticos (deben tener al menos un test que falle si se rompen)
 1. Login por rol y redirección · 2. Acceso denegado sin token / rol incorrecto · 3. Alta de doctor y paciente (admin) · 4. Pedir turno (paciente) y ver turnos (doctor) · 5. Ficha e historia clínica del paciente · 6. Asignar tratamiento y receta · 7. Arranque con seed.
-Estado actual de cada uno: [auditoría §4.7](audits/2026-10-10-initial.md#47-testing-dimensión-central).
+
+| Flujo | Estado al 2026-12-23 |
+|---|---|
+| 1 | ✅ `AuthFlowIT`, `Login.test.jsx` y E2E |
+| 2 | ✅ `AuthFlowIT` y `AuthorizationMatrixIT` |
+| 3 | 🟡 `InitialPasswordIT`: solo el alta por API |
+| 4 | 🟡 `AppointmentHoursIT` y `NewTurn.test.jsx`: falta de punta a punta |
+| 5 | 🟡 solo permisos → T-034 |
+| 6 | 🟡 solo permisos → T-033 |
+| 7 | ✅ `HealthCheckIT` y `AuthFlowIT`, que usan los usuarios del seed |
 
 ## 7. Roadmap de testing (antes de cualquier migración de versión)
 1. ✅ T-001 — Back: JaCoCo con umbral de base (24 % de líneas), Testcontainers, `contextLoads` verde, primer `*IT`.
 2. ✅ T-006 — Front: Vitest + RTL + MSW, `npm test`, umbral de base (4 % de líneas), primer test de ejemplo.
 3. ✅ T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1. Los demás flujos copian `login.spec.js`.
-4. 🤖 Caracterización: T-015 (auth) y una tarea por controller/flujo crítico (backlog).
+4. 🤖 Caracterización: T-015 (auth, hecha), T-033 (tratamientos), T-034 (ficha del paciente) y el resto en el backlog.
 
 ## 8. Opcional (auditorías)
 Mutation testing puntual con PIT (back) o Stryker (front) sobre `services/` críticos, para medir si los tests detectan cambios de lógica.
