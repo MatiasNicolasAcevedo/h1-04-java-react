@@ -23,14 +23,14 @@ Un test de integración falla si la ficha deja de mostrar o de guardar la histor
 - crear: `server/src/test/java/io/justina/server/patients/PatientRecordIT.java`
 
 ## Tests (con el token de `doctor1@doctor.com`)
-1. `PUT /v1/api/patients/addMedicalHistory/{id}` suma una entrada sin perder las anteriores, y `GET …/getPatientById/{id}` la devuelve.
+1. `PUT /v1/api/patients/addMedicalHistory/{id}` suma una entrada sin perder las anteriores, y `GET …/getPatientById/{id}` la devuelve. Este caso va sin `@Transactional` en el test (si no, el `GET` lee la entidad en memoria y no lo guardado) y al final deja la historia como estaba.
 2. `PUT …/updateMedicalHistory/{id}` reemplaza la historia.
 3. Lo mismo para `addPathology` y `updatePathologies`.
 4. Con un paciente que no existe, los cinco responden 404.
 
 ## Criterios de aceptación
 - [ ] `cd server && ./mvnw -q test -Dtest='PatientRecordIT'` pasa.
-- [ ] Hacer que `addMedicalHistory` no guarde la entrada hace fallar el caso 1 (probar, revertir y contarlo en el PR).
+- [ ] Quitar el `save` de `addMedicalHistory` en `PatientServiceImpl` hace fallar el caso 1 (probar, revertir y contarlo en el PR).
 - [ ] `./scripts/verify.sh` pasa y la cobertura no baja.
 
 ## Notas de implementación

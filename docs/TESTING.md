@@ -62,7 +62,7 @@ Estado hoy: back con infraestructura lista (409 tests, 74 % de líneas), front c
 | 2 | ✅ `AuthFlowIT` y `AuthorizationMatrixIT` |
 | 3 | 🟡 `InitialPasswordIT`: solo el alta por API |
 | 4 | 🟡 `AppointmentHoursIT` y `NewTurn.test.jsx`: falta de punta a punta |
-| 5 | 🟡 solo permisos → T-034 |
+| 5 | 🟡 permisos y `doctorPagesWithoutPatient.test.jsx` (paciente correcto): falta guardar y leer → T-034 |
 | 6 | 🟡 solo permisos → T-033 |
 | 7 | ✅ `HealthCheckIT` y `AuthFlowIT`, que usan los usuarios del seed |
 

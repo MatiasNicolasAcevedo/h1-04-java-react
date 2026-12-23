@@ -19,7 +19,7 @@ Las 3 iteraciones de P0 están en `main`, pero nadie comprobó el criterio de sa
 - [x] **Flujos 1, 2 y 7** con tests: ver `docs/TESTING.md` §6.
 - [ ] **Protección de `main`** (T-011): pendiente del 👤 dueño. `main` pide 1 aprobación, pero no exige los checks ni *squash*, y no obliga a los administradores.
 
-Además, contra la app real y por API: alta de doctor y paciente, pedir turno (repetido: 409; para otro paciente: 403), turnos del doctor, ficha propia y ajena (403), tratamiento y receta. Sin fallas nuevas.
+Además, contra la app real y por API: alta de doctor y paciente, pedir turno (repetido: 409; para otro paciente: 403), turnos del doctor, ficha propia y ajena (403), tratamiento y receta. La revisión del PR encontró una falla menor, que quedó en el backlog: pedir un tratamiento que no existe responde 500 en lugar de 404.
 
 ## Sin verificar
 Windows y macOS; envío real de emails y subida a Cloudinary (piden credenciales); dictado por voz; una publicación en un servidor.

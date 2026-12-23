@@ -60,6 +60,7 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
 - Impedir que se desactive al último admin · P2 · 🧠
+- Ver, editar o desactivar un tratamiento o una receta que no existe da 500 en lugar de 404: el servicio lanza `ResourceNotFoundException` y los controllers capturan otra (actualizar el caso 5 de `TreatmentFlowIT`, de T-033) · P1 · 🤖
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖

@@ -5,7 +5,7 @@
 - Revisa: 🧠 modelo de frontera (seguridad y dependencias) + 👤 dueño
 
 ## Por qué
-Spring Boot 3.3.1 ya no recibe parches gratuitos de seguridad (ADR 0003). La 3.5 es el paso intermedio hacia la 4.
+Spring Boot 3.3.1 ya no recibe parches gratuitos de seguridad (ADR 0003). La 3.5 tampoco (su soporte gratuito terminó el 2026-06-30, según el mismo ADR): es el paso intermedio y verificable hacia la 4, que sí los recupera.
 
 ## Objetivo
 El back corre en la última 3.5.x sin cambios visibles.

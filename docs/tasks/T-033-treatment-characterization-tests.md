@@ -26,8 +26,8 @@ Un test de integración falla si se rompe crear un tratamiento, crear una receta
 1. `POST /v1/api/treatments/addTreatmentToPatient`: 201 y el tratamiento queda asociado al paciente en la base.
 2. El mismo pedido con un paciente que no existe: fijar el código actual y que no quede un tratamiento suelto en la base (este caso va sin `@Transactional` en el test, que taparía el rollback: `docs/TESTING.md` §3).
 3. `POST /v1/api/medical-prescriptions/createMedicalPrescription`: 201 con el medicamento pedido.
-4. `PUT /v1/api/treatments/addMedicalPrescription/{id}`: 200 la primera vez; 409 si esa receta ya está en un tratamiento; 404 si no existe.
-5. `GET /v1/api/treatments/getTreatmentById/{id}`: 200, y 404 si no existe.
+4. `PUT /v1/api/treatments/addMedicalPrescription/{id}`: 200 la primera vez; 409 si esa receta ya está en un tratamiento; 404 si no existe. Usar un tratamiento del seed: si se crea en el mismo test `@Transactional`, su lista de recetas es `null` en memoria y responde 500.
+5. `GET /v1/api/treatments/getTreatmentById/{id}`: 200, y **500** si no existe (comportamiento actual, **es un bug** ya anotado en el backlog: debería ser 404). Comentario en el test que lo diga.
 
 ## Criterios de aceptación
 - [ ] `cd server && ./mvnw -q test -Dtest='TreatmentFlowIT'` pasa.
