@@ -10,6 +10,7 @@ import {
 import { activeAppointments } from "../../../../utils/appointments";
 import { formatLongDate } from "../../../../utils/dates";
 import Alert from "../../../../helpers/atoms/Alert";
+import Button from "../../../../helpers/atoms/Button";
 import AppointmentPicker from "../../../../helpers/atoms/AppointmentPicker";
 import SelectComponent from "../../../../helpers/atoms/SelectComponent";
 import Spinner from "../../../../helpers/atoms/Spinner";
@@ -180,9 +181,9 @@ const NewTurn = () => {
         </div>
       )}
       {loadFailed && (
-        <button className='mt-4 w-full py-3 rounded-[10px] bg-brand hover:bg-brand-dark text-white font-semibold' onClick={loadAvailability}>
+        <Button className='mt-4' onClick={loadAvailability}>
           Reintentar
-        </button>
+        </Button>
       )}
 
       {slot.hour && (
@@ -191,13 +192,9 @@ const NewTurn = () => {
             {nameOf(chosenDoctor)} · {formatLongDate(slot.date)}, {formatHour(slot.hour)}
           </p>
           {!type && <p className='mt-2 text-center text-gray-600'>Falta elegir el tipo de turno.</p>}
-          <button
-            className='mt-3 w-full py-3 rounded-[10px] bg-brand hover:bg-brand-dark text-white font-semibold disabled:opacity-50'
-            onClick={handleBook}
-            disabled={isSaving || !type}
-          >
+          <Button className='mt-3' onClick={handleBook} disabled={isSaving || !type}>
             {isSaving ? "Agendando..." : "Confirmar turno"}
-          </button>
+          </Button>
         </div>
       )}
 

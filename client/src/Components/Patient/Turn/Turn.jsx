@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { getAppointmentById, deactivateAppointment } from "../../../services/appointmentService";
 import { activeAppointments, isUpcoming, sortByDate } from "../../../utils/appointments";
 import { formatLongDate } from "../../../utils/dates";
 import { formatHour } from "../../../utils/hourMapping";
 import Alert from "../../../helpers/atoms/Alert";
+import Button from "../../../helpers/atoms/Button";
 import Spinner from "../../../helpers/atoms/Spinner";
 import DoctorContext from "../../../context/DoctorContext";
 import Turns from "./Turns.jsx";
@@ -76,15 +76,17 @@ const Turn = () => {
             time={appointment.appointmentHour}
             type={appointment.typeOfAppointment}
             status={appointment.status}
-          />
-          {canCancel && (
-            <button
-              className='mt-1 px-4 py-2 text-sm font-semibold text-red-700'
-              onClick={() => setToCancel(appointment)}
-            >
-              Cancelar turno
-            </button>
-          )}
+          >
+            {canCancel && (
+              <button
+                type='button'
+                className='-mb-2 ml-11 mt-1 min-h-10 rounded-[10px] px-3 font-semibold text-red-700 hover:bg-red-50'
+                onClick={() => setToCancel(appointment)}
+              >
+                Cancelar turno
+              </button>
+            )}
+          </Turns>
         </li>
       ))}
     </ul>
@@ -97,22 +99,19 @@ const Turn = () => {
       {error && <Alert type='error' message={error} />}
       {(!error || appointments.length > 0) && (
         <>
-          <h2 className='mt-4 mb-3 text-lg font-bold text-brand-dark'>Próximos</h2>
-          {upcoming.length > 0 ? list(upcoming, true) : <p>No tenés turnos próximos.</p>}
+          <h2 className='mt-4 mb-3 text-lg font-semibold text-gray-800'>Próximos</h2>
+          {upcoming.length > 0 ? list(upcoming, true) : <p className='text-gray-600'>No tenés turnos próximos.</p>}
           {previous.length > 0 && (
             <>
-              <h2 className='mt-8 mb-3 text-lg font-bold text-brand-dark'>Anteriores</h2>
+              <h2 className='mt-8 mb-3 text-lg font-semibold text-gray-800'>Anteriores</h2>
               {list(previous, false)}
             </>
           )}
         </>
       )}
-      <Link
-        to='/new-turn'
-        className='block mt-8 mb-5 rounded-[10px] p-4 text-center font-semibold text-white bg-brand hover:bg-brand-dark'
-      >
+      <Button to='/new-turn' className='mt-8'>
         Agendar turno
-      </Link>
+      </Button>
 
       <SuccesModal
         checkImg={checkImgError}

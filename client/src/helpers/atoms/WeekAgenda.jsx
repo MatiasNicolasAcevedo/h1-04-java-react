@@ -2,6 +2,7 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 import { isUpcoming } from "../../utils/appointments";
 import { addDays, formatLongDate, formatMonth, startOfWeek, today } from "../../utils/dates";
+import Button from "./Button";
 
 const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
@@ -22,7 +23,7 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
       type='button'
       aria-label={label}
       onClick={() => setSelectedDay(addDays(selectedDay, days))}
-      className='w-10 h-10 rounded-full bg-white shadow text-2xl leading-none text-brand'
+      className='w-10 h-10 rounded-full border border-gray-200 bg-white shadow-sm text-2xl leading-none text-brand'
     >
       {symbol}
     </button>
@@ -35,9 +36,9 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
         <div className='text-center'>
           <p className='font-bold text-lg'>{formatMonth(selectedDay)}</p>
           {selectedDay !== today() && (
-            <button type='button' className='text-sm font-semibold text-brand' onClick={() => setSelectedDay(today())}>
+            <Button variant='link' onClick={() => setSelectedDay(today())}>
               Volver a hoy
-            </button>
+            </Button>
           )}
         </div>
         {arrow("Semana siguiente", 7, "›")}
@@ -56,7 +57,7 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
               aria-label={`${formatLongDate(day)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`}
               onClick={() => setSelectedDay(day)}
               className={`flex flex-col items-center py-2 rounded-[10px] ${
-                isSelected ? "bg-brand text-white" : "bg-white shadow"
+                isSelected ? "bg-brand text-white" : "border border-gray-200 bg-white"
               }`}
             >
               <span className='text-xs'>{name}</span>
@@ -71,21 +72,17 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
         })}
       </div>
 
-      <h3 className='mt-5 mb-2 text-brand font-bold'>
+      <h3 className='mt-6 mb-3 text-lg font-semibold text-gray-800'>
         {selectedDay === today() ? `Hoy, ${formatLongDate(selectedDay).toLowerCase()}` : formatLongDate(selectedDay)}
       </h3>
       {shown.map(renderAppointment)}
       {shown.length === 0 && (
-        <div className='bg-white rounded-[10px] shadow p-6 text-center text-gray-600'>
+        <div className='bg-white rounded-[10px] border border-gray-200 shadow-sm p-6 text-center text-gray-600'>
           <p>{emptyMessage}</p>
           {next && (
-            <button
-              type='button'
-              className='mt-2 font-semibold text-brand'
-              onClick={() => setSelectedDay(next.appointmentDate)}
-            >
+            <Button variant='link' className='mt-2' onClick={() => setSelectedDay(next.appointmentDate)}>
               Ir al próximo: {formatLongDate(next.appointmentDate).toLowerCase()}
-            </button>
+            </Button>
           )}
         </div>
       )}

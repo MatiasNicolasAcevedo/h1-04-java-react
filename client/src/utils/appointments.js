@@ -31,11 +31,22 @@ const hourNumber = (hour) => {
   return (parseInt(time, 10) % 12) + (half === "PM" ? 12 : 0);
 };
 
+const hasStarted = (hour) => hourNumber(hour) <= new Date().getHours();
+
 // The hours of a day when the doctor works and neither they nor the patient have another appointment
 export const freeHours = ({ workdays, schedule, busy }, day) => {
   if (day < today() || day > lastBookableDay() || !workdays?.includes(weekdayOf(day))) return [];
   const isFree = (hour) =>
     !busy.some((taken) => taken.appointmentDate === day && taken.appointmentHour === hour) &&
-    (day !== today() || hourNumber(hour) > new Date().getHours());
+    (day !== today() || !hasStarted(hour));
   return sortHours(schedule || []).filter(isFree);
+};
+
+// The next one. Those of today whose hour started come along: the patient may still be waiting for the doctor
+export const nextAppointments = (appointments) => {
+  const upcoming = sortByDate(appointments.filter(isUpcoming));
+  const next = upcoming.findIndex(
+    ({ appointmentDate, appointmentHour }) => appointmentDate > today() || !hasStarted(appointmentHour)
+  );
+  return next === -1 ? upcoming : upcoming.slice(0, next + 1);
 };
