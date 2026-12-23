@@ -1,7 +1,7 @@
 # T-038 · Fix user deletion, upload error message and email encoding
-- Estado: Lista · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-sz8ur2` (asignada por la nube) · Depende de: T-037 · Spec/ADR: —
+- Rama: `claude/t-038-users-emails-1798030437` · Depende de: T-037 · Spec/ADR: —
 - Revisa: 🧠 sub-agente
 
 ## Por qué
@@ -23,11 +23,15 @@ Un admin puede borrar la cuenta de un paciente, un error de subida responde con 
 - 404 de cada ruta de `/users`, la subida que falla y un email con «ñ».
 
 ## Criterios de aceptación
-- [ ] Los casos nuevos fallan con el código anterior y pasan con el nuevo.
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja.
+- [x] Los casos nuevos fallan con el código anterior y pasan con el nuevo.
+- [x] `./scripts/verify.sh` pasa y la cobertura no baja.
 
 ## Notas de implementación
-_(completar)_
+- `Patient` es quien apunta a `User`: había que borrar el paciente, y no el usuario. Con él se borran, por las cascadas que ya tenía el modelo, su ficha, sus tratamientos, sus recetas y sus turnos.
+- **Decisión:** `deleteUser` borra de verdad, como dice su nombre y como ya pasaba con los doctores. Para conservar la historia clínica está `deactivateUser`. Ninguna pantalla usa `deleteUser`.
+- El servicio lanzaba `UsernameNotFoundException` y el controller esperaba `UserNotFoundException`: por eso un usuario inexistente daba 500 en todo `/users`.
+- **Decisión:** una subida fallida sigue siendo un 400; solo cambia el mensaje. El detalle queda en el log del servidor.
+- Se sumó a `AppointmentHoursIT` el caso que pidió la revisión del PR #37 (mover un turno a una hora en que el doctor no atiende).
 
 ## Resultado
-_(completar)_
+- PR: [#38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38) · Qué cambió: borrar pacientes, 404 en `/users`, mensaje de la subida y UTF-8 en los emails · Tests: 13 más (472 en el back) · Pendientes: ninguno

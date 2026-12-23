@@ -190,6 +190,17 @@ class AppointmentHoursIT {
     }
 
     @Test
+    void update_returns409_atAnHourTheDoctorDoesNotWork() throws Exception {
+        doctor.setSchedule(EnumSet.of(TEN_AM));
+        Appointment moved = book(doctor, patient, TEN_AM);
+
+        update(moved, doctor, patient, NINE_AM)
+
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
+    }
+
+    @Test
     void update_returns409_whenTheNewDoctorDoesNotWorkThatDay() throws Exception {
         otherDoctor.setWorkdays(EnumSet.of(Day.TUESDAY));
         Appointment moved = book(doctor, patient, TEN_AM);

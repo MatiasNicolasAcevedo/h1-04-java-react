@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-037_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-038_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 3.5.
@@ -7,13 +7,13 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Foco
 - La fase P0 está cerrada y su versión es [`v0.1.0`](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/releases/tag/v0.1.0). Es un buen punto para pausar: no queda trabajo a medias.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para volver a publicar: [SETUP](SETUP.md#publicar-opcional).
-- **Próximo paso:** T-038 · Borrar pacientes, error al subir imágenes y emails con «ñ» · **ejecuta: 🧠 modelo de frontera**
+- **Próximo paso:** T-039 · Mostrar al paciente correcto en el resumen de la consulta · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea». Después de esta iteración, lo más importante es Spring Boot 4 (decisión 8), porque la 3.5 ya no recibe parches gratuitos de seguridad.
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 459 tests, necesita Docker · client: build ✅, lint ✅, 38 tests |
+| verify.sh | server ✅ · client ✅ | server: 472 tests, necesita Docker · client: build ✅, lint ✅, 38 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
 | Cobertura / E2E | back 78 % de líneas (umbral 24 %) · front 21 % (umbral 4 %) · E2E ✅ 4 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre solo el login por rol |
@@ -38,8 +38,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-038 · un admin puede borrar la cuenta de un paciente; los emails llegan bien con «ñ» y tildes; un usuario inexistente da 404 · PR #38
 - 2026-12-23 · 🧠 Claude Code · implementó T-037 · la API ya no acepta turnos fuera del horario del doctor; un tratamiento con números se puede editar · PR #37
 - 2026-12-23 · 🧠 Claude Code · implementó T-036 · las recetas ya no se guardan con campos vacíos, y lo que no existe responde 404 en tratamientos y recetas · PR #36
 - 2026-12-23 · 🧠 Claude Code · implementó T-035 · el back pasó a Spring Boot 3.5.16; la comparación con la versión anterior mostró una falla de CORS que se corrigió con su test · PR #35
 - 2026-12-23 · 🧠 Claude Code · implementó T-034 · lo que el doctor guarda en la ficha (historia y patologías) se controla leyéndolo de nuevo · PR #34
-- 2026-12-23 · 🧠 Claude Code · implementó T-033 · crear un tratamiento, crear una receta y asociarlos tiene tests con la base real · PR #33
