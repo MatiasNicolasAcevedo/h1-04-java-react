@@ -25,5 +25,5 @@ Además, contra la app real y por API: alta de doctor y paciente, pedir turno (r
 Windows y macOS; envío real de emails y subida a Cloudinary (piden credenciales); dictado por voz; una publicación en un servidor.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) · Qué cambió: solo docs · Tests agregados: ninguno · Pendientes → T-011 (dueño), T-033, T-034, T-035
+- PR: [#32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32) · Qué cambió: solo docs · Tests agregados: ninguno · Pendientes → T-011 (dueño), T-033, T-034, T-035
 - La versión se publica sobre el commit de este PR en `main`, según `CONTRIBUTING.md` §7.

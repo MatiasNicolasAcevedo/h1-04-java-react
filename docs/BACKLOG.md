@@ -82,7 +82,7 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
-- T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN)
+- T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)

@@ -38,7 +38,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · cerró la fase P0 (T-032) · criterio de salida comprobado, cola de P1 preparada y versión `v0.1.0` · PR #NN
+- 2026-12-23 · 🧠 Claude Code · cerró la fase P0 (T-032) · criterio de salida comprobado, cola de P1 preparada y versión `v0.1.0` · PR #32
 - 2026-12-23 · 🧠 Claude Code · implementó T-031 · se quitó la dirección de Render: el build pide la de la API, y el CORS y los emails usan `CLIENT_URL` · PR #31
 - 2026-12-23 · 🧠 Claude Code · implementó T-020 · la app completa se levanta solo con Docker; `verify.sh` y `dev.sh` completos · PR #28
 - 2026-12-23 · 🧠 Claude Code · implementó T-030 · un usuario desactivado ya no puede entrar ni seguir con la sesión abierta; el doble clic en «Confirmar» reserva una sola vez · PR #30
