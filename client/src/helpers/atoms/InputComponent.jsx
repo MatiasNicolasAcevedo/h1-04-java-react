@@ -15,6 +15,7 @@ const InputComponent = ({ name, label, type = "text", disabled, value, onChange,
       <TextTitle name={name} label={label} />
       <div className='input__wrapper relative'>
         <input
+          id={name}
           type={typeComputed}
           disabled={disabled}
           className={`w-full border-2 border-secondary rounded-md py-2 px-3 transition-colors duration-200 ${hasFocus ? 'border-secondary ring-2 ring-secondary' : 'border-gray-300'}`}

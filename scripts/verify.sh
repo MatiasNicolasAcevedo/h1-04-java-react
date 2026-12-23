@@ -71,10 +71,10 @@ verify_client() {
     lint="❌ lint ($(grep -oE '[0-9]+ problems?' "$LOG_DIR/client-lint.log" | head -1))"
     FAILED=1
   fi
-  if grep -q '"test"' package.json; then
-    if run "npm test" "$LOG_DIR/client-test.log" npm test; then test="✅ tests"; else test="❌ tests"; FAILED=1; fi
+  if grep -q '"test:coverage"' package.json; then
+    if run "npm run test:coverage" "$LOG_DIR/client-test.log" npm run test:coverage; then test="✅ tests"; else test="❌ tests"; FAILED=1; fi
   else
-    test="⚠️ tests (no 'test' script yet)"
+    test="⚠️ tests (no 'test:coverage' script yet)"
   fi
   if run "npm run build" "$LOG_DIR/client-build.log" npm run build; then build="✅ build"; else build="❌ build"; FAILED=1; fi
   SUMMARY_CLIENT="client: $deps $lint $test $build"
