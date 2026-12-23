@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { DoctorProvider } from '../../context/DoctorContext'
 import { server } from '../../test/msw/server'
+import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
 import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
 import PatientRecords from './PatientRecords/PatientRecords'
@@ -22,6 +23,7 @@ const renderPage = (path, state) => {
           <Route path='/patientLists' element={<h1>Pacientes</h1>} />
           <Route path='/consultation' element={<Consultation />} />
           <Route path='/query-completion' element={<QueryCompletion />} />
+          <Route path='/doctorCalendar' element={<Calendar />} />
           <Route path='/previous-consultation' element={<PreviousConsultation />} />
           <Route path='/patientRecord' element={<PatientRecords />} />
           <Route path='/medicalHistory' element={<MedicalHistory />} />
@@ -50,6 +52,7 @@ describe('doctor pages that need a patient', () => {
     ['/consultation', 'Turnos'],
     ['/previous-consultation', 'Turnos'],
     ['/query-completion', 'Turnos'],
+    ['/doctorCalendar', 'Turnos'],
     ['/patientRecord', 'Pacientes'],
     ['/medicalHistory', 'Pacientes'],
   ])('%s without a patient goes to the list to choose one', async (path, list) => {

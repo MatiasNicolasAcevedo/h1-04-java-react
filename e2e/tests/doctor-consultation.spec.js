@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test'
+
+const password = process.env.E2E_PASSWORD
+const apiUrl = 'http://localhost:8080/v1/api'
+
+// The projects run at the same time: each one has its own doctor and patient, so they never want the same hour
+const people = {
+  desktop: { doctorEmail: 'doctor1@doctor.com', patientName: 'Juan Perez' },
+  mobile: { doctorEmail: 'doctor2@doctor.com', patientName: 'Maria Lopez' },
+}
+
+// Answers of the API, to check what was saved and not only what the screen says
+const openApi = async (request, email) => {
+  const login = await request.post(`${apiUrl}/auth/login`, { data: { email, password } })
+  const { token, id } = (await login.json()).data
+  const call = async (method, path, data) => {
+    const response = await request[method](`${apiUrl}/${path}`, { data, headers: { Authorization: `Bearer ${token}` } })
+    expect(response.ok(), `${method} ${path}`).toBe(true)
+    return response.json()
+  }
+  return { doctorId: id, call }
+}
+
+const closeMessage = (page) => page.mouse.click(5, 5) // outside of it
+
+let api, doctorId, patientId
+
+// The example data has no appointments: the consultation needs one
+test.beforeEach(async ({ page, request }, testInfo) => {
+  const { doctorEmail, patientName } = people[testInfo.project.name]
+  const session = await openApi(request, doctorEmail)
+  api = session.call
+  doctorId = session.doctorId
+  const { patients } = await api('get', 'patients/getAllPatients')
+  patientId = patients.find(({ user }) => `${user.firstName} ${user.lastName}` === patientName).id
+  const { doctor } = await api('get', `doctors/getDoctorById/${doctorId}`)
+  const isTaken = (day, hour) =>
+    doctor.appointments.some((a) => a.isActive && a.appointmentDay === day && a.appointmentHour === hour)
+  const [day, hour] = doctor.workdays
+    .flatMap((day) => doctor.schedule.map((hour) => [day, hour]))
+    .find((slot) => !isTaken(...slot))
+  await api('post', 'appointments/createAppointment', {
+    doctorId, patientId, appointmentDay: day, appointmentHour: hour, typeOfAppointment: 'FOLLOW_UP',
+  })
+
+  await page.goto('/login')
+  await page.getByLabel('Email').fill(doctorEmail)
+  await page.getByLabel('Contraseña').fill(password)
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.getByText(patientName).first().click()
+  await page.getByRole('button', { name: 'Iniciar consulta' }).click()
+})
+
+test('the doctor books the next appointment and saves the notes', async ({ page }) => {
+  const notes = `Presión normal ${Date.now()}`
+  await page.getByLabel('Notas de la consulta').fill(notes)
+  await page.getByRole('button', { name: 'Finalizar consulta' }).click()
+
+  await page.getByRole('link', { name: 'Agendar turno' }).click()
+  await page.getByLabel('Tipo de turno').selectOption('Laboratorio')
+  await page.getByRole('button', { name: /^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)$/ }).last().click()
+  await page.getByRole('button', { name: /[AP]M$/ }).first().click()
+  await page.getByRole('button', { name: 'Agendar', exact: true }).click()
+  await expect(page.getByText('¡Turno agendado!')).toBeVisible()
+  const appointments = await api('get', `appointments/getByDoctorId/${doctorId}`)
+  expect(appointments).toContainEqual(
+    expect.objectContaining({ patientId, typeOfAppointment: 'LAB', isActive: true })
+  )
+  await closeMessage(page)
+
+  await page.getByRole('button', { name: 'Guardar notas y terminar' }).click()
+  await expect(page.getByText('Las notas quedaron guardadas en la historia clínica.')).toBeVisible()
+  await closeMessage(page)
+  await expect(page).toHaveURL('/doctorPatient')
+  const { patient } = await api('get', `patients/getPatientById/${patientId}`)
+  expect(patient.medicalHistory).toContain(notes)
+})

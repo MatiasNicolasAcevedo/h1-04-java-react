@@ -5,20 +5,29 @@ import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import SpeechRecognition from "./SpeechRecognition";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import SuccesModal from "../../Modals/SucessModal";
+import Alert from "../../../helpers/atoms/Alert";
+import Spinner from "../../../helpers/atoms/Spinner";
+import { MAX_HISTORY_ENTRY } from "../../../services/patientServices";
 import "./consultation.css";
 import { translateAppointmentType } from "../../../utils/hourMapping";
 import MainRecords from "../PatientRecords/MainRecords";
 
 const Consultation = () => {
   const [showVerificando, setShowVerificando] = useState(false);
+  const [error, setError] = useState(null);
 
   const location = useLocation();
   const { patient } = location.state || {}; // Access patient data from location state
 
   const navigate = useNavigate();
-  const { setNotes, setConsultationPatient, recognizedText } = useContext(DoctorContext);
+  const { setNotes, setConsultationPatient, recognizedText, savingNotes } = useContext(DoctorContext);
 
   const handleSubmitNotes = () => {
+    // Checked here, where the notes can still be shortened
+    if (recognizedText.trim().length > MAX_HISTORY_ENTRY) {
+      setError(`Las notas no pueden superar los ${MAX_HISTORY_ENTRY} caracteres. Acortalas para continuar.`);
+      return;
+    }
     setNotes(recognizedText);
     setConsultationPatient(patient);
     navigate("/query-completion");
@@ -26,6 +35,9 @@ const Consultation = () => {
 
   // Opened by its address, there is no patient to show
   if (!patient) return <Navigate to='/doctorPatient' replace />;
+
+  // Back here before the API answered: wait to know if the notes are still pending or already saved
+  if (savingNotes) return <Spinner />;
 
   return (
     <div className='consultation flex flex-col justify-between'>
@@ -82,9 +94,10 @@ const Consultation = () => {
       </section> */}
         <MainRecords patient={patient} />
         {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
-        <SpeechRecognition key={location.key} />
+        <SpeechRecognition key={location.key} consultationKey={location.key} />
       </div>
       <div>
+        {error && <Alert type='error' message={error} />}
         <button className='start-consultation' onClick={handleSubmitNotes}>
           Finalizar consulta
         </button>

@@ -4,14 +4,15 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-040
+> Próximo ID libre: T-042
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
 
 ## ✅ Listas (la cola)
 
-- (vacío: hay que preparar la iteración 6 desde el backlog)
+**Iteración 6 · Lo que el doctor guarda, se guarda**
+- T-041 · P1 · M · 🧠 frontera · Guardar la receta del doctor (sin archivo todavía)
 
 _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales chicas que quedaban): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
@@ -45,7 +46,9 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
-- Pantallas del doctor que dicen que guardaron y no guardan nada: «Agregar receta» («Receta agregada»), «Agendar turno» (horarios inventados) y el resumen de la consulta con sus notas. Conectarlas a la API o quitar el aviso · P1 · 🧠
+- Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
+- Datos inventados en pantallas del doctor: el detalle de cada entrada de la historia clínica muestra siempre las mismas «Notas del Médico» (`CardMedicalHistory.jsx`), y «Medicación», «Tratamiento» y «Estudios» son fijas para cualquier paciente. Conectarlas o quitarlas · P1 · 🧠
+- «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
 - Spec de trasplante cruzado (`CrossTransplant` sin endpoints) · P2 · 🧠
@@ -82,6 +85,8 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
+- T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
 - T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)
 - T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
@@ -90,4 +95,3 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
-- T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)

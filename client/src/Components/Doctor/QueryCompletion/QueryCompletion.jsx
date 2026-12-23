@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import Alert from "../../../helpers/atoms/Alert";
+import { addMedicalHistory } from "../../../services/patientServices";
 import SuccesModal from "../../Modals/SucessModal";
 import agendarTurno from "../../../Assets/Imgs/agendarTurno.svg";
 import agregarReceta from "../../../Assets/Imgs/agregarReceta.svg";
@@ -11,12 +13,36 @@ import "./queryCompletion.css";
 
 const QueryCompletion = () => {
   const [showPopUp, setShowPopUp] = useState(false);
+  const [savedNotes, setSavedNotes] = useState(null);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const { notes, consultationPatient: patient } = useContext(DoctorContext);
+  const { authData, notes, setNotes, setRecognizedText, savingNotes, setSavingNotes, consultationPatient: patient } =
+    useContext(DoctorContext);
 
-  const handlePopUp = () => {
-    setShowPopUp(true);
+  const hasNotes = notes.trim() !== "";
+
+  const handleFinish = async () => {
+    if (!hasNotes) {
+      navigate("/doctorPatient");
+      return;
+    }
+
+    setError(null);
+    setSavingNotes(true);
+    try {
+      await addMedicalHistory(authData.token, patient.id, notes.trim());
+      setSavedNotes(notes);
+      // Coming back must not save them twice. Nothing else can be written while saving: Consultation waits
+      setNotes("");
+      setRecognizedText("");
+      setShowPopUp(true);
+    } catch (err) {
+      console.error(err);
+      setError("No pudimos guardar las notas. Probá de nuevo en unos minutos.");
+    } finally {
+      setSavingNotes(false);
+    }
   };
 
   const handleCloseModal = () => {
@@ -46,7 +72,7 @@ const QueryCompletion = () => {
           <p>Resumen de la consulta</p>
           <div className='queryNotes bg-white min-h-36'>
             <h2>Notas...</h2>
-            <p>{notes}</p>
+            <p>{savedNotes || notes || "No hay notas para guardar."}</p>
           </div>
         </section>
       </div>
@@ -62,24 +88,22 @@ const QueryCompletion = () => {
           </Link>
         </section>
 
-        {/* 
-      <section className='writeTextQuery'>
-        <p>Indicaciones</p>
-        <textarea
-          name='text'
-          id='text'
-          className={isFocused ? "focused" : ""}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-        ></textarea>
-      </section> */}
-        <button className='start-consultation' onClick={handlePopUp}>
-          Enviar
+        {error && (
+          <div className='mt-4'>
+            <Alert type='error' message={error} />
+          </div>
+        )}
+        <button
+          className='start-consultation'
+          onClick={handleFinish}
+          disabled={savingNotes}
+        >
+          {savingNotes ? "Guardando..." : hasNotes ? "Guardar notas y terminar" : "Terminar"}
         </button>
       </div>
       <SuccesModal
         title={"Listo!"}
-        text={"Se agendo la proxima cita y se envio la receta exitosamente"}
+        text={"Las notas quedaron guardadas en la historia clínica."}
         show={showPopUp}
         onClose={handleCloseModal}
       />

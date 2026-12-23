@@ -24,6 +24,10 @@ export const DoctorProvider = ({ children }) => {
   const [authData, setAuthData] = useState(readStoredAuthData);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [recognizedText, setRecognizedText] = useState("");
+  // Which visit to the consultation page recognizedText was written in
+  const [draftKey, setDraftKey] = useState(null);
+  // Here and not in the page that saves, which can be left before the API answers
+  const [savingNotes, setSavingNotes] = useState(false);
 
   const login = (data) => {
     setSessionExpired(false);
@@ -36,6 +40,7 @@ export const DoctorProvider = ({ children }) => {
     // The next person to log in must not see the last consultation
     setNotes("");
     setRecognizedText("");
+    setDraftKey(null);
     setConsultationPatient(null);
     localStorage.removeItem("authData");
   };
@@ -101,6 +106,10 @@ export const DoctorProvider = ({ children }) => {
         setConsultationPatient,
         setRecognizedText,
         recognizedText,
+        draftKey,
+        setDraftKey,
+        savingNotes,
+        setSavingNotes,
         fetchPatientById,
         fetchDoctorById,
       }}

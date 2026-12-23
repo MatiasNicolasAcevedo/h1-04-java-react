@@ -65,8 +65,16 @@ const specialtiesTranslation = {
   ALLERGY_AND_IMMUNOLOGY: "Alergología e Inmunología",
 }
 
+// In the order of the week, of the day and of the list the patient sees
+const daysOfWeek = Object.keys(dayTranslations);
+const appointmentTypes = Object.keys(appointmentTypeTranslations);
+const sortHours = (hours) => {
+  const order = Object.keys(hourMappings);
+  return [...hours].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+};
+
 const formatHour = (hour) => hourMappings[hour] || hour;
 const translateDay = (day) => dayTranslations[day.toUpperCase()] || day;
 const translateAppointmentType = (type) => appointmentTypeTranslations[type.toUpperCase()] || type;
 const translateSpecialty = (specialty) => specialtiesTranslation[specialty.toUpperCase()] || specialty;
-export { formatHour, translateDay, translateAppointmentType, translateSpecialty };
+export { appointmentTypes, daysOfWeek, sortHours, formatHour, translateDay, translateAppointmentType, translateSpecialty };
