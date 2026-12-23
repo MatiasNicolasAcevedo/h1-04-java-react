@@ -74,7 +74,7 @@ erDiagram
 - `CrossTransplant`: entidad sin endpoints todavía.
 - Diagrama ER original del equipo: [PDF en Drive](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing).
 
-## Endpoints principales (72 operaciones; lista completa en Swagger)
+## Endpoints principales (76 operaciones; lista completa en Swagger)
 
 "Pantalla que lo usa": `grep` de `client/src/services/*.js` y de sus llamadas en `client/src/Components` (2026-10-10). Rutas relativas a `client/src/Components/`; "vía contexto" = la llamada está en `context/DoctorContext.jsx`.
 
@@ -83,7 +83,7 @@ erDiagram
 | Auth | `/v1/api/auth` | `POST /login`, `POST /admin-register` | login → `Login/Login.jsx` (vía contexto) · admin-register → ninguna |
 | Usuarios | `/v1/api/users` | getAll, getById, update, updateEmail/Password/Document, addDocumentImages, deactivate, delete | ninguna |
 | Doctores | `/v1/api/doctors` | create, getAllDoctors, getDoctorById, updateDoctor, deactivateDoctor | getAllDoctors → `Admin/Doctors.jsx`, `Patient/Turn/NewTurn/NewTurn.jsx` (vía contexto) · getDoctorById → `Doctor/DoctorConfiguration/`, `Doctor/Calendar/` (vía contexto) · resto → ninguna |
-| Pacientes | `/v1/api/patients` | create, getAll/ById, update, add/updateMedicalHistory, add/updatePathology, uploadFile, getPatientFiles, downloadFile, deactivate | create → `Admin/AddPatientForm.jsx:60` (`fetch` directo) · getPatientById → `Patient/HomePatient/`, `Patient/ProfileConfiguration/`, `Patient/Treatment/Plans/PlanMedication.jsx`, `Doctor/PreviousConsultation/`, `Doctor/PatientRecord/MedicalHistory/`, `Doctor/Calendar/`, `Doctor/Recipe/` (vía contexto) · addMedicalHistory → `Doctor/QueryCompletion/` · uploadFile, getPatientFiles y downloadFile → `Doctor/PatientRecord/PatientStudy/` · resto → ninguna |
+| Pacientes | `/v1/api/patients` | create, getAll/ById, update, add/updateMedicalHistory, add/updatePathology, uploadFile, getPatientFiles, downloadFile, update/remove/restoreFile, getRemovedFiles, deactivate | create → `Admin/AddPatientForm.jsx:60` (`fetch` directo) · getPatientById → `Patient/HomePatient/`, `Patient/ProfileConfiguration/`, `Patient/Treatment/Plans/PlanMedication.jsx`, `Doctor/PreviousConsultation/`, `Doctor/PatientRecord/MedicalHistory/`, `Doctor/Calendar/`, `Doctor/Recipe/` (vía contexto) · addMedicalHistory → `Doctor/QueryCompletion/` · los de archivos (`…File`, `…Files`) → `Doctor/PatientRecord/PatientStudy/` · resto → ninguna |
 | Turnos | `/v1/api/appointments` | createAppointment, getAll, getById, getByDoctorId, getByPatientId, update, deactivate | create → `Patient/Turn/NewTurn/`, `Doctor/Calendar/` · getByPatientId → `Patient/Turn/Turn.jsx`, `Patient/Turn/TurnCalendar/`, `Patient/Turn/NewTurn/` · getByDoctorId → `Doctor/PatientList/`, `Doctor/Patients/` · deactivate → `Patient/Turn/Turn.jsx` |
 | Tratamientos | `/v1/api/treatments` | addTreatmentToPatient, addMedicalPrescription, getAll/ById, update, deactivate | addTreatmentToPatient y addMedicalPrescription → `Doctor/Recipe/` · resto → ninguna (planes de tratamiento con datos mock) |
 | Recetas | `/v1/api/medical-prescriptions` | CRUD + deactivate | create → `Doctor/Recipe/` |

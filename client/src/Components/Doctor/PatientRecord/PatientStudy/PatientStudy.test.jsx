@@ -165,4 +165,116 @@ describe('studies of the patient, seen by the doctor', () => {
     expect([blob.type, blob.size]).toEqual(['application/pdf', 8])
     vi.unstubAllGlobals()
   })
+
+  describe('when a study was added by mistake', () => {
+    const removed = { ...xRay, removedAt: '2026-05-02T15:00:00.123456Z', removedBy: 'Laura Díaz' }
+    const click = (name) => userEvent.click(screen.getByRole('button', { name }))
+
+    it('corrects its details without asking for the file, and moves it to its place', async () => {
+      const bodies = []
+      server.use(
+        http.put('*/v1/api/patients/updateFile/7/2', async ({ request }) => {
+          bodies.push(await request.json())
+          return HttpResponse.json({ file: { ...xRay, ...bodies.at(-1) } })
+        })
+      )
+      await renderPage([bloodTest, xRay])
+
+      await click('Corregir Tórax')
+      expect(screen.queryByLabelText(/^Archivo/)).not.toBeInTheDocument()
+      expect(screen.getByLabelText('Fecha del estudio')).toHaveValue('2025-01-02')
+      expect(screen.getByLabelText('Tipo de estudio')).toHaveValue('IMAGING')
+      await userEvent.type(screen.getByLabelText('Nombre del estudio'), ' de frente')
+      fireEvent.change(screen.getByLabelText('Fecha del estudio'), { target: { value: '2026-04-01' } })
+      await click('Guardar cambios')
+
+      expect(await screen.findByText('Los datos de «Tórax de frente» quedaron corregidos.')).toBeInTheDocument()
+      expect(bodies).toEqual([{ name: 'Tórax de frente', date: '2026-04-01', type: 'IMAGING' }])
+      expect(titles()).toEqual(['Tórax de frente', 'Hemograma'])
+    })
+
+    it('keeps the study as it was when the correction is cancelled', async () => {
+      await renderPage([bloodTest])
+
+      await click('Corregir Hemograma')
+      await userEvent.type(screen.getByLabelText('Nombre del estudio'), ' mal')
+      await click('Cancelar')
+
+      expect(titles()).toEqual(['Hemograma'])
+    })
+
+    it('opens one form at a time', async () => {
+      await renderPage([bloodTest])
+
+      await click('Corregir Hemograma')
+      await click('Cargar estudio')
+
+      expect(screen.getAllByRole('form')).toHaveLength(1)
+      expect(screen.getByRole('form', { name: 'Cargar estudio' })).toBeInTheDocument()
+    })
+
+    it('removes it, shows who did it and when, and restores it', async () => {
+      server.use(
+        http.delete('*/v1/api/patients/removeFile/7/2', () => HttpResponse.json({})),
+        http.get('*/v1/api/patients/getRemovedFiles/7', () => HttpResponse.json({ files: [removed] })),
+        http.put('*/v1/api/patients/restoreFile/7/2', () => HttpResponse.json({ file: xRay }))
+      )
+      await renderPage([bloodTest, xRay])
+
+      await click('Quitar Tórax')
+      expect(await screen.findByText(/«Tórax» ya no está en la ficha/)).toBeInTheDocument()
+      expect(titles()).toEqual(['Hemograma'])
+
+      await click('Ver estudios quitados')
+      expect(await screen.findByText('Quitado el 02/05/2026 por Laura Díaz')).toBeInTheDocument()
+      await click('Restaurar Tórax')
+
+      expect(await screen.findByText('«Tórax» volvió a la ficha del paciente.')).toBeInTheDocument()
+      expect(titles()).toEqual(['Hemograma', 'Tórax'])
+      expect(screen.getByText('No hay estudios quitados.')).toBeInTheDocument()
+    })
+
+    it.each([
+      [500, /^No pudimos/],
+      [404, /^Este estudio ya no está/],
+    ])('says when a change fails with %s, and nothing changes', async (status, message) => {
+      const fail = () => HttpResponse.json({}, { status })
+      server.use(
+        http.put('*/v1/api/patients/updateFile/7/1', fail),
+        http.delete('*/v1/api/patients/removeFile/7/1', fail),
+        http.get('*/v1/api/patients/getRemovedFiles/7', () => HttpResponse.json({ files: [removed] })),
+        http.put('*/v1/api/patients/restoreFile/7/2', fail)
+      )
+      await renderPage([bloodTest])
+
+      await click('Quitar Hemograma')
+      expect(await screen.findByRole('alert')).toHaveTextContent(message)
+
+      await click('Corregir Hemograma')
+      await click('Guardar cambios')
+      expect(await screen.findByRole('alert')).toHaveTextContent(message)
+      await click('Cancelar')
+
+      await click('Ver estudios quitados')
+      await userEvent.click(await screen.findByRole('button', { name: 'Restaurar Tórax' }))
+      expect(await screen.findByRole('alert')).toHaveTextContent(message)
+      expect(titles()).toEqual(['Hemograma', 'Tórax'])
+    })
+
+    it('says when the removed studies cannot be loaded, and can try again', async () => {
+      const url = '*/v1/api/patients/getRemovedFiles/7'
+      server.use(
+        http.get(url, () => HttpResponse.json({}, { status: 500 }), { once: true }),
+        http.get(url, () => HttpResponse.json({ files: [] }))
+      )
+      await renderPage([])
+
+      await click('Ver estudios quitados')
+      expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar los estudios quitados')
+      await click('Reintentar')
+
+      expect(await screen.findByText('No hay estudios quitados.')).toBeInTheDocument()
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    })
+  })
 })
