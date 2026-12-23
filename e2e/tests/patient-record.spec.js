@@ -8,8 +8,8 @@ test('the patient sees their own treatment, medication and studies, and no inven
   await page.getByRole('button', { name: 'Continuar' }).click()
   await expect(page).toHaveURL('/patient')
 
-  const answer = page.waitForResponse(/getPatientById/)
   await page.goto('/treatments')
+  const answer = page.waitForResponse(/getPatientById/) // after leaving the home, which asks for the same
   await page.getByRole('main').getByRole('link', { name: 'Tratamiento' }).click()
   const { patient } = await (await answer).json()
   const [treatment] = patient.treatments
