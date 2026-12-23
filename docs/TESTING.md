@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (396 tests, 74 % de líneas), front con infraestructura lista (6 tests, 4 % de líneas), E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-010 (E2E).
+Estado hoy: back con infraestructura lista (396 tests, 74 % de líneas), front con infraestructura lista (6 tests, 4 % de líneas), E2E con infraestructura lista (4 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
 
 ## 1. Pirámide y herramientas
 
@@ -16,7 +16,11 @@ Estado hoy: back con infraestructura lista (396 tests, 74 % de líneas), front c
 - **MSW** para simular la API (handlers por servicio, derivados del OpenAPI `/v3/api-docs`).
 - **Cobertura:** proveedor v8 de Vitest.
 
-**E2E:** **Playwright**, pocos smoke tests de flujos críticos, en viewport desktop (1280) y mobile (375) — sirve también de control de responsive —, con screenshots y trazas en fallos. Corre con `scripts/e2e.sh` (back + front + DB).
+**E2E:** **Playwright**, pocos smoke tests de flujos críticos, en viewport desktop (1280) y mobile (375) — sirve también de control de responsive —, con screenshots y trazas en fallos. Viven en `e2e/` y corren con `./scripts/e2e.sh`, también en CI (job `e2e`):
+- El script levanta DB + back + front con `scripts/dev.sh` y la configuración de los `.env.example` (nunca tu `.env`), espera a que los 3 usuarios de ejemplo puedan entrar, corre los tests y apaga todo. Si los puertos 8080 o 5173 están ocupados, no arranca.
+- Lo que le pases va a Playwright: `./scripts/e2e.sh --project=mobile -g patient`.
+- Para repetir rápido mientras escribís un test: `./scripts/dev.sh` en una terminal y, en otra, `cd e2e && E2E_PASSWORD='<SEED_DEFAULT_PASSWORD de server/.env.example>' npx playwright test` (una vez antes: `npm ci && npx playwright install chromium`).
+- Reporte: `e2e/playwright-report/index.html` (en CI, artefacto `e2e-report` si falla).
 
 ## 2. Qué testear y qué no
 - Sí: reglas de negocio de servicios, validaciones de DTOs, permisos por rol, contratos de la API (status + forma del JSON), estados de UI (cargando, error, vacío, datos), redirecciones por rol.
@@ -24,7 +28,7 @@ Estado hoy: back con infraestructura lista (396 tests, 74 % de líneas), front c
 
 ## 3. Convenciones
 - **Ubicación:** back en `server/src/test/java/io/justina/server/<mismo paquete>`; front junto al componente: `Componente.test.jsx`.
-- **Nombres:** `XServiceTest`, `XControllerTest`, `XRepositoryTest`, `XIT` (integración con Testcontainers); front `x.test.jsx`; E2E `e2e/<flujo>.spec.js`.
+- **Nombres:** `XServiceTest`, `XControllerTest`, `XRepositoryTest`, `XIT` (integración con Testcontainers); front `x.test.jsx`; E2E `e2e/tests/<flujo>.spec.js`.
 - **Estructura:** Arrange / Act / Assert separados por una línea en blanco. Un comportamiento por test.
 - **Nombre del test = comportamiento:** `createDoctor_returns400_whenEmailIsInvalid`, `it('redirects a patient to /patient after login')`.
 - **Datos de prueba:** builders/fábricas (`TestData.doctor().withEmail(...)`, `src/test/fixtures/`), nunca depender del seed de `data/`. Si hace falta un usuario del seed, el test le pone su propia contraseña y `@Transactional` deshace el cambio (ver `HealthCheckIT`). Ojo: `@Transactional` en el test puede ocultar errores de carga *lazy* y de commit; en flujos de escritura, sumá un caso sin él que limpie lo que crea.
@@ -33,6 +37,7 @@ Estado hoy: back con infraestructura lista (396 tests, 74 % de líneas), front c
   - permisos: una fila por endpoint en `server/src/test/java/io/justina/server/auth/AuthorizationMatrixIT.java` (también para uno nuevo)
   - flujo HTTP con token: `server/src/test/java/io/justina/server/auth/AuthFlowIT.java` (usa los usuarios del seed a propósito: probar que entran es su objetivo)
   - componente front: `client/src/Components/Login/Login.test.jsx`, con `renderWithProviders` (`client/src/test/`) y las respuestas de la API en `client/src/test/msw/handlers.js`
+  - E2E: `e2e/tests/login.spec.js` (usa los usuarios del seed: es la app real)
 - **Un solo test:** back `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` · front `cd client && npx vitest run src/ruta/archivo.test.jsx -t "nombre"`.
 
 ## 4. Reglas para todas las tareas
@@ -55,7 +60,7 @@ Estado actual de cada uno: [auditoría §4.7](audits/2026-10-10-initial.md#47-te
 ## 7. Roadmap de testing (antes de cualquier migración de versión)
 1. ✅ T-001 — Back: JaCoCo con umbral de base (24 % de líneas), Testcontainers, `contextLoads` verde, primer `*IT`.
 2. ✅ T-006 — Front: Vitest + RTL + MSW, `npm test`, umbral de base (4 % de líneas), primer test de ejemplo.
-3. 🧠 T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1.
+3. ✅ T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1. Los demás flujos copian `login.spec.js`.
 4. 🤖 Caracterización: T-015 (auth) y una tarea por controller/flujo crítico (backlog).
 
 ## 8. Opcional (auditorías)

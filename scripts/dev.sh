@@ -35,7 +35,9 @@ cleanup() {
   (cd "$ROOT" && docker compose stop db >/dev/null 2>&1) || true
   echo "Stopped. Data is kept in the Docker volume; remove it with: docker compose down -v"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT   # exit, so that stopping during start-up does not keep waiting
+trap 'exit 143' TERM
 
 # 1. Environment file (never overwrite an existing one)
 if [ ! -f "$ROOT/server/.env" ]; then
