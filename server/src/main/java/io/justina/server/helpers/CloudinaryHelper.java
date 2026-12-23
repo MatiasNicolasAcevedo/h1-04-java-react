@@ -46,7 +46,7 @@ public class CloudinaryHelper {
 
     /**
      * Sube un archivo a Cloudinary.
-     * Envía el contenido directamente desde memoria, sin crear archivos en el servidor.
+     * Envía el contenido directamente desde memoria, sin crear archivos intermedios.
      *
      * @param mpf el archivo multipart a subir.
      * @return un mapa con la información del archivo subido.
