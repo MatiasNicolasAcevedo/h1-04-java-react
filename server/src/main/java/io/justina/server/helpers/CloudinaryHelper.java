@@ -6,8 +6,6 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
 
@@ -48,31 +46,14 @@ public class CloudinaryHelper {
 
     /**
      * Sube un archivo a Cloudinary.
+     * Envía el contenido directamente desde memoria, sin crear archivos intermedios.
      *
      * @param mpf el archivo multipart a subir.
      * @return un mapa con la información del archivo subido.
      * @throws IOException si ocurre un error durante la subida.
      */
     public Map upload(MultipartFile mpf) throws IOException {
-        File file = convert(mpf);
-        Map result = cloudinary.uploader().upload(file, ObjectUtils.asMap("folder", "documents-images/"));
-        file.delete();  // Elimina el archivo temporal después de subirlo.
-        return result;
-    }
-
-    /**
-     * Convierte un MultipartFile en un archivo File.
-     *
-     * @param multipartFile el archivo multipart a convertir
-     * @return el archivo convertido
-     * @throws IOException si ocurre un error durante la conversión
-     */
-    private File convert(MultipartFile multipartFile) throws IOException {
-        File file = new File(multipartFile.getOriginalFilename());
-        FileOutputStream fo = new FileOutputStream(file);
-        fo.write(multipartFile.getBytes());
-        fo.close();
-        return file;
+        return cloudinary.uploader().upload(mpf.getBytes(), ObjectUtils.asMap("folder", "documents-images/"));
     }
 
     /**

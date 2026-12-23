@@ -30,7 +30,7 @@ Ningún test cubre los flujos de punta a punta (auditoría §4.7). En la auditor
 ## Criterios de aceptación
 - [x] `./scripts/e2e.sh` termina con código 0 en local (y ≠ 0 si se rompe la redirección, probado).
 - [x] Corre en ambos viewports; screenshots y trazas solo en fallos.
-- [x] Job `e2e` en CI en verde en este PR.
+- [ ] Job `e2e` en CI en verde en este PR.
 - [x] TESTING.md y AGENTS.md con el comando real.
 
 ## Notas de implementación

@@ -13,12 +13,12 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 393 tests, necesita Docker · client: build ✅, lint ✅, 6 tests |
+| verify.sh | server ✅ · client ✅ | server: 396 tests, necesita Docker · client: build ✅, lint ✅, 6 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 74 % de líneas (umbral 24 %) · front 4 % (umbral 4 %) · E2E ✅ 4 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre solo el login por rol |
 | Dependencias (npm) | 🔴 3 críticas, 9 altas (21 en total) | T-022 bajó de 35 a 14 y T-006 sumó 7, todas de herramientas de test que no llegan a la app · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
-| Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · pendiente: un usuario desactivado todavía puede entrar (backlog) · antes resueltos: T-008, T-017, T-023, T-024, T-025 y T-026 |
+| Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · pendiente: un usuario desactivado todavía puede entrar (backlog) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026 y T-027 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
@@ -41,7 +41,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-23 · 🧠 Claude Code · implementó T-010 · el login de los 3 roles se prueba de punta a punta en un navegador, en local y en cada PR · PR #26
+- 2026-12-22 · 🧠 Claude Code · implementó T-027 · subir una imagen ya no crea ni modifica archivos en el servidor · PR #25
 - 2026-12-22 · 🧠 Claude Code · implementó T-016 · sin sesión, las páginas privadas llevan al inicio en vez de quedar en «Loading...» · PR #24
 - 2026-12-22 · 🧠 Claude Code · implementó T-006 · el front tiene tests (Vitest) y el gate los corre con umbral de cobertura · PR #21
 - 2026-12-22 · 🧠 Claude Code · implementó T-017 · los errores ya no repiten contraseñas ni muestran detalles internos; body inválido 400 y ruta inexistente 404 · PR #23
-- 2026-12-22 · 🧠 Claude Code · implementó T-009 · cada rol ve y modifica solo lo que le corresponde; un paciente ya no accede a datos de otros · PR #22
