@@ -49,6 +49,8 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Datos inventados en pantallas del doctor: el detalle de cada entrada de la historia clínica muestra siempre las mismas «Notas del Médico» (`CardMedicalHistory.jsx`), y «Medicación», «Tratamiento» y «Estudios» son fijas para cualquier paciente. Conectarlas o quitarlas · P1 · 🧠
 - Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
+- Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
+- Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P3 · 🤖
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠

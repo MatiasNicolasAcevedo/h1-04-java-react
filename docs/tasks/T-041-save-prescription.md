@@ -29,10 +29,10 @@ La receta queda en un tratamiento del paciente atendido, y el aviso aparece solo
 
 ## Notas de implementación
 - En la API una receta no tiene paciente: se une a él a través de un tratamiento. Por eso la pantalla pide el tratamiento, y permite crear uno para los pacientes que no tienen.
-- Son dos o tres pedidos (receta, tratamiento si es nuevo, y unirlos). `savePrescription` recuerda lo ya creado y el reintento sigue desde ahí. Si se abandona a mitad, puede quedar una receta sin tratamiento, que ninguna pantalla muestra.
+- Son dos o tres pedidos (receta, tratamiento si es nuevo, y unirlos). `savePrescription` recuerda lo ya creado (en `sessionStorage`, por pantalla firmada) y el reintento sigue desde ahí, también después de recargar o de ir atrás y adelante. Lo único que no evita es que se pierda la respuesta de un pedido que sí se hizo (backlog). Si se abandona a mitad, puede quedar una receta sin tratamiento, que ninguna pantalla muestra.
 - La API no tiene un campo para la duración: va al principio de las indicaciones, que admiten 255 caracteres en total.
 - El medicamento se elige de una lista porque la API pide uno que exista. Solo un admin puede sumar otros.
 - Al elegir un tratamiento se ven sus recetas activas, para no repetir una.
 
 ## Resultado
-- PR: [#41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41) · Qué cambió: la receta se guarda de verdad · Tests: 9 más en el front y 1 E2E · Pendientes: ver «No incluye»
+- PR: [#41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41) · Qué cambió: la receta se guarda de verdad · Tests: 14 más en el front y 1 E2E · Pendientes: ver «No incluye»

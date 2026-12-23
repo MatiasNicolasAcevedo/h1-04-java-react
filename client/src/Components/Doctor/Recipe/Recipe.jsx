@@ -13,8 +13,10 @@ const NEW_TREATMENT = "new";
 // The same limits as the API
 const MAX_INDICATIONS = 255;
 const ALLOWED_TEXT = /^[\p{L}\p{N}\s,.:/%()-]+$/u;
+// Pasted text can bring other kinds of spaces, which the API rejects
+const clean = (value) => value.trim().replace(/\s+/g, " ");
 const checkText = (value, max) => {
-  if (value.trim().length > max) return `No puede superar los ${max} caracteres`;
+  if (clean(value).length > max) return `No puede superar los ${max} caracteres`;
   if (!ALLOWED_TEXT.test(value)) return "Usá solo letras, números y , . : / % ( ) -";
 };
 
@@ -132,13 +134,13 @@ export default function Recipe() {
         medicationName: medication.medicationName,
         prescription: {
           medicationId: medication.medicationId,
-          doseSize: form.dose.trim(),
-          doseFrequency: form.frequency.trim(),
+          doseSize: clean(form.dose),
+          doseFrequency: clean(form.frequency),
           indications: indicationsOf(form),
         },
         treatment: selectedTreatment
           ? { id: selectedTreatment.id, treatmentName: selectedTreatment.treatmentName }
-          : { treatmentName: form.treatmentName.trim(), indications: form.treatmentIndications.trim() },
+          : { treatmentName: clean(form.treatmentName), indications: form.treatmentIndications.trim() },
       },
     });
   };

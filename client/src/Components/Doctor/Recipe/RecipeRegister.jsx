@@ -1,7 +1,7 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
-import { savePrescription } from "../../../services/prescriptionServices";
+import { isPrescriptionSaved, savePrescription } from "../../../services/prescriptionServices";
 import Alert from "../../../helpers/atoms/Alert";
 import SuccesModal from "../../Modals/SucessModal";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
@@ -9,21 +9,24 @@ import checkImgSuccess from "../../../Assets/Imgs/checkImgSuccess.svg";
 import justinaFirma from "../../../Assets/Imgs/justinaFirma.png";
 
 export default function RecipeRegister() {
-  const { state } = useLocation();
+  const { state, key } = useLocation();
   const { authData } = useContext(DoctorContext);
   const [saveStatus, setSaveStatus] = useState("pending");
-  const progress = useRef({});
+  const [alreadySaved] = useState(() => isPrescriptionSaved(key));
   const navigate = useNavigate();
 
   // Opened by its address, there is no prescription to sign
   if (!state?.prescription) return <Navigate to='/doctorPatient' replace />;
+
+  // Back here, or reloaded, after saving it: it must not be signed again
+  if (alreadySaved) return <Navigate to='/query-completion' replace />;
 
   const { patient, medicationName, prescription, treatment } = state;
 
   const handleSign = async () => {
     setSaveStatus("saving");
     try {
-      await savePrescription(authData.token, { patientId: patient.id, treatment, prescription }, progress.current);
+      await savePrescription(authData.token, key, { patientId: patient.id, treatment, prescription });
       setSaveStatus("saved");
     } catch (error) {
       console.error(error);

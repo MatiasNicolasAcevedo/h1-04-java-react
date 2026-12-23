@@ -1,8 +1,8 @@
 import { useContext, useEffect } from 'react'
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import DoctorContext, { DoctorProvider } from '../../../context/DoctorContext'
 import { server } from '../../../test/msw/server'
 import Recipe from './Recipe'
@@ -14,20 +14,42 @@ const RecipeForAna = () => {
   return consultationPatient && <Recipe />
 }
 
-const renderAt = (path) => {
+// Like the buttons of the browser
+const History = () => {
+  const navigate = useNavigate()
+  return (
+    <>
+      <button onClick={() => navigate(-1)}>Atrás</button>
+      <button onClick={() => navigate(1)}>Adelante</button>
+    </>
+  )
+}
+
+const renderApp = () => {
   localStorage.setItem('authData', JSON.stringify({ token: 'test-token', role: 'DOCTOR', id: 3 }))
   render(
     <DoctorProvider>
-      <MemoryRouter initialEntries={[path]}>
+      <BrowserRouter>
+        <History />
         <Routes>
           <Route path='/doctorPatient' element={<h1>Turnos</h1>} />
           <Route path='/query-completion' element={<h1>Resumen</h1>} />
           <Route path='/doctorRecipe' element={<RecipeForAna />} />
           <Route path='/doctorRecipeRegister' element={<RecipeRegister />} />
         </Routes>
-      </MemoryRouter>
+      </BrowserRouter>
     </DoctorProvider>
   )
+}
+
+const renderAt = (path) => {
+  window.history.pushState(null, '', path)
+  renderApp()
+}
+// The history of the browser stays, what the app had in memory does not
+const reload = () => {
+  cleanup()
+  renderApp()
 }
 
 const treatments = [
@@ -64,14 +86,14 @@ const fillIn = async (fields) => {
 }
 const prescription = {
   Medicamento: 'Paracetamol',
-  Dosis: '500mg',
+  Dosis: '500\u00a0mg', // the space that a pasted text usually has
   Frecuencia: 'Cada 8 horas',
   Duración: '7 días',
   'Indicaciones extras': 'Con las comidas',
 }
 const savedPrescription = {
   medicationId: 5,
-  doseSize: '500mg',
+  doseSize: '500 mg',
   doseFrequency: 'Cada 8 horas',
   indications: 'Duración: 7 días. Con las comidas',
 }
@@ -80,6 +102,7 @@ const sign = async () => userEvent.click(await screen.findByRole('button', { nam
 
 describe('prescription written by the doctor', () => {
   beforeEach(() => {
+    sessionStorage.clear()
     requests = []
     server.use(
       http.get('*/v1/api/medications/getAllMedications', () =>
@@ -158,6 +181,87 @@ describe('prescription written by the doctor', () => {
     expect(requests.map(([name]) => name)).toEqual(['prescription', 'treatment', 'treatment', 'link', 'link'])
   })
 
+  const newTreatment = {
+    ...prescription,
+    Tratamiento: 'Nuevo tratamiento',
+    'Nombre del tratamiento': 'Dolor lumbar',
+    'Indicaciones del tratamiento': 'Reposo',
+  }
+  const press = (name) => userEvent.click(screen.getByRole('button', { name }))
+
+  it('is saved once when Firmar is clicked twice', async () => {
+    renderAt('/doctorRecipe')
+    await fillIn({ ...prescription, Tratamiento: 'Hipertensión' })
+    await review()
+    await userEvent.dblClick(await screen.findByRole('button', { name: 'Firmar' }))
+
+    expect(await screen.findByText('¡Receta guardada!')).toBeInTheDocument()
+    expect(requests).toHaveLength(2)
+  })
+
+  it('cannot be signed again after saving it and reloading the page', async () => {
+    renderAt('/doctorRecipe')
+    await fillIn(newTreatment)
+    await review()
+    await sign()
+    await screen.findByText('¡Receta guardada!')
+
+    reload()
+
+    expect(await screen.findByRole('heading', { name: 'Resumen' })).toBeInTheDocument()
+    expect(requests).toHaveLength(3)
+  })
+
+  it('cannot be signed again after saving it and going back and forward', async () => {
+    renderAt('/doctorRecipe')
+    await fillIn(newTreatment)
+    await review()
+    await sign()
+    await screen.findByText('¡Receta guardada!')
+
+    await press('Atrás')
+    expect(await screen.findByLabelText('Medicamento')).toBeInTheDocument()
+    await press('Adelante')
+
+    expect(await screen.findByRole('heading', { name: 'Resumen' })).toBeInTheDocument()
+  })
+
+  it('goes on where it failed when it is signed after reloading the page', async () => {
+    server.use(http.put(linkPrescription, saves('link', 500, {}), { once: true }))
+    renderAt('/doctorRecipe')
+    await fillIn(newTreatment)
+    await review()
+    await sign()
+    await screen.findByRole('alert')
+
+    reload()
+    await sign()
+
+    expect(await screen.findByText('¡Receta guardada!')).toBeInTheDocument()
+    expect(requests.map(([name]) => name)).toEqual(['prescription', 'treatment', 'link', 'link'])
+  })
+
+  it('is saved once when it is left while saving and signed again', async () => {
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    const save = saves('prescription', 201, { id: 90 })
+    server.use(http.post(createPrescription, async (info) => { await pending; return save(info) }))
+    renderAt('/doctorRecipe')
+    await fillIn(newTreatment)
+    await review()
+    await sign()
+    expect(screen.getByText('Guardando la receta')).toBeInTheDocument()
+
+    await press('Atrás')
+    await screen.findByLabelText('Medicamento')
+    await press('Adelante')
+    await sign()
+    answer()
+
+    expect(await screen.findByText('¡Receta guardada!')).toBeInTheDocument()
+    expect(requests.map(([name]) => name)).toEqual(['prescription', 'treatment', 'link'])
+  })
+
   it('counts as saved when an earlier try had linked it', async () => {
     server.use(
       http.put(linkPrescription, () => HttpResponse.json({ message: 'Already assigned' }, { status: 409 }))
@@ -186,12 +290,12 @@ describe('prescription written by the doctor', () => {
     await review()
     expect(screen.getAllByText('Este campo es obligatorio')).toHaveLength(6)
 
-    await fillIn({ ...prescription, Dosis: '500mg <1>', Tratamiento: 'Hipertensión' })
+    await fillIn({ ...newTreatment, Dosis: '500mg <1>', Frecuencia: '1 & 2', 'Nombre del tratamiento': '<Dolor>' })
     await userEvent.click(screen.getByLabelText('Indicaciones extras'))
     await userEvent.paste('a'.repeat(255))
     await review()
 
-    expect(screen.getByText(/Usá solo letras/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Usá solo letras/)).toHaveLength(3)
     expect(screen.getByText(/no pueden superar los 255 caracteres en total/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Firmar' })).not.toBeInTheDocument()
   })
