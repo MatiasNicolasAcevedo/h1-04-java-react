@@ -23,6 +23,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.EnumSet;
+
 import static io.justina.server.enumerations.AvailableHours.NINE_AM;
 import static io.justina.server.enumerations.AvailableHours.TEN_AM;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -36,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AppointmentHoursIT {
 
     private static final String DOCTOR_BUSY = "The doctor is not available at the selected time.";
+    private static final String DOCTOR_OFF = "The doctor does not work at the selected day and hour.";
     private static final String PATIENT_BUSY = "The patient already has an appointment at the selected time.";
 
     @Autowired
@@ -153,6 +156,62 @@ class AppointmentHoursIT {
                 .andExpect(jsonPath("$.isActive").value(false));
     }
 
+    @Test
+    void create_returns409AndSavesNothing_onADayTheDoctorDoesNotWork() throws Exception {
+        long appointmentsBefore = appointmentRepository.count();
+
+        call(HttpMethod.POST, "/createAppointment", body(doctor, patient, Day.TUESDAY, NINE_AM))
+
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
+        assertThat(appointmentRepository.count()).isEqualTo(appointmentsBefore);
+    }
+
+    @Test
+    void create_returns409_atAnHourTheDoctorDoesNotWork() throws Exception {
+        doctor.setSchedule(EnumSet.of(TEN_AM));
+
+        create(doctor, patient, NINE_AM)
+
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
+        create(doctor, patient, TEN_AM).andExpect(status().isCreated());
+    }
+
+    @Test
+    void update_returns409AndKeepsTheDay_whenTheDoctorDoesNotWorkOnTheNewOne() throws Exception {
+        Appointment moved = book(doctor, patient, TEN_AM);
+
+        call(HttpMethod.PUT, "/updateAppointment/" + moved.getId(), body(doctor, patient, Day.TUESDAY, TEN_AM))
+
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
+        assertThat(moved.getAppointmentDay()).isEqualTo(Day.MONDAY);
+    }
+
+    @Test
+    void update_returns409_whenTheNewDoctorDoesNotWorkThatDay() throws Exception {
+        otherDoctor.setWorkdays(EnumSet.of(Day.TUESDAY));
+        Appointment moved = book(doctor, patient, TEN_AM);
+
+        update(moved, otherDoctor, patient, TEN_AM)
+
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
+    }
+
+    /** Otherwise nobody could correct the rest of an appointment booked before the doctor changed their days. */
+    @Test
+    void update_returns200_whenItStaysWhereItWasAndTheDoctorNoLongerWorksThatDay() throws Exception {
+        Appointment booked = book(doctor, patient, TEN_AM);
+        doctor.setWorkdays(EnumSet.of(Day.TUESDAY));
+
+        update(booked, doctor, patient, TEN_AM)
+
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.typeOfAppointment").value("FOLLOW_UP"));
+    }
+
     private Appointment book(Doctor doctor, Patient patient, AvailableHours hour) {
         return appointmentRepository.save(Appointment.builder()
                 .doctor(doctor).patient(patient).appointmentDay(Day.MONDAY).appointmentHour(hour)
@@ -168,9 +227,13 @@ class AppointmentHoursIT {
     }
 
     private static String body(Doctor doctor, Patient patient, AvailableHours hour) {
+        return body(doctor, patient, Day.MONDAY, hour);
+    }
+
+    private static String body(Doctor doctor, Patient patient, Day day, AvailableHours hour) {
         return """
-                {"doctorId": %d, "patientId": %d, "appointmentDay": "MONDAY", "appointmentHour": "%s", "typeOfAppointment": "FOLLOW_UP"}
-                """.formatted(doctor.getId(), patient.getId(), hour.name());
+                {"doctorId": %d, "patientId": %d, "appointmentDay": "%s", "appointmentHour": "%s", "typeOfAppointment": "FOLLOW_UP"}
+                """.formatted(doctor.getId(), patient.getId(), day.name(), hour.name());
     }
 
     private ResultActions call(HttpMethod method, String path, String body) throws Exception {

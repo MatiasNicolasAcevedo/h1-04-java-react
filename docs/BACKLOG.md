@@ -4,14 +4,16 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-037
+> Próximo ID libre: T-040
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
 
 ## ✅ Listas (la cola)
 
-- (vacío: hay que preparar la iteración 5 desde el backlog)
+**Iteración 5: fallas funcionales que quedaban**
+- T-038 · P1 · S · 🧠 frontera · Borrar pacientes, error al subir imágenes y emails con «ñ» → [tarea](tasks/T-038-user-deletion-uploads-and-email-encoding.md)
+- T-039 · P1 · S · 🧠 frontera · Mostrar al paciente correcto en el resumen de la consulta → [tarea](tasks/T-039-patient-in-consultation-summary.md)
 
 _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos y Spring Boot 3.5): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
@@ -34,19 +36,18 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL, `javax.mail-api` y `swagger-models` fijado · P1 · 🤖
 - Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
-- Emails en UTF-8: `EmailService` crea el `MimeMessageHelper` sin indicarlo y las «ñ» y tildes pueden llegar mal · P2 · 🤖
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `Login.jsx:168` usa `theme="purpleClear"`, que `ButtonComponent` no acepta: aviso en la consola · P3 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
-- `QueryCompletion.jsx` muestra siempre «Laura Gomez», sea quien sea el paciente de la consulta · P2 · 🤖
 - Dos pedidos simultáneos pueden reservar el mismo horario: falta un índice único en la base (junto con Flyway) · P1 · 🧠
-- La API acepta turnos en días u horas en que el doctor no atiende; la pantalla no los ofrece · P2 · 🤖
 - Borrar componentes sin uso: `DoctorCard`, `HomeLayout`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
+- Pantallas del doctor que dicen que guardaron y no guardan nada: «Agregar receta» («Receta agregada»), «Agendar turno» (horarios inventados) y el resumen de la consulta con sus notas. Conectarlas a la API o quitar el aviso · P1 · 🧠
+- Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
 - Spec de trasplante cruzado (`CrossTransplant` sin endpoints) · P2 · 🧠
 - Recuperar contraseña (endpoint + email) · P2 · 🧠
@@ -58,12 +59,9 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
 - Impedir que se desactive al último admin · P2 · 🧠
-- Un tratamiento con números en las indicaciones o en el nombre no se puede editar: `TreatmentRequestDTO` los rechaza, aunque al crearlo las indicaciones sí los aceptan. Permitirlos, como en las recetas (T-036) · P1 · 🤖
 - `addDocumentImages` con 51 imágenes o más da 413: Tomcat limita a 50 las partes de un envío (desde T-035). Avisarlo con un mensaje claro o subir el límite · P3 · 🤖
 - `verify.sh` puede contar de más si un log guardado en los reportes contiene `<testcase ` (solo afecta el número que muestra) · P3 · 🤖
-- `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
-- Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖
 - Rate limiting del login · P2 · 🧠
 - JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
 - Partir `NewTurn.jsx` (994 líneas) y `Routers.jsx` · P2 · 🧠
@@ -83,6 +81,7 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)
 - T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
 - T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
 - T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
@@ -92,4 +91,3 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
 - T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)
-- T-028 · Sesión vencida, mensajes del login, botón Atrás y pantallas del doctor sin paciente · 2026-12-22 · [PR #27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27)

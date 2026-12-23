@@ -38,6 +38,7 @@ public class AppointmentServiceImpl implements AppointmentService {
         Patient patient = patientRepository.findById(request.getPatientId())
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with the specified ID"));
 
+        requireWorkingHour(doctor, request);
         requireFreeHour(
                 appointmentRepository.existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrue(doctor, request.getAppointmentDay(), request.getAppointmentHour()),
                 appointmentRepository.existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrue(patient, request.getAppointmentDay(), request.getAppointmentHour()));
@@ -71,6 +72,10 @@ public class AppointmentServiceImpl implements AppointmentService {
 
         // A cancelled appointment takes no hour, so editing it cannot double-book
         if (Boolean.TRUE.equals(appointment.getIsActive())) {
+            // One that stays where it was can be edited even if the doctor has changed their schedule since
+            if (!isSameSlot(appointment, request)) {
+                requireWorkingHour(doctor, request);
+            }
             requireFreeHour(
                     appointmentRepository.existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(doctor, request.getAppointmentDay(), request.getAppointmentHour(), appointmentId),
                     appointmentRepository.existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(patient, request.getAppointmentDay(), request.getAppointmentHour(), appointmentId));
@@ -127,6 +132,19 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointments.stream()
                 .map(AppointmentResponseDTO::new)
                 .collect(Collectors.toList());
+    }
+
+    private static boolean isSameSlot(Appointment appointment, AppointmentRequestDTO request) {
+        return appointment.getDoctor().getId().equals(request.getDoctorId())
+                && appointment.getAppointmentDay() == request.getAppointmentDay()
+                && appointment.getAppointmentHour() == request.getAppointmentHour();
+    }
+
+    private static void requireWorkingHour(Doctor doctor, AppointmentRequestDTO request) {
+        if (!doctor.getWorkdays().contains(request.getAppointmentDay())
+                || !doctor.getSchedule().contains(request.getAppointmentHour())) {
+            throw new DoctorNotAvailableException("The doctor does not work at the selected day and hour.");
+        }
     }
 
     private static void requireFreeHour(boolean doctorBusy, boolean patientBusy) {
