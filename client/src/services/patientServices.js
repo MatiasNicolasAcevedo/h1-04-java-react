@@ -22,3 +22,12 @@ export const addMedicalHistory = async (token, patientId, medicalHistoryEntry) =
   }
   return await response.json();
 };
+
+// The content of each file, in base64: the API keeps no name, date or type
+export const getPatientFiles = async (token, id) => {
+  const response = await authFetch(token, `patients/getPatientFiles/${id}`);
+  if (!response.ok) {
+    throw new Error('Error fetching patient files');
+  }
+  return (await response.json()).files;
+};

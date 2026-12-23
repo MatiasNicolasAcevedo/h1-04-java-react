@@ -17,6 +17,7 @@ export default function MainRecords({ patient }) {
       </Link>
       <Link
         to={"/treatmentFollowUp"}
+        state={{ patient }}
         className='treatmentsStylesDoctor bg-[#FF8A5B26] text-[#FF8A5B]'
       >
         <img className='text-red-600' src={consultation1} alt='Tratamiento' />
@@ -24,6 +25,7 @@ export default function MainRecords({ patient }) {
       </Link>
       <Link
         to={"/patientStudy"}
+        state={{ patient }}
         className='treatmentsStylesDoctor bg-[#8163B026] text-[#8163B0]'
       >
         <img src={consultation3} alt='Estudios' />
@@ -31,6 +33,7 @@ export default function MainRecords({ patient }) {
       </Link>
       <Link
         to={"/patientMedication"}
+        state={{ patient }}
         className='treatmentsStylesDoctor bg-[#EA526F26] text-[#EA526F]'
       >
         <img className='text-[#EA526F]' src={consultation4} alt='Medicación' />

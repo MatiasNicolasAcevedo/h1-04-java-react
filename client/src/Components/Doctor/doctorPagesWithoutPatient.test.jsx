@@ -7,6 +7,9 @@ import { server } from '../../test/msw/server'
 import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
 import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
+import PatientMedication from './PatientRecord/PatientMedication/PatientMedication'
+import PatientStudy from './PatientRecord/PatientStudy/PatientStudy'
+import TreatmentFollowUp from './PatientRecord/TreatmentFollowUp/TreatmentFollowUp'
 import PatientRecords from './PatientRecords/PatientRecords'
 import Recipe from './Recipe/Recipe'
 import QueryCompletion from './QueryCompletion/QueryCompletion'
@@ -29,6 +32,9 @@ const renderPage = (path, state) => {
           <Route path='/previous-consultation' element={<PreviousConsultation />} />
           <Route path='/patientRecord' element={<PatientRecords />} />
           <Route path='/medicalHistory' element={<MedicalHistory />} />
+          <Route path='/patientMedication' element={<PatientMedication />} />
+          <Route path='/patientStudy' element={<PatientStudy />} />
+          <Route path='/treatmentFollowUp' element={<TreatmentFollowUp />} />
         </Routes>
       </MemoryRouter>
     </DoctorProvider>
@@ -58,6 +64,9 @@ describe('doctor pages that need a patient', () => {
     ['/doctorRecipe', 'Turnos'],
     ['/patientRecord', 'Pacientes'],
     ['/medicalHistory', 'Pacientes'],
+    ['/patientMedication', 'Pacientes'],
+    ['/patientStudy', 'Pacientes'],
+    ['/treatmentFollowUp', 'Pacientes'],
   ])('%s without a patient goes to the list to choose one', async (path, list) => {
     renderPage(path)
 

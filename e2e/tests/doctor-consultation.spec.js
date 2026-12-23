@@ -105,3 +105,34 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   expect(patient.medicalHistory).toContain(notes)
 })
+
+test('the doctor sees the real record of the patient', async ({ page }) => {
+  const { patient } = await api('get', `patients/getPatientById/${patientId}`)
+  const [treatment] = patient.treatments
+  const { token } = JSON.parse(await page.evaluate(() => localStorage.getItem('authData')))
+  const upload = await page.request.post(`${apiUrl}/patients/uploadFile/${patientId}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    multipart: { file: { name: 'study.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 study') } },
+  })
+  expect(upload.ok()).toBe(true)
+  const goBack = () => page.locator('.backPage').click()
+
+  await page.getByRole('link', { name: 'Historia Clinica' }).click()
+  await expect(page.getByText(patient.medicalHistory[0], { exact: true })).toBeVisible()
+  await goBack()
+
+  await page.getByRole('link', { name: 'Tratamiento' }).click()
+  await expect(page.getByRole('heading', { name: treatment.treatmentName })).toBeVisible()
+  await goBack()
+
+  await page.getByRole('link', { name: 'Medicación' }).click()
+  const [prescription] = treatment.medicalPrescriptions
+  await expect(page.getByRole('heading', { name: prescription.medication.medicationName }).first()).toBeVisible()
+  await expect(page.getByText(`Tratamiento: ${treatment.treatmentName}`).first()).toBeVisible()
+  await goBack()
+
+  await page.getByRole('link', { name: 'Estudios' }).click()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: /^Descargar/ }).last().click()
+  expect((await download).suggestedFilename()).toMatch(/^archivo-\d+\.pdf$/)
+})

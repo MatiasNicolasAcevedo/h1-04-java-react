@@ -1,6 +1,6 @@
 # Justina.io · server
 
-API REST en Spring Boot 3.5 (Java 17+) con Spring Security + JWT, JPA/Hibernate y PostgreSQL. Documentada con OpenAPI (Swagger UI).
+API REST en Spring Boot 4.2 (Java 17+) con Spring Security + JWT, JPA/Hibernate y PostgreSQL. Documentada con OpenAPI (Swagger UI).
 
 Proyecto completo y paso a paso del entorno entero: [README raíz](../README.md).
 
