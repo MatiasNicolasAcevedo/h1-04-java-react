@@ -47,6 +47,57 @@ describe('NewTurn', () => {
     expect(screen.queryByText('9:00 AM')).not.toBeInTheDocument()
   })
 
+  it('does not offer an hour the patient already has with another doctor', async () => {
+    apiAnswers({ patientAppointments: [appointment('NINE_AM')] })
+
+    await chooseUntilDay(userEvent.setup())
+
+    expect(await screen.findByText('10:00 AM')).toBeInTheDocument()
+    expect(screen.queryByText('9:00 AM')).not.toBeInTheDocument()
+  })
+
+  it('ignores the hours of the previous day when they arrive late', async () => {
+    const user = userEvent.setup()
+    let answerMonday
+    const monday = new Promise((resolve) => { answerMonday = resolve })
+    apiAnswers({ doctorAppointments: [{ ...appointment('NINE_AM'), appointmentDay: 'FRIDAY' }] })
+    server.use(
+      http.get('*/v1/api/appointments/getByPatientId/1', async () => {
+        await monday
+        return HttpResponse.json([])
+      }, { once: true })
+    )
+    await chooseUntilDay(user)
+    await user.click(screen.getByRole('button', { name: 'Viernes' }))
+    await screen.findByText('10:00 AM')
+
+    answerMonday()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+
+    expect(screen.getByText('10:00 AM')).toBeInTheDocument()
+    expect(screen.queryByText('9:00 AM')).not.toBeInTheDocument()
+  })
+
+  it('books once when Confirmar is clicked twice', async () => {
+    const user = userEvent.setup()
+    let requests = 0
+    apiAnswers()
+    server.use(
+      http.post('*/v1/api/appointments/createAppointment', async () => {
+        requests++
+        await new Promise((resolve) => setTimeout(resolve, 30))
+        return HttpResponse.json({ message: 'ok' }, { status: 201 })
+      })
+    )
+    await chooseUntilDay(user)
+    await user.click(await screen.findByText('9:00 AM'))
+
+    await user.dblClick(screen.getByRole('button', { name: 'Confirmar' }))
+
+    expect(await screen.findByText(/SE AGENDO TU TURNO/)).toBeInTheDocument()
+    expect(requests).toBe(1)
+  })
+
   it('says so when the day has no free hours', async () => {
     apiAnswers({ doctorAppointments: doctor.schedule.map((hour) => appointment(hour)) })
 

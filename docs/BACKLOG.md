@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-030
+> Próximo ID libre: T-031
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -61,8 +61,8 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
 - Separar `AuthContext` de `DoctorContext`; cliente HTTP único · P2 · 🧠
 - Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
-- Impedir el login de usuarios desactivados (`User.isEnabled()` ignora `isActive`) · P1 · 🧠
 - `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) y de `deleteUser` (admin) · P2 · 🤖
+- Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖
@@ -83,6 +83,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
 - T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)
 - T-028 · Sesión vencida, mensajes del login, botón Atrás y pantallas del doctor sin paciente · 2026-12-22 · [PR #27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27)
 - T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
@@ -92,4 +93,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)
 - T-009 · Permisos por rol en todos los endpoints · 2026-12-22 · [PR #22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22)
 - T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
-- T-012 · Dependabot para Maven, npm y GitHub Actions (falta que el dueño lo habilite) · 2026-12-22 · [PR #20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20)

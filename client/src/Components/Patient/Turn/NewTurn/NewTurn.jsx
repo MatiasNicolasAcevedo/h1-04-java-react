@@ -46,6 +46,7 @@ const NewTurn = () => {
   const [doctor, setDoctor] = useState(null);
   const [hoursLoaded, setHoursLoaded] = useState(false);
   const [error, setError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
   const lastHoursRequest = useRef(0);
   const [showVerificando, setShowVerificando] = useState();
   const navigate = useNavigate();
@@ -172,6 +173,7 @@ const NewTurn = () => {
     };
 
     setError(null);
+    setIsSaving(true);
     try {
       await createAppointment(authData.token, appointmentData);
       setShowVerificando(true);
@@ -181,6 +183,8 @@ const NewTurn = () => {
       } else {
         setError("No pudimos agendar el turno. Probá de nuevo en unos minutos.");
       }
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -467,6 +471,7 @@ const NewTurn = () => {
         <button
           className='mt-4 w-full  py-3 rounded-xl mb-5 bg-purpleClear text-white'
           onClick={handleCreateAppointment}
+          disabled={isSaving}
         >
           Confirmar
         </button>
