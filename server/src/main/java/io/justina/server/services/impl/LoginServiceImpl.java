@@ -11,6 +11,7 @@ import io.justina.server.repositories.PatientRepository;
 import io.justina.server.services.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Service;
@@ -62,11 +63,13 @@ public class LoginServiceImpl implements LoginService {
                     .message("Welcome to Justina.io")
                     .build();
         } catch (AuthenticationException e) {
+            // Spring checks it before the password: telling it apart would reveal who has an account
+            String reason = e instanceof DisabledException ? "Bad credentials" : e.getMessage();
             return LoginResponseDTO.builder()
                     .token(null)
                     .role(null)
                     .id(null)
-                    .message("Error al iniciar sesión: " + e.getMessage())
+                    .message("Error al iniciar sesión: " + reason)
                     .build();
         }
     }

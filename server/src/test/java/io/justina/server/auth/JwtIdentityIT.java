@@ -127,6 +127,25 @@ class JwtIdentityIT {
         getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void tokenOfADeactivatedUser_returns401() throws Exception {
+        String token = logIn(ADMIN);
+        deactivate(ADMIN);
+
+        getWith(token, "/getAllUsers").andExpect(status().isUnauthorized());
+    }
+
+    /** The same answer as a wrong password: it does not tell who has an account. */
+    @Test
+    void login_returns401_whenTheUserIsDeactivated() throws Exception {
+        deactivate(PATIENT);
+
+        mockMvc.perform(loginRequest(PATIENT))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value("Error al iniciar sesión: Bad credentials"))
+                .andExpect(jsonPath("$.data").doesNotExist());
+    }
+
     /** Every start recreates the database (ddl-auto=create-drop), so the same id may be someone else afterwards. */
     @Test
     void tokenIssuedBeforeTheApplicationStarted_returns401() throws Exception {
@@ -151,6 +170,12 @@ class JwtIdentityIT {
     void login_worksEvenWithAnInvalidToken() throws Exception {
         mockMvc.perform(loginRequest(PATIENT).header(HttpHeaders.AUTHORIZATION, "Bearer garbage"))
                 .andExpect(status().isOk());
+    }
+
+    private void deactivate(String email) {
+        User user = user(email);
+        user.setIsActive(false);
+        userRepository.saveAndFlush(user);
     }
 
     private String logIn(String email) throws Exception {
