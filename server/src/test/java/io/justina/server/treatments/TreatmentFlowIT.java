@@ -162,7 +162,7 @@ class TreatmentFlowIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.treatment.id").value(treatment.getId()))
                 .andExpect(jsonPath("$.treatment.treatmentName").value(treatment.getTreatmentName()))
-                .andExpect(jsonPath("$.treatment.medicalPrescriptions", not(empty())));
+                .andExpect(jsonPath("$.treatment.medicalPrescriptions[*].id", not(empty())));
     }
 
     /** Known bug, in docs/BACKLOG.md: it should be 404, but the controller catches another exception. Update this test with the fix. */
