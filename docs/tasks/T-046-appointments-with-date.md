@@ -1,5 +1,5 @@
 # T-046 · Give appointments a date and an "attended" status
-- Estado: En curso · Prioridad: P1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
 - Rama: `claude/project-thread-ek973q` (asignada por la nube) · Depende de: T-044 · Spec/ADR: [permisos](../specs/authorization.md)
 - Revisa: 🧠 sub-agente
@@ -21,9 +21,21 @@ Cada turno tiene una fecha y un estado (pendiente, atendido o cancelado), y las 
 - `AppointmentServiceImplTest`, `AppointmentHoursIT`, `AppointmentStatusIT`, `AuthorizationMatrixIT`, los `*.test.jsx` de las pantallas de turnos y `e2e/tests/`.
 
 ## Criterios de aceptación
-- [ ] Un turno se pide para una fecha: el mismo horario queda libre las demás semanas.
-- [ ] La API rechaza una fecha u hora pasada, a más de un año, o en que el doctor no atiende (409).
-- [ ] Al terminar la consulta, el turno queda «atendido»; un turno atendido no se puede cancelar ni mover.
-- [ ] El paciente ve sus próximos turnos por fecha y, aparte, los anteriores con su estado.
-- [ ] El doctor ve su agenda por semana y no puede iniciar la consulta de un turno futuro.
-- [ ] `./scripts/verify.sh` y `./scripts/e2e.sh` pasan. Capturas en 375 y 1280 px.
+- [x] Un turno se pide para una fecha: el mismo horario queda libre las demás semanas.
+- [x] La API rechaza una fecha u hora pasada, a más de un año, o en que el doctor no atiende (409).
+- [x] Al terminar la consulta, el turno queda «atendido»; un turno atendido no se puede cancelar ni mover.
+- [x] El paciente ve sus próximos turnos por fecha y, aparte, los anteriores con su estado.
+- [x] El doctor ve su agenda por semana y no puede iniciar la consulta de un turno futuro.
+- [x] `./scripts/verify.sh` y `./scripts/e2e.sh` pasan. Capturas en 375 y 1280 px.
+
+## Notas de implementación
+- **Cambio en la API:** `appointmentDate` ("2026-12-28") reemplaza a `appointmentDay`, y `status` (`SCHEDULED`, `ATTENDED`, `CANCELLED`) a `isActive`. Nuevo `PUT attendAppointment/{id}`. Sin migración: no hay nada desplegado y la base se recrea en cada arranque.
+- Un turno pasado que nadie marcó sigue `SCHEDULED`; las pantallas lo muestran como «Sin atender». El doctor todavía puede iniciar esa consulta y dejarlo atendido.
+- «Terminar» guarda primero las notas y después marca el turno. Si falla lo segundo, el reintento no repite las notas. Si el paciente canceló mientras tanto, avisa y deja salir.
+- `APP_TIME_ZONE` (por defecto, Buenos Aires) decide qué día es: un servidor en UTC cambia de día a las 21 h de Argentina.
+- `AppointmentPicker` y `MonthCalendar` (`client/src/helpers/atoms/`) son los mismos para el paciente y el doctor, cada uno con su color; reemplazan a dos calendarios que no elegían nada. Solo se pueden tocar los días con horarios libres.
+- «Modificar turno» del paciente solo decía «No disponible»: se quitó (backlog).
+- `e2e.sh` elige una zona horaria en la que son las 3 de la mañana, para que los turnos de hoy se puedan reservar a cualquier hora del día en que corra. En los tests del front, `fixToday()` fija la fecha.
+
+## Resultado
+- PR: [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46) · Qué cambió: los turnos tienen fecha y estado · Tests: 23 más en el back, 16 en el front y 1 E2E · Pendientes: agenda del admin, «Reagendar» y turnos de ejemplo (backlog)

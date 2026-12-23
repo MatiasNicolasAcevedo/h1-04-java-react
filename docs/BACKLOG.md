@@ -7,7 +7,7 @@
 > Próximo ID libre: T-047
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-046 · P1 · L · 🧠 frontera · Fecha y estado «atendido» en los turnos → [tarea](tasks/T-046-appointments-with-date.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -36,14 +36,14 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `Login.jsx:168` usa `theme="purpleClear"`, que `ButtonComponent` no acepta: aviso en la consola · P3 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
-- Dos pedidos simultáneos pueden reservar el mismo horario: falta un índice único en la base (junto con Flyway) · P1 · 🧠
+- Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
 - Borrar componentes sin uso: `DoctorCard`, `HomeLayout`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
-- «Nuevo turno»: si el doctor dejó de atender ese día con la pantalla abierta, el 409 dice que el horario está ocupado y vuelve a ofrecer horas del mismo día; avisarlo y pedir otro día · P3 · 🤖
+- «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
-- Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
+- Agenda del admin con los turnos de la API (hoy usa datos fijos, por día de semana) y turnos de ejemplo · P2 · 🧠
 - Test con servidor real del límite de subida (10 MB → 200, un byte más → 413); hoy se comprobó a mano · P3 · 🤖
 - La API acepta un número donde va una opción (`"type": 0` en `updateFile` se guarda como `LABORATORY`): evaluar rechazarlo en todos los enums · P3 · 🤖
 - «Estudios»: abrir «Corregir» o «Cargar estudio» con otro formulario a medio escribir descarta lo escrito sin avisar · P3 · 🤖
@@ -56,6 +56,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
 - Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P3 · 🤖
+- El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
@@ -93,6 +94,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
 - T-042 · Spring Boot 3.5 → 4.2 · 2026-12-23 · [PR #43](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/43)
@@ -102,4 +104,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
 - T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)
-- T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)

@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
 - T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
 - T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
