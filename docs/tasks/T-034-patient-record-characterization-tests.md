@@ -1,5 +1,5 @@
 # T-034 · Add characterization tests for the patient record
-- Estado: Lista · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P1 Actualizar
 - Rama: `test/T-034-patient-record-characterization-tests` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: docs/TESTING.md §4
 - Revisa: 🤖 agente gratuito (chat nuevo)
@@ -29,12 +29,15 @@ Un test de integración falla si la ficha deja de mostrar o de guardar la histor
 4. Con un paciente que no existe, los cinco responden 404.
 
 ## Criterios de aceptación
-- [ ] `cd server && ./mvnw -q test -Dtest='PatientRecordIT'` pasa.
-- [ ] Quitar el `save` de `addMedicalHistory` en `PatientServiceImpl` hace fallar el caso 1 (probar, revertir y contarlo en el PR).
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja.
+- [x] `cd server && ./mvnw -q test -Dtest='PatientRecordIT'` pasa.
+- [x] Quitar el `save` de `addMedicalHistory` en `PatientServiceImpl` hace fallar el caso 1 (probar, revertir y contarlo en el PR).
+- [x] `./scripts/verify.sh` pasa y la cobertura no baja.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- La implementó el 🧠 (Claude Code), a pedido del dueño; la revisó un sub-agente.
+- Toda la clase va sin `@Transactional`, no solo el caso 1: así cada `GET` lee lo guardado. Antes de cada test se carga una ficha conocida y al final vuelve la original.
+- Al quitar el `save` de `addMedicalHistory` falla solo ese caso (8 de 9 siguen pasando); se revirtió.
+- Visto al leer el código, sin test: el límite de 5000 de los dos reemplazos cuenta entradas, no caracteres; anotado en el backlog.
 
 ## Resultado
-- PR: … · Qué cambió: … · Tests agregados: … · Pendientes: …
+- PR: [#34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34) · Qué cambió: solo tests y docs · Tests agregados: `PatientRecordIT` (9) · Pendientes: el del backlog
