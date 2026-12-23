@@ -1,9 +1,8 @@
 package io.justina.server.handler;
 
-import io.justina.server.exceptions.DoctorNotAvailableException;
+import io.justina.server.exceptions.ConflictException;
 import io.justina.server.exceptions.DocumentNumberAlreadyExistsException;
 import io.justina.server.exceptions.EmailAlreadyExistsException;
-import io.justina.server.exceptions.PatientNotAvailableException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
@@ -41,8 +40,8 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.FORBIDDEN, "Access denied", null);
     }
 
-    @ExceptionHandler({DoctorNotAvailableException.class, PatientNotAvailableException.class})
-    public ResponseEntity<Map<String, Object>> handleBusyHour(RuntimeException ex) {
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<Map<String, Object>> handleConflict(ConflictException ex) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), null);
     }
 

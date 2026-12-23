@@ -65,7 +65,7 @@ class GlobalExceptionHandlerIT {
                 arguments("POST", LOGIN, "{\"email\": \"a@example.com\", \"password\": %s}".formatted(REJECTED)), // Malformed
                 arguments("PUT", "/v1/api/users/updateUserPassword/1", "{\"newPassword\": %s}".formatted(password)),
                 arguments("POST", "/v1/api/auth/admin-register", "{\"email\": \"a@example.com\", \"password\": %s}".formatted(password)),
-                arguments("POST", "/v1/api/appointments/createAppointment", "{\"appointmentDay\": \"%s\"}".formatted(REJECTED)));
+                arguments("POST", "/v1/api/appointments/createAppointment", "{\"appointmentDate\": \"%s\"}".formatted(REJECTED)));
     }
 
     @ParameterizedTest

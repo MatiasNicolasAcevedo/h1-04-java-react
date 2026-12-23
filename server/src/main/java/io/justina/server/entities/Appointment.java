@@ -1,8 +1,8 @@
 package io.justina.server.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import io.justina.server.enumerations.AppointmentStatus;
 import io.justina.server.enumerations.AvailableHours;
-import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.TypeOfAppointment;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,9 +25,8 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "day", nullable = false)
-    private Day appointmentDay;
+    @Column(name = "appointment_date", nullable = false)
+    private LocalDate appointmentDate;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "hour", nullable = false)
@@ -48,7 +47,9 @@ public class Appointment {
     @Column(name = "updated_at")
     private LocalDate updatedAt;
 
-    private Boolean isActive;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private AppointmentStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "doctor_id", referencedColumnName = "id", nullable = false)

@@ -5,6 +5,7 @@ import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import PatientBanner from "../PatientBanner/PatientBanner";
 import Alert from "../../../helpers/atoms/Alert";
 import Button from "../../../helpers/atoms/Button";
+import { attendAppointment } from "../../../services/appointmentService";
 import { addMedicalHistory } from "../../../services/patientServices";
 import SuccesModal from "../../Modals/SucessModal";
 import agendarTurno from "../../../Assets/Imgs/agendarTurno.svg";
@@ -15,6 +16,7 @@ const QueryCompletion = () => {
   const [showPopUp, setShowPopUp] = useState(false);
   const [savedNotes, setSavedNotes] = useState(null);
   const [error, setError] = useState(null);
+  const [cannotAttend, setCannotAttend] = useState(false);
   const navigate = useNavigate();
 
   const { authData, notes, setNotes, setRecognizedText, savingNotes, setSavingNotes, consultationPatient: patient } =
@@ -22,27 +24,47 @@ const QueryCompletion = () => {
 
   const hasNotes = notes.trim() !== "";
 
-  const handleFinish = async () => {
-    if (!hasNotes) {
-      navigate("/doctorPatient");
-      return;
-    }
-
-    setError(null);
-    setSavingNotes(true);
+  const saveNotes = async () => {
     try {
       await addMedicalHistory(authData.token, patient.id, notes.trim());
       setSavedNotes(notes);
       // Coming back must not save them twice. Nothing else can be written while saving: Consultation waits
       setNotes("");
       setRecognizedText("");
-      setShowPopUp(true);
+      return true;
     } catch (err) {
       console.error(err);
       setError("No pudimos guardar las notas. Probá de nuevo en unos minutos.");
-    } finally {
-      setSavingNotes(false);
+      return false;
     }
+  };
+
+  const markAsAttended = async () => {
+    if (!patient.appointmentId || cannotAttend) return true;
+    try {
+      await attendAppointment(authData.token, patient.appointmentId);
+      return true;
+    } catch (err) {
+      console.error(err);
+      if (err.status === 409) {
+        // It was cancelled or moved meanwhile: the doctor can still finish
+        setCannotAttend(true);
+        setError("El turno no quedó como atendido: puede que lo hayan cancelado o cambiado de fecha. Tocá «Terminar» para salir.");
+      } else {
+        setError("No pudimos marcar el turno como atendido. Probá de nuevo en unos minutos.");
+      }
+      return false;
+    }
+  };
+
+  const handleFinish = async () => {
+    setError(null);
+    setSavingNotes(true);
+    const finished = (!hasNotes || (await saveNotes())) && (await markAsAttended());
+    setSavingNotes(false);
+    if (!finished) return;
+    if (hasNotes) setShowPopUp(true);
+    else navigate("/doctorPatient");
   };
 
   const handleCloseModal = () => {

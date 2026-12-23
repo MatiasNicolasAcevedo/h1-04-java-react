@@ -6,6 +6,7 @@ import io.justina.server.entities.Appointment;
 import io.justina.server.entities.Doctor;
 import io.justina.server.entities.Patient;
 import io.justina.server.entities.User;
+import io.justina.server.enumerations.AppointmentStatus;
 import io.justina.server.enumerations.AvailableHours;
 import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.TypeOfAppointment;
@@ -23,11 +24,16 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.EnumSet;
 
 import static io.justina.server.enumerations.AvailableHours.NINE_AM;
 import static io.justina.server.enumerations.AvailableHours.TEN_AM;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -59,6 +65,10 @@ class AppointmentHoursIT {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private Clock clock;
+
+    private LocalDate monday;
     private Doctor doctor;
     private Doctor otherDoctor;
     private Patient patient;
@@ -66,6 +76,7 @@ class AppointmentHoursIT {
 
     @BeforeEach
     void loadPeople() {
+        monday = LocalDate.now(clock).with(TemporalAdjusters.next(DayOfWeek.MONDAY));
         doctor = doctorRepository.findByUser(user("doctor1@doctor.com"));
         otherDoctor = doctorRepository.findByUser(user("doctor2@doctor.com"));
         patient = patientRepository.findByUser(user("juan@patient.com"));
@@ -90,6 +101,20 @@ class AppointmentHoursIT {
 
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value(PATIENT_BUSY));
+    }
+
+    /** An appointment used to take its hour every week. */
+    @Test
+    void create_returns201_atTheSameHourOfAnotherWeek() throws Exception {
+        book(doctor, patient, NINE_AM);
+
+        call(HttpMethod.POST, "/createAppointment", body(doctor, patient, monday.plusWeeks(1), NINE_AM))
+
+                .andExpect(status().isCreated());
+        assertThat(appointmentRepository.findByPatientId(patient.getId()))
+                .extracting(Appointment::getAppointmentDate, Appointment::getStatus)
+                .containsExactlyInAnyOrder(
+                        tuple(monday, AppointmentStatus.SCHEDULED), tuple(monday.plusWeeks(1), AppointmentStatus.SCHEDULED));
     }
 
     @Test
@@ -125,7 +150,7 @@ class AppointmentHoursIT {
 
     @Test
     void update_returns200_whenTheAppointmentAtThatHourWasCancelled() throws Exception {
-        book(doctor, patient, NINE_AM).setIsActive(false);
+        book(doctor, patient, NINE_AM).setStatus(AppointmentStatus.CANCELLED);
         Appointment moved = book(doctor, patient, TEN_AM);
 
         update(moved, doctor, patient, NINE_AM)
@@ -148,19 +173,19 @@ class AppointmentHoursIT {
     void update_returns200_whenTheAppointmentIsCancelled_becauseItTakesNoHour() throws Exception {
         book(doctor, otherPatient, NINE_AM);
         Appointment cancelled = book(doctor, patient, NINE_AM);
-        cancelled.setIsActive(false);
+        cancelled.setStatus(AppointmentStatus.CANCELLED);
 
         update(cancelled, doctor, patient, NINE_AM)
 
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.isActive").value(false));
+                .andExpect(jsonPath("$.status").value("CANCELLED"));
     }
 
     @Test
     void create_returns409AndSavesNothing_onADayTheDoctorDoesNotWork() throws Exception {
         long appointmentsBefore = appointmentRepository.count();
 
-        call(HttpMethod.POST, "/createAppointment", body(doctor, patient, Day.TUESDAY, NINE_AM))
+        call(HttpMethod.POST, "/createAppointment", body(doctor, patient, monday.plusDays(1), NINE_AM))
 
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
@@ -182,11 +207,11 @@ class AppointmentHoursIT {
     void update_returns409AndKeepsTheDay_whenTheDoctorDoesNotWorkOnTheNewOne() throws Exception {
         Appointment moved = book(doctor, patient, TEN_AM);
 
-        call(HttpMethod.PUT, "/updateAppointment/" + moved.getId(), body(doctor, patient, Day.TUESDAY, TEN_AM))
+        call(HttpMethod.PUT, "/updateAppointment/" + moved.getId(), body(doctor, patient, monday.plusDays(1), TEN_AM))
 
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value(DOCTOR_OFF));
-        assertThat(moved.getAppointmentDay()).isEqualTo(Day.MONDAY);
+        assertThat(moved.getAppointmentDate()).isEqualTo(monday);
     }
 
     @Test
@@ -225,8 +250,8 @@ class AppointmentHoursIT {
 
     private Appointment book(Doctor doctor, Patient patient, AvailableHours hour) {
         return appointmentRepository.save(Appointment.builder()
-                .doctor(doctor).patient(patient).appointmentDay(Day.MONDAY).appointmentHour(hour)
-                .typeOfAppointment(TypeOfAppointment.OFFICE_VISIT).isActive(true).build());
+                .doctor(doctor).patient(patient).appointmentDate(monday).appointmentHour(hour)
+                .typeOfAppointment(TypeOfAppointment.OFFICE_VISIT).status(AppointmentStatus.SCHEDULED).build());
     }
 
     private ResultActions create(Doctor doctor, Patient patient, AvailableHours hour) throws Exception {
@@ -237,14 +262,14 @@ class AppointmentHoursIT {
         return call(HttpMethod.PUT, "/updateAppointment/" + appointment.getId(), body(doctor, patient, hour));
     }
 
-    private static String body(Doctor doctor, Patient patient, AvailableHours hour) {
-        return body(doctor, patient, Day.MONDAY, hour);
+    private String body(Doctor doctor, Patient patient, AvailableHours hour) {
+        return body(doctor, patient, monday, hour);
     }
 
-    private static String body(Doctor doctor, Patient patient, Day day, AvailableHours hour) {
+    private static String body(Doctor doctor, Patient patient, LocalDate date, AvailableHours hour) {
         return """
-                {"doctorId": %d, "patientId": %d, "appointmentDay": "%s", "appointmentHour": "%s", "typeOfAppointment": "FOLLOW_UP"}
-                """.formatted(doctor.getId(), patient.getId(), day.name(), hour.name());
+                {"doctorId": %d, "patientId": %d, "appointmentDate": "%s", "appointmentHour": "%s", "typeOfAppointment": "FOLLOW_UP"}
+                """.formatted(doctor.getId(), patient.getId(), date, hour.name());
     }
 
     private ResultActions call(HttpMethod method, String path, String body) throws Exception {

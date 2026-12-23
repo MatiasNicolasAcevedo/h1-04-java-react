@@ -3,6 +3,7 @@ import DoctorContext from "../../../context/DoctorContext";
 import { getAppointmentByDoctor } from "../../../services/appointmentService";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import CardPatientList from "./CardPatientList";
+import Alert from "../../../helpers/atoms/Alert";
 import Spinner from "../../../helpers/atoms/Spinner";
 
 const PatientLists = () => {
@@ -31,7 +32,8 @@ const PatientLists = () => {
           );
           setAppointments(data);
         } catch (err) {
-          setError(err.message);
+          console.error(err);
+          setError("No pudimos cargar tus pacientes. Probá de nuevo en unos minutos.");
         } finally {
           setLoading(false);
         }
@@ -81,7 +83,7 @@ const PatientLists = () => {
   }, [search, appointments]);
 
   if (loading || authLoading) return <Spinner />;
-  if (error) return <p>Error: {error}</p>;
+  if (error) return <Alert type='error' message={error} />;
 
   return (
     <div className='flex flex-col'>
@@ -102,11 +104,11 @@ const PatientLists = () => {
               time={`A`}
               name={appointment.fullnamePatient}
               description={appointment.typeOfAppointment}
-              date={appointment.appointmentDay}
+              date={appointment.appointmentDate}
             />
           ))
         ) : (
-          <p>No appointments found</p>
+          <p>No encontramos pacientes.</p>
         )}
       </div>
     </div>

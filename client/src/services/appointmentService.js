@@ -58,8 +58,9 @@ export const deactivateAppointment = async (token, appointmentId) => {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(`Error deactivating appointment: ${errorData.message}`);
+      const error = new Error('Error deactivating appointment');
+      error.status = response.status;
+      throw error;
     }
 
     return await response.json();
@@ -67,4 +68,14 @@ export const deactivateAppointment = async (token, appointmentId) => {
     console.error('Error deactivating appointment:', error);
     throw error;
   }
+};
+
+export const attendAppointment = async (token, appointmentId) => {
+  const response = await authFetch(token, `appointments/attendAppointment/${appointmentId}`, { method: 'PUT' });
+  if (!response.ok) {
+    const error = new Error('Error marking the appointment as attended');
+    error.status = response.status;
+    throw error;
+  }
+  return await response.json();
 };

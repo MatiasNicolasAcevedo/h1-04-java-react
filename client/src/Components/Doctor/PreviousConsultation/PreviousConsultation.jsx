@@ -4,9 +4,9 @@ import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import "./previousConsultation.css";
 import {
   formatHour,
-  translateDay,
   translateAppointmentType,
 } from "../../../utils/hourMapping";
+import { formatLongDate, today } from "../../../utils/dates";
 import SuccesModal from "../../Modals/SucessModal";
 import DoctorContext from "../../../context/DoctorContext";
 import { useContext, useEffect, useState } from "react";
@@ -44,6 +44,9 @@ const PreviousConsultation = () => {
   // Opened by its address, there is no patient to show
   if (!patient) return <Navigate to='/doctorPatient' replace />;
 
+  // An appointment cannot be attended before its date
+  const canStart = patient.status !== "ATTENDED" && !(patient.date > today());
+
   return (
     <div className='previous-consultation flex flex-col justify-between h-full'>
       <div>
@@ -67,7 +70,7 @@ const PreviousConsultation = () => {
           </div>
           <div>
             <div className='appointment-info'>
-              <p>{translateDay(patient?.date) || "Fecha de la consulta"}</p>
+              <p>{formatLongDate(patient?.date) || "Fecha de la consulta"}</p>
               <p>{formatHour(patient?.time) || "Hora de la consulta"}</p>
             </div>
             <div className='flex justify-between '>
@@ -109,9 +112,17 @@ const PreviousConsultation = () => {
           </Link>
         </div>
 
-        <button onClick={handleClick} className='start-consultation'>
-          Iniciar consulta
-        </button>
+        {canStart ? (
+          <button onClick={handleClick} className='start-consultation'>
+            Iniciar consulta
+          </button>
+        ) : (
+          <p className='mt-5 text-center text-gray-600'>
+            {patient.status === "ATTENDED"
+              ? "Ya atendiste este turno."
+              : `Vas a poder iniciar la consulta el ${formatLongDate(patient.date).toLowerCase()}.`}
+          </p>
+        )}
       </div>
 
       <SuccesModal

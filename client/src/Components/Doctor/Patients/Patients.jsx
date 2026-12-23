@@ -2,116 +2,133 @@ import { useContext, useEffect, useState } from "react";
 import CardPatient from "../../../helpers/atoms/CardPatient";
 import DoctorContext from "../../../context/DoctorContext";
 import Alert from "../../../helpers/atoms/Alert";
-import { activeAppointments } from "../../../utils/appointments";
+import { activeAppointments, isUpcoming, sortByDate } from "../../../utils/appointments";
+import { addDays, formatLongDate, formatMonth, startOfWeek, today } from "../../../utils/dates";
 import { getAppointmentByDoctor } from "../../../services/appointmentService";
 import Spinner from "../../../helpers/atoms/Spinner";
 
+const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
 const CalendarPage = () => {
-  const getFormattedDate = (date) => {
-    const daysOfWeek = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"];
-    const day = daysOfWeek[date.getDay()];
-    const dayOfMonth = date.getDate();
-    return `${day} ${dayOfMonth}`;
-  };
-
-  const today = new Date();
-  const days = Array.from({ length: 5 }, (_, i) => {
-    const newDate = new Date(today);
-    newDate.setDate(today.getDate() - 1 + i);
-    return newDate;
-  });
-
   const [appointments, setAppointments] = useState([]);
+  const [selectedDay, setSelectedDay] = useState(today);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [authLoading, setAuthLoading] = useState(true);
 
   const { authData } = useContext(DoctorContext);
 
   useEffect(() => {
-    if (authData) {
-      setAuthLoading(false);
-    }
-  }, [authData]);
-
-  useEffect(() => {
+    if (!authData) return;
     const fetchAppointments = async () => {
-      if (!authLoading) {
-        try {
-          const data = await getAppointmentByDoctor(
-            authData.token,
-            authData.id
-          );
-          setAppointments(activeAppointments(data));
-        } catch (err) {
-          console.error(err);
-          setError("No pudimos cargar tus turnos. Probá de nuevo en unos minutos.");
-        } finally {
-          setLoading(false);
-        }
+      try {
+        const data = await getAppointmentByDoctor(authData.token, authData.id);
+        setAppointments(sortByDate(activeAppointments(data)));
+        setError(null);
+      } catch (err) {
+        console.error(err);
+        setError("No pudimos cargar tus turnos. Probá de nuevo en unos minutos.");
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchAppointments();
-  }, [authLoading, authData]);
+  }, [authData]);
 
-  const groupAppointmentsByDay = (appointments) => {
-    return appointments.reduce((acc, appointment) => {
-      if (!acc[appointment.appointmentDay]) {
-        acc[appointment.appointmentDay] = [];
-      }
-      acc[appointment.appointmentDay].push(appointment);
-      return acc;
-    }, {});
-  };
-
-  const groupedAppointments = groupAppointmentsByDay(appointments);
-
-  if (loading || authLoading) return <Spinner />;
+  if (loading) return <Spinner />;
   if (error) return <Alert type='error' message={error} />;
 
-  return (
-    <div className=' flex flex-col'>
-      <button className='bg-white shadow self-end mb-3  px-3 py-1 rounded'>
-        Calendario
-      </button>
+  const monday = startOfWeek(selectedDay);
+  const week = weekdays.map((name, index) => ({ name, day: addDays(monday, index) }));
+  const ofDay = (day) => appointments.filter(({ appointmentDate }) => appointmentDate === day);
+  const shown = ofDay(selectedDay);
+  const next = appointments.find(
+    (appointment) => isUpcoming(appointment) && appointment.appointmentDate > selectedDay
+  );
 
-      <div className='flex justify-between items-center'>
-        <div className='flex space-x-2'>
-          {days.map((day, index) => (
+  const arrow = (label, days, symbol) => (
+    <button
+      type='button'
+      aria-label={label}
+      onClick={() => setSelectedDay(addDays(selectedDay, days))}
+      className='w-10 h-10 rounded-full bg-white shadow text-2xl leading-none text-brand'
+    >
+      {symbol}
+    </button>
+  );
+
+  return (
+    <div className='flex flex-col'>
+      <div className='flex items-center justify-between mb-3'>
+        {arrow("Semana anterior", -7, "‹")}
+        <div className='text-center'>
+          <p className='font-bold text-lg'>{formatMonth(selectedDay)}</p>
+          {selectedDay !== today() && (
+            <button type='button' className='text-sm font-semibold text-brand' onClick={() => setSelectedDay(today())}>
+              Volver a hoy
+            </button>
+          )}
+        </div>
+        {arrow("Semana siguiente", 7, "›")}
+      </div>
+
+      <div className='grid grid-cols-7 gap-1'>
+        {week.map(({ name, day }) => {
+          const amount = ofDay(day).length;
+          const isSelected = day === selectedDay;
+          return (
             <button
-              key={index}
-              className={`px-3 py-1 rounded ${
-                index === 1 ? "bg-blue-400 text-white" : "bg-white shadow-xl "
+              key={day}
+              type='button'
+              aria-pressed={isSelected}
+              aria-current={day === today() ? "date" : undefined}
+              aria-label={`${formatLongDate(day)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`}
+              onClick={() => setSelectedDay(day)}
+              className={`flex flex-col items-center py-2 rounded-[10px] ${
+                isSelected ? "bg-brand text-white" : "bg-white shadow"
               }`}
             >
-              {getFormattedDate(day)}
+              <span className='text-xs'>{name}</span>
+              <span className={`text-lg ${day === today() ? "font-bold underline" : ""}`}>{Number(day.slice(8))}</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  amount === 0 ? "bg-transparent" : isSelected ? "bg-white" : "bg-brand"
+                }`}
+              />
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      <div className='mt-4'>
-        {Object.keys(groupedAppointments).length > 0 ? (
-          Object.keys(groupedAppointments).map((day) => (
-            <div key={day} className='mb-4'>
-              <h3 className='text-blue-500 font-bold'>{day}...</h3>
-              {groupedAppointments[day].map((appointment) => (
-                <CardPatient
-                  key={appointment.appointmentId}
-                  id={appointment.patientId}
-                  time={appointment.appointmentHour}
-                  name={appointment.fullnamePatient}
-                  description={appointment.typeOfAppointment}
-                  date={appointment.appointmentDay}
-                />
-              ))}
-            </div>
-          ))
-        ) : (
-          <p>No tenés turnos agendados.</p>
-        )}
-      </div>
+      <h3 className='mt-5 mb-2 text-brand font-bold'>
+        {selectedDay === today() ? `Hoy, ${formatLongDate(selectedDay).toLowerCase()}` : formatLongDate(selectedDay)}
+      </h3>
+      {shown.map((appointment) => (
+        <CardPatient
+          key={appointment.appointmentId}
+          appointmentId={appointment.appointmentId}
+          id={appointment.patientId}
+          time={appointment.appointmentHour}
+          name={appointment.fullnamePatient}
+          description={appointment.typeOfAppointment}
+          date={appointment.appointmentDate}
+          status={appointment.status}
+        />
+      ))}
+      {shown.length === 0 && (
+        <div className='bg-white rounded-[10px] shadow p-6 text-center text-gray-600'>
+          <p>No tenés turnos este día.</p>
+          {next && (
+            <button
+              type='button'
+              className='mt-2 font-semibold text-brand'
+              onClick={() => setSelectedDay(next.appointmentDate)}
+            >
+              Ir al próximo: {formatLongDate(next.appointmentDate).toLowerCase()}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

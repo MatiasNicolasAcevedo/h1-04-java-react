@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (521 tests, 81 % de líneas), front con infraestructura lista (155 tests, 34 % de líneas), E2E con infraestructura lista (8 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
+Estado hoy: back con infraestructura lista (544 tests, 82 % de líneas), front con infraestructura lista (181 tests, 34 % de líneas), E2E con infraestructura lista (9 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
 
 ## 1. Pirámide y herramientas
 
@@ -19,7 +19,7 @@ Estado hoy: back con infraestructura lista (521 tests, 81 % de líneas), front c
 **E2E:** **Playwright**, pocos smoke tests de flujos críticos, en viewport desktop (1280) y mobile (375) — sirve también de control de responsive —, con screenshots y trazas en fallos. Viven en `e2e/` y corren con `./scripts/e2e.sh`, también en CI (job `e2e`):
 - El script levanta DB + back + front con `scripts/dev.sh` y la configuración de los `.env.example` (nunca tu `.env`), espera a que los 3 usuarios de ejemplo puedan entrar, corre los tests y apaga todo. Si los puertos 8080 o 5173 están ocupados, no arranca.
 - Lo que le pases va a Playwright: `./scripts/e2e.sh --project=mobile -g patient`.
-- Para repetir rápido mientras escribís un test: `./scripts/dev.sh` en una terminal y, en otra, `cd e2e && E2E_PASSWORD='<SEED_DEFAULT_PASSWORD de server/.env.example>' npx playwright test` (una vez antes: `npm ci && npx playwright install chromium`).
+- Para repetir rápido mientras escribís un test: `./scripts/dev.sh` en una terminal y, en otra, `cd e2e && E2E_PASSWORD='<SEED_DEFAULT_PASSWORD de server/.env.example>' npx playwright test` (de noche ya no quedan horarios para hoy y fallan los tests de la consulta: exportá en las dos terminales la misma `APP_TIME_ZONE`, p. ej. `Asia/Tokyo`; una vez antes: `npm ci && npx playwright install chromium`).
 - Reporte: `e2e/playwright-report/index.html` (en CI, artefacto `e2e-report` si falla).
 
 ## 2. Qué testear y qué no
@@ -61,7 +61,7 @@ Estado hoy: back con infraestructura lista (521 tests, 81 % de líneas), front c
 | 1 | ✅ `AuthFlowIT`, `Login.test.jsx` y E2E |
 | 2 | ✅ `AuthFlowIT` y `AuthorizationMatrixIT` |
 | 3 | 🟡 `InitialPasswordIT`: solo el alta por API |
-| 4 | 🟡 `AppointmentHoursIT` y `NewTurn.test.jsx`: falta de punta a punta el turno que pide el paciente |
+| 4 | ✅ `AppointmentHoursIT`, `AppointmentStatusIT`, `NewTurn.test.jsx`, `appointmentLists.test.jsx` y E2E |
 | 5 | ✅ permisos, `doctorPagesWithoutPatient.test.jsx` (paciente correcto) y `PatientRecordIT` y `PatientFilesIT` (guardar y leer) y E2E |
 | 6 | ✅ `TreatmentFlowIT`, `Recipe.test.jsx` y E2E |
 | 7 | ✅ `HealthCheckIT` y `AuthFlowIT`, que usan los usuarios del seed |

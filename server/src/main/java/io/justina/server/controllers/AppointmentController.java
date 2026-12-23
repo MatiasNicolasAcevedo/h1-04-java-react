@@ -4,8 +4,6 @@ import io.justina.server.config.security.UserAccess;
 import io.justina.server.dtos.request.AppointmentRequestDTO;
 import io.justina.server.dtos.response.AppointmentResponseDTO;
 import io.justina.server.exceptions.ConflictException;
-import io.justina.server.exceptions.DoctorNotAvailableException;
-import io.justina.server.exceptions.PatientNotAvailableException;
 import io.justina.server.exceptions.ResourceNotFoundException;
 import io.justina.server.services.AppointmentService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -51,10 +49,7 @@ public class AppointmentController {
         } catch (ResourceNotFoundException e) {
             response.put("message", "Doctor or Patient not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        } catch (DoctorNotAvailableException e) {
-            response.put("message", e.getMessage());
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
-        } catch (PatientNotAvailableException e) {
+        } catch (ConflictException e) {
             response.put("message", e.getMessage());
             return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
         } catch (Exception e) {
@@ -72,10 +67,21 @@ public class AppointmentController {
             return ResponseEntity.ok(updatedAppointment);
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        } catch (DoctorNotAvailableException | PatientNotAvailableException e) {
+        } catch (ConflictException e) {
             throw e; // GlobalExceptionHandler answers 409 with the reason
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @PutMapping("/attendAppointment/{appointmentId}")
+    @PreAuthorize(ADMIN + " or @userAccess.isDoctorOfAppointment(#appointmentId, authentication)")
+    @Operation(summary = "Mark an appointment as attended", description = "Mark an appointment of today or earlier as attended, by ID")
+    public ResponseEntity<AppointmentResponseDTO> attendAppointment(@PathVariable Long appointmentId) {
+        try {
+            return ResponseEntity.ok(appointmentService.attendAppointment(appointmentId));
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
     }
 
@@ -91,6 +97,8 @@ public class AppointmentController {
         } catch (ResourceNotFoundException e) {
             response.put("message", "Appointment not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        } catch (ConflictException e) {
+            throw e; // GlobalExceptionHandler answers 409 with the reason
         } catch (Exception e) {
             response.put("message", "Internal server error");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);

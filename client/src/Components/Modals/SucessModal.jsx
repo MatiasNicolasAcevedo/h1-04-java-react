@@ -7,13 +7,12 @@ const SuccesModal = ({ checkImg, show, onClose, title, text, check, viewButtons 
   if (!show) return null;
 
   return (
-    <Dialog title={title} onClose={busy ? () => {} : onClose}>
+    <Dialog title={title} text={text} onClose={busy ? () => {} : onClose}>
       {check && checkImg && (
         <div className='order-first mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand p-3'>
           <img src={checkImg} alt='' className='h-full w-full object-contain' />
         </div>
       )}
-      <p className='mt-2 text-gray-600'>{text}</p>
       {!busy && (
         <div className='mt-6 flex gap-3'>
           <Button variant={viewButtons ? "secondary" : "primary"} onClick={onClose}>
@@ -31,7 +30,7 @@ SuccesModal.propTypes = {
   show: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   title: PropTypes.string.isRequired,
-  text: PropTypes.string.isRequired,
+  text: PropTypes.string,
   check: PropTypes.bool,
   viewButtons: PropTypes.bool,
   confirm: PropTypes.func,

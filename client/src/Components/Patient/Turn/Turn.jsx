@@ -1,7 +1,11 @@
 import { useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { getAppointmentById, deactivateAppointment } from "../../../services/appointmentService";
-import { activeAppointments } from "../../../utils/appointments";
+import { activeAppointments, isUpcoming, sortByDate } from "../../../utils/appointments";
+import { formatLongDate } from "../../../utils/dates";
+import { formatHour } from "../../../utils/hourMapping";
 import Alert from "../../../helpers/atoms/Alert";
+import Spinner from "../../../helpers/atoms/Spinner";
 import DoctorContext from "../../../context/DoctorContext";
 import Turns from "./Turns.jsx";
 import checkImgError from "../../../Assets/Imgs/checkImgError.svg";
@@ -9,154 +13,128 @@ import SuccesModal from "../../../Components/Modals/SucessModal";
 import PatientHeader from "../PatientHeader/PatientHeader.jsx";
 
 const Turn = () => {
-  const [dataAppointments, setDataAppointments] = useState([]);
-  const [cancelModalIndex, setCancelModalIndex] = useState(null);
-  const [showCancelModal, setShowCancelModal] = useState(false);
-  const [showCancellationSuccessModal, setShowCancellationSuccessModal] = useState(false);
-  const [turnCancellation, setTurnCancellation] = useState(null);
-  const [showVerificando, setShowVerificando] = useState(false);
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [toCancel, setToCancel] = useState(null);
+  const [isCancelling, setIsCancelling] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
   const [error, setError] = useState(null);
 
   const { authData } = useContext(DoctorContext);
 
   useEffect(() => {
-    const handleGetAppointment = async () => {
+    if (!authData) return;
+    const loadAppointments = async () => {
       try {
-        let datAppointment = await getAppointmentById(
-          authData.token,
-          authData.id
-        );
-        setDataAppointments(activeAppointments(datAppointment));
+        const data = await getAppointmentById(authData.token, authData.id);
+        setAppointments(sortByDate(activeAppointments(data)));
         setError(null);
       } catch (error) {
         console.error(error);
         setError("No pudimos cargar tus turnos. Probá de nuevo en unos minutos.");
+      } finally {
+        setLoading(false);
       }
     };
-    
-    handleGetAppointment();
+
+    loadAppointments();
   }, [authData]);
 
-  function openCancelModal(index) {
-    setCancelModalIndex(index);
-    setShowCancelModal(true);
-  }
-
-  function closeCancelModal() {
-    setShowCancelModal(false);
-    setCancelModalIndex(null);
-  }
-
-  function openCancellationSuccessModal() {
-    setShowCancellationSuccessModal(true);
-  }
-
-  function closeCancellationSuccessModal() {
-    setShowCancellationSuccessModal(false);
-    setTurnCancellation(null);
-  }
-
-  const handleCancelAppointment = async () => {
+  const handleCancel = async () => {
+    if (isCancelling) return;
+    const { appointmentId } = toCancel;
+    setIsCancelling(true);
     try {
-      const appointmentId = dataAppointments[cancelModalIndex].appointmentId;
       await deactivateAppointment(authData.token, appointmentId);
-      setDataAppointments((prev) =>
-        prev.filter((_, index) => index !== cancelModalIndex)
-      );
+      setAppointments((prev) => prev.filter((appointment) => appointment.appointmentId !== appointmentId));
       setError(null);
-      setTurnCancellation(cancelModalIndex);
-      openCancellationSuccessModal();
+      setCancelled(true);
     } catch (error) {
-      console.error("Error canceling appointment:", error);
-      setError("No pudimos cancelar el turno. Probá de nuevo en unos minutos.");
+      setError(
+        error.status === 409
+          ? "Este turno ya fue atendido, no se puede cancelar."
+          : "No pudimos cancelar el turno. Probá de nuevo en unos minutos."
+      );
     } finally {
-      closeCancelModal();
+      setIsCancelling(false);
+      setToCancel(null);
     }
   };
 
+  if (loading) return <Spinner />;
+
+  const upcoming = appointments.filter(isUpcoming);
+  const previous = appointments.filter((appointment) => !isUpcoming(appointment)).reverse();
+
+  const list = (items, canCancel) => (
+    <ul className='flex flex-col gap-3'>
+      {items.map((appointment) => (
+        <li key={appointment.appointmentId}>
+          <Turns
+            doctor={appointment.fullnameDoctor}
+            date={appointment.appointmentDate}
+            time={appointment.appointmentHour}
+            type={appointment.typeOfAppointment}
+            status={appointment.status}
+          />
+          {canCancel && (
+            <button
+              className='mt-1 px-4 py-2 text-sm font-semibold text-red-700'
+              onClick={() => setToCancel(appointment)}
+            >
+              Cancelar turno
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <section className='m-4'>
-      <PatientHeader text="Turnos" color="#5A5555"  />
-      
-      {error && <Alert type='error' message={error} />}
-      {dataAppointments.length > 0 ? (
-        dataAppointments.map((dataAppoint, index) => (
-          <div key={index} className='mb-5 '>
-            <Turns
-              key={index}
-              doctor={dataAppoint.fullnameDoctor}
-              time={dataAppoint.appointmentHour}
-              href={"/turn-calendar"}
-              type={dataAppoint.typeOfAppointment}
-            />
-            <div className="flex flex-col items-center">
-              <button className='mb-5 rounded-lg p-3 text-white w-[90%]' style={{backgroundColor:"#8163B0"}}
-                onClick={() => openCancelModal(index)}
-              >
-                Cancelar Turno
-              </button>
-              <button className='mb-5 rounded-lg p-3 text-white w-[90%]' style={{backgroundColor:"#8163B0"}}
-                onClick={() => setShowVerificando(true)}
-              >
-                Modificar Turno
-              </button>
-              <button className='mb-5 rounded-lg p-3 text-white w-[90%]' style={{backgroundColor:"#8163B0"}}
-                onClick={() => setShowVerificando(true)}
-              >
-                Agendar Nuevo Turno
-              </button>
-            </div>
-          </div>
-        ))
-      ) : (
-        !error && <h1>No se encontraron citas</h1>
-      )}
+    <section className='max-w-2xl'>
+      <PatientHeader text='Mis turnos' />
 
-      {/* Cancel Confirmation Modal */}
-      { showCancelModal & cancelModalIndex !== null && (
+      {error && <Alert type='error' message={error} />}
+      {(!error || appointments.length > 0) && (
         <>
-          <div className="overlay"></div>
-          <SuccesModal
-            checkImg={checkImgError}
-            title={"CANCELACIÓN DE TURNO"}
-            text={"¿Estás seguro de querer cancelar tu turno?"}
-            show={showCancelModal}
-            viewButtons={true}
-            confirm={() => handleCancelAppointment()}
-            onClose={() => closeCancelModal()}
-            check
-          />
+          <h2 className='mt-4 mb-3 text-lg font-bold text-brand-dark'>Próximos</h2>
+          {upcoming.length > 0 ? list(upcoming, true) : <p>No tenés turnos próximos.</p>}
+          {previous.length > 0 && (
+            <>
+              <h2 className='mt-8 mb-3 text-lg font-bold text-brand-dark'>Anteriores</h2>
+              {list(previous, false)}
+            </>
+          )}
         </>
-      ) }
-      
-      {/* Cancellation Success Modal */}
-      { showCancellationSuccessModal & turnCancellation !== null && (
-        <>
-          <div className="overlay"></div>
-          <SuccesModal
-            checkImg={checkImgError}
-            title={"TU TURNO SE CANCELO"}
-            text={"Tu turno se cancelo. Si lo necesitas podes solicitarlo nuevamente."}
-            show={showCancellationSuccessModal}
-            onClose={() => closeCancellationSuccessModal()}
-            check
-          />
-        </>
-      ) }
-    
-    { showVerificando && (
-      <>
-        <div className="overlay"></div>
-        <SuccesModal
-          title='No disponible'
-          text='Estamos trabajando en esta característica'
-          show={showVerificando}
-          onClose={() => setShowVerificando(false)}
-          none
-        />
-      </>
-    ) }
+      )}
+      <Link
+        to='/new-turn'
+        className='block mt-8 mb-5 rounded-[10px] p-4 text-center font-semibold text-white bg-brand hover:bg-brand-dark'
+      >
+        Agendar turno
+      </Link>
+
+      <SuccesModal
+        checkImg={checkImgError}
+        title='¿Cancelar el turno?'
+        text={
+          toCancel &&
+          `${formatLongDate(toCancel.appointmentDate)}, ${formatHour(toCancel.appointmentHour)}, con ${toCancel.fullnameDoctor}.`
+        }
+        show={toCancel !== null}
+        viewButtons={true}
+        confirm={handleCancel}
+        onClose={() => setToCancel(null)}
+        check
+      />
+      <SuccesModal
+        checkImg={checkImgError}
+        title='Turno cancelado'
+        text='Si lo necesitás, podés pedir otro cuando quieras.'
+        show={cancelled}
+        onClose={() => setCancelled(false)}
+        check
+      />
     </section>
   );
 };

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { DoctorProvider } from '../../context/DoctorContext'
+import { fixToday } from '../../test/fixedToday'
 import { server } from '../../test/msw/server'
 import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
@@ -15,7 +16,7 @@ import Recipe from './Recipe/Recipe'
 import QueryCompletion from './QueryCompletion/QueryCompletion'
 import PreviousConsultation from './PreviousConsultation/PreviousConsultation'
 
-const patient = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', date: 'MONDAY', time: 'NINE_AM', image: 'ana.png' }
+const patient = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', date: '2026-12-23', status: 'SCHEDULED', time: 'NINE_AM', image: 'ana.png' }
 
 const renderPage = (path, state) => {
   localStorage.setItem('authData', JSON.stringify({ token: 'test-token', role: 'DOCTOR', id: 1 }))
@@ -42,6 +43,8 @@ const renderPage = (path, state) => {
 }
 
 describe('doctor pages that need a patient', () => {
+  fixToday()
+
   let requestedIds
 
   beforeEach(() => {
@@ -78,6 +81,24 @@ describe('doctor pages that need a patient', () => {
     renderPage(path, { patient })
 
     expect(await screen.findByText('Ana Gómez')).toBeInTheDocument()
+  })
+
+  it.each([
+    ['of today', {}, null],
+    ['that was not attended in its day', { date: '2026-12-21' }, null],
+    ['of another day', { date: '2026-12-28' }, 'Vas a poder iniciar la consulta el lunes 28 de diciembre.'],
+    ['already attended', { status: 'ATTENDED' }, 'Ya atendiste este turno.'],
+  ])('an appointment %s says if the consultation can start', async (_name, changes, reason) => {
+    renderPage('/previous-consultation', { patient: { ...patient, ...changes } })
+
+    expect(await screen.findByText('Ana Gómez')).toBeInTheDocument()
+    const start = screen.queryByRole('button', { name: 'Iniciar consulta' })
+    if (reason) {
+      expect(screen.getByText(reason)).toBeInTheDocument()
+      expect(start).not.toBeInTheDocument()
+    } else {
+      expect(start).toBeInTheDocument()
+    }
   })
 
   it('opens the history of the patient in the consultation, not of whoever has the id of the doctor', async () => {
