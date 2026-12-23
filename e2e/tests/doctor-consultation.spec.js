@@ -51,6 +51,36 @@ test.beforeEach(async ({ page, request }, testInfo) => {
   await page.getByRole('button', { name: 'Iniciar consulta' }).click()
 })
 
+test('the doctor prescribes a medication in a treatment of the patient', async ({ page }) => {
+  await page.getByRole('button', { name: 'Finalizar consulta' }).click()
+  await page.getByRole('link', { name: 'Agregar receta' }).click()
+  const dose = `${Date.now()} mg`
+  await page.getByLabel('Medicamento').selectOption('Aspirina')
+  await page.getByLabel('Dosis').fill(dose)
+  await page.getByLabel('Frecuencia').fill('Cada 8 horas')
+  await page.getByLabel('Duración').fill('7 días')
+  await page.getByLabel('Indicaciones extras').fill('Con las comidas')
+
+  await page.getByLabel('Tratamiento', { exact: true }).selectOption('Nuevo tratamiento')
+  const treatmentName = `Dolor lumbar ${Date.now()}`
+  await page.getByLabel('Nombre del tratamiento').fill(treatmentName)
+  await page.getByLabel('Indicaciones del tratamiento').fill('Reposo')
+  await page.getByRole('button', { name: 'Revisar receta' }).click()
+  await page.getByRole('button', { name: 'Firmar' }).click()
+  await expect(page.getByText('¡Receta guardada!')).toBeVisible()
+  await closeMessage(page)
+
+  const { patient } = await api('get', `patients/getPatientById/${patientId}`)
+  const { medicalPrescriptions } = patient.treatments.find((t) => t.treatmentName === treatmentName)
+  expect(medicalPrescriptions).toMatchObject([
+    { doseSize: dose, indications: 'Duración: 7 días. Con las comidas', medication: { medicationName: 'Aspirina' } },
+  ])
+
+  await page.getByRole('link', { name: 'Agregar receta' }).click()
+  await page.getByLabel('Tratamiento', { exact: true }).selectOption(treatmentName)
+  await expect(page.getByText(`Aspirina, ${dose}, Cada 8 horas`)).toBeVisible()
+})
+
 test('the doctor books the next appointment and saves the notes', async ({ page }) => {
   const notes = `Presión normal ${Date.now()}`
   await page.getByLabel('Notas de la consulta').fill(notes)

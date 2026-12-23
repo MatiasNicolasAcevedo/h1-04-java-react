@@ -11,10 +11,9 @@
 
 ## ✅ Listas (la cola)
 
-**Iteración 6 · Lo que el doctor guarda, se guarda**
-- T-041 · P1 · M · 🧠 frontera · Guardar la receta del doctor (sin archivo todavía)
+- (vacío: hay que preparar la iteración 7 desde el backlog)
 
-_Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales chicas que quedaban): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
+_Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor guarden de verdad): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -48,6 +47,8 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
 - Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
 - Datos inventados en pantallas del doctor: el detalle de cada entrada de la historia clínica muestra siempre las mismas «Notas del Médico» (`CardMedicalHistory.jsx`), y «Medicación», «Tratamiento» y «Estudios» son fijas para cualquier paciente. Conectarlas o quitarlas · P1 · 🧠
+- Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
+- Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
@@ -85,6 +86,7 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-041 · La receta del doctor se guarda en un tratamiento del paciente · 2026-12-23 · [PR #41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41)
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
@@ -94,4 +96,3 @@ _Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales c
 - T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
-- T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)

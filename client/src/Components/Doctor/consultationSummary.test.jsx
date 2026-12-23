@@ -97,7 +97,14 @@ describe('summary of a consultation', () => {
       http.get('*/v1/api/doctors/getDoctorById/1', () =>
         HttpResponse.json({ doctor: { workdays: ['MONDAY'], schedule: ['NINE_AM'], appointments: [] } })
       ),
-      http.get('*/v1/api/patients/getPatientById/7', () => HttpResponse.json({ patient: { appointments: [] } })),
+      http.get('*/v1/api/patients/getPatientById/7', () => 
+        HttpResponse.json({ patient: { appointments: [], treatments: [{ id: 20, treatmentName: 'Dolor' }] } })
+      ),
+      http.get('*/v1/api/medications/getAllMedications', () =>
+        HttpResponse.json([{ medicationId: 5, medicationName: 'Paracetamol' }])
+      ),
+      http.post('*/v1/api/medical-prescriptions/createMedicalPrescription', () => HttpResponse.json({ id: 90 }, { status: 201 })),
+      http.put('*/v1/api/treatments/addMedicalPrescription/20', () => HttpResponse.json({ treatment: {} })),
       http.post('*/v1/api/appointments/createAppointment', () => HttpResponse.json({ message: 'ok' }, { status: 201 })),
       http.put('*/v1/api/patients/addMedicalHistory/:id', async ({ params, request }) => {
         savedNotes.push([params.id, (await request.json()).medicalHistoryEntry])
@@ -254,10 +261,12 @@ describe('summary of a consultation', () => {
     await finishConsultation()
 
     await userEvent.click(screen.getByRole('link', { name: /Agregar receta/ }))
+    await userEvent.selectOptions(await screen.findByLabelText('Medicamento'), 'Paracetamol')
+    await userEvent.selectOptions(screen.getByLabelText('Tratamiento'), 'Dolor')
     for (const field of screen.getAllByRole('textbox')) await userEvent.type(field, 'x')
-    await userEvent.click(screen.getByRole('button', { name: 'Firmar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Revisar receta' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Firmar' }))
-    await userEvent.click(screen.getByText('Receta agregada').closest('.fixed'))
+    await userEvent.click((await screen.findByText('¡Receta guardada!')).closest('.fixed'))
     expect(await screen.findByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('link', { name: /Agendar turno/ }))
