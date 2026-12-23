@@ -11,4 +11,3 @@ Solo lo específico del front. Lo general está en [../AGENTS.md](../AGENTS.md).
 - Comandos (desde `client/`): `npm ci` · `npm run dev` · `npm run lint` · `npm run build` · gate: `../scripts/verify.sh --client`.
 - Tests (Vitest + Testing Library + MSW): junto al componente, `X.test.jsx`; copiá `src/Components/Login/Login.test.jsx`. Usá `renderWithProviders` (`src/test/`) y los handlers de `src/test/msw/handlers.js`; para otra respuesta, `server.use(...)` en el test. Un pedido sin handler da error de red (el test sigue en verde si el componente lo atrapa) y lo avisa en la salida.
 - Un solo test: `npx vitest run src/ruta/X.test.jsx -t "nombre"` · todos: `npm test` · con cobertura y umbral (lo que corre el gate): `npm run test:coverage`.
-- Archivo grande: `src/Components/Patient/Turn/NewTurn/NewTurn.jsx` (994 líneas): nunca lo leas completo.

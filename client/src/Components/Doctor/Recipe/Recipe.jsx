@@ -36,11 +36,11 @@ const emptyForm = {
 };
 
 // The API has no field for the duration: it is the first thing in the indications
-const indicationsOf = ({ duration, extra }) => `Duración: ${duration.trim()}. ${extra.trim()}`;
+const indicationsOf = ({ duration, extra }) => `Duración: ${duration.trim()}. ${extra.trim()}`.trim();
 
 const validate = (form) => {
   const isNewTreatment = form.treatmentId === NEW_TREATMENT;
-  const required = ["medicationId", "dose", "frequency", "duration", "extra", "treatmentId"];
+  const required = ["medicationId", "dose", "frequency", "duration", "treatmentId"];
   if (isNewTreatment) required.push("treatmentName", "treatmentIndications");
 
   const errors = {};
@@ -174,7 +174,7 @@ export default function Recipe() {
           </div>
           <div>
             <label htmlFor='extra' className={LABEL_STYLE}>
-              Indicaciones extras
+              Indicaciones extras (opcional)
             </label>
             <textarea
               id='extra'

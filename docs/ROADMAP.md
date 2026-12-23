@@ -18,13 +18,13 @@ Evidencia de cada punto: [T-032](tasks/T-032-close-p0-and-release.md).
 
 ## P1 · Actualizar → `v0.2.0` · 👉 fase actual
 **Objetivo:** dependencias y plataforma vigentes, en pasos chicos protegidos por la red de P0.
-**Criterio de salida:** Spring Boot 4.x, Java 21, Node 24, React 19, Vite ≥ 7, ESLint 9; `npm audit` sin high/critical; Dependabot activo; Flyway en lugar de `create-drop`; un solo driver de DB.
+**Criterio de salida:** Spring Boot 4.x, Java 21, Node 24, React 19, Vite ≥ 7, ESLint 9; `npm audit` sin high/critical; Dependabot activo; Flyway en lugar de `create-drop`; un solo driver de DB. Ya está: Spring Boot 4.2 (T-042).
 **Tareas principales:** ver "Backlog" P1 (Vite + React 19, Flyway, limpieza de dependencias, formateadores).
 
 ## P2 · Terminar → `v0.3.0`
 **Objetivo:** que lo que se ve en pantalla venga del back y funcione.
-**Criterio de salida:** sin pantallas con datos mock en los flujos principales; turnos de ejemplo; trasplante cruzado con API; recuperar contraseña; cada feature con su spec en `docs/specs/` y tests de integración/E2E.
-**Tareas principales:** specs de agenda, tratamientos, trasplante cruzado y recuperación de contraseña (Backlog P2).
+**Criterio de salida:** sin pantallas con datos mock en los flujos principales; turnos de ejemplo; trasplante cruzado con API; recuperar contraseña; cada feature con su spec en `docs/specs/` y tests de integración/E2E. Ya está: turnos de ejemplo (T-053), y turnos, consulta y ficha con datos reales (T-040 a T-055).
+**Tareas principales:** specs de trasplante cruzado y recuperación de contraseña, y planes de ejercicio y comidas (Backlog P2).
 
 ## P3 · Pulir para portfolio → `v1.0.0`
 **Objetivo:** pieza de portfolio presentable.

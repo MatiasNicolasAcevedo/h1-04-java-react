@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube, FaPaperPlane, FaLinkedin } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube, FaLinkedin } from 'react-icons/fa';
 import { IoOpenOutline } from "react-icons/io5";
 import miniLogo from "../../Assets/Imgs/miniLogo.png";
 import camilo from "../../Assets/Imgs/team/camilo.jpg";
@@ -12,8 +12,6 @@ import matias from "../../Assets/Imgs/team/matias.png";
 import valerie from "../../Assets/Imgs/team/valerie.jpg";
 
 const FooterLanding = () => {
-  const [email, setEmail] = useState('');
-  const [isModalVisible, setIsModalVisible] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const teamMembers = [
@@ -66,25 +64,6 @@ const FooterLanding = () => {
       avatar: matias,
     }
   ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    // Validación del formato del email
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      alert('Por favor, ingresa un correo electrónico válido.');
-      return;
-    }
-
-    // Mostrar el modal si el correo es válido
-    setIsModalVisible(true);
-    setEmail(''); // Limpiar el campo de email después de enviar
-  };
-
-  const closeModal = () => {
-    setIsModalVisible(false);
-  };
 
   return (
     <footer className="w-full bg-[#fceade] py-12">
@@ -148,24 +127,8 @@ const FooterLanding = () => {
           <div className="lg:w-1/3">
             <div className="text-[#ea526f] text-xl font-semibold uppercase mb-4">Newsletter</div>
             <div className="text-[#1a1a1a] font-semibold mb-4">
-              Para más información sobre la aplicación como de la campaña de Justina, envianos tu correo
-              y te contestaremos a la brevedad.
+              Próximamente vas a poder recibir novedades por correo. Mientras tanto, seguí la campaña de Justina en sus redes.
             </div>
-            <form onSubmit={handleSubmit} className="relative">
-              <input
-                type="email"
-                placeholder="Correo"
-                className="w-full p-2 border border-[#25ced1] rounded"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <button
-                type="submit"
-                className="absolute top-0 right-0 h-full px-4 bg-[#25ced1] rounded flex items-center justify-center text-white"
-              >
-                <FaPaperPlane />
-              </button>
-            </form>
           </div>
         </div>
         <div className="mt-12 border-t border-[#ea526f]"></div>
@@ -223,22 +186,6 @@ const FooterLanding = () => {
                 Cerrar
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-
-      {isModalVisible && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white p-4 rounded shadow-lg">
-            <h2 className="text-xl font-bold">¡Suscripción exitosa!</h2>
-            <p>Te has suscrito exitosamente al newsletter.</p>
-            <button
-              onClick={closeModal}
-              className="mt-4 px-4 py-2 bg-[#25ced1] text-white rounded ml-auto"
-            >
-              Cerrar
-            </button>
           </div>
         </div>
       )}

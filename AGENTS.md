@@ -40,7 +40,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 
 ## 2. Stack (versiones reales)
 - Back: Java 17 (target; se corre con 21), Spring Boot 4.2.1, Spring Security + JWT (jjwt 0.13.0), JPA/Hibernate, PostgreSQL 16, springdoc 3.3.0, Lombok, Maven wrapper (3.9.7).
-- Front: React 18.3, Vite 5.3, React Router 6.26, Tailwind 3.4, Formik, JavaScript (sin TS), ESLint 8.
+- Front: React 18.3, Vite 5.4, React Router 6.30, Tailwind 3.4, Formik, JavaScript (sin TS), ESLint 8.
 - Toolchain fijado: `.sdkmanrc` (Java 21), `.nvmrc` (Node 22).
 
 ## 3. Comandos verificados

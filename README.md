@@ -24,9 +24,10 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - ✅ Autenticación con JWT y redirección por rol (administrador, doctor, paciente).
 - ✅ API de usuarios, doctores, pacientes, turnos, tratamientos, recetas, medicamentos, laboratorios, financiadores e instituciones ([Swagger](#levantar-el-proyecto-en-local) en local).
 - ✅ Agenda de turnos para los tres roles, con turnos de ejemplo alrededor del día en que se levanta el back.
+- ✅ Consulta del doctor: notas en la historia clínica, recetas, estudios y próximo turno. El paciente ve su tratamiento, su medicación y sus estudios.
 - ✅ Listas y altas de pacientes y médicos por el administrador.
 - 🚧 Ejercicio y nutrición del paciente y trasplante cruzado del doctor: pantallas con datos de ejemplo.
-- 🚧 Subida de archivos (Cloudinary) y emails (Gmail SMTP): requieren credenciales propias.
+- 🚧 Emails (Gmail SMTP) y fotos del documento (Cloudinary, solo por la API): requieren credenciales propias. Sin email, la contraseña de una cuenta nueva no le llega a nadie: [cómo fijarla](docs/SETUP.md#back-serverenv-copiado-de-serverenvexample).
 - 🧪 Dictado por voz en la consulta médica ([Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility)).
 
 Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -36,7 +37,7 @@ Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/RO
 | Parte | Tecnologías |
 |---|---|
 | Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 4.2.1, Spring Security + JWT (jjwt 0.13), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 3.3, Lombok, Maven 3.9 (wrapper) |
-| Front (`client/`) | React 18.3, Vite 5.3, React Router 6, Tailwind CSS 3.4, Formik, JavaScript |
+| Front (`client/`) | React 18.3, Vite 5.4, React Router 6.30, Tailwind CSS 3.4, Formik, JavaScript |
 | Infra | Docker Compose (base de datos o app completa, en local). Hoy no hay nada desplegado |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -241,7 +242,7 @@ docker compose down -v
 
 Más detalle (variables, sin Docker, IDE, debugging): [docs/SETUP.md](docs/SETUP.md).
 
-_Verificado el 2026-10-10 en Linux (Ubuntu 24.04) con Java 21.0.12, Node 22.22.0, Docker 29.8.2 (Compose v5.6)._
+_Verificado el 2026-12-23 en Linux (Ubuntu 24.04) con Java 21 y Node 22, en un clon nuevo._
 
 ## Tests y calidad
 
