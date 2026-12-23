@@ -8,7 +8,11 @@ import HomePatient from "../Components/Patient/HomePatient/HomePaciente.jsx";
 import Patients from "../Components/Doctor/Patients/Patients.jsx";
 import Turn from "../Components/Patient/Turn/Turn.jsx";
 import Treatments from "../Components/Patient/Treatments/Treatments.jsx";
-import Treatment from "../Components/Patient/Treatment/Treatment.jsx";
+import MyMedication from "../Components/Patient/Treatment/MyMedication";
+import MyStudies from "../Components/Patient/Treatment/MyStudies";
+import MyTreatments from "../Components/Patient/Treatment/MyTreatments";
+import Nutrition from "../Components/Patient/Treatment/Nutrition";
+import PhysicalActivity from "../Components/Patient/Treatment/PhysicalActivity";
 import NewTurn from "../Components/Patient/Turn/NewTurn/NewTurn.jsx";
 import TurnCalendar from "../Components/Patient/Turn/TurnCalendar/TurnCalendar.jsx";
 import ProfileConfiguration from "../Components/Patient/ProfileConfiguration/ProfileConfiguration.jsx";
@@ -116,18 +120,7 @@ const Router = () => {
           element={
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
-                <Treatment />
-              </PatientLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/treatment-clinical-history'
-          element={
-            <PrivateRoute role='PATIENT'>
-              <PatientLayout>
-                <Treatment />
+                <MyTreatments />
               </PatientLayout>
             </PrivateRoute>
           }
@@ -138,7 +131,7 @@ const Router = () => {
           element={
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
-                <Treatment />
+                <MyStudies />
               </PatientLayout>
             </PrivateRoute>
           }
@@ -149,7 +142,7 @@ const Router = () => {
           element={
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
-                <Treatment />
+                <MyMedication />
               </PatientLayout>
             </PrivateRoute>
           }
@@ -160,7 +153,7 @@ const Router = () => {
           element={
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
-                <Treatment />
+                <PhysicalActivity />
               </PatientLayout>
             </PrivateRoute>
           }
@@ -171,7 +164,7 @@ const Router = () => {
           element={
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
-                <Treatment />
+                <Nutrition />
               </PatientLayout>
             </PrivateRoute>
           }

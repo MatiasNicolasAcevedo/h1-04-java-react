@@ -12,8 +12,8 @@ Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../tasks/T
 | doctors: listar, ver | ✅ | ✅ (1) | ✅ (1) |
 | doctors: editar | ✅ | propio | ❌ |
 | doctors: crear, desactivar | ✅ | ❌ | ❌ |
-| patients: listar | ✅ | ✅ | ❌ |
-| patients/{id}: ver ficha, historia y archivos | ✅ | ✅ | propio |
+| patients: listar | ✅ | ✅ (3) | ❌ |
+| patients/{id}: ver ficha, historia y archivos | ✅ | ✅ (3) | propio |
 | patients: subir, corregir, quitar y restaurar archivos (2) (4), editar historia y patologías | ✅ | ✅ | ❌ |
 | patients: crear, editar datos (2), desactivar | ✅ | ❌ | ❌ |
 | appointments: crear | ✅ | ✅ | solo para sí |

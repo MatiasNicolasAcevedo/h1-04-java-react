@@ -1,6 +1,6 @@
-import { formatDate } from "../../../../utils/dates";
-import { FILE_TYPES } from "../../../../utils/files";
-import { studyShape, studyTypes } from "../../../../utils/studies";
+import { formatDate } from "../../utils/dates";
+import { FILE_TYPES } from "../../utils/files";
+import { studyShape, studyTypes } from "../../utils/studies";
 
 const StudyDetails = ({ study: { date, type, fileType } }) => (
   <>

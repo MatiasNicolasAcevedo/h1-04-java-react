@@ -5,8 +5,8 @@ import Button from "../../../../helpers/atoms/Button";
 import Alert from "../../../../helpers/atoms/Alert";
 import { getRemovedPatientFiles, restorePatientFile } from "../../../../services/patientServices";
 import { formatDate, localDay } from "../../../../utils/dates";
-import RecordCard from "../RecordCard";
-import StudyDetails from "./StudyDetails";
+import RecordCard from "../../../PatientRecord/RecordCard";
+import StudyDetails from "../../../PatientRecord/StudyDetails";
 
 // Loaded only when the doctor opens it: almost nobody needs it.
 // `change` runs a change to the studies, and `isBusy` says that there is one in progress
