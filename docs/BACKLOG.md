@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-048 (T-046: turnos con fecha)
+> Próximo ID libre: T-049 (T-048: diseño de las pantallas del doctor)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -36,15 +36,14 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `Login.jsx:168` usa `theme="purpleClear"`, que `ButtonComponent` no acepta: aviso en la consola · P3 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
-- Dos pedidos simultáneos pueden reservar el mismo horario: falta un índice único en la base (junto con Flyway) · P1 · 🧠
+- Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
 - Borrar componentes sin uso: `DoctorCard`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
-- «Nuevo turno»: si el doctor dejó de atender ese día con la pantalla abierta, el 409 dice que el horario está ocupado y vuelve a ofrecer horas del mismo día; avisarlo y pedir otro día · P3 · 🤖
+- «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
-- Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
-- Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
+- Agenda del admin con los turnos de la API (hoy usa datos fijos, por día de semana) y turnos de ejemplo · P2 · 🧠
 - Test con servidor real del límite de subida (10 MB → 200, un byte más → 413); hoy se comprobó a mano · P3 · 🤖
 - La API acepta un número donde va una opción (`"type": 0` en `updateFile` se guarda como `LABORATORY`): evaluar rechazarlo en todos los enums · P3 · 🤖
 - «Estudios»: abrir «Corregir» o «Cargar estudio» con otro formulario a medio escribir descarta lo escrito sin avisar · P3 · 🤖
@@ -57,6 +56,9 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
 - Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P3 · 🤖
+- «Hoy» en las pantallas sale de la zona horaria del navegador y en la API, de `APP_TIME_ZONE`: desde otra zona se ofrecen horas que la API rechaza (`client/src/utils/dates.js`) · P3 · 🧠
+- Por la API, un paciente puede cancelar un turno pasado sin atender, que así desaparece de la agenda (las pantallas no lo ofrecen): decidir si se rechaza · P3 · 🧠
+- El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - Conectar planes de tratamiento del paciente a la API (hoy mock) · P2 · 🧠
@@ -94,9 +96,9 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 - «Pacientes» del doctor junta por nombre y apellido: si dos pacientes se llaman igual, solo se ve uno (`PatientList.jsx`); hay que usar el id · P1 · 🤖
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
-- `/turn-calendar` se sale 16 px en pantallas de 320 px: ancho fijo de `Calendar.jsx` · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
@@ -106,4 +108,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
-- T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)

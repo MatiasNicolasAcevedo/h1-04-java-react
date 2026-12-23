@@ -19,7 +19,7 @@ Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../tasks/T
 | appointments: crear | ✅ | ✅ | solo para sí |
 | appointments: listar todos | ✅ | ❌ | ❌ |
 | appointments/{id}: ver, cancelar (2) | ✅ | propios | propios |
-| appointments/{id}: modificar (2) | ✅ | propios | ❌ |
+| appointments/{id}: modificar (2), marcar como atendido (5) | ✅ | propios | ❌ |
 | appointments de un doctor | ✅ | propios | ❌ |
 | appointments de un paciente | ✅ | ✅, solo los que tiene con él (3) | propios |
 | treatments, medical-prescriptions: listar, crear, editar, desactivar | ✅ | ✅ | ❌ |
@@ -33,10 +33,11 @@ Los roles sin pantallas (`LABORATORY`, `FINANCIER`, `PHARMACY`, `PARENT_GUARDIAN
 ## Casos que la propuesta no definía
 Se tomó la opción más restrictiva que no rompe ninguna pantalla actual. El dueño puede cambiarlas.
 
-1. **Doctores vistos por otros:** pedir turno necesita los horarios ocupados, así que se ven el día y la hora, pero no el paciente, el motivo ni el tipo de turno. Tampoco el email, teléfono, documento, domicilio ni nacimiento del doctor. Esos campos van en `null`; un admin y el propio doctor los ven.
+1. **Doctores vistos por otros:** pedir turno necesita los horarios ocupados, así que se ven la fecha, la hora y el estado, pero no el paciente, el motivo ni el tipo de turno. Tampoco el email, teléfono, documento, domicilio ni nacimiento del doctor. Esos campos van en `null`; un admin y el propio doctor los ven.
 2. **Acciones sin fila en la propuesta:** modificar o cancelar un turno, editar los datos generales de un paciente, subir archivos a su ficha y subir imágenes.
-3. **Turnos de un paciente pedidos por un doctor:** responde 200 con los propios en lugar de 403 (lo pedía «Pre-Consulta»; desde T-028 ninguna pantalla lo usa). La ficha del paciente incluye además día, hora, tipo y descripción de todos sus turnos, sin decir con qué doctor.
+3. **Turnos de un paciente pedidos por un doctor:** responde 200 con los propios en lugar de 403 (lo pedía «Pre-Consulta»; desde T-028 ninguna pantalla lo usa). La ficha del paciente incluye además fecha, hora, tipo, estado y descripción de todos sus turnos, sin decir con qué doctor.
 4. **Estudios quitados:** quitar un archivo no lo borra: deja de verse y de descargarse, también para el paciente, porque puede ser de otra persona. Solo doctores y admins ven la lista de quitados, con quién y cuándo, y pueden restaurarlos.
+5. **Turno atendido:** lo marca el doctor del turno o un admin, desde el día del turno en adelante. Después no se puede cancelar ni mover (409).
 
 ## Respuestas
 - Sin token, con uno inválido o vencido, o con el de un usuario desactivado: 401. El login de un usuario desactivado responde igual que una clave incorrecta.

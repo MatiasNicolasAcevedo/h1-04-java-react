@@ -25,6 +25,12 @@ set -a
 set +a
 export E2E_PASSWORD="$SEED_DEFAULT_PASSWORD"
 
+# A time zone where it is 3 AM now, for the server and the browser: every hour of today can still be booked.
+OFFSET=$((3 - 10#$(date -u +%H)))
+if [ "$OFFSET" -lt -12 ]; then OFFSET=$((OFFSET + 24)); fi
+if [ "$OFFSET" -gt 0 ]; then APP_TIME_ZONE="Etc/GMT-$OFFSET"; else APP_TIME_ZONE="Etc/GMT+$((-OFFSET))"; fi # The sign is the other way around
+export APP_TIME_ZONE
+
 # 1. Test dependencies
 cd "$ROOT/e2e"
 echo "Installing test dependencies..."

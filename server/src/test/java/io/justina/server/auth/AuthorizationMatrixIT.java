@@ -10,8 +10,8 @@ import io.justina.server.entities.Patient;
 import io.justina.server.entities.PatientFile;
 import io.justina.server.entities.Treatment;
 import io.justina.server.entities.User;
+import io.justina.server.enumerations.AppointmentStatus;
 import io.justina.server.enumerations.AvailableHours;
-import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.FileType;
 import io.justina.server.enumerations.StudyType;
 import io.justina.server.enumerations.TypeOfAppointment;
@@ -39,8 +39,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
+import java.time.Clock;
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,6 +68,7 @@ class AuthorizationMatrixIT {
 
     private static final String API = "/v1/api";
     private static final String NOBODY = "NOBODY";
+    private static final LocalDate APPOINTMENT_DATE = LocalDate.of(2026, 1, 5);
 
     /** The account that makes the request for each role. "own" ids below belong to these; "other" ids, to someone else. */
     private static final Map<String, String> CALLERS = Map.of(
@@ -75,7 +79,7 @@ class AuthorizationMatrixIT {
     private static final String ADMIN = "ADMIN";
 
     private static final String APPOINTMENT = """
-            {"doctorId": {ownDoctor}, "patientId": %s, "appointmentDay": "FRIDAY", "appointmentHour": "%s",
+            {"doctorId": {ownDoctor}, "patientId": %s, "appointmentDate": "{nextFriday}", "appointmentHour": "%s",
              "typeOfAppointment": "OFFICE_VISIT"}
             """;
     private static final String PERSON = """
@@ -112,6 +116,9 @@ class AuthorizationMatrixIT {
 
     @Autowired
     private JwtService jwtService;
+
+    @Autowired
+    private Clock clock;
 
     @Autowired
     @Qualifier("requestMappingHandlerMapping")
@@ -179,6 +186,8 @@ class AuthorizationMatrixIT {
                         APPOINTMENT.formatted("{ownPatient}", "ELEVEN_AM"), STAFF),
                 endpoint("PUT", "/appointments/updateAppointment/{otherAppointment}",
                         APPOINTMENT.formatted("{ownPatient}", "ELEVEN_AM"), ADMIN),
+                endpoint("PUT", "/appointments/attendAppointment/{ownAppointment}", "", STAFF),
+                endpoint("PUT", "/appointments/attendAppointment/{otherAppointment}", "", ADMIN),
                 endpoint("DELETE", "/appointments/deactivateAppointment/{ownAppointment}", "", ALL),
                 endpoint("DELETE", "/appointments/deactivateAppointment/{otherAppointment}", "", ADMIN),
 
@@ -268,8 +277,8 @@ class AuthorizationMatrixIT {
         ids.put("otherPatientUser", otherPatient.getUser().getId());
         ids.put("ownDoctor", ownDoctor.getId());
         ids.put("otherDoctor", otherDoctor.getId());
-        ids.put("ownAppointment", createAppointment(ownDoctor, ownPatient, Day.MONDAY));
-        ids.put("otherAppointment", createAppointment(otherDoctor, otherPatient, Day.MONDAY));
+        ids.put("ownAppointment", createAppointment(ownDoctor, ownPatient));
+        ids.put("otherAppointment", createAppointment(otherDoctor, otherPatient));
         ids.put("ownTreatment", ownTreatment.getId());
         ids.put("otherTreatment", otherTreatment.getId());
         ids.put("ownPrescription", ownTreatment.getMedicalPrescriptions().get(0).getId());
@@ -328,7 +337,7 @@ class AuthorizationMatrixIT {
                 .andExpect(jsonPath("$.doctor.user.firstName").isNotEmpty())
                 .andExpect(jsonPath("$.doctor.specialties").isNotEmpty())
                 .andExpect(jsonPath("$.doctor.schedule").isNotEmpty())
-                .andExpect(jsonPath("$.doctor.appointments[*].appointmentDay", contains("MONDAY")))
+                .andExpect(jsonPath("$.doctor.appointments[*].appointmentDate", contains(APPOINTMENT_DATE.toString())))
                 .andExpect(jsonPath("$.doctor.appointments[*].appointmentHour", contains("NINE_AM")))
                 .andExpect(jsonPath("$.doctor.appointments[*].appointmentId", everyItem(nullValue())))
                 .andExpect(jsonPath("$.doctor.appointments[*].patientId", everyItem(nullValue())))
@@ -409,6 +418,7 @@ class AuthorizationMatrixIT {
     }
 
     private String withIds(String text) {
+        text = text.replace("{nextFriday}", LocalDate.now(clock).with(TemporalAdjusters.next(DayOfWeek.FRIDAY)).toString());
         for (Map.Entry<String, Long> id : ids.entrySet()) {
             text = text.replace("{" + id.getKey() + "}", id.getValue().toString());
         }
@@ -431,10 +441,11 @@ class AuthorizationMatrixIT {
         return file.getId();
     }
 
-    private Long createAppointment(Doctor doctor, Patient patient, Day day) {
+    private Long createAppointment(Doctor doctor, Patient patient) {
         Appointment appointment = Appointment.builder()
-                .doctor(doctor).patient(patient).appointmentDay(day).appointmentHour(AvailableHours.NINE_AM)
-                .typeOfAppointment(TypeOfAppointment.SURGERY).appointmentDescription("Private reason").isActive(true).build();
+                .doctor(doctor).patient(patient).appointmentDate(APPOINTMENT_DATE).appointmentHour(AvailableHours.NINE_AM)
+                .typeOfAppointment(TypeOfAppointment.SURGERY).appointmentDescription("Private reason")
+                .status(AppointmentStatus.SCHEDULED).build();
         entityManager.persist(appointment);
         return appointment.getId();
     }

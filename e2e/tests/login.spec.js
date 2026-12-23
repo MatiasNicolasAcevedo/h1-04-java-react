@@ -13,7 +13,7 @@ const roles = [
     role: 'doctor',
     email: 'doctor1@doctor.com',
     url: '/doctorPatient',
-    content: (page) => page.getByRole('button', { name: 'Calendario' }),
+    content: (page) => page.getByRole('button', { name: 'Semana siguiente' }),
   },
   {
     role: 'patient',

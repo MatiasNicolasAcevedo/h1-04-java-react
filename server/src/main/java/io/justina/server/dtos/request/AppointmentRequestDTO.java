@@ -1,10 +1,10 @@
 package io.justina.server.dtos.request;
 
 import io.justina.server.enumerations.AvailableHours;
-import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.TypeOfAppointment;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -20,8 +20,8 @@ public class AppointmentRequestDTO {
     @NotNull(message = "Patient ID is required.")
     private Long patientId;
 
-    @NotNull(message = "Appointment day is required.")
-    private Day appointmentDay;
+    @NotNull(message = "Appointment date is required.")
+    private LocalDate appointmentDate;
 
     @NotNull(message = "Appointment hour is required.")
     private AvailableHours appointmentHour;
