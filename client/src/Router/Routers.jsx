@@ -1,8 +1,6 @@
-/* eslint-disable react/prop-types */
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { useEffect, useState } from "react";
-import NavBar from "../Components/NavBar/NavBar.jsx";
-import Footer from "../Components/Footer/Footer.jsx";
+import DoctorLayout from "../Components/Layout/DoctorLayout.jsx";
+import PatientLayout from "../Components/Layout/PatientLayout.jsx";
 import Login from "../Components/Login/Login.jsx";
 import Admin from "../Components/Admin/Admin.jsx";
 import Error404 from "../Components/Error404/Error404.jsx";
@@ -20,7 +18,6 @@ import Calendar from "../Components/Doctor/Calendar/Calendar.jsx";
 import Recipe from "../Components/Doctor/Recipe/Recipe.jsx";
 import QueryCompletion from "../Components/Doctor/QueryCompletion/QueryCompletion.jsx";
 import Landing from "../Components/Landing/Landing.jsx";
-import DoctorFooter from "../Components/Doctor/DoctorFooter/DoctorFooter.jsx";
 import PatientRecords from "../Components/Doctor/PatientRecords/PatientRecords.jsx";
 import MedicalHistory from "../Components/Doctor/PatientRecord/MedicalHistory/MedicalHistory.jsx";
 import TreatmentFollowUp from "../Components/Doctor/PatientRecord/TreatmentFollowUp/TreatmentFollowUp.jsx";
@@ -29,82 +26,12 @@ import PatientMedication from "../Components/Doctor/PatientRecord/PatientMedicat
 import PrivateRoute from "./PrivateRoute.jsx";
 import DoctorConfiguration from "../Components/Doctor/DoctorConfiguration/DoctorConfiguration.jsx";
 import PatientList from "../Components/Doctor/PatientList/PatientList.jsx";
-import OtherNavBar from "../Components/OtherNavBar/OtherNavBar.jsx";
 import Download from "../Components/Download/Download.jsx";
-import OtherNavBarDoctor from "../Components/OtherNavBarDoctor/OtherNavBarDoctor.jsx";
 import TransplantHome from "../Components/Doctor/Transplant/TransplantHome.jsx";
 import TransplantProfile from "../Components/Doctor/Transplant/TransplantProfile.jsx";
 import TransplantMedicalData from "../Components/Doctor/Transplant/TransplantMedicalData.jsx";
 import TransplantSearch from "../Components/Doctor/Transplant/TransplantSearch.jsx";
 import RecipeRegister from "../Components/Doctor/Recipe/RecipeRegister.jsx";
-
-const PatientLayout = ({ children }) => {
-  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth >= 500);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsSmallScreen(window.innerWidth >= 500);
-    };
-
-    window.addEventListener("resize", handleResize);
-    handleResize();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  return (
-    <div className='w-full flex justify-center'>
-      <div className='w-[500px]'>
-        <div className='flex flex-col h-screen'>
-          {!isSmallScreen && <NavBar />}
-          {isSmallScreen && <OtherNavBar />}
-          {isSmallScreen ? (
-            <div className='flex-grow ml-12'>{children}</div>
-          ) : (
-            <div className='flex-grow overflow-scroll'>{children}</div>
-          )}
-          {!isSmallScreen && <Footer />}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const DoctorLayout = ({ children }) => {
-  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth >= 500);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsSmallScreen(window.innerWidth >= 500);
-    };
-
-    window.addEventListener("resize", handleResize);
-    handleResize();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-  return (
-    <div className='w-full flex justify-center'>
-      <div className='w-[500px]'>
-        <div className='flex flex-col h-screen'>
-          {isSmallScreen && <OtherNavBarDoctor />}
-          {isSmallScreen ? (
-            <div className='flex-grow p-5  ml-12'>{children}</div>
-          ) : (
-            <div className='flex-grow overflow-scroll h-full w-full p-5'>
-              {children}
-            </div>
-          )}
-          {!isSmallScreen && <DoctorFooter />}
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const Router = () => {
   return (

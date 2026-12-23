@@ -103,7 +103,7 @@ const CalendarTurn = ({ bgColor, textColor, onRangeChange }) => {
       </div>
       <div className='grid grid-cols-7 text-center gap-y-2'>
         {daysOfWeek.map((day, index) => (
-          <div key={index} className='text-gray-500'>
+          <div key={index} className='text-white'>
             {day}
           </div>
         ))}
