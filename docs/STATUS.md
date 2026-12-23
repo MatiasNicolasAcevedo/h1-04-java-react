@@ -1,11 +1,11 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-017_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-027_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y terminar la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23) (T-017); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- Último PR de tarea: [#25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25) (T-027); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
 - **Próximo paso:** T-006 · Infraestructura de tests del front · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
@@ -13,12 +13,12 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 393 tests, necesita Docker · client: build ✅, lint ✅ |
+| verify.sh | server ✅ · client ✅ | server: 396 tests, necesita Docker · client: build ✅, lint ✅ |
 | CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 74 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 1 crítica, 9 altas (14 en total) | T-022 bajó de 35 a 14 · la crítica es del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
-| Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · pendiente: un usuario desactivado todavía puede entrar (backlog) · antes resueltos: T-008, T-017, T-023, T-024, T-025 y T-026 |
+| Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · pendiente: un usuario desactivado todavía puede entrar (backlog) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026 y T-027 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
@@ -40,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-027 · subir una imagen ya no crea ni modifica archivos en el servidor · PR #25
 - 2026-12-22 · 🧠 Claude Code · implementó T-017 · los errores ya no repiten contraseñas ni muestran detalles internos; body inválido 400 y ruta inexistente 404 · PR #23
 - 2026-12-22 · 🧠 Claude Code · implementó T-009 · cada rol ve y modifica solo lo que le corresponde; un paciente ya no accede a datos de otros · PR #22
 - 2026-12-22 · 🧠 Claude Code · implementó T-015 · los tests dejan escrito cómo responde hoy el login, antes de cambiar permisos y errores · PR #19
 - 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
-- 2026-12-22 · 🧠 Claude Code · implementó T-007 · cada PR y `main` corren `verify.sh` en GitHub; vuelve a funcionar el control del título · PR #18
