@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-045_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-047_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -13,7 +13,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 521 tests, necesita Docker · client: build ✅, lint ✅, 131 tests |
+| verify.sh | server ✅ · client ✅ | server: 521 tests, necesita Docker · client: build ✅, lint ✅, 142 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
 | Cobertura / E2E | back 81 % de líneas (umbral 24 %) · front 34 % (umbral 4 %) · E2E ✅ 8 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor |
@@ -39,8 +39,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Turnos con fecha | Sumarles fecha y un estado «atendido»: hoy son «lunes a las 9», sin semana, y el horario queda ocupado hasta que alguien cancele el turno | la agenda real del doctor y del paciente |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-047 · paciente y doctor comparten menú, encabezado y colores, y «Urgencia» ya no simula una llamada · PR #47
 - 2026-12-23 · 🧠 Claude Code · implementó T-045 · un estudio cargado por error se puede corregir, quitar de la ficha y restaurar · PR #45
 - 2026-12-23 · 🧠 Claude Code · implementó T-044 · el doctor carga estudios en la ficha del paciente, con nombre, fecha y tipo; antes «Estudios» salía siempre vacío · PR #44
 - 2026-12-23 · 🧠 Claude Code · implementó T-042 · el back pasó a Spring Boot 4.2.1, que vuelve a recibir parches de seguridad, con las mismas respuestas para el front · PR #43
 - 2026-12-23 · 🧠 Claude Code · implementó T-043 · «Medicación», «Tratamiento», «Estudios» y la historia clínica le muestran al doctor los datos del paciente; antes eran inventados · PR #42
-- 2026-12-23 · 🧠 Claude Code · implementó T-041 · la receta del doctor se guarda en un tratamiento del paciente; antes solo lo decía · PR #41

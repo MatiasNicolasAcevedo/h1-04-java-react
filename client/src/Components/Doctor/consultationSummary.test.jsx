@@ -171,7 +171,7 @@ describe('summary of a consultation', () => {
     await userEvent.type(await screen.findByRole('textbox'), 'Presión normal')
     await userEvent.click(screen.getByRole('link', { name: /Historia Clinica/ }))
 
-    await userEvent.click(await screen.findByRole('button', { name: /Historia clínica/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Volver' }))
 
     expect(await screen.findByRole('textbox')).toHaveValue('Presión normal')
     await finishConsultation()
@@ -182,7 +182,7 @@ describe('summary of a consultation', () => {
     server.use(
       http.put('*/v1/api/patients/addMedicalHistory/:id', () => new HttpResponse(null, { status: 500 }), { once: true })
     )
-    const goBack = () => userEvent.click(screen.getByRole('button', { name: /Recomendaciones y recetas/ }))
+    const goBack = () => userEvent.click(screen.getByRole('button', { name: 'Volver' }))
     startConsultation()
     await finishConsultation('Presión normal')
     await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
@@ -216,7 +216,7 @@ describe('summary of a consultation', () => {
     await finishConsultation('Presión normal')
     await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
 
-    await userEvent.click(screen.getByRole('button', { name: /Recomendaciones y recetas/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Volver' }))
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Finalizar consulta' })).not.toBeInTheDocument()
     answer()
@@ -331,7 +331,7 @@ describe('summary of a consultation', () => {
     await saveSummary()
     await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
     await userEvent.type(await screen.findByRole('textbox'), 'Dolor lumbar')
-    await userEvent.click(screen.getByRole('button', { name: /Consulta$/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Volver' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('Dolor lumbar')
 

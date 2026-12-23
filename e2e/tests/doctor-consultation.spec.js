@@ -110,7 +110,7 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
 test('the doctor sees the real record of the patient', async ({ page }) => {
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   const [treatment] = patient.treatments
-  const goBack = () => page.locator('.backPage').click()
+  const goBack = () => page.getByRole('button', { name: 'Volver' }).click()
 
   await page.getByRole('link', { name: 'Historia Clinica' }).click()
   await expect(page.getByText(patient.medicalHistory[0], { exact: true })).toBeVisible()
