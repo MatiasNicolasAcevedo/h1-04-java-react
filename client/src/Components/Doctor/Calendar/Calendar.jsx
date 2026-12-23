@@ -8,10 +8,12 @@ import Alert from "../../../helpers/atoms/Alert";
 import AppointmentPicker from "../../../helpers/atoms/AppointmentPicker";
 import Button from "../../../helpers/atoms/Button";
 import Spinner from "../../../helpers/atoms/Spinner";
+import { FIELD_STYLE, LABEL_STYLE } from "../../../helpers/atoms/fieldStyle";
 import SuccesModal from "../../Modals/SucessModal";
 import checkImgSuccess from "../../../Assets/Imgs/checkImgSuccess.svg";
 import useBookingHours from "../../../hooks/useBookingHours";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
+import PatientBanner from "../PatientBanner/PatientBanner";
 
 export default function CalendarDoctor() {
   const { authData, consultationPatient: patient } = useContext(DoctorContext);
@@ -61,18 +63,18 @@ export default function CalendarDoctor() {
   return (
     <div className='flex flex-col'>
       <DoctorHeader text={"Próxima consulta"} />
-      <h2 className='font-bold'>{patient.name}</h2>
+      <PatientBanner patient={patient} />
 
       {doctor && (
         <fieldset disabled={isSaving} className='flex flex-col'>
-          <label htmlFor='appointment-type' className='mt-5 font-medium'>
+          <label htmlFor='appointment-type' className={LABEL_STYLE}>
             Tipo de turno
           </label>
           <select
             id='appointment-type'
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className='mt-2 border-2 border-gray-300 bg-white rounded-md p-2'
+            className={FIELD_STYLE}
           >
             {appointmentTypes.map((option) => (
               <option key={option} value={option}>
@@ -115,7 +117,7 @@ export default function CalendarDoctor() {
       )}
 
       {hour && (
-        <Button onClick={handleBook} disabled={isSaving} className='mt-5'>
+        <Button onClick={handleBook} disabled={isSaving} className='mt-6'>
           {isSaving ? "Agendando..." : "Agendar"}
         </Button>
       )}

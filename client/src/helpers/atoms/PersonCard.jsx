@@ -5,7 +5,7 @@ import { FiChevronRight } from "react-icons/fi";
 const BASE = "flex w-full items-center gap-4 rounded-[10px] border border-gray-200 bg-white p-4 shadow-sm";
 
 // Someone in a list, with the photo, the name and a few details. With `to`, it opens their page
-const PersonCard = ({ image, name, details = [], to, state }) => {
+const PersonCard = ({ image, name, details = [], to, state, children }) => {
   const content = (
     <>
       <img src={image} alt='' className='h-12 w-12 shrink-0 rounded-full object-cover' />
@@ -16,6 +16,7 @@ const PersonCard = ({ image, name, details = [], to, state }) => {
             {detail}
           </p>
         ))}
+        {children && <div className='mt-1'>{children}</div>}
       </div>
     </>
   );
@@ -35,6 +36,7 @@ PersonCard.propTypes = {
   details: PropTypes.arrayOf(PropTypes.string),
   to: PropTypes.string,
   state: PropTypes.object,
+  children: PropTypes.node,
 };
 
 export default PersonCard;

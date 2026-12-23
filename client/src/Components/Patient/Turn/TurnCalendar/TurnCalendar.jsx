@@ -1,5 +1,4 @@
 import { useContext, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { getAppointmentById } from "../../../../services/appointmentService";
 import { activeAppointments, isUpcoming, sortByDate } from "../../../../utils/appointments";
 import { formatLongDate } from "../../../../utils/dates";
@@ -7,6 +6,7 @@ import MonthCalendar from "../../../../helpers/atoms/MonthCalendar";
 import Turns from "../Turns";
 import DoctorContext from "../../../../context/DoctorContext";
 import Alert from "../../../../helpers/atoms/Alert";
+import Button from "../../../../helpers/atoms/Button";
 import Spinner from "../../../../helpers/atoms/Spinner";
 import PatientHeader from "../../PatientHeader/PatientHeader";
 
@@ -53,14 +53,14 @@ export default function TurnCalendar() {
         isEnabled={(day) => appointments.some(({ appointmentDate }) => appointmentDate === day)}
       />
 
-      <div className='flex items-baseline justify-between mt-6 mb-3'>
-        <h2 className='text-lg font-bold text-brand-dark'>
+      <div className='flex flex-wrap items-center justify-between gap-x-3 mt-6 mb-3'>
+        <h2 className='text-lg font-semibold text-gray-800'>
           {selectedDay ? formatLongDate(selectedDay) : "Próximos turnos"}
         </h2>
         {selectedDay && (
-          <button className='text-sm font-semibold text-brand-dark' onClick={() => setSelectedDay(null)}>
+          <Button variant='link' onClick={() => setSelectedDay(null)}>
             Ver los próximos
-          </button>
+          </Button>
         )}
       </div>
       <div className='flex flex-col gap-3'>
@@ -74,15 +74,12 @@ export default function TurnCalendar() {
             type={appointment.typeOfAppointment}
           />
         ))}
-        {shown.length === 0 && <p className='text-center'>No tenés turnos próximos.</p>}
+        {shown.length === 0 && <p className='text-gray-600'>No tenés turnos próximos.</p>}
       </div>
 
-      <Link
-        to='/new-turn'
-        className='block mt-8 mb-5 rounded-[10px] p-4 text-center font-semibold text-white bg-brand hover:bg-brand-dark'
-      >
+      <Button to='/new-turn' className='mt-8'>
         Agendar turno
-      </Link>
+      </Button>
     </div>
   );
 }

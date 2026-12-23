@@ -51,7 +51,7 @@ test.beforeEach(async ({ page, request }, testInfo) => {
   await page.getByLabel('Email').fill(doctorEmail)
   await page.getByLabel('Contraseña').fill(password)
   await page.getByRole('button', { name: 'Continuar' }).click()
-  await page.getByRole('button', { name: new RegExp(`${patientName}.*Pendiente`) }).first().click()
+  await page.getByRole('link', { name: new RegExp(`${patientName}.*Pendiente`) }).first().click()
   await page.getByRole('button', { name: 'Iniciar consulta' }).click()
 })
 

@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-041 · La receta del doctor se guarda en un tratamiento del paciente · 2026-12-23 · [PR #41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41)
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
