@@ -2,7 +2,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import DoctorLayout from "../Components/Layout/DoctorLayout.jsx";
 import PatientLayout from "../Components/Layout/PatientLayout.jsx";
 import Login from "../Components/Login/Login.jsx";
-import Admin from "../Components/Admin/Admin.jsx";
+import AdminLayout from "../Components/Layout/AdminLayout.jsx";
+import AdminAppointments from "../Components/Admin/Appointments.jsx";
+import AdminPatients from "../Components/Admin/Patients.jsx";
+import AdminDoctors from "../Components/Admin/Doctors.jsx";
+import CrossTransplant from "../Components/Admin/CrossTransplant.jsx";
+import AdminSettings from "../Components/Admin/AdminSettings.jsx";
 import Error404 from "../Components/Error404/Error404.jsx";
 import HomePatient from "../Components/Patient/HomePatient/HomePaciente.jsx";
 import Patients from "../Components/Doctor/Patients/Patients.jsx";
@@ -53,7 +58,53 @@ const Router = () => {
           path='/admin'
           element={
             <PrivateRoute role='ADMIN'>
-              <Admin />
+              <AdminLayout>
+                <AdminAppointments />
+              </AdminLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/adminPatients'
+          element={
+            <PrivateRoute role='ADMIN'>
+              <AdminLayout>
+                <AdminPatients />
+              </AdminLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/adminDoctors'
+          element={
+            <PrivateRoute role='ADMIN'>
+              <AdminLayout>
+                <AdminDoctors />
+              </AdminLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/adminTransplant'
+          element={
+            <PrivateRoute role='ADMIN'>
+              <AdminLayout>
+                <CrossTransplant />
+              </AdminLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/adminSettings'
+          element={
+            <PrivateRoute role='ADMIN'>
+              <AdminLayout>
+                <AdminSettings />
+              </AdminLayout>
             </PrivateRoute>
           }
         />

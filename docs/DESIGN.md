@@ -3,7 +3,7 @@
 Para que las pantallas nuevas se vean y se usen igual que las demás. La identidad (logo, corazón, celeste de fondo y los colores de cada área) es la del diseño original del equipo.
 
 ## Marco
-- Toda pantalla de paciente o doctor va dentro de `PatientLayout` o `DoctorLayout` (`client/src/Components/Layout/`). Los dos usan `AppLayout`: menú lateral desde 768 px; en el celular, barra arriba (logo y salir) y secciones abajo. El admin todavía tiene su propio menú (`Admin.jsx`).
+- Toda pantalla con sesión va dentro de `PatientLayout`, `DoctorLayout` o `AdminLayout` (`client/src/Components/Layout/`). Los tres usan `AppLayout`: menú lateral desde 768 px; en el celular, barra arriba (logo y salir) y secciones abajo.
 - Una pantalla nueva se agrega a `paths` de su sección, para que el menú marque dónde está la persona.
 - El marco ya pone ancho y márgenes: las pantallas no usan `100vw`, `h-screen` ni su propio margen exterior.
 - Título y botón para volver: `PageHeader` (`DoctorHeader` y `PatientHeader` son el mismo componente).

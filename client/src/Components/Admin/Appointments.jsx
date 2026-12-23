@@ -86,10 +86,10 @@ const Appointments = () => {
   };
 
   return (
-    <div className='p-4 mx-auto max-w-3xl font-roboto'>
-      <h2 className='text-xl font-semibold mb-4 pl-8 md:pl-0'>Turnos</h2>
+    <section>
+      <h1 className='mb-6 text-xl font-semibold text-gray-800'>Turnos</h1>
       {renderContent()}
-    </div>
+    </section>
   );
 };
 

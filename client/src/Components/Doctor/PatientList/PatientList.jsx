@@ -7,9 +7,7 @@ import Alert from "../../../helpers/atoms/Alert";
 import InputComponent from "../../../helpers/atoms/InputComponent";
 import PersonCard from "../../../helpers/atoms/PersonCard";
 import Spinner from "../../../helpers/atoms/Spinner";
-
-// "Gómez" is also found as "gomez"
-const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+import { plain } from "../../../utils/text";
 
 const PatientLists = () => {
   const [patients, setPatients] = useState([]);
@@ -44,7 +42,7 @@ const PatientLists = () => {
   if (loading) return <Spinner />;
   if (error) return <Alert type='error' message={error} />;
 
-  const found = patients.filter(({ name }) => plain(name).includes(plain(search.trim())));
+  const found = patients.filter(({ name }) => plain(name).includes(plain(search)));
 
   return (
     <section>

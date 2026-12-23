@@ -40,23 +40,42 @@ const appointmentTypeTranslations = {
   POSTNATAL_CARE: "Cuidado postnatal",
 };
 const specialtiesTranslation = {
-  NEUROLOGY: "Neurología",
+  ALLERGY_AND_IMMUNOLOGY: "Alergología e inmunología",
+  ANESTHESIOLOGY: "Anestesiología",
   CARDIOLOGY: "Cardiología",
-  GYNECOLOGY: "Ginecología",
+  SURGERY: "Cirugía",
+  PLASTIC_SURGERY: "Cirugía plástica",
   DERMATOLOGY: "Dermatología",
-  ORTHOPEDICS: "Ortopedia",
-  PEDIATRICS: "Pediatría",
-  RHEUMATOLOGY: "Reumatología",
-  GASTROENTEROLOGY: "Gastroenterología",
-  PSYCHIATRY: "Psiquiatría",
-  INTERNAL_MEDICINE: "Medicina Interna",
   ENDOCRINOLOGY: "Endocrinología",
+  INFECTIOUS_DISEASES: "Enfermedades infecciosas",
+  GASTROENTEROLOGY: "Gastroenterología",
+  GERIATRICS: "Geriatría",
+  GYNECOLOGY: "Ginecología",
+  HEMATOLOGY: "Hematología",
+  INTERNAL_MEDICINE: "Medicina interna",
+  NEPHROLOGY: "Nefrología",
+  PNEUMONOLOGY: "Neumonología",
+  NEUROSURGERY: "Neurocirugía",
+  NEUROLOGY: "Neurología",
+  NUTRITION: "Nutrición",
+  OBSTETRICS: "Obstetricia",
+  OPHTHALMOLOGY: "Oftalmología",
+  ONCOLOGY: "Oncología",
+  ORTHOPEDICS: "Ortopedia",
+  OTOLARYNGOLOGY: "Otorrinolaringología",
+  PATHOLOGY: "Patología",
+  PEDIATRICS: "Pediatría",
+  PSYCHOLOGY: "Psicología",
+  PSYCHIATRY: "Psiquiatría",
   RADIOLOGY: "Radiología",
-  ALLERGY_AND_IMMUNOLOGY: "Alergología e Inmunología",
+  REHABILITATION: "Rehabilitación",
+  RHEUMATOLOGY: "Reumatología",
+  UROLOGY: "Urología",
 }
 
 // In the order of the list the patient sees, and of the day
 const appointmentTypes = Object.keys(appointmentTypeTranslations);
+const specialties = Object.entries(specialtiesTranslation);
 const sortHours = (hours) => {
   const order = Object.keys(hourMappings);
   return [...hours].sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -65,4 +84,4 @@ const sortHours = (hours) => {
 const formatHour = (hour) => hourMappings[hour] || hour;
 const translateAppointmentType = (type) => appointmentTypeTranslations[type.toUpperCase()] || type;
 const translateSpecialty = (specialty) => specialtiesTranslation[specialty.toUpperCase()] || specialty;
-export { appointmentTypes, sortHours, formatHour, translateAppointmentType, translateSpecialty };
+export { appointmentTypes, specialties, sortHours, formatHour, translateAppointmentType, translateSpecialty };
