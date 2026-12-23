@@ -1,5 +1,5 @@
 # T-010 · Set up Playwright E2E smoke tests and scripts/e2e.sh
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: En curso · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-010-e2e-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-002, T-003, T-007 · Spec/ADR: docs/TESTING.md §1 (E2E)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
