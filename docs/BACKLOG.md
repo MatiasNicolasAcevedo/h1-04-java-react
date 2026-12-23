@@ -13,7 +13,6 @@
 
 ### Iteración 4 · Red de tests para actualizar sin miedo
 _Al terminar: los flujos médicos tienen tests y el back corre en Spring Boot 3.5. Abre la fase P1._
-- T-033 · P1 · S · 🤖 gratuito · Tests de tratamientos y recetas → [tarea](tasks/T-033-treatment-characterization-tests.md)
 - T-034 · P1 · S · 🤖 gratuito · Tests de la ficha y la historia clínica → [tarea](tasks/T-034-patient-record-characterization-tests.md)
 - T-035 · P1 · M · 🧠 frontera · Spring Boot 3.3 → 3.5 (antes, el dueño acepta el ADR 0003: decisión 8 de STATUS) → [tarea](tasks/T-035-spring-boot-3-5.md)
 
@@ -61,6 +60,8 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
 - Impedir que se desactive al último admin · P2 · 🧠
 - Ver, editar o desactivar un tratamiento o una receta que no existe da 500 en lugar de 404: el servicio lanza `ResourceNotFoundException` y los controllers capturan otra (actualizar el caso 5 de `TreatmentFlowIT`, de T-033) · P1 · 🤖
+- Crear un tratamiento para un paciente que no existe da 500 en lugar de 404 (actualizar el caso de `TreatmentFlowIT`) · P1 · 🤖
+- Crear o editar una receta no valida los datos: a `MedicalPrescriptionController` le falta `@Valid`, y un campo vacío o con números se guarda (o da 500 si falta) · P1 · 🤖
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖
@@ -83,6 +84,7 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
@@ -92,4 +94,3 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
 - T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
-- T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
