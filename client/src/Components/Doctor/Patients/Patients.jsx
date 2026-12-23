@@ -1,6 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import CardPatient from "../../../helpers/atoms/CardPatient";
 import DoctorContext from "../../../context/DoctorContext";
+import Alert from "../../../helpers/atoms/Alert";
+import { activeAppointments } from "../../../utils/appointments";
 import { getAppointmentByDoctor } from "../../../services/appointmentService";
 import Spinner from "../../../helpers/atoms/Spinner";
 
@@ -40,9 +42,10 @@ const CalendarPage = () => {
             authData.token,
             authData.id
           );
-          setAppointments(data);
+          setAppointments(activeAppointments(data));
         } catch (err) {
-          setError(err.message);
+          console.error(err);
+          setError("No pudimos cargar tus turnos. Probá de nuevo en unos minutos.");
         } finally {
           setLoading(false);
         }
@@ -65,7 +68,7 @@ const CalendarPage = () => {
   const groupedAppointments = groupAppointmentsByDay(appointments);
 
   if (loading || authLoading) return <Spinner />;
-  if (error) return <p>Error: {error}</p>;
+  if (error) return <Alert type='error' message={error} />;
 
   return (
     <div className=' flex flex-col'>
@@ -106,7 +109,7 @@ const CalendarPage = () => {
             </div>
           ))
         ) : (
-          <p>No appointments found</p>
+          <p>No tenés turnos agendados.</p>
         )}
       </div>
     </div>

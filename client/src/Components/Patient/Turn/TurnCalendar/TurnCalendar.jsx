@@ -1,10 +1,12 @@
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAppointmentById } from "../../../../services/appointmentService";
+import { activeAppointments } from "../../../../utils/appointments";
 import { translateDay } from "../../../../utils/hourMapping";
 import Calendar from "../../../../helpers/atoms/Calendar";
 import Turns from "../Turns";
 import DoctorContext from "../../../../context/DoctorContext";
+import Alert from "../../../../helpers/atoms/Alert";
 import Spinner from "../../../../helpers/atoms/Spinner";
 import PatientHeader from "../../PatientHeader/PatientHeader";
 
@@ -27,9 +29,10 @@ export default function TurnCalendar() {
       if (!authLoading) {
         try {
           const data = await getAppointmentById(authData.token, authData.id);
-          setAppointments(data);
+          setAppointments(activeAppointments(data));
         } catch (err) {
-          setError(err.message);
+          console.error(err);
+          setError('No pudimos cargar tus turnos. Probá de nuevo en unos minutos.');
         } finally {
           setLoading(false);
         }
@@ -40,7 +43,7 @@ export default function TurnCalendar() {
   }, [authLoading, authData]);
 
   if (loading || authLoading) return <Spinner/>;
-  if (error) return <p>Error: {error}</p>;
+  if (error) return <Alert type='error' message={error} />;
 
   // Group appointments by day
   const groupedAppointments = appointments.reduce((acc, appointment) => {
@@ -76,7 +79,7 @@ export default function TurnCalendar() {
           </div>
         ))
       ) : (
-        <p>No appointments found</p>
+        <p className="text-center mt-5">No tenés turnos agendados.</p>
       ) }
       
       <button className='rounded-xl mb-5 mt-5 flex w-[90%] justify-center items-center p-4 border-1 font-bold text-white m-auto' style={{backgroundColor:"#8163B0"}}>

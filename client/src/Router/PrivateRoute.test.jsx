@@ -1,8 +1,10 @@
+import { useContext } from 'react'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import Login from '../Components/Login/Login'
+import DoctorContext from '../context/DoctorContext'
 import { getPatientById } from '../services/patientServices'
 import { server } from '../test/msw/server'
 import { renderWithProviders } from '../test/renderWithProviders'
@@ -82,7 +84,7 @@ describe('PrivateRoute', () => {
 
   describe('when the API rejects a request while the page is open', () => {
     // Any screen that asks for data; the token stops being valid after the page loads
-    const renderPage = (token) =>
+    const renderPage = (token, extra = null) =>
       renderWithProviders(
         <Routes>
           <Route path='/' element={<h1>Inicio</h1>} />
@@ -92,6 +94,7 @@ describe('PrivateRoute', () => {
             element={
               <PrivateRoute role='DOCTOR'>
                 <button onClick={() => getPatientById(token, 1).catch(() => {})}>Ver paciente</button>
+                {extra}
               </PrivateRoute>
             }
           />
@@ -120,6 +123,26 @@ describe('PrivateRoute', () => {
 
       expect(await screen.findByRole('alert')).toHaveTextContent('Tu sesión venció')
       expect(localStorage.getItem('authData')).toBeNull()
+    })
+
+    it('forgets the expired session after a new login', async () => {
+      const LogoutButton = () => {
+        const { logout } = useContext(DoctorContext)
+        return <button onClick={logout}>Salir</button>
+      }
+      const user = userEvent.setup()
+      saveSession('DOCTOR')
+      rejectPatient(401)
+      renderPage('test-token', <LogoutButton />)
+
+      await user.click(await screen.findByRole('button', { name: 'Ver paciente' }))
+      await screen.findByRole('alert')
+      await user.type(screen.getByLabelText('Email'), 'doctor@example.com')
+      await user.type(screen.getByLabelText('Contraseña'), 'any-password')
+      await user.click(screen.getByRole('button', { name: 'Continuar' }))
+      await user.click(await screen.findByRole('button', { name: 'Salir' }))
+
+      expect(await screen.findByRole('heading', { name: 'Inicio' })).toBeInTheDocument()
     })
 
     it.each([

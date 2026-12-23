@@ -38,15 +38,9 @@ public class AppointmentServiceImpl implements AppointmentService {
         Patient patient = patientRepository.findById(request.getPatientId())
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with the specified ID"));
 
-        boolean doctorAvailable = !appointmentRepository.existsByDoctorAndAppointmentDayAndAppointmentHour(doctor, request.getAppointmentDay(), request.getAppointmentHour());
-        if (!doctorAvailable) {
-            throw new DoctorNotAvailableException("The doctor is not available at the selected time.");
-        }
-
-        boolean patientHasAppointment = appointmentRepository.existsByPatientAndAppointmentDayAndAppointmentHour(patient, request.getAppointmentDay(), request.getAppointmentHour());
-        if (patientHasAppointment) {
-            throw new PatientNotAvailableException("The patient already has an appointment at the selected time.");
-        }
+        requireFreeHour(
+                appointmentRepository.existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrue(doctor, request.getAppointmentDay(), request.getAppointmentHour()),
+                appointmentRepository.existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrue(patient, request.getAppointmentDay(), request.getAppointmentHour()));
 
         Appointment appointment = Appointment.builder()
                 .doctor(doctor)
@@ -74,6 +68,13 @@ public class AppointmentServiceImpl implements AppointmentService {
 
         Patient patient = patientRepository.findById(request.getPatientId())
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found"));
+
+        // A cancelled appointment takes no hour, so editing it cannot double-book
+        if (Boolean.TRUE.equals(appointment.getIsActive())) {
+            requireFreeHour(
+                    appointmentRepository.existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(doctor, request.getAppointmentDay(), request.getAppointmentHour(), appointmentId),
+                    appointmentRepository.existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(patient, request.getAppointmentDay(), request.getAppointmentHour(), appointmentId));
+        }
 
         appointment.setDoctor(doctor);
         appointment.setPatient(patient);
@@ -128,5 +129,13 @@ public class AppointmentServiceImpl implements AppointmentService {
                 .collect(Collectors.toList());
     }
 
+    private static void requireFreeHour(boolean doctorBusy, boolean patientBusy) {
+        if (doctorBusy) {
+            throw new DoctorNotAvailableException("The doctor is not available at the selected time.");
+        }
+        if (patientBusy) {
+            throw new PatientNotAvailableException("The patient already has an appointment at the selected time.");
+        }
+    }
 
 }
