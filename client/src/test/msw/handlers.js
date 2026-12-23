@@ -11,13 +11,4 @@ export const handlers = [
   ),
 
   http.get('*/v1/api/doctors/getAllDoctors', () => HttpResponse.json({ doctors: [] })),
-
-  // @iconify/react downloads its icons at runtime: answer that none exists
-  http.get('https://api.iconify.design/:file', ({ params, request }) =>
-    HttpResponse.json({
-      prefix: params.file.replace('.json', ''),
-      icons: {},
-      not_found: new URL(request.url).searchParams.get('icons')?.split(',') ?? [],
-    })
-  ),
 ]

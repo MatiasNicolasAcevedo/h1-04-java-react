@@ -24,6 +24,7 @@ const submitCredentials = async (email, password) => {
 
 describe('Login', () => {
   it('redirects a doctor to /doctorPatient after login', async () => {
+    // Same answer as the default handler, but keeps what the form sent
     let sentCredentials
     server.use(
       http.post('*/v1/api/auth/login', async ({ request }) => {

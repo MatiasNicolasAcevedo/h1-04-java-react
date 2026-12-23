@@ -47,7 +47,7 @@ El front no tiene tests ni script `test` (auditoría §4.7). Las tareas 🤖 de 
 - `InputComponent`: el `<label>` apuntaba a un `id` que el `<input>` no tenía. Se agregó `id={name}`: hacía falta para consultar por label y además mejora la accesibilidad.
 - El gate corre `npm run test:coverage` en vez de `npm test`: si no, el umbral no se controlaría nunca.
 - El umbral es solo de líneas y sentencias (motivo en `docs/TESTING.md` §5). Probado: con 5 % el comando falla.
-- MSW también responde a `api.iconify.design`, de donde `@iconify/react` baja los íconos: los tests no salen a la red.
+- `@iconify/react` se reemplaza por un ícono vacío en `src/test/setup.js`: el real baja los íconos de internet y usa un temporizador que podía dispararse con jsdom ya cerrado, y entonces Vitest terminaba con error aunque los tests pasaran (lo encontró la revisión).
 - El caso de error espera «ErrorMessage», el texto actual; cambia cuando se haga la tarea del backlog sobre ese mensaje.
 
 ## Resultado
