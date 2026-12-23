@@ -100,9 +100,9 @@ describe('record of the patient, seen by the doctor', () => {
     ['Historia Clinica', 'Cirugía en 2019'],
     ['Medicación', 'Losartán'],
     ['Tratamiento', 'Hipertensión'],
-    ['Estudios', 'Archivo 1'],
+    ['Estudios', 'Hemograma'],
   ])('«%s» opens the data of the chosen patient', async (link, text) => {
-    files[7] = [btoa('%PDF-1.7')]
+    files[7] = [{ id: 1, name: 'Hemograma', date: '2026-03-10', type: 'LABORATORY', fileType: 'PDF' }]
     renderPage('/record')
 
     await userEvent.click(screen.getByRole('link', { name: new RegExp(link) }))
@@ -159,29 +159,6 @@ describe('record of the patient, seen by the doctor', () => {
     renderPage(path)
 
     expect(await screen.findByText(message)).toBeInTheDocument()
-  })
-
-  it('downloads a study with the type of its content', async () => {
-    // jsdom does not have it
-    const createObjectURL = vi.fn(() => 'blob:study')
-    vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL: () => {} }))
-    const names = []
-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
-      names.push(this.download)
-    })
-    files[7] = [btoa('%PDF-1.7'), btoa('<script>alert(1)</script>')]
-    renderPage('/patientStudy')
-
-    await userEvent.click(await screen.findByRole('button', { name: 'Descargar archivo 1' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Descargar archivo 2' }))
-
-    expect(card('Archivo 1').getByText('PDF')).toBeInTheDocument()
-    expect(card('Archivo 2').getByText('Tipo de archivo desconocido')).toBeInTheDocument()
-    expect(names).toEqual(['archivo-1.pdf', 'archivo-2.bin'])
-    const blobs = createObjectURL.mock.calls.map(([blob]) => [blob.type, blob.size])
-    expect(blobs).toEqual([['application/pdf', 8], ['application/octet-stream', 25]])
-    vi.restoreAllMocks()
-    vi.unstubAllGlobals()
   })
 
   it.each([

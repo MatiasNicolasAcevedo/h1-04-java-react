@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)

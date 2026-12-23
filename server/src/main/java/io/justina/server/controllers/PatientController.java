@@ -1,21 +1,27 @@
 package io.justina.server.controllers;
 
 import io.justina.server.dtos.request.*;
+import io.justina.server.dtos.response.PatientFileResponseDTO;
 import io.justina.server.dtos.response.PatientResponseDTO;
+import io.justina.server.entities.PatientFile;
 import io.justina.server.exceptions.DocumentNumberAlreadyExistsException;
 import io.justina.server.exceptions.EmailAlreadyExistsException;
+import io.justina.server.exceptions.PatientFileNotFoundException;
 import io.justina.server.exceptions.PatientNotFoundException;
+import io.justina.server.exceptions.UnsupportedFileTypeException;
+import io.justina.server.services.PatientFileService;
 import io.justina.server.services.PatientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +40,9 @@ public class PatientController {
 
     @Autowired
     private PatientService patientService;
+
+    @Autowired
+    private PatientFileService patientFileService;
 
     @PostMapping("/create")
     @Operation(summary = "Create a new patient", description = "Creates a new patient in the system")
@@ -103,19 +112,28 @@ public class PatientController {
 
     @GetMapping("/getPatientFiles/{patientId}")
     @PreAuthorize(STAFF + OR_OWN_PATIENT)
-    @Operation(summary = "Get patient files", description = "Retrieve a list of files associated with a patient by ID")
+    @Operation(summary = "Get patient files", description = "Retrieve the studies of a patient, the newest first and without their contents")
     public ResponseEntity<Map<String, Object>> getPatientFiles(@PathVariable Long patientId) {
-        Map<String, Object> response = new HashMap<>();
         try {
-            List<String> files = patientService.getPatientFiles(patientId);
-            response.put("files", files);
-            return ResponseEntity.ok(response);
+            return ResponseEntity.ok(Map.of("files", patientFileService.getByPatientId(patientId)));
         } catch (PatientNotFoundException e) {
-            response.put("message", "Patient not found");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        } catch (Exception e) {
-            response.put("message", "Internal server error");
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+            return error(HttpStatus.NOT_FOUND, e);
+        }
+    }
+
+    @GetMapping("/downloadFile/{patientId}/{fileId}")
+    @PreAuthorize(STAFF + OR_OWN_PATIENT)
+    @Operation(summary = "Download a patient file", description = "Retrieve the content of a study of a patient")
+    public ResponseEntity<?> downloadPatientFile(@PathVariable Long patientId, @PathVariable Long fileId) {
+        try {
+            PatientFile file = patientFileService.getWithContent(patientId, fileId);
+            // Always a download: a file from outside must not open as a page of the app
+            return ResponseEntity.ok()
+                    .contentType(file.getFileType().getMediaType())
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment")
+                    .body(file.getContent());
+        } catch (PatientFileNotFoundException e) {
+            return error(HttpStatus.NOT_FOUND, e);
         }
     }
 
@@ -136,21 +154,17 @@ public class PatientController {
         }
     }
 
-    @PostMapping("/uploadFile/{patientId}")
+    @PostMapping(value = "/uploadFile/{patientId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize(STAFF)
-    @Operation(summary = "Upload a file for a patient", description = "Uploads a file for a specific patient by ID")
-    public ResponseEntity<Map<String, Object>> uploadPatientFile(@PathVariable Long patientId, @RequestParam("file") MultipartFile file) {
-        Map<String, Object> response = new HashMap<>();
+    @Operation(summary = "Upload a file for a patient", description = "Adds a study to a patient: a PDF, PNG or JPEG with its name, date and type")
+    public ResponseEntity<Map<String, Object>> uploadPatientFile(@PathVariable Long patientId, @Valid @ModelAttribute PatientFileDTO patientFileDTO) {
         try {
-            patientService.uploadPatientFile(patientId, file);
-            response.put("message", "File uploaded successful");
-            return ResponseEntity.ok(response);
+            PatientFileResponseDTO file = patientFileService.upload(patientId, patientFileDTO);
+            return ResponseEntity.ok(Map.of("message", "File uploaded successfully", "file", file));
         } catch (PatientNotFoundException e) {
-            response.put("message", "Patient not found");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        } catch (Exception e) {
-            response.put("message", "Internal server error");
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+            return error(HttpStatus.NOT_FOUND, e);
+        } catch (UnsupportedFileTypeException e) {
+            return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, e);
         }
     }
 
@@ -241,6 +255,10 @@ public class PatientController {
             response.put("message", "Internal server error");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
+    }
+
+    private static ResponseEntity<Map<String, Object>> error(HttpStatus status, RuntimeException e) {
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(Map.of("message", e.getMessage()));
     }
 
 }

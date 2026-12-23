@@ -7,10 +7,13 @@ import io.justina.server.entities.Doctor;
 import io.justina.server.entities.MedicalPrescription;
 import io.justina.server.entities.Medication;
 import io.justina.server.entities.Patient;
+import io.justina.server.entities.PatientFile;
 import io.justina.server.entities.Treatment;
 import io.justina.server.entities.User;
 import io.justina.server.enumerations.AvailableHours;
 import io.justina.server.enumerations.Day;
+import io.justina.server.enumerations.FileType;
+import io.justina.server.enumerations.StudyType;
 import io.justina.server.enumerations.TypeOfAppointment;
 import io.justina.server.repositories.DoctorRepository;
 import io.justina.server.repositories.PatientRepository;
@@ -36,6 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -145,6 +149,8 @@ class AuthorizationMatrixIT {
                 read("/patients/getPatientById/{otherPatient}", STAFF),
                 read("/patients/getPatientFiles/{ownPatient}", ALL),
                 read("/patients/getPatientFiles/{otherPatient}", STAFF),
+                read("/patients/downloadFile/{ownPatient}/{ownFile}", ALL),
+                read("/patients/downloadFile/{otherPatient}/{otherFile}", STAFF),
                 endpoint("POST", "/patients/create", "{\"transplanted\": false," + PERSON, ADMIN),
                 endpoint("PUT", "/patients/updatePatient/{ownPatient}",
                         "{\"transplanted\": true, \"idFinancier\": {financier}}", ADMIN),
@@ -247,6 +253,8 @@ class AuthorizationMatrixIT {
                 .doseSize("una").doseFrequency("diaria").indications("con agua").medication(medication).active(true).build();
         entityManager.persist(freePrescription);
 
+        ids.put("ownFile", createFile(ownPatient));
+        ids.put("otherFile", createFile(otherPatient));
         ids.put("ownPatient", ownPatient.getId());
         ids.put("otherPatient", otherPatient.getId());
         ids.put("otherPatientUser", otherPatient.getUser().getId());
@@ -279,10 +287,10 @@ class AuthorizationMatrixIT {
         String path = API + "/patients/uploadFile/" + ids.get("ownPatient");
 
         for (String caller : List.of("ADMIN", "DOCTOR")) {
-            mockMvc.perform(as(caller, multipart(path).file("file", new byte[]{1}))).andExpect(status().isOk());
+            mockMvc.perform(as(caller, studyTo(path))).andExpect(status().isOk());
         }
-        mockMvc.perform(as("PATIENT", multipart(path).file("file", new byte[]{1}))).andExpect(status().isForbidden());
-        mockMvc.perform(multipart(path).file("file", new byte[]{1})).andExpect(status().isUnauthorized());
+        mockMvc.perform(as("PATIENT", studyTo(path))).andExpect(status().isForbidden());
+        mockMvc.perform(studyTo(path)).andExpect(status().isUnauthorized());
     }
 
     /** The empty file is rejected before reaching Cloudinary. */
@@ -401,6 +409,18 @@ class AuthorizationMatrixIT {
 
     private static String contentOf(ResultActions result) throws Exception {
         return result.andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+    }
+
+    private static AbstractMockHttpServletRequestBuilder<?> studyTo(String path) {
+        return multipart(path).file("file", "%PDF-1.7".getBytes())
+                .param("name", "New").param("date", "2026-01-01").param("type", "OTHER");
+    }
+
+    private Long createFile(Patient patient) {
+        PatientFile file = PatientFile.builder().patient(patient).name("New").date(LocalDate.of(2026, 1, 1))
+                .type(StudyType.OTHER).fileType(FileType.PDF).content("%PDF-1.7".getBytes()).build();
+        entityManager.persist(file);
+        return file.getId();
     }
 
     private Long createAppointment(Doctor doctor, Patient patient, Day day) {

@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -49,9 +50,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleInvalidBody(MethodArgumentNotValidException ex) {
         logRejection(ex);
         List<Map<String, String>> errors = ex.getFieldErrors().stream()
-                .map(error -> Map.of("field", error.getField(), "message", String.valueOf(error.getDefaultMessage())))
+                .map(error -> Map.of("field", error.getField(), "message", messageOf(error)))
                 .toList();
         return buildResponse(HttpStatus.BAD_REQUEST, "Validation failed", errors);
+    }
+
+    /** When a value cannot be converted (e.g. a date in a form), the default message repeats what the person sent. */
+    private static String messageOf(FieldError error) {
+        return error.isBindingFailure() ? "Invalid value." : String.valueOf(error.getDefaultMessage());
     }
 
     /** Spring's own errors carry their status (404 for an unknown route, 405, 406...); anything else unexpected is a 500. */

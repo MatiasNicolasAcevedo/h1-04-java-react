@@ -1,10 +1,11 @@
-/* eslint-disable react/prop-types */
 import { useCallback, useContext, useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import { getMedications } from "../../../services/prescriptionServices";
 import Alert from "../../../helpers/atoms/Alert";
+import FieldError from "../../../helpers/atoms/FieldError";
 import InputComponent from "../../../helpers/atoms/InputComponent";
+import SelectComponent from "../../../helpers/atoms/SelectComponent";
 import Spinner from "../../../helpers/atoms/Spinner";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 
@@ -57,25 +58,6 @@ const validate = (form) => {
   }
   return errors;
 };
-
-const FieldError = ({ message }) => (message ? <p className='text-red-500'>{message}</p> : null);
-
-const Select = ({ name, label, value, onChange, children }) => (
-  <div>
-    <label htmlFor={name} className='block text-sm font-medium'>
-      {label}
-    </label>
-    <select
-      id={name}
-      value={value}
-      onChange={onChange}
-      className='w-full border-2 border-gray-300 bg-white rounded-[10px] py-2 px-3'
-    >
-      <option value=''>Elegí una opción</option>
-      {children}
-    </select>
-  </div>
-);
 
 export default function Recipe() {
   const { authData, consultationPatient: patient, fetchPatientById } = useContext(DoctorContext);
@@ -165,13 +147,13 @@ export default function Recipe() {
         <DoctorHeader text={"Receta medica"} />
         <h2 className='font-bold mb-3'>{patient.name}</h2>
         <div className='bg-white rounded-[10px] p-5 shadow-xl gap-4 flex flex-col mb-5'>
-          <Select label='Medicamento' {...fieldProps("medicationId")}>
+          <SelectComponent label='Medicamento' {...fieldProps("medicationId")}>
             {medications.map(({ medicationId, medicationName }) => (
               <option key={medicationId} value={medicationId}>
                 {medicationName}
               </option>
             ))}
-          </Select>
+          </SelectComponent>
           <FieldError message={errors.medicationId} />
           <InputComponent label='Dosis' {...fieldProps("dose")} />
           <FieldError message={errors.dose} />
@@ -191,14 +173,14 @@ export default function Recipe() {
             <FieldError message={errors.extra} />
           </div>
 
-          <Select label='Tratamiento' {...fieldProps("treatmentId")}>
+          <SelectComponent label='Tratamiento' {...fieldProps("treatmentId")}>
             {treatments.map(({ id, treatmentName }) => (
               <option key={id} value={id}>
                 {treatmentName}
               </option>
             ))}
             <option value={NEW_TREATMENT}>Nuevo tratamiento</option>
-          </Select>
+          </SelectComponent>
           <FieldError message={errors.treatmentId} />
           {previousPrescriptions.length > 0 && (
             <div className='text-sm'>

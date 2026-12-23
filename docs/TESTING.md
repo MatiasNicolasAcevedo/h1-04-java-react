@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (472 tests, 81 % de líneas), front con infraestructura lista (102 tests, 31 % de líneas), E2E con infraestructura lista (7 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
+Estado hoy: back con infraestructura lista (498 tests, 81 % de líneas), front con infraestructura lista (115 tests, 31 % de líneas), E2E con infraestructura lista (8 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
 
 ## 1. Pirámide y herramientas
 
@@ -62,7 +62,7 @@ Estado hoy: back con infraestructura lista (472 tests, 81 % de líneas), front c
 | 2 | ✅ `AuthFlowIT` y `AuthorizationMatrixIT` |
 | 3 | 🟡 `InitialPasswordIT`: solo el alta por API |
 | 4 | 🟡 `AppointmentHoursIT` y `NewTurn.test.jsx`: falta de punta a punta el turno que pide el paciente |
-| 5 | ✅ permisos, `doctorPagesWithoutPatient.test.jsx` (paciente correcto) y `PatientRecordIT` (guardar y leer) y E2E |
+| 5 | ✅ permisos, `doctorPagesWithoutPatient.test.jsx` (paciente correcto) y `PatientRecordIT` y `PatientFilesIT` (guardar y leer) y E2E |
 | 6 | ✅ `TreatmentFlowIT`, `Recipe.test.jsx` y E2E |
 | 7 | ✅ `HealthCheckIT` y `AuthFlowIT`, que usan los usuarios del seed |
 
