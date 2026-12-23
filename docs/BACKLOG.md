@@ -21,7 +21,6 @@ _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 
 ### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
 _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
-- T-006 · P0 · M · 🧠 frontera · Infraestructura de tests del front (Vitest + RTL + MSW) → [tarea](tasks/T-006-client-test-infrastructure.md)
 - T-016 · P0 · S · 🤖 gratuito · `PrivateRoute` redirige sin sesión → [tarea](tasks/T-016-client-private-route-redirect.md)
 - T-010 · P0 · M · 🧠 frontera · E2E Playwright + `scripts/e2e.sh` → [tarea](tasks/T-010-e2e-infrastructure.md)
 - T-020 · P0 · M · 🧠 frontera · Contenerizar la app completa y completar el harness → [tarea](tasks/T-020-containerize-full-app-and-complete-harness.md)
@@ -34,11 +33,11 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
 - Caracterización por controller (doctors, patients, appointments, treatments) siguiendo `AuthFlowIT` · P0 · 🤖
-- Resto de `npm audit` (Vite, React Router y chatbot: versiones mayores) · P1 · 🧠
+- Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
 - Spring Boot 3.3 → 3.5 (+ springdoc 2.8, jjwt 0.12) · P1 · 🧠 · [ADR 0003](adr/0003-upgrade-path-spring-boot.md)
 - Spring Boot 3.5 → 4.x con OpenRewrite · P1 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
-- Vite 5 → 7/8, React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
+- Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
@@ -88,6 +87,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)
 - T-009 · Permisos por rol en todos los endpoints · 2026-12-22 · [PR #22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22)
 - T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
@@ -97,4 +97,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-013 · Ping keep-alive de Render solo si está habilitado · 2026-12-22 · [PR #14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14)
 - T-005 · PropTypes en los 12 componentes que fallaban (34 → 3 problemas de lint) · 2026-12-22 · [PR #16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16)
 - T-004 · Errores de ESLint del front, salvo prop-types y hooks (87 → 34 problemas) · 2026-12-22 · [PR #15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15)
-- T-026 · El token identifica al usuario por id y no por email · 2026-12-22 · [PR #13](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/13)

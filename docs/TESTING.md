@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (393 tests, 74 % de líneas), front 0, E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-006 (front) y T-010 (E2E).
+Estado hoy: back con infraestructura lista (393 tests, 74 % de líneas), front con infraestructura lista (2 tests, 4 % de líneas), E2E 0. Esta guía define cómo se construye la red; falta la infraestructura de T-010 (E2E).
 
 ## 1. Pirámide y herramientas
 
@@ -32,7 +32,7 @@ Estado hoy: back con infraestructura lista (393 tests, 74 % de líneas), front 0
   - integración back: `server/src/test/java/io/justina/server/HealthCheckIT.java`, con la anotación `@IntegrationTest` (usarla siempre igual: así todos los `*IT` comparten contexto y contenedor)
   - permisos: una fila por endpoint en `server/src/test/java/io/justina/server/auth/AuthorizationMatrixIT.java` (también para uno nuevo)
   - flujo HTTP con token: `server/src/test/java/io/justina/server/auth/AuthFlowIT.java` (usa los usuarios del seed a propósito: probar que entran es su objetivo)
-  - componente front: el primer test de T-006
+  - componente front: `client/src/Components/Login/Login.test.jsx`, con `renderWithProviders` (`client/src/test/`) y las respuestas de la API en `client/src/test/msw/handlers.js`
 - **Un solo test:** back `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` · front `cd client && npx vitest run src/ruta/archivo.test.jsx -t "nombre"`.
 
 ## 4. Reglas para todas las tareas
@@ -44,6 +44,7 @@ Estado hoy: back con infraestructura lista (393 tests, 74 % de líneas), front 0
 
 ## 5. Cobertura como trinquete
 - T-001 y T-006 miden la línea de base y fijan el umbral (JaCoCo `check`, Vitest `coverage.thresholds`) en ese valor redondeado hacia abajo.
+- El umbral del front (4 %) es de líneas y sentencias. No mide funciones ni ramas: v8 cuenta cada archivo no cargado como una sola, y un test nuevo podría bajar el porcentaje.
 - **El umbral nunca baja.** Cada auditoría lo sube si la cobertura real creció.
 - Meta orientativa: ≥ 70–80 % en `services/` y lógica del front; los flujos críticos siempre cubiertos de punta a punta. La cobertura es un piso, no el objetivo.
 
@@ -53,7 +54,7 @@ Estado actual de cada uno: [auditoría §4.7](audits/2026-10-10-initial.md#47-te
 
 ## 7. Roadmap de testing (antes de cualquier migración de versión)
 1. ✅ T-001 — Back: JaCoCo con umbral de base (24 % de líneas), Testcontainers, `contextLoads` verde, primer `*IT`.
-2. 🧠 T-006 — Front: Vitest + RTL + MSW, `npm test`, primer test de ejemplo.
+2. ✅ T-006 — Front: Vitest + RTL + MSW, `npm test`, umbral de base (4 % de líneas), primer test de ejemplo.
 3. 🧠 T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1.
 4. 🤖 Caracterización: T-015 (auth) y una tarea por controller/flujo crítico (backlog).
 

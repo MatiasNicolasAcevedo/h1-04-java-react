@@ -49,7 +49,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 | Todo el entorno local | `./scripts/dev.sh` |
 | **Gate (antes de cada PR)** | `./scripts/verify.sh` (o `server` / `client`) |
 | Un test del back | `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` |
-| Un test del front | `cd client && npx vitest run src/ruta/archivo.test.jsx` (existe desde T-006) |
+| Un test del front | `cd client && npx vitest run src/ruta/archivo.test.jsx` |
 | Lint del front | `cd client && npm run lint` |
 | Base de datos | `docker compose up -d --wait db` |
 | App completa en contenedores | `docker compose --profile app up -d --build` (existe desde T-020) |
@@ -103,7 +103,7 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
   - Referencias: controller `server/src/main/java/io/justina/server/controllers/DoctorController.java` · servicio `services/impl/DoctorServiceImpl.java` · DTO `dtos/request/DoctorRequestDTO.java` · repo `repositories/DoctorRepository.java`.
 - **Front:** componentes `.jsx` por rol en `client/src/Components/<Rol>/<Pantalla>/`, CSS en archivo hermano en minúsculas o Tailwind; llamadas HTTP solo en `client/src/services/*.js` (funciones `async` que reciben `token`); sesión en `DoctorContext` (`client/src/context/DoctorContext.jsx`); rutas en `client/src/Router/Routers.jsx` con `PrivateRoute role=...`.
   - Referencias: servicio `client/src/services/doctorServices.js` · pantalla `client/src/Components/Doctor/PatientList/PatientList.jsx`.
-- **Tests:** back, copiá `server/src/test/java/io/justina/server/HealthCheckIT.java` y usá `@IntegrationTest`. Front: el primer ejemplo llega con T-006. Ver `docs/TESTING.md`.
+- **Tests:** back, copiá `server/src/test/java/io/justina/server/HealthCheckIT.java` y usá `@IntegrationTest`. Front, copiá `client/src/Components/Login/Login.test.jsx`. Ver `docs/TESTING.md`.
 - Textos de UI en español; código e identificadores en inglés.
 
 ## 9. Git (resumen; detalle en `CONTRIBUTING.md`)
