@@ -1,111 +1,32 @@
-import { useState } from "react";
-import DoctorHeader from "../../DoctorHeader/DoctorHeader";
-import CardPatientStudy from "./CardPatientStudy";
+import { getPatientFiles } from "../../../../services/patientServices";
+import { downloadFile, fileType } from "../../../../utils/files";
+import PatientRecordPage from "../PatientRecordPage";
+import RecordCard from "../RecordCard";
 
-const PatientStudy = () => {
-  const [selectedButton, setSelectedButton] = useState(null);
-
-  const handleSelected = (buttonId) => {
-    setSelectedButton(buttonId);
-  };
-
-  return (
-    <section className=''>
-      <DoctorHeader text={"Estudios"} />
-
-      <div className='flex justify-evenly items-center mb-10'>
-        <button
-          onClick={() => handleSelected("todos")}
-          style={
-            selectedButton === "todos"
-              ? {
-                  backgroundColor: "#0087D0",
-                  color: "#fff",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-              : {
-                  backgroundColor: "white",
-                  border: "1px solid #0087D0",
-                  color: "#0087D0",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-          }
-        >
-          Todos
-        </button>
-        <button
-          onClick={() => handleSelected("sangre")}
-          style={
-            selectedButton === "sangre"
-              ? {
-                  backgroundColor: "#0087D0",
-                  color: "#fff",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-              : {
-                  backgroundColor: "white",
-                  border: "1px solid #0087D0",
-                  color: "#0087D0",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-          }
-        >
-          Sangre
-        </button>
-        <button
-          onClick={() => handleSelected("orina")}
-          style={
-            selectedButton === "orina"
-              ? {
-                  backgroundColor: "#0087D0",
-                  color: "#fff",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-              : {
-                  backgroundColor: "white",
-                  border: "1px solid #0087D0",
-                  color: "#0087D0",
-                  paddingLeft: "20px",
-                  paddingRight: "20px",
-                  paddingTop: "10px",
-                  paddingBottom: "10px",
-                  borderRadius: "5px",
-                }
-          }
-        >
-          Orina
-        </button>
-      </div>
-
-      <div>
-        <CardPatientStudy title='Estudio 1 - Sangre' date='12 de mayo 2024' />
-        <CardPatientStudy title='Estudio 1 - Sangre' date='12 de mayo 2024' />
-        <CardPatientStudy title='Estudio 1 - Sangre' date='12 de mayo 2024' />
-        <CardPatientStudy title='Estudio 1 - Sangre' date='12 de mayo 2024' />
-        <CardPatientStudy title='Estudio 1 - Sangre' date='12 de mayo 2024' />
-      </div>
-    </section>
-  );
-};
+const PatientStudy = () => (
+  <PatientRecordPage title='Estudios' load={getPatientFiles}>
+    {(files) =>
+      files.length > 0 ? (
+        <>
+          {files.map((file, index) => (
+            <RecordCard key={index} title={`Archivo ${index + 1}`}>
+              <p>{fileType(file).label}</p>
+              <button
+                onClick={() => downloadFile(file, `archivo-${index + 1}`)}
+                aria-label={`Descargar archivo ${index + 1}`}
+                className='text-blueColor font-bold mt-2'
+              >
+                Descargar
+              </button>
+            </RecordCard>
+          ))}
+          <p className='text-sm text-[#5A5555]'>Los archivos se guardan sin nombre, fecha ni tipo de estudio.</p>
+        </>
+      ) : (
+        <p>La ficha de este paciente no tiene estudios cargados.</p>
+      )
+    }
+  </PatientRecordPage>
+);
 
 export default PatientStudy;

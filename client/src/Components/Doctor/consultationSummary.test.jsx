@@ -171,7 +171,7 @@ describe('summary of a consultation', () => {
     await userEvent.type(await screen.findByRole('textbox'), 'Presión normal')
     await userEvent.click(screen.getByRole('link', { name: /Historia Clinica/ }))
 
-    await userEvent.click(await screen.findByRole('button', { name: /Historial Medico/ }))
+    await userEvent.click(await screen.findByRole('button', { name: /Historia clínica/ }))
 
     expect(await screen.findByRole('textbox')).toHaveValue('Presión normal')
     await finishConsultation()

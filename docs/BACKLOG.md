@@ -7,7 +7,7 @@
 > Próximo ID libre: T-044 (T-042: Spring Boot 4, en paralelo)
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-043 · P1 · M · 🧠 frontera · Datos reales del paciente en las pantallas del doctor → [tarea](tasks/T-043-real-patient-data-for-the-doctor.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -46,7 +46,9 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
 - Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
-- Datos inventados en pantallas del doctor: el detalle de cada entrada de la historia clínica muestra siempre las mismas «Notas del Médico» (`CardMedicalHistory.jsx`), y «Medicación», «Tratamiento» y «Estudios» son fijas para cualquier paciente. Conectarlas o quitarlas · P1 · 🧠
+- Cargar estudios desde una pantalla, con nombre, fecha y tipo: la API guarda solo el contenido del archivo y ninguna pantalla los sube, así que «Estudios» sale vacío · P1 · 🧠
+- Las entradas de la historia clínica no tienen fecha ni autor · P1 · 🧠
+- «Pre-Consulta» muestra como «Motivo de la cita» los tratamientos del paciente, no el motivo del turno (`PreviousConsultation.jsx`) · P2 · 🤖
 - Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
@@ -88,6 +90,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-043 · Datos reales del paciente en las pantallas del doctor · 2026-12-23 · [PR #42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42)
 - T-041 · La receta del doctor se guarda en un tratamiento del paciente · 2026-12-23 · [PR #41](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/41)
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
@@ -97,4 +100,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
 - T-034 · Tests de la ficha y la historia clínica · 2026-12-23 · [PR #34](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/34)
 - T-033 · Tests de tratamientos y recetas · 2026-12-23 · [PR #33](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/33)
-- T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)

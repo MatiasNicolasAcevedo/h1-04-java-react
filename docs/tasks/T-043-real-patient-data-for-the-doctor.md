@@ -1,5 +1,5 @@
 # T-043 · Show the doctor the real data of the patient
-- Estado: En curso · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
 - Rama: `claude/project-thread-xulgcv` (asignada por la nube) · Depende de: T-041 · Spec/ADR: [permisos](../specs/authorization.md)
 - Revisa: 🧠 sub-agente
@@ -19,11 +19,22 @@ Esas pantallas muestran lo que la API tiene del paciente atendido, y dicen qué 
 - `server/.../dtos/response/PatientResponseDTO.java`, `PatientController.getPatientFiles`
 
 ## Tests
-- `patientRecordPages.test.jsx`, `patientServices.test.js`, `doctorPagesWithoutPatient.test.jsx`, `e2e/tests/doctor-consultation.spec.js`.
+- `patientRecordPages.test.jsx`, `doctorPagesWithoutPatient.test.jsx`, `e2e/tests/doctor-consultation.spec.js`.
 
 ## Criterios de aceptación
-- [ ] Medicación y Tratamiento muestran las recetas y los tratamientos del paciente elegido, y distinguen lo vigente de lo dado de baja.
-- [ ] Estudios muestra los archivos guardados en la ficha y permite descargarlos.
-- [ ] La historia clínica muestra solo el texto guardado en cada entrada.
-- [ ] Sin datos, o si la API falla, la pantalla lo dice; ningún dato es fijo.
-- [ ] `./scripts/verify.sh` y `./scripts/e2e.sh` pasan. Capturas en 375 y 1280 px.
+- [x] Medicación y Tratamiento muestran las recetas y los tratamientos del paciente elegido, y distinguen lo vigente de lo dado de baja.
+- [x] Estudios muestra los archivos guardados en la ficha y permite descargarlos.
+- [x] La historia clínica muestra solo el texto guardado en cada entrada.
+- [x] Sin datos, o si la API falla, la pantalla lo dice; ningún dato es fijo.
+- [x] `./scripts/verify.sh` y `./scripts/e2e.sh` pasan. Capturas en 375 y 1280 px.
+
+## Notas de implementación
+- `PatientRecordPage` reúne lo común: paciente elegido, carga, error con reintento y encabezado. Cada pantalla solo dice qué pedir y cómo mostrarlo.
+- Una receta cuenta como «anterior» si se dio de baja ella o su tratamiento.
+- La API no guarda adherencia, alimentación ni actividad física; tampoco fecha ni autor de cada entrada de la historia, ni nombre, fecha o tipo de los archivos. Las pantallas lo dicen.
+- La historia clínica mostraba además, en cada entrada, la primera receta del primer tratamiento, que no tiene relación con ella: se quitó. También «Paciente en tratamiento» en la ficha, que era fijo.
+- Los archivos solo se descargan, no se abren dentro de la app: la API no controla qué se sube. El tipo sale de los primeros bytes.
+- Se borraron los componentes, estilos e imágenes que quedaron sin uso.
+
+## Resultado
+- PR: [#42](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/42) · Qué cambió: las cuatro pantallas muestran datos reales · Tests: 20 más en el front y 1 E2E · Pendientes: cargar estudios desde una pantalla (backlog)
