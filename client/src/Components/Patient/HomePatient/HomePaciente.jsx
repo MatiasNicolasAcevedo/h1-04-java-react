@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useState } from "react";
 import DoctorContext from "../../../context/DoctorContext.jsx";
 import { getAppointmentsByPatient } from "../../../services/appointmentService";
 import { getImageById } from "../../../Assets/images";
-import { isUpcoming, sortByDate } from "../../../utils/appointments";
+import { nextAppointments } from "../../../utils/appointments";
 import Alert from "../../../helpers/atoms/Alert";
 import Button from "../../../helpers/atoms/Button";
 import Tile from "../../../helpers/atoms/Tile";
@@ -42,7 +42,7 @@ const HomePatient = () => {
     loadAppointments();
   }, [loadAppointments]);
 
-  const [next] = sortByDate((appointments ?? []).filter(isUpcoming));
+  const next = nextAppointments(appointments ?? []);
 
   return (
     <section className='max-w-2xl'>
@@ -61,14 +61,19 @@ const HomePatient = () => {
         </>
       ) : !appointments ? (
         <p className='text-gray-600'>Cargando tus turnos...</p>
-      ) : next ? (
-        <Turns
-          doctor={next.fullnameDoctor}
-          date={next.appointmentDate}
-          time={next.appointmentHour}
-          type={next.typeOfAppointment}
-          href='/view-turn'
-        />
+      ) : next.length > 0 ? (
+        <div className='flex flex-col gap-3'>
+          {next.map((appointment) => (
+            <Turns
+              key={appointment.appointmentId}
+              doctor={appointment.fullnameDoctor}
+              date={appointment.appointmentDate}
+              time={appointment.appointmentHour}
+              type={appointment.typeOfAppointment}
+              href='/view-turn'
+            />
+          ))}
+        </div>
       ) : (
         <div className='rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'>
           <p className='mb-4 text-gray-600'>No tenés turnos próximos.</p>

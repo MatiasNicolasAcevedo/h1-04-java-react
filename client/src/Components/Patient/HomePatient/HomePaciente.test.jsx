@@ -43,6 +43,17 @@ describe('home of the patient', () => {
     expect(screen.getAllByText(/Martín Álvarez/)).toHaveLength(1)
   })
 
+  it('keeps the one of today that already started, together with the next one', async () => {
+    vi.setSystemTime(new Date(2026, 11, 23, 18))
+    answers([appointment('2026-12-28'), appointment('2026-12-23'), appointment('2027-01-04')])
+    renderHome()
+
+    const links = await screen.findAllByRole('link', { name: /Martín Álvarez/ })
+    expect(links.map((link) => link.textContent)).toEqual([
+      expect.stringMatching(/^Miércoles 23 de diciembre/), expect.stringMatching(/^Lunes 28 de diciembre/),
+    ])
+  })
+
   it('offers to book when there is no next appointment', async () => {
     answers([appointment('2026-12-21', 'ATTENDED')])
     renderHome()

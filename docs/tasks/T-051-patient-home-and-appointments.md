@@ -31,4 +31,4 @@ El paciente ve su próximo turno al entrar, y los turnos se ven igual en todos l
 - `WeekComponent` queda hasta rehacer «Nutrición», que todavía lo usa.
 
 ## Resultado
-- PR: [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50) · Qué cambió: inicio con datos reales y turnos con las piezas compartidas · Tests: 6 más en el front · Pendientes: las secciones de «Tratamiento» por dentro
+- PR: [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50) · Qué cambió: inicio con datos reales y turnos con las piezas compartidas · Tests: 8 más en el front · Pendientes: las secciones de «Tratamiento» por dentro
