@@ -12,33 +12,34 @@ import "./login.css"
 // Only set where the example data is public (client/.env.example)
 const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD;
 
+const WRONG_CREDENTIALS = "El email o la contraseña no son correctos.";
+const LOGIN_FAILED = "No pudimos iniciar tu sesión. Probá de nuevo en unos minutos.";
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isWrongCredentials, setIsWrongCredentials] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const [isNonValidAccount, setIsNonValidAccount] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [focus, setFocus] = useState({ email: false, password: false });
   const [showVerificando, setShowVerificando] = useState(false);
 
   const navigate = useNavigate();
-  const { login, authData } = useContext(AuthContext);
+  const { login, authData, sessionExpired } = useContext(AuthContext);
 
   useEffect(() => {
     if (authData) {
       switch (authData.role) {
         case "DOCTOR":
-          navigate("/doctorPatient");
+          navigate("/doctorPatient", { replace: true });
           break;
         case "PATIENT":
-          navigate("/patient");
+          navigate("/patient", { replace: true });
           break;
         case "ADMIN":
-          navigate("/admin");
+          navigate("/admin", { replace: true });
           break;
         default:
-          navigate("/");
+          navigate("/", { replace: true });
           break;
       }
     }
@@ -47,30 +48,17 @@ const Login = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsLoading(true);
+    setErrorMessage("");
 
     try {
       const data = await loginService(email, password);
-      setIsLoading(false);
-      setIsWrongCredentials(false);
-      setIsError(false);
-      setIsNonValidAccount(false);
-
       login(data.data);
     } catch (error) {
+      // 400: the API rejects the format (for example, a short password) before checking it
+      const isWrongCredentials = error.status === 400 || error.status === 401;
+      setErrorMessage(isWrongCredentials ? WRONG_CREDENTIALS : LOGIN_FAILED);
+    } finally {
       setIsLoading(false);
-      if (error.message === "Invalid credentials") {
-        setIsWrongCredentials(true);
-        setIsError(false);
-        setIsNonValidAccount(false);
-      } else if (error.message === "Non-valid account") {
-        setIsWrongCredentials(false);
-        setIsError(false);
-        setIsNonValidAccount(true);
-      } else {
-        setIsWrongCredentials(false);
-        setIsError(true);
-        setIsNonValidAccount(false);
-      }
     }
   };
 
@@ -154,12 +142,9 @@ const Login = () => {
                 />
               </div>
 
-              { isWrongCredentials && (
-                <Alert type='error' message='WrongCredentials' />
-              ) }
-              { isError && <Alert type='error' message='ErrorMessage' /> }
-              { isNonValidAccount && (
-                <Alert type='default' message='NonValidAccountMessage' />
+              { errorMessage && <Alert type='error' message={errorMessage} /> }
+              { sessionExpired && !errorMessage && (
+                <Alert type='info' message='Tu sesión venció. Volvé a iniciar sesión.' />
               ) }
 
               <div className='flex flex-col gap-3'>

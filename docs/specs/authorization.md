@@ -35,7 +35,7 @@ Se tomó la opción más restrictiva que no rompe ninguna pantalla actual. El du
 
 1. **Doctores vistos por otros:** pedir turno necesita los horarios ocupados, así que se ven el día y la hora, pero no el paciente, el motivo ni el tipo de turno. Tampoco el email, teléfono, documento, domicilio ni nacimiento del doctor. Esos campos van en `null`; un admin y el propio doctor los ven.
 2. **Acciones sin fila en la propuesta:** modificar o cancelar un turno, editar los datos generales de un paciente, subir archivos a su ficha y subir imágenes.
-3. **Turnos de un paciente pedidos por un doctor:** «Pre-Consulta» los pide, por eso responde 200 con los propios en lugar de 403. La ficha del paciente incluye además día, hora, tipo y descripción de todos sus turnos, sin decir con qué doctor.
+3. **Turnos de un paciente pedidos por un doctor:** responde 200 con los propios en lugar de 403 (lo pedía «Pre-Consulta»; desde T-028 ninguna pantalla lo usa). La ficha del paciente incluye además día, hora, tipo y descripción de todos sus turnos, sin decir con qué doctor.
 
 ## Respuestas
 - Sin token, o con uno inválido o vencido: 401.

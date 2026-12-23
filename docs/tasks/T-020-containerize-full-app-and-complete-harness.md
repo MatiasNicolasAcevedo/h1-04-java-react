@@ -46,6 +46,7 @@ Hoy `docker-compose.yml` solo levanta la DB (`docker-compose.yml:1`) y `server/D
 - Los puertos 8080 y 5173 se publican solo en `127.0.0.1`: el servidor de desarrollo de Vite tiene una vulnerabilidad conocida si se expone a la red.
 - `verify.sh` no levanta la DB de compose: los tests arrancan su propio PostgreSQL (Testcontainers). Si Docker está apagado, da la pista.
 - `dev.sh --down` baja todo lo de compose, también los contenedores de la app, y conserva los datos. Además, `dev.sh` avisa enseguida si el back o el front mueren al arrancar (11 s en la prueba, en vez de esperar 3 minutos).
+- `dev.sh` no arranca si 8080 o 5173 están ocupados: con la app en contenedores, un segundo back le borraba la base.
 - Probado desde un `git clone` limpio: solo la base, la app completa y el login de los 3 roles en los contenedores (los tests E2E, 8 de 8).
 - Hoy no hay nada desplegado (lo confirmó el dueño el 2026-12-22): la columna de `docs/SETUP.md` se llama «En un deploy» y dice dónde iría cada valor.
 - Sin verificar: Windows, macOS y una red sin proxy. En la nube, la construcción de las imágenes necesitó agregarles el certificado y el proxy del entorno, fuera del repo.

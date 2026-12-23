@@ -1,0 +1,73 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { DoctorProvider } from '../../context/DoctorContext'
+import { server } from '../../test/msw/server'
+import Consultation from './Consultation/Consultation'
+import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
+import PatientRecords from './PatientRecords/PatientRecords'
+import PreviousConsultation from './PreviousConsultation/PreviousConsultation'
+
+const patient = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', date: 'MONDAY', time: 'NINE_AM', image: 'ana.png' }
+
+const renderPage = (path, state) => {
+  localStorage.setItem('authData', JSON.stringify({ token: 'test-token', role: 'DOCTOR', id: 1 }))
+  return render(
+    <DoctorProvider>
+      <MemoryRouter initialEntries={[{ pathname: path, state }]}>
+        <Routes>
+          <Route path='/doctorPatient' element={<h1>Turnos</h1>} />
+          <Route path='/patientLists' element={<h1>Pacientes</h1>} />
+          <Route path='/consultation' element={<Consultation />} />
+          <Route path='/previous-consultation' element={<PreviousConsultation />} />
+          <Route path='/patientRecord' element={<PatientRecords />} />
+          <Route path='/medicalHistory' element={<MedicalHistory />} />
+        </Routes>
+      </MemoryRouter>
+    </DoctorProvider>
+  )
+}
+
+describe('doctor pages that need a patient', () => {
+  let requestedIds
+
+  beforeEach(() => {
+    requestedIds = []
+    server.use(
+      http.get('*/v1/api/patients/getPatientById/:id', ({ params }) => {
+        requestedIds.push(params.id)
+        return HttpResponse.json({
+          patient: { user: {}, treatments: [], medicalHistory: [`Historia del paciente ${params.id}`] },
+        })
+      })
+    )
+  })
+
+  it.each([
+    ['/consultation', 'Turnos'],
+    ['/previous-consultation', 'Turnos'],
+    ['/patientRecord', 'Pacientes'],
+    ['/medicalHistory', 'Pacientes'],
+  ])('%s without a patient goes to the list to choose one', async (path, list) => {
+    renderPage(path)
+
+    expect(await screen.findByRole('heading', { name: list })).toBeInTheDocument()
+    expect(requestedIds).toEqual([])
+  })
+
+  it.each(['/consultation', '/previous-consultation', '/patientRecord'])('%s shows the chosen patient', async (path) => {
+    renderPage(path, { patient })
+
+    expect(await screen.findByText('Ana Gómez')).toBeInTheDocument()
+  })
+
+  it('opens the history of the patient in the consultation, not of whoever has the id of the doctor', async () => {
+    renderPage('/consultation', { patient })
+
+    await userEvent.click(await screen.findByRole('link', { name: /Historia Clinica/ }))
+
+    expect(await screen.findByText('Historia del paciente 7')).toBeInTheDocument()
+    expect(requestedIds).toEqual(['7'])
+  })
+})

@@ -1,8 +1,7 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import "./previousConsultation.css";
-import { getAppointmentById } from "../../../services/appointmentService";
 import {
   formatHour,
   translateDay,
@@ -19,19 +18,6 @@ const PreviousConsultation = () => {
 
   const { fetchPatientById, authData } = useContext(DoctorContext);
   const [patientData, setPatientData] = useState([]);
-
-  useEffect(() => {
-    const handleGetAppointment = async () => {
-      try {
-        await getAppointmentById(authData.token, authData.id);
-      } catch (error) {
-        console.error(error);
-        throw new Error("Failed to fetch appointments");
-      }
-    };
-
-    handleGetAppointment();
-  }, [authData]);
 
   useEffect(() => {
     const loadPatientData = async () => {
@@ -54,6 +40,9 @@ const PreviousConsultation = () => {
   const handleClick = () => {
     navigate("/consultation", { state: { patient: patient } });
   };
+
+  // Opened by its address, there is no patient to show
+  if (!patient) return <Navigate to='/doctorPatient' replace />;
 
   return (
     <div className='previous-consultation flex flex-col justify-between h-full'>

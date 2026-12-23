@@ -17,6 +17,16 @@ case "${1:-}" in
 esac
 need docker; need java; need node; need npm; need curl
 
+# With another app on these ports, "ready" would be about that one, and this server would still
+# recreate the shared database before failing.
+for url in http://localhost:8080 http://localhost:5173; do
+  code=0
+  curl -s -o /dev/null --max-time 5 "$url" || code=$?
+  if [ "$code" -ne 7 ]; then # 7 = connection refused, the port is free
+    echo "❌ Something is already running on $url. If it is the app in containers: ./scripts/dev.sh --down"; exit 1
+  fi
+done
+
 # wait_for <url> <seconds> <name> <log>: also gives up if the last started process ends
 wait_for() {
   local url="$1" timeout="$2" name="$3" log="$4"

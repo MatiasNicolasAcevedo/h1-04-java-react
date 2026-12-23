@@ -6,7 +6,7 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 
 Hoy no hay nada desplegado: la columna «En un deploy» dice dónde iría cada valor si se vuelve a publicar.
 
-En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL` la fija `docker-compose.yml`, porque ahí la base se llama `db`.
+En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL` la fija `docker-compose.yml`, porque ahí la base se llama `db`. Compose interpreta los `$`: si ponés una contraseña propia con ese signo, en contenedores llega cambiada; usá otro símbolo.
 
 ### Back (`server/.env`, copiado de `server/.env.example`)
 
