@@ -41,7 +41,12 @@ test('the patient books an appointment for a date, sees it and cancels it, and t
   const adminPage = await browser.newPage()
   await login(adminPage, 'admin1@admin.com', '/admin')
   await adminPage.getByLabel('Médico').selectOption(doctor)
-  await adminPage.getByRole('button', { name: /^Ir al próximo/ }).click()
+  const adminDay = adminPage.getByRole('button', { name: new RegExp(`^${date}: `) })
+  await expect(async () => {
+    if (!(await adminDay.isVisible())) await adminPage.getByRole('button', { name: 'Semana siguiente' }).click()
+    await expect(adminDay).toBeVisible({ timeout: 100 })
+  }).toPass()
+  await adminDay.click()
   await expect(adminPage.getByRole('heading', { name: date })).toBeVisible()
   await expect(adminPage.getByRole('article').filter({ hasText: '10:00 AM' })).toContainText(`Con ${doctor}`)
   await adminPage.close()

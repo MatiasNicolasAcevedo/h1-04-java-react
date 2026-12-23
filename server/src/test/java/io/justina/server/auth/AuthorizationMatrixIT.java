@@ -254,9 +254,10 @@ class AuthorizationMatrixIT {
         return endpoint.method().equals("POST") ? 201 : 200;
     }
 
-    /** Besides the seed, whose treatments already belong to patients: one appointment of the callers and one of others. */
+    /** Besides the seed, whose treatments already belong to patients: only one appointment of the callers and one of others. */
     @BeforeEach
     void createData() {
+        entityManager.createQuery("delete from Appointment").executeUpdate();
         Patient ownPatient = patientRepository.findByUser(user(CALLERS.get("PATIENT")));
         Patient otherPatient = patientRepository.findByUser(user("maria@patient.com"));
         Doctor ownDoctor = doctorRepository.findByUser(user(CALLERS.get("DOCTOR")));

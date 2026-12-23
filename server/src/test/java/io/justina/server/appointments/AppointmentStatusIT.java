@@ -68,6 +68,7 @@ class AppointmentStatusIT {
 
     @BeforeEach
     void loadPeople() {
+        appointmentRepository.deleteAllInBatch(); // Those of the seed take hours too
         today = LocalDate.now(clock);
         doctor = doctorRepository.findByUser(user(DOCTOR));
         patient = patientRepository.findByUser(user("juan@patient.com"));

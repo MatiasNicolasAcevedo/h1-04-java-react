@@ -65,7 +65,7 @@ y usar el mismo `server/.env`. Con MySQL 8 también funciona cambiando `DB_URL` 
 ## Datos de ejemplo
 - `spring.jpa.hibernate.ddl-auto=create-drop`: **cada arranque borra y recrea el esquema** y vuelve a cargar el seed (`server/.../data/`). Para "resetear datos", reiniciá el back.
 - Usuarios: `admin1..5@admin.com`, `doctor1@doctor.com` (y otros doctores), `juan@patient.com`, `maria@patient.com`, `carlos@patient.com`, … Contraseña de todos: `SEED_DEFAULT_PASSWORD` de `server/.env`.
-- No hay turnos de ejemplo (loader comentado).
+- Turnos: pasados, de hoy y próximos, calculados según el día en que arranca el back y los días que atiende cada doctor (`DataLoaderAppointment.java`). `doctor1@doctor.com` atiende lunes, miércoles y viernes: los demás días, su agenda de hoy está vacía y ofrece ir al próximo turno.
 
 ## IDE
 - **IntelliJ IDEA:** abrir `server/` como proyecto Maven; SDK 21; habilitar *annotation processing* (Lombok). Run configuration de `ServerApplication` con *Working directory* `server/`: así lee `server/.env`.
