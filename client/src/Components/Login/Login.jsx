@@ -1,16 +1,21 @@
 import { useState, useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { login as loginService } from "../../services/authService";
 import Alert from "../../helpers/atoms/Alert";
 import InputComponent from "../../helpers/atoms/InputComponent";
-import ButtonComponent from "../../helpers/atoms/ButtonComponent";
+import Button from "../../helpers/atoms/Button";
 import logo from "../../Assets/Imgs/logo.png";
 import AuthContext from "../../context/DoctorContext";
 import SuccesModal from "../../Components/Modals/SucessModal";
-import "./login.css"
 
 // Only set where the example data is public (client/.env.example)
 const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD;
+
+const DEMO_USERS = [
+  ["Paciente", "maria@patient.com"],
+  ["Doctor", "doctor1@doctor.com"],
+  ["Admin", "admin1@admin.com"],
+];
 
 const WRONG_CREDENTIALS = "El email o la contraseña no son correctos.";
 const LOGIN_FAILED = "No pudimos iniciar tu sesión. Probá de nuevo en unos minutos.";
@@ -20,7 +25,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [showVerificando, setShowVerificando] = useState(false);
+  const [isRecovering, setIsRecovering] = useState(false);
 
   const navigate = useNavigate();
   const { login, authData, sessionExpired } = useContext(AuthContext);
@@ -61,107 +66,72 @@ const Login = () => {
     }
   };
 
-  // Doctor account
-  function doctor() {
-    setEmail("doctor1@doctor.com");
+  const fillDemo = (demoEmail) => {
+    setEmail(demoEmail);
     setPassword(DEMO_PASSWORD);
-  }
-  function patient() {
-    setEmail("maria@patient.com");
-    setPassword(DEMO_PASSWORD);
-  }
-  function admin() {
-    setEmail("admin1@admin.com");
-    setPassword(DEMO_PASSWORD);
-  }
-
+  };
 
   return (
-    <div className='flex flex-col items-center justify-center px-6 mx-auto mb-10 lg:py-0'>
-      <div className='w-full mt-10 flex flex-col items-center gap-10'>
-        <a href='/' className='text-2xl font-semibold text-gray-900'>
-          <img
-            className='w-64 md:w-80 h-auto'
-            src={logo}
-            width='500'
-            height='361'
-            alt='logo'
-          />
-        </a>
-        
-        {DEMO_PASSWORD && (
-          <div className='flex gap-5'>
-            <button onClick={() => doctor()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-              Doctor
-            </button>
-            <button onClick={() => patient()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-              Paciente
-            </button>
-            <button onClick={() => admin()} className='w-24 shadow px-4 text-black py-2 rounded bg-secondary'>
-              Admin
-            </button>
-          </div>
-        )}
-        
-        <div className='w-full max-w-md rounded-lg shadow-sm'>
-          <div className='p-7 space-y-5'>
-            <form className='flex flex-col gap-5' onSubmit={handleSubmit}>
-              <div className='flex flex-col gap-5'>
-                <InputComponent
-                  name='email'
-                  label='Email'
-                  type='email'
-                  disabled={isLoading}
-                  placeholder='nombre@dominio.com'
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                
-                <InputComponent
-                  name='password'
-                  label='Contraseña'
-                  type='password'
-                  disabled={isLoading}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
+    <main className='mx-auto flex w-full max-w-md flex-col items-center px-4 py-8'>
+      <Link to='/'>
+        <img className='h-auto w-52 md:w-60' src={logo} width='500' height='361' alt='Justina.io, ir a la página principal' />
+      </Link>
 
-              { errorMessage && <Alert type='error' message={errorMessage} /> }
-              { sessionExpired && !errorMessage && (
-                <Alert type='info' message='Tu sesión venció. Volvé a iniciar sesión.' />
-              ) }
-
-              <div className='flex flex-col gap-3'>
-                <ButtonComponent
-                  type='submit'
-                  theme='purpleClear'
-                  loading={isLoading}
-                  className='w-full'
-                >
-                  Continuar
-                </ButtonComponent>
-              </div>
-            </form>
-          </div>
-          
-          <div className='flex justify-center text-gray mt-5 mb-5'>
-            <button onClick={() => setShowVerificando(true)} disabled={isLoading}>
-              Recuperar Contraseña
-            </button>
-          </div>
-        </div>
-      </div>
-      {/* Modal Password */}
-      { showVerificando && (
-        <SuccesModal
-          title='No disponible'
-          text='Estamos trabajando en esta característica'
-          show={showVerificando}
-          onClose={() => setShowVerificando(false)}
+      <form
+        className='mt-8 flex w-full flex-col gap-4 rounded-[10px] border border-gray-200 bg-white p-6 shadow-sm'
+        onSubmit={handleSubmit}
+      >
+        <h1 className='text-xl font-semibold text-gray-800'>Iniciar sesión</h1>
+        <InputComponent
+          name='email'
+          label='Email'
+          type='email'
+          disabled={isLoading}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
-      ) }
-    </div>
+        <InputComponent
+          name='password'
+          label='Contraseña'
+          type='password'
+          disabled={isLoading}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {errorMessage && <Alert type='error' message={errorMessage} />}
+        {sessionExpired && !errorMessage && (
+          <Alert type='info' message='Tu sesión venció. Volvé a iniciar sesión.' />
+        )}
+        <Button type='submit' disabled={isLoading}>
+          {isLoading ? "Ingresando..." : "Continuar"}
+        </Button>
+        <Button variant='link' className='self-center' onClick={() => setIsRecovering(true)} disabled={isLoading}>
+          Olvidé mi contraseña
+        </Button>
+      </form>
+
+      {DEMO_PASSWORD && (
+        <section aria-labelledby='demo' className='mt-6 w-full text-center'>
+          <h2 id='demo' className='mb-3 text-sm text-gray-600'>
+            Para probar la app, completá con un usuario de ejemplo:
+          </h2>
+          <div className='flex gap-3'>
+            {DEMO_USERS.map(([role, demoEmail]) => (
+              <Button key={role} variant='secondary' onClick={() => fillDemo(demoEmail)} disabled={isLoading}>
+                {role}
+              </Button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <SuccesModal
+        title='Recuperar la contraseña'
+        text='Todavía no se puede hacer desde la app. Pedile una contraseña nueva a quien administra Justina en tu institución.'
+        show={isRecovering}
+        onClose={() => setIsRecovering(false)}
+      />
+    </main>
   );
 };
 

@@ -238,7 +238,6 @@ docker compose down -v
 | `429 Too Many Requests` al bajar `postgres:16-alpine` | Límite de descargas anónimas de Docker Hub | `docker login`, o esperar y reintentar |
 | `release version 17 not supported` | Java menor a 17 | Instalar Java 21 (Prerrequisitos) |
 | El login en la pantalla falla o da error de CORS | El back no está levantado, `VITE_API_URL` apunta a otro lado o el front no corre en el puerto 5173 (el único local que acepta el CORS) | Revisar el paso 5 y `client/.env`, y reiniciar `npm run dev` después de cambiarlo |
-| Faltan íconos en la interfaz | Se descargan de `api.iconify.design` en tiempo de ejecución | Requiere conexión a internet |
 
 Más detalle (variables, sin Docker, IDE, debugging): [docs/SETUP.md](docs/SETUP.md).
 

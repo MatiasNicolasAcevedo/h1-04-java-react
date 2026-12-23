@@ -89,4 +89,15 @@ describe('Login', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos iniciar tu sesión')
   })
+
+  it('says the password cannot be recovered from the app, and whom to ask', async () => {
+    const user = userEvent.setup()
+    renderLogin()
+
+    await user.click(screen.getByRole('button', { name: 'Olvidé mi contraseña' }))
+    expect(screen.getByRole('dialog', { name: 'Recuperar la contraseña' })).toHaveTextContent('Todavía no se puede')
+
+    await user.click(screen.getByRole('button', { name: 'Aceptar' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
 })
