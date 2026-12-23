@@ -26,4 +26,4 @@ Desactivar una cuenta la deja afuera en el momento.
 - Spring controla la baja antes de comparar la clave, por eso el mensaje es genérico: uno propio diría quién tiene cuenta.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) · Qué cambió: ver Alcance · Tests agregados: 5 · Pendientes → backlog: reactivar usuarios
+- PR: [#30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30) · Qué cambió: ver Alcance · Tests agregados: 5 · Pendientes → backlog: reactivar usuarios

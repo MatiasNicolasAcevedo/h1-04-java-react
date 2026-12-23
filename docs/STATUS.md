@@ -5,7 +5,7 @@ _Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesió
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y la última tarea de la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) (T-030); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- Último PR de tarea: [#30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30) (T-030); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
 - **Próximo paso:** T-020 · Contenerizar la app completa y completar el harness · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · implementó T-030 · un usuario desactivado ya no puede entrar ni seguir con la sesión abierta; el doble clic en «Confirmar» reserva una sola vez · PR #NN
+- 2026-12-23 · 🧠 Claude Code · implementó T-030 · un usuario desactivado ya no puede entrar ni seguir con la sesión abierta; el doble clic en «Confirmar» reserva una sola vez · PR #30
 - 2026-12-23 · 🧠 Claude Code · implementó T-029 · un turno cancelado ya no ocupa el horario ni aparece en las pantallas; no se puede mover un turno a un horario ocupado; «Nuevo turno» avisa si algo falla · PR #29
 - 2026-12-22 · 🧠 Claude Code · implementó T-028 · la sesión vencida se cierra y lo explica; el login dice qué pasó; el doctor ya no ve pantallas en blanco ni la historia de otro paciente · PR #27
 - 2026-12-23 · 🧠 Claude Code · implementó T-010 · el login de los 3 roles se prueba de punta a punta en un navegador, en local y en cada PR · PR #26
