@@ -34,4 +34,4 @@ Paciente y doctor comparten marco, navegación, encabezado y colores, y se ven b
 - Al cambiar de pantalla se vuelve arriba; al volver atrás se conserva el lugar.
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: un solo marco para paciente y doctor · Tests: 10 más en el front · Pendientes: contenido de las pantallas del doctor, del paciente y del admin
+- PR: [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47) · Qué cambió: un solo marco para paciente y doctor · Tests: 10 más en el front · Pendientes: contenido de las pantallas del doctor, del paciente y del admin
