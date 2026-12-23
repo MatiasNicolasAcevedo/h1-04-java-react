@@ -298,6 +298,45 @@ describe('studies of the patient, seen by the doctor', () => {
       for (const name of others) expect(screen.getByRole('button', { name })).toBeEnabled()
     })
 
+    it.each([
+      ['Quitar Tórax', 'Corregir Hemograma', 'Guardar cambios'],
+      ['Restaurar Vieja', 'Corregir Hemograma', 'Guardar cambios'],
+      ['Quitar Tórax', 'Cargar estudio', 'Guardar estudio'],
+    ])('does not save an open form until «%s» ends (%s)', async (other, opener, saveButton) => {
+      let answer
+      const slow = () =>
+        new Promise((resolve) => {
+          answer = () => resolve(HttpResponse.json({}, { status: 500 }))
+        })
+      const corrections = []
+      server.use(
+        http.put('*/v1/api/patients/updateFile/7/1', () => {
+          corrections.push(1)
+          return HttpResponse.json({ file: bloodTest })
+        }),
+        http.delete('*/v1/api/patients/removeFile/7/2', slow),
+        http.put('*/v1/api/patients/restoreFile/7/9', slow),
+        http.get('*/v1/api/patients/getRemovedFiles/7', () =>
+          HttpResponse.json({ files: [{ ...removed, id: 9, name: 'Vieja' }] })
+        )
+      )
+      await renderPage([bloodTest, xRay])
+      await click('Ver estudios quitados')
+      await screen.findByText('Vieja')
+      if (opener === 'Cargar estudio') await fillForm()
+      else await click(opener)
+
+      await click(other)
+      await vi.waitFor(() => expect(answer).toBeDefined())
+      expect(screen.getByRole('button', { name: saveButton })).toBeDisabled()
+      await userEvent.type(screen.getByLabelText('Nombre del estudio'), '{Enter}')
+      answer()
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(/^No pudimos/)
+      expect([...corrections, ...uploads]).toEqual([])
+      expect(screen.getByRole('button', { name: saveButton })).toBeEnabled()
+    })
+
     it('shows the new list of removed studies after another one is removed', async () => {
       const removedNow = []
       server.use(

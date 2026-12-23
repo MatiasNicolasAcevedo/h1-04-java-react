@@ -54,6 +54,7 @@ const Studies = ({ patientId, saved }) => {
       {openForm === NEW ? (
         <StudyForm
           save={(study) => change(() => uploadPatientFile(authData.token, patientId, study))}
+          isBusy={isBusy}
           onSaved={(study) => {
             put(study, `«${study.name}» quedó guardado en la ficha del paciente.`);
             setOpenForm(null);
@@ -80,6 +81,7 @@ const Studies = ({ patientId, saved }) => {
             key={study.id}
             study={study}
             save={(details) => change(() => updatePatientFile(authData.token, patientId, study.id, details))}
+            isBusy={isBusy}
             onSaved={(corrected) => {
               put(corrected, `Los datos de «${corrected.name}» quedaron corregidos.`);
               setOpenForm(null);

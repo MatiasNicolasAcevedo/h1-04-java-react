@@ -33,8 +33,8 @@ El doctor corrige los datos de un estudio, o lo quita de la ficha sin perderlo.
 - `removedBy` guarda el nombre, no el usuario, para que siga ahí si se borra esa cuenta.
 - Un estudio quitado no lo descarga nadie, porque puede ser de otra persona: para verlo hay que restaurarlo.
 - Los cambios son consultas `UPDATE` con el estado esperado en el `WHERE`: no traen el contenido, y si dos personas quitan el mismo estudio, la segunda recibe 404.
-- La pantalla hace un cambio por vez: mientras uno está en curso no se puede abrir ni cerrar otra cosa, porque eso ocultaba su error (lo encontró la revisión).
+- La pantalla hace un cambio por vez: mientras uno está en curso no se puede guardar, abrir ni cerrar otra cosa, porque eso ocultaba su error (lo encontró la revisión).
 - `StudyDetailsDTO` reúne los datos y validaciones que comparten cargar y corregir.
 
 ## Resultado
-- PR: [#45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45) · Qué cambió: un estudio se puede corregir, quitar y restaurar · Tests: 23 más en el back, 13 en el front, y el E2E de estudios ampliado · Pendientes: historial de cambios de la ficha (backlog)
+- PR: [#45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45) · Qué cambió: un estudio se puede corregir, quitar y restaurar · Tests: 23 más en el back, 16 en el front, y el E2E de estudios ampliado · Pendientes: historial de cambios de la ficha (backlog)

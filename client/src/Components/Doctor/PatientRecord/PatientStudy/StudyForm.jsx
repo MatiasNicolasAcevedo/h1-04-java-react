@@ -52,7 +52,8 @@ const failureMessage = (status, isNew) => {
 
 // Adds a study or, with `study`, corrects its details: the file does not change.
 // `save` receives the form and returns the saved study, which goes to `onSaved`.
-const StudyForm = ({ study, save, onSaved, onCancel }) => {
+// `isBusy` says that another change is in progress: this one has to wait.
+const StudyForm = ({ study, save, isBusy, onSaved, onCancel }) => {
   const isNew = !study;
   const [form, setForm] = useState({ file: null, name: "", date: "", type: "", ...study });
   const [errors, setErrors] = useState({});
@@ -135,7 +136,7 @@ const StudyForm = ({ study, save, onSaved, onCancel }) => {
       {failure && <Alert type='error' message={failure} />}
       <button
         type='submit'
-        disabled={isSaving}
+        disabled={isBusy || isSaving}
         className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 text-white'
       >
         {isSaving ? "Guardando..." : isNew ? "Guardar estudio" : "Guardar cambios"}
@@ -154,6 +155,7 @@ StudyForm.propTypes = {
     type: PropTypes.string.isRequired,
   }),
   save: PropTypes.func.isRequired,
+  isBusy: PropTypes.bool.isRequired,
   onSaved: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
 };
