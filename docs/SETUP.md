@@ -4,20 +4,24 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 
 ## Variables de entorno
 
+Hoy no hay nada desplegado: la columna «En un deploy» dice dónde iría cada valor si se vuelve a publicar.
+
+En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL` la fija `docker-compose.yml`, porque ahí la base se llama `db`. Compose interpreta los `$`: si ponés una contraseña propia con ese signo, en contenedores llega cambiada; usá otro símbolo.
+
 ### Back (`server/.env`, copiado de `server/.env.example`)
 
-| Nombre | Para qué | Valor local | Obligatoria |
-|---|---|---|---|
-| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí |
-| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | sí |
-| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí |
-| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | sí |
-| `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí |
-| `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) |
-| `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) |
-| `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) |
-| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min para que Render no lo duerma. Solo para el deploy en Render | `false` | no (sin ella no hay ping) |
-| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | no (sin ella usa la URL del deploy en Render) |
+| Nombre | Para qué | Valor local | Obligatoria | En un deploy |
+|---|---|---|---|---|
+| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
+| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
+| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
+| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
+| `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí | variables del servicio del back, con un valor propio y secreto |
+| `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
+| `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
+| `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | variables del servicio del back, con un valor propio y secreto |
+| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min para que Render no lo duerma. Solo para el deploy en Render | `false` | no (sin ella no hay ping) | variables del servicio del back, solo si se duerme sin uso |
+| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | no (sin ella usa la URL del deploy en Render) | variables del servicio del back, solo si se duerme sin uso |
 
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
 - Alternativa sin archivo (así funciona Render): exportar las variables en la shell.
@@ -27,10 +31,10 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 
 ### Front (`client/.env`, copiado de `client/.env.example`)
 
-| Nombre | Para qué | Valor local | Obligatoria |
-|---|---|---|---|
-| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | no (sin ella usa ese mismo valor) |
-| `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) |
+| Nombre | Para qué | Valor local | Obligatoria | En un deploy |
+|---|---|---|---|---|
+| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | no (sin ella usa ese mismo valor) | `client/.env.production`, antes del build que se sube a Firebase |
+| `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) | no definirla: cualquiera la puede leer |
 
 - `VITE_API_URL` se lee en un solo lugar: `client/src/services/api.js`.
 - `npm run build` usa `client/.env.production` (commiteado: la URL de Render es pública). Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.

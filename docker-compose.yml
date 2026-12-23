@@ -1,5 +1,6 @@
-# Local development services only (the app itself runs with ./scripts/dev.sh).
-# Credentials match server/.env.example and are for local use only.
+# Local development only. Credentials match server/.env.example.
+#   docker compose up -d --wait db                 → database (the app runs with ./scripts/dev.sh)
+#   docker compose --profile app up -d --build     → database + server + client
 services:
   db:
     image: postgres:16-alpine
@@ -17,6 +18,28 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  server:
+    profiles: [app]
+    build:
+      context: ./server
+      dockerfile: Dockerfile.dev
+    env_file: ./server/.env
+    environment:
+      # Inside the compose network the database is not on localhost
+      DB_URL: jdbc:postgresql://db:5432/justina
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    profiles: [app]
+    build: ./client
+    env_file: ./client/.env
+    ports:
+      - "127.0.0.1:5173:5173"
 
 volumes:
   justina-db-data:

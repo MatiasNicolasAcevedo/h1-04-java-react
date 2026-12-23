@@ -2,6 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(./scripts/verify.sh)",
+      "Bash(./scripts/verify.sh --server)",
+      "Bash(./scripts/verify.sh --client)",
       "Bash(./scripts/verify.sh server)",
       "Bash(./scripts/verify.sh client)",
       "Bash(./scripts/e2e.sh)",

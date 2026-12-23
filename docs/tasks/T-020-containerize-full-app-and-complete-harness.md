@@ -1,5 +1,5 @@
 # T-020 · Containerize the full app and complete the harness
-- Estado: Lista (en la cola después de T-003 y T-002, de las que depende) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `build/T-020-containerize-full-app` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-002, T-003 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva o sub-agente si el dueño lo pide) + 👤 dueño
@@ -34,15 +34,22 @@ Hoy `docker-compose.yml` solo levanta la DB (`docker-compose.yml:1`) y `server/D
 - Infra local, sin tests automatizados nuevos. Verificación por comando (criterios), siempre desde un `git clone` limpio.
 
 ## Criterios de aceptación
-- [ ] `docker compose down -v && docker compose up -d --wait` levanta solo `db` (`Healthy`).
-- [ ] `docker compose --profile app up -d --build`: `curl -fsS http://localhost:8080/v1/api/render/health` responde; `http://localhost:5173` carga; login con el usuario demo desde la pantalla llega al back local.
-- [ ] `./scripts/verify.sh --server`, `--client`, `server` y `client` funcionan; los logs quedan en `.verify-logs/` (ignorado); el resumen muestra el JDK.
-- [ ] `./scripts/dev.sh --down` apaga la DB; `./scripts/dev.sh` muestra el usuario demo.
-- [ ] Probes HTTP registrados en la auditoría con status obtenido y esperado (los que no coinciden → T-017).
-- [ ] `bash -n scripts/*.sh` y `./scripts/verify.sh` sin regresiones respecto de `main`.
+- [x] `docker compose down -v && docker compose up -d --wait` levanta solo `db` (`Healthy`).
+- [x] `docker compose --profile app up -d --build`: `curl -fsS http://localhost:8080/v1/api/render/health` responde; `http://localhost:5173` carga; login con el usuario demo desde la pantalla llega al back local.
+- [x] `./scripts/verify.sh --server`, `--client`, `server` y `client` funcionan; los logs quedan en `.verify-logs/` (ignorado); el resumen muestra el JDK.
+- [x] `./scripts/dev.sh --down` apaga la DB; `./scripts/dev.sh` muestra el usuario demo.
+- [x] Probes HTTP registrados en la auditoría con status obtenido y esperado (los que no coinciden → T-017; coinciden todos).
+- [x] `bash -n scripts/*.sh` y `./scripts/verify.sh` sin regresiones respecto de `main`.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- `server` y `client` leen los mismos `.env` que el modo sin contenedores. Solo `DB_URL` la fija `docker-compose.yml`, porque ahí la base se llama `db`. Si falta un `.env`, compose lo dice y no arranca; levantar solo la base sigue sin necesitarlos.
+- Los puertos 8080 y 5173 se publican solo en `127.0.0.1`: el servidor de desarrollo de Vite tiene una vulnerabilidad conocida si se expone a la red.
+- `verify.sh` no levanta la DB de compose: los tests arrancan su propio PostgreSQL (Testcontainers). Si Docker está apagado, da la pista.
+- `dev.sh --down` baja todo lo de compose, también los contenedores de la app, y conserva los datos. Además, `dev.sh` avisa enseguida si el back o el front mueren al arrancar (11 s en la prueba, en vez de esperar 3 minutos).
+- `dev.sh` no arranca si 8080 o 5173 están ocupados: con la app en contenedores, un segundo back le borraba la base.
+- Probado desde un `git clone` limpio: solo la base, la app completa y el login de los 3 roles en los contenedores (los tests E2E, 8 de 8).
+- Hoy no hay nada desplegado (lo confirmó el dueño el 2026-12-22): la columna de `docs/SETUP.md` se llama «En un deploy» y dice dónde iría cada valor.
+- Sin verificar: Windows, macOS y una red sin proxy. En la nube, la construcción de las imágenes necesitó agregarles el certificado y el proxy del entorno, fuera del repo.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- PR: [#28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28) · Qué cambió: app completa con `--profile app`, `verify.sh` y `dev.sh` completos, README con opciones A y B · Tests agregados: — · Pendientes → nuevas tareas: ninguna

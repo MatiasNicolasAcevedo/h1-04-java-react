@@ -37,7 +37,7 @@ Debe responder `Server is awake and running!`. Swagger UI: http://localhost:8080
 **3. Verificar** (desde `server/`).
 
 ```bash
-../scripts/verify.sh server
+../scripts/verify.sh --server
 ```
 
 Resultado esperado: `server: ✅ build ✅ tests (...)` y `RESULT: ✅ PASS`. Necesita Docker corriendo: los tests levantan su propio PostgreSQL.

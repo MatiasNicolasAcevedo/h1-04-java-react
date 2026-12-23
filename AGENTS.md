@@ -11,7 +11,7 @@ client/   SPA React + Vite (puerto 5173)             → client/AGENTS.md
 e2e/      tests de punta a punta (Playwright)
 scripts/  verify.sh (gate) · dev.sh (entorno local) · e2e.sh
 docs/     estado, tablero, tareas, specs, ADRs, auditorías, protocolos de agentes
-docker-compose.yml   solo PostgreSQL para desarrollo (app completa → T-020)
+docker-compose.yml   PostgreSQL para desarrollo; con `--profile app`, la app completa
 ```
 
 **Es un fork** de `No-Country-simulation/h1-04-java-react` (el repo del equipo). Todo se trabaja acá: los PR van contra `main` de `MatiasNicolasAcevedo/h1-04-java-react`, nunca contra el original.
@@ -47,13 +47,13 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 | Para | Comando (desde la raíz) |
 |---|---|
 | Setup completo | README → "Paso a paso" (no se duplica acá) |
-| Todo el entorno local | `./scripts/dev.sh` |
-| **Gate (antes de cada PR)** | `./scripts/verify.sh` (o `server` / `client`) |
+| Todo el entorno local | `./scripts/dev.sh` (apagar la base: `--down`) |
+| **Gate (antes de cada PR)** | `./scripts/verify.sh` (o `--server` / `--client`; logs en `.verify-logs/`) |
 | Un test del back | `cd server && ./mvnw -q test -Dtest='NombreTest#metodo'` |
 | Un test del front | `cd client && npx vitest run src/ruta/archivo.test.jsx` |
 | Lint del front | `cd client && npm run lint` |
 | Base de datos | `docker compose up -d --wait db` |
-| App completa en contenedores | `docker compose --profile app up -d --build` (existe desde T-020) |
+| App completa en contenedores | `docker compose --profile app up -d --build` (necesita los dos `.env`) |
 | E2E (levanta y apaga todo solo) | `./scripts/e2e.sh` (un proyecto: `--project=mobile`) |
 
 Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla, mirá `docs/STATUS.md` → Salud para saber si es esperable.

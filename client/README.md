@@ -41,7 +41,7 @@ El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por d
 **4. Verificar.**
 
 ```bash
-../scripts/verify.sh client
+../scripts/verify.sh --client
 ```
 
 Resultado esperado: `client: ✅ deps ✅ lint ✅ tests ✅ build` y `RESULT: ✅ PASS`.
