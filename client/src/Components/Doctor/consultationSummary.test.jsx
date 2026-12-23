@@ -72,15 +72,82 @@ const finishConsultation = async (notes) => {
 }
 
 const closeSummary = async () => {
-  await userEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Terminar' }))
+  expect(await screen.findByRole('heading', { name: 'Turnos' })).toBeInTheDocument()
+}
+
+const saveSummary = async () => {
+  await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+  await screen.findByText('Las notas quedaron guardadas en la historia clínica.')
   // The message closes by clicking outside of it
   await userEvent.click(screen.getByText('Listo!').closest('.fixed'))
   expect(await screen.findByRole('heading', { name: 'Turnos' })).toBeInTheDocument()
 }
 
 describe('summary of a consultation', () => {
+  let savedNotes
+
   beforeEach(() => {
-    server.use(http.get('*/v1/api/doctors/getAllDoctors', () => HttpResponse.json({ doctors: [] })))
+    savedNotes = []
+    server.use(
+      http.get('*/v1/api/doctors/getAllDoctors', () => HttpResponse.json({ doctors: [] })),
+      http.get('*/v1/api/doctors/getDoctorById/1', () =>
+        HttpResponse.json({ doctor: { workdays: ['MONDAY'], schedule: ['NINE_AM'], appointments: [] } })
+      ),
+      http.get('*/v1/api/patients/getPatientById/7', () => HttpResponse.json({ patient: { appointments: [] } })),
+      http.post('*/v1/api/appointments/createAppointment', () => HttpResponse.json({ message: 'ok' }, { status: 201 })),
+      http.put('*/v1/api/patients/addMedicalHistory/:id', async ({ params, request }) => {
+        savedNotes.push([params.id, (await request.json()).medicalHistoryEntry])
+        return HttpResponse.json({ patient: {} })
+      })
+    )
+  })
+
+  it('saves the notes in the medical history of the patient', async () => {
+    startConsultation()
+    await finishConsultation(' Presión normal ')
+
+    await saveSummary()
+
+    expect(savedNotes).toEqual([['7', 'Presión normal']])
+  })
+
+  it('does not save anything when there are no notes', async () => {
+    startConsultation()
+    await finishConsultation()
+
+    expect(screen.getByText('No escribiste notas en esta consulta.')).toBeInTheDocument()
+    await closeSummary()
+
+    expect(savedNotes).toEqual([])
+  })
+
+  it('does not say the notes were saved when they were not, and lets the doctor retry', async () => {
+    server.use(
+      http.put('*/v1/api/patients/addMedicalHistory/:id', () => new HttpResponse(null, { status: 500 }), { once: true })
+    )
+    startConsultation()
+    await finishConsultation('Presión normal')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos guardar las notas')
+    expect(screen.queryByText('Listo!')).not.toBeInTheDocument()
+    expect(screen.getByText('Presión normal')).toBeInTheDocument()
+
+    await saveSummary()
+    expect(savedNotes).toEqual([['7', 'Presión normal']])
+  })
+
+  it('asks to shorten notes longer than what the API accepts before leaving the consultation', async () => {
+    startConsultation()
+    await userEvent.click(await screen.findByRole('textbox'))
+    await userEvent.paste('a'.repeat(5001))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Finalizar consulta' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('no pueden superar los 5000 caracteres')
+    expect(screen.getByRole('textbox')).toHaveValue('a'.repeat(5001))
   })
 
   it('shows the patient of the consultation', async () => {
@@ -106,14 +173,17 @@ describe('summary of a consultation', () => {
     expect(await screen.findByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('link', { name: /Agendar turno/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Lunes' }))
+    await userEvent.click(screen.getByRole('button', { name: '9:00 AM' }))
     await userEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+    await userEvent.click((await screen.findByText('¡Turno agendado!')).closest('.fixed'))
     expect(await screen.findByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
   })
 
   it('does not show the notes of the previous patient', async () => {
     startConsultation()
     await finishConsultation('Presión normal')
-    await closeSummary()
+    await saveSummary()
 
     await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
     await finishConsultation()
@@ -125,7 +195,7 @@ describe('summary of a consultation', () => {
   it('does not mix the notes when jumping from one consultation to another', async () => {
     startConsultation()
     await finishConsultation('Presión normal')
-    await closeSummary()
+    await saveSummary()
     await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
     await userEvent.type(await screen.findByRole('textbox'), 'Dolor lumbar')
 
@@ -161,7 +231,7 @@ describe('summary of a consultation', () => {
   it('is forgotten when the doctor logs out', async () => {
     startConsultation()
     await finishConsultation('Presión normal')
-    await closeSummary()
+    await saveSummary()
 
     expect(screen.getByRole('status')).toHaveTextContent('Presión normal')
 

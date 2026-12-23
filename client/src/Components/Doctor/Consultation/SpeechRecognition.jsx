@@ -45,32 +45,31 @@ export default function SpeechRecognition() {
   const buttonText = listening ? "Escuchando..." : "Empezar.";
 
   return (
-    <>
-      {hasRecognitionSupport ? (
-        <div className='flex flex-col w-full'>
-          <div className='w-full flex flex-col p-5 bg-white rounded-xl boxCotent mb-4 mt-5'>
-            <h3 className='font-semibold'>Notas de la consulta</h3>
-            <textarea
-              value={text}
-              onChange={handleChange}
-              className='border-2 bg-white text-start rounded-xl resize-none mt-3 min-h-[15vh] mb-4'
-            ></textarea>
-          </div>
+    <div className='flex flex-col w-full'>
+      <div className='w-full flex flex-col p-5 bg-white rounded-xl boxCotent mb-4 mt-5'>
+        <label htmlFor='consultation-notes' className='font-semibold'>
+          Notas de la consulta
+        </label>
+        <textarea
+          id='consultation-notes'
+          value={text}
+          onChange={handleChange}
+          className='border-2 bg-white text-start rounded-xl resize-none mt-3 min-h-[15vh] mb-4'
+        ></textarea>
+      </div>
 
-          <div className='flex-col flex justify-center items-center'>
-            <button onClick={toggleListening}>
-              <img
-                className={`w-10 ${bgColor} p-2 rounded-full boxCotent mb-0`}
-                src={speak}
-                alt={buttonText}
-              />
-            </button>
-            <p>{buttonText}</p>
-          </div>
+      {hasRecognitionSupport && (
+        <div className='flex-col flex justify-center items-center'>
+          <button onClick={toggleListening}>
+            <img
+              className={`w-10 ${bgColor} p-2 rounded-full boxCotent mb-0`}
+              src={speak}
+              alt={buttonText}
+            />
+          </button>
+          <p>{buttonText}</p>
         </div>
-      ) : (
-        <h1>browser</h1>
       )}
-    </>
+    </div>
   );
 }

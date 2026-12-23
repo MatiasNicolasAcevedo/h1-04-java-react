@@ -5,12 +5,15 @@ import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import SpeechRecognition from "./SpeechRecognition";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import SuccesModal from "../../Modals/SucessModal";
+import Alert from "../../../helpers/atoms/Alert";
+import { MAX_HISTORY_ENTRY } from "../../../services/patientServices";
 import "./consultation.css";
 import { translateAppointmentType } from "../../../utils/hourMapping";
 import MainRecords from "../PatientRecords/MainRecords";
 
 const Consultation = () => {
   const [showVerificando, setShowVerificando] = useState(false);
+  const [error, setError] = useState(null);
 
   const location = useLocation();
   const { patient } = location.state || {}; // Access patient data from location state
@@ -19,6 +22,11 @@ const Consultation = () => {
   const { setNotes, setConsultationPatient, recognizedText } = useContext(DoctorContext);
 
   const handleSubmitNotes = () => {
+    // Checked here, where the notes can still be shortened
+    if (recognizedText.trim().length > MAX_HISTORY_ENTRY) {
+      setError(`Las notas no pueden superar los ${MAX_HISTORY_ENTRY} caracteres. Acortalas para continuar.`);
+      return;
+    }
     setNotes(recognizedText);
     setConsultationPatient(patient);
     navigate("/query-completion");
@@ -85,6 +93,7 @@ const Consultation = () => {
         <SpeechRecognition key={location.key} />
       </div>
       <div>
+        {error && <Alert type='error' message={error} />}
         <button className='start-consultation' onClick={handleSubmitNotes}>
           Finalizar consulta
         </button>
