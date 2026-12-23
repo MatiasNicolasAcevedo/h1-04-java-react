@@ -210,6 +210,7 @@ _Verificado el 2026-10-10 en Linux (Ubuntu 24.04) con Java 21.0.12, Node 22.22.0
 ## Tests y calidad
 
 - `./scripts/verify.sh` es el control único: build + lint + tests del back y del front (`./scripts/verify.sh server` o `client` para una sola parte).
+- `./scripts/e2e.sh` prueba la app completa en un navegador (Chromium), en tamaño escritorio y celular: levanta base, back y front, corre los tests y apaga todo. Necesita los puertos 8080 y 5173 libres, así que cerrá antes `dev.sh`. Si algo falla, el reporte queda en `e2e/playwright-report/index.html`.
 - Estrategia, herramientas y cómo correr un solo test: [docs/TESTING.md](docs/TESTING.md).
 
 ## Cómo se trabaja en el proyecto

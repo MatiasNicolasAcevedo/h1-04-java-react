@@ -21,7 +21,6 @@ _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 
 ### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
 _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
-- T-010 · P0 · M · 🧠 frontera · E2E Playwright + `scripts/e2e.sh` → [tarea](tasks/T-010-e2e-infrastructure.md)
 - T-020 · P0 · M · 🧠 frontera · Contenerizar la app completa y completar el harness → [tarea](tasks/T-020-containerize-full-app-and-complete-harness.md)
 
 ### Sin orden (no bloquean la cola)
@@ -83,9 +82,11 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
+- La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-028 · Sesión vencida, mensajes del login, botón Atrás y pantallas del doctor sin paciente · 2026-12-22 · [PR #27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27)
+- T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
 - T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
@@ -94,4 +95,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
 - T-012 · Dependabot para Maven, npm y GitHub Actions (falta que el dueño lo habilite) · 2026-12-22 · [PR #20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20)
 - T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)
-- T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)

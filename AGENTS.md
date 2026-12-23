@@ -8,7 +8,8 @@ Justina.io: MVP de hackatón para gestión médica de pacientes trasplantados (p
 ```
 server/   API REST Spring Boot (puerto 8080)        → server/AGENTS.md
 client/   SPA React + Vite (puerto 5173)             → client/AGENTS.md
-scripts/  verify.sh (gate) · dev.sh (entorno local)
+e2e/      tests de punta a punta (Playwright)
+scripts/  verify.sh (gate) · dev.sh (entorno local) · e2e.sh
 docs/     estado, tablero, tareas, specs, ADRs, auditorías, protocolos de agentes
 docker-compose.yml   solo PostgreSQL para desarrollo (app completa → T-020)
 ```
@@ -53,7 +54,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 | Lint del front | `cd client && npm run lint` |
 | Base de datos | `docker compose up -d --wait db` |
 | App completa en contenedores | `docker compose --profile app up -d --build` (existe desde T-020) |
-| E2E | `./scripts/e2e.sh` (existe desde T-010) |
+| E2E (levanta y apaga todo solo) | `./scripts/e2e.sh` (un proyecto: `--project=mobile`) |
 
 Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla, mirá `docs/STATUS.md` → Salud para saber si es esperable.
 
