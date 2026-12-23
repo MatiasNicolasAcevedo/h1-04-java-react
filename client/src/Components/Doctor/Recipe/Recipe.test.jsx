@@ -89,7 +89,7 @@ const prescription = {
   Dosis: '500\u00a0mg', // the space that a pasted text usually has
   Frecuencia: 'Cada 8 horas',
   Duración: '7 días',
-  'Indicaciones extras': 'Con las comidas',
+  'Indicaciones extras (opcional)': 'Con las comidas',
 }
 const savedPrescription = {
   medicationId: 5,
@@ -274,6 +274,16 @@ describe('prescription written by the doctor', () => {
     expect(await screen.findByText('¡Receta guardada!')).toBeInTheDocument()
   })
 
+  it('does not need extra indications', async () => {
+    renderAt('/doctorRecipe')
+    await fillIn({ Medicamento: 'Paracetamol', Dosis: '500 mg', Frecuencia: 'Cada 8 horas', Duración: '7 días', Tratamiento: 'Hipertensión' })
+    await review()
+    await sign()
+
+    expect(await screen.findByText('¡Receta guardada!')).toBeInTheDocument()
+    expect(requests).toContainEqual(['prescription', { ...savedPrescription, indications: 'Duración: 7 días.' }])
+  })
+
   it('offers only active medications and treatments, and shows what the treatment already has', async () => {
     renderAt('/doctorRecipe')
     await fillIn({ Tratamiento: 'Hipertensión' })
@@ -288,10 +298,10 @@ describe('prescription written by the doctor', () => {
     renderAt('/doctorRecipe')
     await screen.findByLabelText('Medicamento')
     await review()
-    expect(screen.getAllByText('Este campo es obligatorio')).toHaveLength(6)
+    expect(screen.getAllByText('Este campo es obligatorio')).toHaveLength(5)
 
     await fillIn({ ...newTreatment, Dosis: '500mg <1>', Frecuencia: '1 & 2', 'Nombre del tratamiento': '<Dolor>' })
-    await userEvent.click(screen.getByLabelText('Indicaciones extras'))
+    await userEvent.click(screen.getByLabelText('Indicaciones extras (opcional)'))
     await userEvent.paste('a'.repeat(255))
     await review()
 

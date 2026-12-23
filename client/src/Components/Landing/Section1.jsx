@@ -21,7 +21,7 @@ const Section1 = () => {
           <div className="flex flex-col justify-start items-start gap-6">
             <div className="flex flex-col">
               <div className="text-gray-600 text-sm font-normal pb-2 pl-1">
-                Un Aplicación que reinventa el futuro de la Salud
+                Una aplicación que reinventa el futuro de la Salud
               </div>
               <div className="w-[18rem] md:w-[22rem] text-teal-400 text-2xl md:text-4xl font-bold ">
                 JUSTINA IO: PENSADA PARA VOS

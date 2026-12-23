@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-057
+> Próximo ID libre: T-058
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -37,7 +37,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
 - Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
-- Borrar componentes sin uso: `DoctorCard`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
 - «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
@@ -78,15 +77,15 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Rate limiting del login · P2 · 🧠
 - JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
-- Partir `NewTurn.jsx` (994 líneas) y `Routers.jsx` · P2 · 🧠
-- El newsletter de la landing dice «Te has suscrito exitosamente» y no guarda el correo (`FooterLanding.jsx`) · P2 · 🧠
+- Partir `Routers.jsx` (441 líneas, casi todas repiten `PrivateRoute` y el menú de cada rol) · P3 · 🤖
+- Newsletter de la landing: guardar los correos (hoy dice «Próximamente») · P3 · 🧠
+- Si el navegador corta un pedido, el back lo registra como `ERROR Unexpected error`: tratar aparte `AsyncRequestNotUsableException` (`GlobalExceptionHandler`) · P3 · 🤖
 - Overflow horizontal de la landing en 768 px · P3 · 🤖
-- Lazy routes para bajar el bundle de 678 kB · P3 · 🤖
+- Lazy routes para bajar el bundle de 549 kB · P3 · 🤖
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
-- Nombres consistentes (`Pacient/`, `Weekk.jsx`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
 - Antes de volver a publicar (revisión del PR #31): con `CLIENT_URL` vacía el CORS rechaza todo sin avisar, y con barra final los emails enlazan a `//login`; `npm run build -- --mode staging` acepta la URL local de `client/.env`; `firebase.json` compila al desplegar y necesita `VITE_API_URL` exportada · P3 · 🧠
 - Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
@@ -98,6 +97,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
 - T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)
 - T-054 · Un doctor no ve el motivo de los turnos con otros doctores · 2026-12-23 · [PR #54](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/54)
@@ -107,4 +107,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
 - T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)
 - T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48)
-- T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)

@@ -26,4 +26,4 @@ Windows y macOS; envío real de emails y subida a Cloudinary (piden credenciales
 
 ## Resultado
 - PR: [#32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32) · Qué cambió: solo docs · Tests agregados: ninguno · Pendientes → T-011 (dueño), T-033, T-034, T-035
-- La versión se publica sobre el commit de este PR en `main`, según `CONTRIBUTING.md` §7.
+- **Reemplazado por [T-057](T-057-final-closure-review.md):** la versión nunca se publicó y ahora incluye todo hasta ese PR. Lo que se había previsto: la versión se publica sobre el commit de este PR en `main`, según `CONTRIBUTING.md` §7.
