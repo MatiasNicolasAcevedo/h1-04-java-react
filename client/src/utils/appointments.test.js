@@ -1,5 +1,5 @@
 import { fixToday } from '../test/fixedToday'
-import { freeHours, lastBookableDay } from './appointments'
+import { freeHours, lastBookableDay, nextAppointments } from './appointments'
 
 describe('free hours', () => {
   fixToday()
@@ -23,5 +23,20 @@ describe('free hours', () => {
     vi.setSystemTime(new Date(2028, 1, 29, 10))
 
     expect(lastBookableDay()).toBe('2029-02-28')
+  })
+})
+
+describe('next appointments', () => {
+  fixToday()
+
+  const appointment = (appointmentDate) => ({ appointmentDate, appointmentHour: 'NINE_AM', status: 'SCHEDULED' })
+  const dates = (appointments) => nextAppointments(appointments).map(({ appointmentDate }) => appointmentDate)
+
+  it('keep the one of today that already started, also when there is no other', () => {
+    vi.setSystemTime(new Date(2026, 11, 23, 18))
+
+    expect(dates([appointment('2026-12-23')])).toEqual(['2026-12-23'])
+    expect(dates([appointment('2026-12-28'), appointment('2026-12-23')])).toEqual(['2026-12-23', '2026-12-28'])
+    expect(dates([])).toEqual([])
   })
 })

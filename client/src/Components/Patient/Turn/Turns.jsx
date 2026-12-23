@@ -16,8 +16,7 @@ const Turns = ({ doctor, date, time, href, type, status, children }) => {
       </span>
       <div className='min-w-0 flex-1'>
         <p className='font-semibold text-gray-800'>
-          {date && `${formatLongDate(date)}, `}
-          {formatHour(time)}
+          {formatLongDate(date)}, {formatHour(time)}
         </p>
         <p className='text-gray-600'>{translateAppointmentType(type)}</p>
         <p className='text-sm text-gray-600'>Dr/a. {doctor}</p>
@@ -44,7 +43,7 @@ const Turns = ({ doctor, date, time, href, type, status, children }) => {
 
 Turns.propTypes = {
   doctor: PropTypes.string.isRequired,
-  date: PropTypes.string,
+  date: PropTypes.string.isRequired,
   time: PropTypes.string.isRequired,
   href: PropTypes.string,
   type: PropTypes.string,

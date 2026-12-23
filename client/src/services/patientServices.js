@@ -79,3 +79,16 @@ export const getRemovedPatientFiles = async (token, patientId) =>
 // Returns the restored study
 export const restorePatientFile = async (token, patientId, fileId) =>
   (await send(token, `patients/restoreFile/${patientId}/${fileId}`, { method: 'PUT' })).file;
+
+export const getTreatments = async (token, id) => (await getPatientById(token, id)).patient.treatments || [];
+
+// The prescriptions of every treatment, with its name
+export const getPrescriptions = async (token, id) =>
+  (await getTreatments(token, id)).flatMap((treatment) =>
+    (treatment.medicalPrescriptions || []).map((prescription) => ({
+      ...prescription,
+      treatmentName: treatment.treatmentName,
+      // A prescription of a treatment that ended is no longer in use either
+      active: prescription.active !== false && treatment.active !== false,
+    }))
+  );

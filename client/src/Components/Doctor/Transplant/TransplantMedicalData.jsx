@@ -1,5 +1,5 @@
 import img from "../../../Assets/Imgs/userProfileIMG.png";
-import RecordCard from "../PatientRecord/RecordCard";
+import RecordCard from "../../PatientRecord/RecordCard";
 import PatientBanner from "../PatientBanner/PatientBanner";
 import TransplantPage from "./TransplantPage";
 
