@@ -16,7 +16,7 @@ import java.util.Optional;
 public interface UserService extends UserDetailsService {
 
     @Transactional(readOnly = true)
-    UserResponseDTO findById(Long id) throws UsernameNotFoundException;
+    UserResponseDTO findById(Long id);
 
     @Transactional(readOnly = true)
     List<UserResponseDTO> getAllUsers();

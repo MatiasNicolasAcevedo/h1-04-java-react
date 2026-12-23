@@ -7,10 +7,13 @@ import io.justina.server.dtos.response.UpdateUserResponseDTO;
 import io.justina.server.dtos.response.UserResponseDTO;
 import io.justina.server.entities.Address;
 import io.justina.server.entities.Document;
+import io.justina.server.entities.Patient;
 import io.justina.server.entities.User;
 import io.justina.server.enumerations.DocumentType;
+import io.justina.server.exceptions.UserNotFoundException;
 import io.justina.server.helpers.ImageHelper;
 import io.justina.server.repositories.DocumentRepository;
+import io.justina.server.repositories.PatientRepository;
 import io.justina.server.repositories.UserRepository;
 import io.justina.server.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +36,9 @@ public class UserServiceImpl implements UserService {
     private UserRepository userRepository;
 
     @Autowired
+    private PatientRepository patientRepository;
+
+    @Autowired
     private DocumentRepository documentRepository;
 
     @Autowired
@@ -43,9 +49,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public UserResponseDTO findById(Long id) throws UsernameNotFoundException {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    public UserResponseDTO findById(Long id) {
+        User user = findUser(id);
         return mapUserToDTO(user);
     }
 
@@ -61,8 +66,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public UpdateUserResponseDTO updateUser(Long id, UpdateUserRequestDTO requestDTO) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
 
         updateUserFields(user, requestDTO);
 
@@ -79,8 +83,7 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void updatePassword(Long id, UpdatePasswordRequestDTO newPassword) {
         String password = newPassword.getNewPassword();
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
         user.setPassword(passwordEncoder.encode(password));
         userRepository.save(user);
     }
@@ -88,8 +91,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void updateEmail(Long id, String newEmail) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
         user.setEmail(newEmail);
         userRepository.save(user);
     }
@@ -97,8 +99,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void updateDocument(Long id, String documentType, String documentNumber) throws IllegalArgumentException {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
 
         if (documentType == null || !isValidDocumentType(DocumentType.valueOf(documentType))) {
             throw new IllegalArgumentException("Invalid document type.");
@@ -124,8 +125,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void addImages(Long id, List<MultipartFile> images) throws IOException {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
 
         for (MultipartFile image : images) {
             try {
@@ -141,16 +141,19 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void deleteUser(Long id) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        userRepository.delete(user);
+        User user = findUser(id);
+        Patient patient = patientRepository.findByUser(user);
+        if (patient != null) {
+            patientRepository.delete(patient); // Its record goes with it, and the user too: the patient owns the relation
+        } else {
+            userRepository.delete(user);
+        }
     }
 
     @Override
     @Transactional
     public void deactivateUser(Long id) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = findUser(id);
         user.setIsActive(false);
         user.setDeletedAt(LocalDate.now());
         userRepository.save(user);
@@ -178,6 +181,11 @@ public class UserServiceImpl implements UserService {
                         user.getPassword(),
                         user.getAuthorities()
                 ));
+    }
+
+    private User findUser(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 
     private UserResponseDTO mapUserToDTO(User user) {

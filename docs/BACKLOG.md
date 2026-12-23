@@ -12,7 +12,6 @@
 ## ✅ Listas (la cola)
 
 **Iteración 5: fallas funcionales que quedaban**
-- T-038 · P1 · S · 🧠 frontera · Borrar pacientes, error al subir imágenes y emails con «ñ» → [tarea](tasks/T-038-user-deletion-uploads-and-email-encoding.md)
 - T-039 · P1 · S · 🧠 frontera · Mostrar al paciente correcto en el resumen de la consulta → [tarea](tasks/T-039-patient-in-consultation-summary.md)
 
 _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos y Spring Boot 3.5): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
@@ -41,6 +40,7 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
 - Dos pedidos simultáneos pueden reservar el mismo horario: falta un índice único en la base (junto con Flyway) · P1 · 🧠
 - Borrar componentes sin uso: `DoctorCard`, `HomeLayout`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
+- «Nuevo turno»: si el doctor dejó de atender ese día con la pantalla abierta, el 409 dice que el horario está ocupado y vuelve a ofrecer horas del mismo día; avisarlo y pedir otro día · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
 - OWASP dependency-check en CI · P1 · 🧠
@@ -55,7 +55,8 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
 - Separar `AuthContext` de `DoctorContext`; cliente HTTP único · P2 · 🧠
 - Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
-- `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) y de `deleteUser` (admin) · P2 · 🤖
+- `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) · P2 · 🤖
+- Un archivo vacío en `addDocumentImages` guarda el texto «No hay imagen disponible» como si fuera la dirección de una imagen (`ImageHelper`) · P3 · 🤖
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
 - Impedir que se desactive al último admin · P2 · 🧠
@@ -81,6 +82,7 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
 - T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)
 - T-036 · Validación de recetas, 404 en tratamientos y recetas, y límite de 5000 caracteres por entrada · 2026-12-23 · [PR #36](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/36)
 - T-035 · Spring Boot 3.3 → 3.5 · 2026-12-23 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
@@ -90,4 +92,3 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
-- T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)

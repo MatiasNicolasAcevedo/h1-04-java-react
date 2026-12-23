@@ -10,6 +10,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class EmailService {
@@ -20,7 +21,7 @@ public class EmailService {
     public void sendHtmlEmail(String toEmail, String emailSubject, String emailBody) throws MessagingException {
         try {
             MimeMessage message = javaMailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, true);
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
             helper.setTo(toEmail);
             helper.setSubject(emailSubject);
             helper.setText(emailBody, true);

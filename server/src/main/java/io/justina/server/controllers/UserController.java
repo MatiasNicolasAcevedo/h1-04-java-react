@@ -11,6 +11,7 @@ import io.justina.server.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @RestController
 @PreAuthorize(UserController.ADMIN_ONLY)
 @RequestMapping("v1/api/users")
@@ -154,7 +156,8 @@ public class UserController {
             response.put("message", "User not found");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         } catch (RuntimeException e) {
-            response.put("message", e.getMessage());
+            log.error("Could not upload document images", e); // The detail stays here: it describes the server, not the request
+            response.put("message", "The images could not be uploaded");
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         } catch (Exception e) {
             response.put("message", "Internal server error");
