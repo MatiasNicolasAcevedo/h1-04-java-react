@@ -16,6 +16,11 @@ export default function SpeechRecognition() {
 
   const { setRecognizedText } = useContext(DoctorContext);
 
+  // The notes on screen start empty: forget the ones from the previous patient too
+  useEffect(() => {
+    setRecognizedText("");
+  }, [setRecognizedText]);
+
   useEffect(() => {
     if (recognizedText) {
       setText((prevText) => prevText + " " + recognizedText);

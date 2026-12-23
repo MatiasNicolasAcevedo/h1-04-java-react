@@ -16,10 +16,11 @@ const Consultation = () => {
   const { patient } = location.state || {}; // Access patient data from location state
 
   const navigate = useNavigate();
-  const { setNotes, recognizedText } = useContext(DoctorContext);
+  const { setNotes, setConsultationPatient, recognizedText } = useContext(DoctorContext);
 
   const handleSubmitNotes = () => {
     setNotes(recognizedText);
+    setConsultationPatient(patient);
     navigate("/query-completion");
   };
 
