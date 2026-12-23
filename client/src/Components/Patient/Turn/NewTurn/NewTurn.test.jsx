@@ -151,6 +151,28 @@ describe('NewTurn', () => {
     expect(requests).toBe(1)
   })
 
+  it('does not let the patient change the appointment while it is being saved', async () => {
+    const user = userEvent.setup()
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    apiAnswers()
+    server.use(
+      http.post('*/v1/api/appointments/createAppointment', async () => {
+        await pending
+        return HttpResponse.json({ message: 'ok' }, { status: 201 })
+      })
+    )
+    await chooseUntilDay(user)
+    await user.click(screen.getByText('9:00 AM'))
+    await user.click(screen.getByRole('button', { name: 'Confirmar turno' }))
+
+    expect(screen.getByLabelText('Profesional')).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: '10:00 AM' }))
+    answer()
+
+    expect(await screen.findByText('Te esperamos el lunes 28 de diciembre, 9:00 AM.')).toBeInTheDocument()
+  })
+
   it('warns when the hours cannot be loaded, and lets the patient retry', async () => {
     const user = userEvent.setup()
     apiAnswers()

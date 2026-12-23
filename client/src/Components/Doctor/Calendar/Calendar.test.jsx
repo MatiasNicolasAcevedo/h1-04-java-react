@@ -166,6 +166,26 @@ describe('next appointment chosen by the doctor', () => {
     expect(requests).toHaveLength(1)
   })
 
+  it('does not let the doctor change the appointment while it is being saved', async () => {
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    apiAnswers()
+    bookingAnswers(async () => {
+      await pending
+      return created()
+    })
+    openCalendar()
+    await choose(monday)
+    await choose('9:00 AM')
+    await choose('Agendar')
+
+    expect(screen.getByLabelText('Tipo de turno')).toBeDisabled()
+    await choose('10:00 AM')
+    answer()
+
+    expect(await screen.findByText('Ana Gómez: lunes 28 de diciembre, 9:00 AM')).toBeInTheDocument()
+  })
+
   it('asks for the hour again when the day changes', async () => {
     apiAnswers()
     openCalendar()

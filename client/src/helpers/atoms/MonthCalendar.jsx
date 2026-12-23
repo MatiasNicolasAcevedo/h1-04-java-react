@@ -53,7 +53,7 @@ const MonthCalendar = ({ theme, selected, onSelect, isEnabled, min, max }) => {
               aria-current={day === today() ? "date" : undefined}
               disabled={!enabled}
               onClick={() => onSelect(day)}
-              className={`w-10 h-10 mx-auto rounded-xl ${look} ${day === today() ? "underline font-bold" : ""}`}
+              className={`w-full max-w-10 h-10 mx-auto rounded-xl ${look} ${day === today() ? "underline font-bold" : ""}`}
             >
               {Number(day.slice(8))}
             </button>

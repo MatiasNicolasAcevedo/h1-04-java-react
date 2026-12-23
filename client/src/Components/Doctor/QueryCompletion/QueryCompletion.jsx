@@ -47,9 +47,9 @@ const QueryCompletion = () => {
     } catch (err) {
       console.error(err);
       if (err.status === 409) {
-        // The patient cancelled it meanwhile: the doctor can still finish
+        // It was cancelled or moved meanwhile: the doctor can still finish
         setCannotAttend(true);
-        setError("El turno figura como cancelado, así que no quedó como atendido. Tocá «Terminar» para salir.");
+        setError("El turno no quedó como atendido: puede que lo hayan cancelado o cambiado de fecha. Tocá «Terminar» para salir.");
       } else {
         setError("No pudimos marcar el turno como atendido. Probá de nuevo en unos minutos.");
       }

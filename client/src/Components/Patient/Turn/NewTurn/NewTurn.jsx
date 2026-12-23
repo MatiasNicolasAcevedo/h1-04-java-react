@@ -104,70 +104,73 @@ const NewTurn = () => {
     <div className='m-4 max-w-2xl md:mx-auto'>
       <PatientHeader text='Agendar un turno' color='#5A5555' />
 
-      <div className='flex flex-col gap-4 bg-purpleTransparent p-4 rounded-2xl text-purple'>
-        <SelectComponent
-          name='specialty'
-          label='Especialidad'
-          value={specialty}
-          onChange={(event) => {
-            setSpecialty(event.target.value);
-            setDoctorId("");
-            setError(null);
-          }}
-        >
-          {specialties.map((option) => (
-            <option key={option} value={option}>
-              {translateSpecialty(option)}
-            </option>
-          ))}
-        </SelectComponent>
-        <SelectComponent
-          name='doctor'
-          label='Profesional'
-          value={doctorId}
-          disabled={!specialty}
-          onChange={(event) => {
-            setDoctorId(event.target.value);
-            setError(null);
-          }}
-        >
-          {professionals
-            .filter((doctor) => doctor.specialties.includes(specialty))
-            .map((doctor) => (
-              <option key={doctor.doctorId} value={doctor.doctorId}>
-                {nameOf(doctor)}
-              </option>
-            ))}
-        </SelectComponent>
-        <SelectComponent
-          name='appointment-type'
-          label='Tipo de turno'
-          value={type}
-          onChange={(event) => setType(event.target.value)}
-        >
-          {appointmentTypes.map((option) => (
-            <option key={option} value={option}>
-              {translateAppointmentType(option)}
-            </option>
-          ))}
-        </SelectComponent>
-      </div>
-
-      <div className='mt-6'>
-        {doctorId && !availability && !loadFailed && <p className='text-center'>Cargando horarios...</p>}
-        {availability && (
-          <AppointmentPicker
-            theme='patient'
-            availability={availability}
-            date={slot.date}
-            hour={slot.hour}
-            onChange={(chosen) => {
-              setSlot(chosen);
+      {/* What is being booked cannot change until the API answers */}
+      <fieldset disabled={isSaving}>
+        <div className='flex flex-col gap-4 bg-purpleTransparent p-4 rounded-2xl text-purple'>
+          <SelectComponent
+            name='specialty'
+            label='Especialidad'
+            value={specialty}
+            onChange={(event) => {
+              setSpecialty(event.target.value);
+              setDoctorId("");
               setError(null);
             }}
-          />
-        )}
-      </div>
+          >
+            {specialties.map((option) => (
+              <option key={option} value={option}>
+                {translateSpecialty(option)}
+              </option>
+            ))}
+          </SelectComponent>
+          <SelectComponent
+            name='doctor'
+            label='Profesional'
+            value={doctorId}
+            disabled={!specialty}
+            onChange={(event) => {
+              setDoctorId(event.target.value);
+              setError(null);
+            }}
+          >
+            {professionals
+              .filter((doctor) => doctor.specialties.includes(specialty))
+              .map((doctor) => (
+                <option key={doctor.doctorId} value={doctor.doctorId}>
+                  {nameOf(doctor)}
+                </option>
+              ))}
+          </SelectComponent>
+          <SelectComponent
+            name='appointment-type'
+            label='Tipo de turno'
+            value={type}
+            onChange={(event) => setType(event.target.value)}
+          >
+            {appointmentTypes.map((option) => (
+              <option key={option} value={option}>
+                {translateAppointmentType(option)}
+              </option>
+            ))}
+          </SelectComponent>
+        </div>
+
+        <div className='mt-6'>
+          {doctorId && !availability && !loadFailed && <p className='text-center'>Cargando horarios...</p>}
+          {availability && (
+            <AppointmentPicker
+              theme='patient'
+              availability={availability}
+              date={slot.date}
+              hour={slot.hour}
+              onChange={(chosen) => {
+                setSlot(chosen);
+                setError(null);
+              }}
+            />
+          )}
+        </div>
+      </fieldset>
 
       {(error || loadFailed) && (
         <div className='mt-5'>

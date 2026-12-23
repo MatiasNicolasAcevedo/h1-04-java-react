@@ -95,7 +95,7 @@ export default function CalendarDoctor() {
       <h2 className='font-bold'>{patient.name}</h2>
 
       {doctor && (
-        <>
+        <fieldset disabled={isSaving} className='flex flex-col'>
           <label htmlFor='appointment-type' className='mt-5 font-medium'>
             Tipo de turno
           </label>
@@ -125,7 +125,7 @@ export default function CalendarDoctor() {
               }}
             />
           </div>
-        </>
+        </fieldset>
       )}
 
       {error && (

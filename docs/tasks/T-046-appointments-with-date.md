@@ -38,4 +38,4 @@ Cada turno tiene una fecha y un estado (pendiente, atendido o cancelado), y las 
 - `e2e.sh` elige una zona horaria en la que son las 3 de la mañana, para que los turnos de hoy se puedan reservar a cualquier hora del día en que corra. En los tests del front, `fixToday()` fija la fecha.
 
 ## Resultado
-- PR: [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46) · Qué cambió: los turnos tienen fecha y estado · Tests: 23 más en el back, 16 en el front y 1 E2E · Pendientes: agenda del admin, «Reagendar» y turnos de ejemplo (backlog)
+- PR: [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46) · Qué cambió: los turnos tienen fecha y estado · Tests: 23 más en el back, 23 en el front y 1 E2E · Pendientes: agenda del admin, «Reagendar» y turnos de ejemplo (backlog)

@@ -56,6 +56,8 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
 - Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P3 · 🤖
+- «Hoy» en las pantallas sale de la zona horaria del navegador y en la API, de `APP_TIME_ZONE`: desde otra zona se ofrecen horas que la API rechaza (`client/src/utils/dates.js`) · P3 · 🧠
+- Por la API, un paciente puede cancelar un turno pasado sin atender, que así desaparece de la agenda (las pantallas no lo ofrecen): decidir si se rechaza · P3 · 🧠
 - El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - «Reagendar» en «Pre-Consulta» todavía no hace nada (lo avisa) · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠

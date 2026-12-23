@@ -202,7 +202,7 @@ describe('summary of a consultation', () => {
     startConsultation()
     await finishConsultation()
     await userEvent.click(screen.getByRole('button', { name: 'Terminar' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('figura como cancelado')
+    expect(await screen.findByRole('alert')).toHaveTextContent('puede que lo hayan cancelado')
 
     await closeSummary()
   })
