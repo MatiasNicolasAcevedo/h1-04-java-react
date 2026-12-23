@@ -4,10 +4,10 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-042
+> Próximo ID libre: T-044
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-042 · P1 · M · 🧠 frontera · Spring Boot 3.5 → 4.2 → [tarea](tasks/T-042-spring-boot-4.md)
 
 ## ✅ Listas (la cola)
 
@@ -24,7 +24,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
 - Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
 - Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
-- Spring Boot 3.5 → 4.x con OpenRewrite; antes, reemplazar lo que ya está obsoleto en la 3.5: `AntPathRequestMatcher` (`SecurityConfig`), el constructor vacío de `DaoAuthenticationProvider` (`AppConfig`) y `@MockBean` (`IntegrationTest`) · P1 · 🧠 · [ADR 0003](adr/0003-upgrade-path-spring-boot.md)
 - Swagger UI no permite probar `addDocumentImages` ni `uploadFile`: no declaran `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
 - Test de `uploadFile` + `getPatientFiles`: guarda los bytes en la base, no usa Cloudinary y se prueba sin red · P2 · 🤖
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
