@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Estado hoy: back con infraestructura lista (418 tests, 75 % de líneas), front con infraestructura lista (38 tests, 21 % de líneas), E2E con infraestructura lista (4 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
+Estado hoy: back con infraestructura lista (427 tests, 76 % de líneas), front con infraestructura lista (38 tests, 21 % de líneas), E2E con infraestructura lista (4 tests, cada uno en escritorio y celular). Esta guía define cómo se construye la red.
 
 ## 1. Pirámide y herramientas
 
@@ -62,7 +62,7 @@ Estado hoy: back con infraestructura lista (418 tests, 75 % de líneas), front c
 | 2 | ✅ `AuthFlowIT` y `AuthorizationMatrixIT` |
 | 3 | 🟡 `InitialPasswordIT`: solo el alta por API |
 | 4 | 🟡 `AppointmentHoursIT` y `NewTurn.test.jsx`: falta de punta a punta |
-| 5 | 🟡 permisos y `doctorPagesWithoutPatient.test.jsx` (paciente correcto): falta guardar y leer → T-034 |
+| 5 | 🟡 permisos, `doctorPagesWithoutPatient.test.jsx` (paciente correcto) y `PatientRecordIT` (guardar y leer): falta de punta a punta |
 | 6 | 🟡 `TreatmentFlowIT`: falta de punta a punta |
 | 7 | ✅ `HealthCheckIT` y `AuthFlowIT`, que usan los usuarios del seed |
 
@@ -70,7 +70,7 @@ Estado hoy: back con infraestructura lista (418 tests, 75 % de líneas), front c
 1. ✅ T-001 — Back: JaCoCo con umbral de base (24 % de líneas), Testcontainers, `contextLoads` verde, primer `*IT`.
 2. ✅ T-006 — Front: Vitest + RTL + MSW, `npm test`, umbral de base (4 % de líneas), primer test de ejemplo.
 3. ✅ T-010 — E2E: Playwright + `scripts/e2e.sh` + job de CI, smoke del flujo 1. Los demás flujos copian `login.spec.js`.
-4. 🤖 Caracterización: T-015 (auth, hecha), T-033 (tratamientos, hecha), T-034 (ficha del paciente) y el resto en el backlog.
+4. 🤖 Caracterización: T-015 (auth, hecha), T-033 (tratamientos, hecha), T-034 (ficha del paciente, hecha) y el resto en el backlog.
 
 ## 8. Opcional (auditorías)
 Mutation testing puntual con PIT (back) o Stryker (front) sobre `services/` críticos, para medir si los tests detectan cambios de lógica.
