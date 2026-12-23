@@ -97,5 +97,4 @@ Convención: rutas con verbo (`/getAllDoctors`), respuestas `Map` con `message` 
 ## Arquitectura objetivo (resumen; decisiones en ADRs)
 - PostgreSQL como única base, con **Flyway** para el esquema y seed solo en perfil `dev`/`demo` ([ADR 0001](adr/0001-postgresql-as-only-database.md)).
 - Tests de integración con **Testcontainers** ([ADR 0002](adr/0002-testcontainers-postgresql-for-tests.md)).
-- Actualización Spring Boot 3.5 → 4.x (el paso 3.3 → 3.5 se hizo en T-035) protegida por la red de tests ([ADR 0003](adr/0003-upgrade-path-spring-boot.md)).
 - Errores con `ProblemDetail`.

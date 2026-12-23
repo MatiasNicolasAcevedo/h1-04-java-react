@@ -1,14 +1,14 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-043_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-042_
 
 ## En una línea
-MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 3.5.
+MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
 
 ## Foco
 - La fase P0 está cerrada y su versión es [`v0.1.0`](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/releases/tag/v0.1.0). Es un buen punto para pausar: no queda trabajo a medias.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para volver a publicar: [SETUP](SETUP.md#publicar-opcional).
-- **Próximo paso:** decidir si se pasa a Spring Boot 4 (decisión 8): la 3.5 ya no recibe parches gratuitos de seguridad · **ejecuta: 👤 dueño**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Acepto el ADR 0003, prepará la tarea de Spring Boot 4». Si preferís esperar: «Prepará la iteración 7 desde el backlog de `docs/BACKLOG.md`»; lo primero sería cargar estudios, porque hoy ninguna pantalla los sube.
+- **Próximo paso:** decidir si los turnos llevan fecha (decisión 11) · **ejecuta: 👤 dueño**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Acepto la decisión 11, prepará la tarea de turnos con fecha». Si preferís esperar: «Prepará la iteración 7 desde el backlog de `docs/BACKLOG.md`»; lo primero sería cargar estudios, porque hoy ninguna pantalla los sube.
 
 ## Salud
 | Check | Estado | Nota |
@@ -33,14 +33,14 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 5 | Historial del equipo | Copiar al fork las 2 ramas del original como tags (comandos en T-021): hoy la autoría de ~430 commits vive solo allá | nada |
 | 6 | Protección de `main` | Completar [T-011](tasks/T-011-owner-branch-protection.md): faltan squash único y marcar como requeridos `verify`, `e2e` y `conventional-title`. Hoy exige 1 aprobación, que no podés darte en tus propios PR: bajarla a 0 | nada |
 | 7 | Chatbot (`react-simple-chatbot`) | Quitarlo: está abandonado y arrastra vulnerabilidades | P1 |
-| 8 | ADR 0001, y ADR 0003 para Spring Boot 4 | Aceptar ambos. El paso a 3.5 del ADR 0003 ya se hizo (T-035): se tomó como incluido en tu autorización del 2026-12-23 de seguir con todo, sin una aprobación expresa. Si no lo querías, se revierte el PR #35 | Flyway (el 0001) y Spring Boot 4 (el 0003) |
+| 8 | ADR 0001 (PostgreSQL como única base) | Aceptarlo. El ADR 0003 ya está hecho: tu «continuar» del 2026-12-23 se tomó como un sí a Spring Boot 4. Si no lo querías, se revierte el PR #43 | Flyway |
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 | 11 | Turnos con fecha | Sumarles fecha y un estado «atendido»: hoy son «lunes a las 9», sin semana, y el horario queda ocupado hasta que alguien cancele el turno | la agenda real del doctor y del paciente |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-042 · el back pasó a Spring Boot 4.2.1, que vuelve a recibir parches de seguridad, con las mismas respuestas para el front · PR #43
 - 2026-12-23 · 🧠 Claude Code · implementó T-043 · «Medicación», «Tratamiento», «Estudios» y la historia clínica le muestran al doctor los datos del paciente; antes eran inventados · PR #42
 - 2026-12-23 · 🧠 Claude Code · implementó T-041 · la receta del doctor se guarda en un tratamiento del paciente; antes solo lo decía · PR #41
 - 2026-12-23 · 🧠 Claude Code · implementó T-040 · el doctor agenda el próximo turno y guarda las notas de verdad; antes el aviso de éxito era falso · PR #40
 - 2026-12-23 · 🧠 Claude Code · implementó T-039 · el resumen de la consulta muestra al paciente atendido y ya no las notas del anterior · PR #39
-- 2026-12-23 · 🧠 Claude Code · implementó T-038 · un admin puede borrar la cuenta de un paciente; los emails llegan bien con «ñ» y tildes; un usuario inexistente da 404 · PR #38
