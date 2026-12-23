@@ -119,7 +119,7 @@ test('the doctor moves an appointment to another date', async ({ page }) => {
     (await api('get', `appointments/getByDoctorId/${doctorId}`)).filter((a) => a.status === 'SCHEDULED')
   const before = await scheduled()
   await page.goto('/doctorPatient')
-  await page.getByRole('button', { name: /Pendiente/ }).first().click()
+  await page.getByRole('link', { name: /Pendiente/ }).first().click()
   await page.getByRole('button', { name: 'Reagendar' }).click()
   await page.getByRole('button', { name: 'Mes siguiente' }).click()
   const day = page.getByRole('button', { name: / de /, disabled: false }).last()
