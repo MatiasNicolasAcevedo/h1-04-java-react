@@ -26,6 +26,8 @@ export const DoctorProvider = ({ children }) => {
   const [recognizedText, setRecognizedText] = useState("");
   // Which visit to the consultation page recognizedText was written in
   const [draftKey, setDraftKey] = useState(null);
+  // Here and not in the page that saves, which can be left before the API answers
+  const [savingNotes, setSavingNotes] = useState(false);
 
   const login = (data) => {
     setSessionExpired(false);
@@ -106,6 +108,8 @@ export const DoctorProvider = ({ children }) => {
         recognizedText,
         draftKey,
         setDraftKey,
+        savingNotes,
+        setSavingNotes,
         fetchPatientById,
         fetchDoctorById,
       }}

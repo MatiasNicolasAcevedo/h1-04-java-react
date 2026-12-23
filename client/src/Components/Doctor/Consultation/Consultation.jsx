@@ -6,6 +6,7 @@ import SpeechRecognition from "./SpeechRecognition";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import SuccesModal from "../../Modals/SucessModal";
 import Alert from "../../../helpers/atoms/Alert";
+import Spinner from "../../../helpers/atoms/Spinner";
 import { MAX_HISTORY_ENTRY } from "../../../services/patientServices";
 import "./consultation.css";
 import { translateAppointmentType } from "../../../utils/hourMapping";
@@ -19,7 +20,7 @@ const Consultation = () => {
   const { patient } = location.state || {}; // Access patient data from location state
 
   const navigate = useNavigate();
-  const { setNotes, setConsultationPatient, recognizedText } = useContext(DoctorContext);
+  const { setNotes, setConsultationPatient, recognizedText, savingNotes } = useContext(DoctorContext);
 
   const handleSubmitNotes = () => {
     // Checked here, where the notes can still be shortened
@@ -34,6 +35,9 @@ const Consultation = () => {
 
   // Opened by its address, there is no patient to show
   if (!patient) return <Navigate to='/doctorPatient' replace />;
+
+  // Back here before the API answered: wait to know if the notes are still pending or already saved
+  if (savingNotes) return <Spinner />;
 
   return (
     <div className='consultation flex flex-col justify-between'>

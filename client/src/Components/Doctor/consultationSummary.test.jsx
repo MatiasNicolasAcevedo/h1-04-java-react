@@ -53,6 +53,7 @@ const startConsultation = () => {
     <DoctorProvider>
       <MemoryRouter initialEntries={[{ pathname: '/consultation', state: { patient: ana } }]}>
         <JumpToTheFirstPage />
+        <Link to='/consultation' state={{ patient: luis }}>Ir a la consulta de Luis</Link>
         <Routes>
           <Route path='/doctorPatient' element={<Appointments />} />
           <Route path='/consultation' element={<Consultation />} />
@@ -118,7 +119,7 @@ describe('summary of a consultation', () => {
     startConsultation()
     await finishConsultation()
 
-    expect(screen.getByText('No escribiste notas en esta consulta.')).toBeInTheDocument()
+    expect(screen.getByText('No hay notas para guardar.')).toBeInTheDocument()
     await closeSummary()
 
     expect(savedNotes).toEqual([])
@@ -188,6 +189,41 @@ describe('summary of a consultation', () => {
     expect(savedNotes).toEqual([['7', 'Presión normal y estable']])
 
     await userEvent.click(screen.getByRole('button', { name: 'Ir al principio' }))
+    expect(await screen.findByRole('textbox')).toHaveValue('')
+  })
+
+  it.each([
+    [200, '', 1],
+    [500, 'Presión normal', 0],
+  ])('waits for the answer when going back while saving (%i)', async (status, notesLeft, saves) => {
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    server.use(
+      http.put('*/v1/api/patients/addMedicalHistory/:id', async ({ request }) => {
+        await pending
+        if (status === 200) savedNotes.push(await request.json())
+        return HttpResponse.json({ patient: {} }, { status })
+      }, { once: true })
+    )
+    startConsultation()
+    await finishConsultation('Presión normal')
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+
+    await userEvent.click(screen.getByRole('button', { name: /Recomendaciones y recetas/ }))
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Finalizar consulta' })).not.toBeInTheDocument()
+    answer()
+
+    expect(await screen.findByRole('textbox')).toHaveValue(notesLeft)
+    expect(savedNotes).toHaveLength(saves)
+  })
+
+  it('does not show the unsaved notes of a patient in the consultation of another', async () => {
+    startConsultation()
+    await finishConsultation('Presión normal')
+
+    await userEvent.click(screen.getByRole('link', { name: 'Ir a la consulta de Luis' }))
+
     expect(await screen.findByRole('textbox')).toHaveValue('')
   })
 

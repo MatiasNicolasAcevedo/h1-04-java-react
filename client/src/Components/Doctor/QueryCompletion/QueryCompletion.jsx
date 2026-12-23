@@ -14,11 +14,11 @@ import "./queryCompletion.css";
 const QueryCompletion = () => {
   const [showPopUp, setShowPopUp] = useState(false);
   const [savedNotes, setSavedNotes] = useState(null);
-  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const { authData, notes, setNotes, setRecognizedText, consultationPatient: patient } = useContext(DoctorContext);
+  const { authData, notes, setNotes, setRecognizedText, savingNotes, setSavingNotes, consultationPatient: patient } =
+    useContext(DoctorContext);
 
   const hasNotes = notes.trim() !== "";
 
@@ -29,20 +29,19 @@ const QueryCompletion = () => {
     }
 
     setError(null);
-    setIsSaving(true);
+    setSavingNotes(true);
     try {
       await addMedicalHistory(authData.token, patient.id, notes.trim());
       setSavedNotes(notes);
-      // Coming back must not save them twice, nor touch the notes of another consultation
-      const forgetSaved = (current) => (current === notes ? "" : current);
-      setNotes(forgetSaved);
-      setRecognizedText(forgetSaved);
+      // Coming back must not save them twice. Nothing else can be written while saving: Consultation waits
+      setNotes("");
+      setRecognizedText("");
       setShowPopUp(true);
     } catch (err) {
       console.error(err);
       setError("No pudimos guardar las notas. Probá de nuevo en unos minutos.");
     } finally {
-      setIsSaving(false);
+      setSavingNotes(false);
     }
   };
 
@@ -73,13 +72,12 @@ const QueryCompletion = () => {
           <p>Resumen de la consulta</p>
           <div className='queryNotes bg-white min-h-36'>
             <h2>Notas...</h2>
-            <p>{savedNotes || notes || "No escribiste notas en esta consulta."}</p>
+            <p>{savedNotes || notes || "No hay notas para guardar."}</p>
           </div>
         </section>
       </div>
       <div>
-        {/* Leaving in the middle of saving could end up saving the notes twice */}
-        <section className={`footer-query-buttons ${isSaving ? "invisible" : ""}`}>
+        <section className='footer-query-buttons'>
           <Link to='/doctorCalendar' className='B'>
             <img src={agendarTurno} alt='AgendarTurno' />
             Agendar turno
@@ -98,9 +96,9 @@ const QueryCompletion = () => {
         <button
           className='start-consultation'
           onClick={handleFinish}
-          disabled={isSaving}
+          disabled={savingNotes}
         >
-          {isSaving ? "Guardando..." : hasNotes ? "Guardar notas y terminar" : "Terminar"}
+          {savingNotes ? "Guardando..." : hasNotes ? "Guardar notas y terminar" : "Terminar"}
         </button>
       </div>
       <SuccesModal
