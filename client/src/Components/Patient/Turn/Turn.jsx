@@ -1,5 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { getAppointmentById, deactivateAppointment } from "../../../services/appointmentService";
+import { activeAppointments } from "../../../utils/appointments";
+import Alert from "../../../helpers/atoms/Alert";
 import DoctorContext from "../../../context/DoctorContext";
 import Turns from "./Turns.jsx";
 import checkImgError from "../../../Assets/Imgs/checkImgError.svg";
@@ -13,6 +15,7 @@ const Turn = () => {
   const [showCancellationSuccessModal, setShowCancellationSuccessModal] = useState(false);
   const [turnCancellation, setTurnCancellation] = useState(null);
   const [showVerificando, setShowVerificando] = useState(false);
+  const [error, setError] = useState(null);
 
   const { authData } = useContext(DoctorContext);
 
@@ -23,10 +26,11 @@ const Turn = () => {
           authData.token,
           authData.id
         );
-        setDataAppointments(datAppointment);
+        setDataAppointments(activeAppointments(datAppointment));
+        setError(null);
       } catch (error) {
         console.error(error);
-        throw new Error("Failed to fetch appointments");
+        setError("No pudimos cargar tus turnos. Probá de nuevo en unos minutos.");
       }
     };
     
@@ -59,10 +63,12 @@ const Turn = () => {
       setDataAppointments((prev) =>
         prev.filter((_, index) => index !== cancelModalIndex)
       );
+      setError(null);
       setTurnCancellation(cancelModalIndex);
       openCancellationSuccessModal();
     } catch (error) {
       console.error("Error canceling appointment:", error);
+      setError("No pudimos cancelar el turno. Probá de nuevo en unos minutos.");
     } finally {
       closeCancelModal();
     }
@@ -73,6 +79,7 @@ const Turn = () => {
     <section className='m-4'>
       <PatientHeader text="Turnos" color="#5A5555"  />
       
+      {error && <Alert type='error' message={error} />}
       {dataAppointments.length > 0 ? (
         dataAppointments.map((dataAppoint, index) => (
           <div key={index} className='mb-5 '>
@@ -103,7 +110,7 @@ const Turn = () => {
           </div>
         ))
       ) : (
-        <h1>No se encontraron citas</h1>
+        !error && <h1>No se encontraron citas</h1>
       )}
 
       {/* Cancel Confirmation Modal */}
