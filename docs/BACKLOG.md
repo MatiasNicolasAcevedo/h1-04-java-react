@@ -7,13 +7,12 @@
 > Próximo ID libre: T-036
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-033 · P1 · S · 🤖 gratuito · Tests de tratamientos y recetas → [tarea](tasks/T-033-treatment-characterization-tests.md)
 
 ## ✅ Listas (la cola)
 
 ### Iteración 4 · Red de tests para actualizar sin miedo
 _Al terminar: los flujos médicos tienen tests y el back corre en Spring Boot 3.5. Abre la fase P1._
-- T-033 · P1 · S · 🤖 gratuito · Tests de tratamientos y recetas → [tarea](tasks/T-033-treatment-characterization-tests.md)
 - T-034 · P1 · S · 🤖 gratuito · Tests de la ficha y la historia clínica → [tarea](tasks/T-034-patient-record-characterization-tests.md)
 - T-035 · P1 · M · 🧠 frontera · Spring Boot 3.3 → 3.5 (antes, el dueño acepta el ADR 0003: decisión 8 de STATUS) → [tarea](tasks/T-035-spring-boot-3-5.md)
 

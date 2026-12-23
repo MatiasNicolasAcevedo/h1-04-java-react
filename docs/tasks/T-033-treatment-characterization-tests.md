@@ -1,5 +1,5 @@
 # T-033 · Add characterization tests for treatments and prescriptions
-- Estado: Lista · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En curso · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P1 Actualizar
 - Rama: `test/T-033-treatment-characterization-tests` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: docs/TESTING.md §4
 - Revisa: 🤖 agente gratuito (chat nuevo)
