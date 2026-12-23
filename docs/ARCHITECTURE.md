@@ -9,7 +9,6 @@ flowchart LR
   S -- JPA/Hibernate --> DB[(PostgreSQL 16)]
   S -- SMTP --> M[Gmail]
   S -- SDK --> CL[Cloudinary<br/>imágenes]
-  C -. íconos en runtime .-> IC[api.iconify.design]
   S -. ping cada 14 min, solo si está habilitado .-> S
 ```
 
