@@ -39,7 +39,7 @@ hint() {
     echo "  💡 This JDK is too old: use Java 21 (sdk env install; see README → Prerrequisitos)."
   elif grep -q 'Could not find a valid Docker environment' "$1"; then
     echo "  💡 The tests need Docker running (they start their own PostgreSQL)."
-  elif grep -qE '429|Too Many Requests' "$1"; then
+  elif grep -qE 'Too Many Requests|status(Code| code)?:? 429' "$1"; then
     echo "  💡 A download was rate limited: retry later (see docs/SETUP.md → Claude Code en la nube)."
   fi
 }

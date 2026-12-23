@@ -7,7 +7,7 @@
 > Próximo ID libre: T-028
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-020 · P0 · M · 🧠 frontera · Contenerizar la app completa y completar el harness → [tarea](tasks/T-020-containerize-full-app-and-complete-harness.md) · PR en draft
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -21,6 +21,7 @@ _Al terminar: `./scripts/verify.sh` pasa y cada PR se controla solo en GitHub._
 
 ### Iteración 3 · Datos protegidos por rol → release `v0.1.0`
 _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fase P0._
+- (tareas completas; falta publicar la versión `v0.1.0`)
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -87,8 +88,11 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - `PrivateRoute.jsx`: `<Navigate to='/' />` sin `replace`; el botón «Atrás» vuelve a la página privada y rebota otra vez a `/` · P2 · 🤖
 - `DoctorContext.jsx`: borrar la copia vieja del componente, comentada al final · P3 · 🤖
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
+- `Appointments.jsx:119`: en 375 px, los turnos con nombres largos se salen de su tarjeta, que tiene alto fijo · P2 · 🤖
+- Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
 - T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
@@ -98,4 +102,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-015 · Tests de caracterización de login y endpoints protegidos · 2026-12-22 · [PR #19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19)
 - T-012 · Dependabot para Maven, npm y GitHub Actions (falta que el dueño lo habilite) · 2026-12-22 · [PR #20](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/20)
 - T-007 · CI con `verify.sh` y control del título de los PR arreglado · 2026-12-22 · [PR #18](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/18)
-- T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)
