@@ -32,4 +32,4 @@ Entrar es claro desde la primera pantalla, y quien llega a una dirección que no
 - `ButtonComponent` armaba la clase del color con texto (`bg-${theme}`), y Tailwind no genera clases que no lee completas.
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: ingreso y página no encontrada claros · Tests: 5 más en el front · Pendientes: recuperar la contraseña (backlog)
+- PR: [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56) · Qué cambió: ingreso y página no encontrada claros · Tests: 5 más en el front · Pendientes: recuperar la contraseña (backlog)
