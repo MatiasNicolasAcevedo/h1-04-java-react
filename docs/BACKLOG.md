@@ -11,10 +11,9 @@
 
 ## ✅ Listas (la cola)
 
-**Iteración 5: fallas funcionales que quedaban**
-- T-039 · P1 · S · 🧠 frontera · Mostrar al paciente correcto en el resumen de la consulta → [tarea](tasks/T-039-patient-in-consultation-summary.md)
+- (vacío: hay que preparar la iteración 6 desde el backlog)
 
-_Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos y Spring Boot 3.5): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
+_Las iteraciones 1 a 5 están completas (la 5 corrigió las fallas funcionales chicas que quedaban): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -59,7 +58,8 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - Un archivo vacío en `addDocumentImages` guarda el texto «No hay imagen disponible» como si fuera la dirección de una imagen (`ImageHelper`) · P3 · 🤖
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
 - El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
-- Impedir que se desactive al último admin · P2 · 🧠
+- Impedir que se desactive o se borre (`deleteUser`) al último admin · P2 · 🧠
+- Al borrar un usuario, las fotos de su documento quedan en Cloudinary · P2 · 🧠
 - `addDocumentImages` con 51 imágenes o más da 413: Tomcat limita a 50 las partes de un envío (desde T-035). Avisarlo con un mensaje claro o subir el límite · P3 · 🤖
 - `verify.sh` puede contar de más si un log guardado en los reportes contiene `<testcase ` (solo afecta el número que muestra) · P3 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
@@ -91,4 +91,3 @@ _Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos
 - T-032 · Cierre de la fase P0 y versión `v0.1.0` · 2026-12-23 · [PR #32](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/32)
 - T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
-- T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)

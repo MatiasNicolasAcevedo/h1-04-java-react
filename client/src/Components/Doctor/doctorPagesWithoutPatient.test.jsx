@@ -7,6 +7,7 @@ import { server } from '../../test/msw/server'
 import Consultation from './Consultation/Consultation'
 import MedicalHistory from './PatientRecord/MedicalHistory/MedicalHistory'
 import PatientRecords from './PatientRecords/PatientRecords'
+import QueryCompletion from './QueryCompletion/QueryCompletion'
 import PreviousConsultation from './PreviousConsultation/PreviousConsultation'
 
 const patient = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', date: 'MONDAY', time: 'NINE_AM', image: 'ana.png' }
@@ -20,6 +21,7 @@ const renderPage = (path, state) => {
           <Route path='/doctorPatient' element={<h1>Turnos</h1>} />
           <Route path='/patientLists' element={<h1>Pacientes</h1>} />
           <Route path='/consultation' element={<Consultation />} />
+          <Route path='/query-completion' element={<QueryCompletion />} />
           <Route path='/previous-consultation' element={<PreviousConsultation />} />
           <Route path='/patientRecord' element={<PatientRecords />} />
           <Route path='/medicalHistory' element={<MedicalHistory />} />
@@ -47,6 +49,7 @@ describe('doctor pages that need a patient', () => {
   it.each([
     ['/consultation', 'Turnos'],
     ['/previous-consultation', 'Turnos'],
+    ['/query-completion', 'Turnos'],
     ['/patientRecord', 'Pacientes'],
     ['/medicalHistory', 'Pacientes'],
   ])('%s without a patient goes to the list to choose one', async (path, list) => {

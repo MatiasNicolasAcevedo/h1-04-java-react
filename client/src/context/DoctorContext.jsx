@@ -20,6 +20,7 @@ export const DoctorProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notes, setNotes] = useState("");
+  const [consultationPatient, setConsultationPatient] = useState(null);
   const [authData, setAuthData] = useState(readStoredAuthData);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [recognizedText, setRecognizedText] = useState("");
@@ -32,6 +33,10 @@ export const DoctorProvider = ({ children }) => {
 
   const logout = () => {
     setAuthData(null);
+    // The next person to log in must not see the last consultation
+    setNotes("");
+    setRecognizedText("");
+    setConsultationPatient(null);
     localStorage.removeItem("authData");
   };
 
@@ -92,6 +97,8 @@ export const DoctorProvider = ({ children }) => {
         logout,
         notes,
         setNotes,
+        consultationPatient,
+        setConsultationPatient,
         setRecognizedText,
         recognizedText,
         fetchPatientById,

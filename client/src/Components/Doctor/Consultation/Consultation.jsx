@@ -16,10 +16,11 @@ const Consultation = () => {
   const { patient } = location.state || {}; // Access patient data from location state
 
   const navigate = useNavigate();
-  const { setNotes, recognizedText } = useContext(DoctorContext);
+  const { setNotes, setConsultationPatient, recognizedText } = useContext(DoctorContext);
 
   const handleSubmitNotes = () => {
     setNotes(recognizedText);
+    setConsultationPatient(patient);
     navigate("/query-completion");
   };
 
@@ -80,7 +81,8 @@ const Consultation = () => {
         </button>
       </section> */}
         <MainRecords patient={patient} />
-        <SpeechRecognition />
+        {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
+        <SpeechRecognition key={location.key} />
       </div>
       <div>
         <button className='start-consultation' onClick={handleSubmitNotes}>

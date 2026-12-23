@@ -1,18 +1,19 @@
 import { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import profileDoctor from "../../../Assets/Imgs/profileDoctor.png";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
 import SuccesModal from "../../Modals/SucessModal";
 import agendarTurno from "../../../Assets/Imgs/agendarTurno.svg";
 import agregarReceta from "../../../Assets/Imgs/agregarReceta.svg";
+import { translateAppointmentType } from "../../../utils/hourMapping";
 import "./queryCompletion.css";
 
 const QueryCompletion = () => {
   const [showPopUp, setShowPopUp] = useState(false);
   const navigate = useNavigate();
 
-  const { notes } = useContext(DoctorContext);
+  const { notes, consultationPatient: patient } = useContext(DoctorContext);
 
   const handlePopUp = () => {
     setShowPopUp(true);
@@ -23,6 +24,9 @@ const QueryCompletion = () => {
     navigate("/doctorPatient");
   };
 
+  // Opened by its address or after a reload, there is no consultation to show
+  if (!patient) return <Navigate to='/doctorPatient' replace />;
+
   return (
     <div className=' query-completion flex flex-col justify-between h-full'>
       <div>
@@ -30,11 +34,11 @@ const QueryCompletion = () => {
 
         <section className='header'>
           <div>
-            <img src={profileDoctor} alt='Laura Gomez' />
+            <img src={patient.image || profileDoctor} alt={patient.name} />
           </div>
           <div className='detailsHeader'>
-            <h2>Laura Gomez</h2>
-            <p>Consulta por control</p>
+            <h2>{patient.name}</h2>
+            <p>{translateAppointmentType(patient.description)}</p>
           </div>
         </section>
 
