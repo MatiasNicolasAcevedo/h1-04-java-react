@@ -20,6 +20,17 @@ const Studies = ({ patientId, saved }) => {
   const [openForm, setOpenForm] = useState(null);
   const [notice, setNotice] = useState(null);
   const [showsRemoved, setShowsRemoved] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
+
+  // One change at a time: opening or closing something else would hide the result of the one in progress
+  const change = async (task) => {
+    setIsBusy(true);
+    try {
+      return await task();
+    } finally {
+      setIsBusy(false);
+    }
+  };
 
   const open = (form) => {
     setNotice(null);
@@ -42,7 +53,7 @@ const Studies = ({ patientId, saved }) => {
     <>
       {openForm === NEW ? (
         <StudyForm
-          save={(study) => uploadPatientFile(authData.token, patientId, study)}
+          save={(study) => change(() => uploadPatientFile(authData.token, patientId, study))}
           onSaved={(study) => {
             put(study, `«${study.name}» quedó guardado en la ficha del paciente.`);
             setOpenForm(null);
@@ -52,6 +63,7 @@ const Studies = ({ patientId, saved }) => {
       ) : (
         <button
           onClick={() => open(NEW)}
+          disabled={isBusy}
           className='w-full bg-blueColorClear font-semibold rounded-[10px] py-2 mb-5 text-white'
         >
           Cargar estudio
@@ -67,7 +79,7 @@ const Studies = ({ patientId, saved }) => {
           <StudyForm
             key={study.id}
             study={study}
-            save={(details) => updatePatientFile(authData.token, patientId, study.id, details)}
+            save={(details) => change(() => updatePatientFile(authData.token, patientId, study.id, details))}
             onSaved={(corrected) => {
               put(corrected, `Los datos de «${corrected.name}» quedaron corregidos.`);
               setOpenForm(null);
@@ -79,6 +91,8 @@ const Studies = ({ patientId, saved }) => {
             key={study.id}
             patientId={patientId}
             study={study}
+            change={change}
+            isBusy={isBusy}
             onEdit={() => open(study.id)}
             onRemoved={handleRemoved}
           />
@@ -87,6 +101,7 @@ const Studies = ({ patientId, saved }) => {
       {studies.length === 0 && <p>La ficha de este paciente no tiene estudios cargados.</p>}
       <button
         onClick={() => setShowsRemoved(!showsRemoved)}
+        disabled={isBusy}
         aria-expanded={showsRemoved}
         className='text-blueColor font-bold mt-5'
       >
@@ -95,6 +110,8 @@ const Studies = ({ patientId, saved }) => {
       {showsRemoved && (
         <RemovedStudies
           patientId={patientId}
+          change={change}
+          isBusy={isBusy}
           onRestored={(study) => put(study, `«${study.name}» volvió a la ficha del paciente.`)}
         />
       )}

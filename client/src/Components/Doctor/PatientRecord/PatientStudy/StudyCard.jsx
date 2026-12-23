@@ -11,7 +11,8 @@ import { NOT_IN_RECORD } from "./StudyForm";
 
 const linkStyle = "text-blueColor font-bold";
 
-const StudyCard = ({ patientId, study, onEdit, onRemoved }) => {
+// `change` runs a change to the studies, and `isBusy` says that there is one in progress
+const StudyCard = ({ patientId, study, change, isBusy, onEdit, onRemoved }) => {
   const { authData } = useContext(DoctorContext);
   const [working, setWorking] = useState(null);
   const [failure, setFailure] = useState(null);
@@ -44,7 +45,7 @@ const StudyCard = ({ patientId, study, onEdit, onRemoved }) => {
   const handleRemove = async () => {
     const removed = await run(
       "remove",
-      () => removePatientFile(authData.token, patientId, id),
+      () => change(() => removePatientFile(authData.token, patientId, id)),
       "No pudimos quitar el estudio. Probá de nuevo en unos minutos."
     );
     if (removed) onRemoved(study);
@@ -57,10 +58,10 @@ const StudyCard = ({ patientId, study, onEdit, onRemoved }) => {
         <button onClick={handleDownload} disabled={!!working} aria-label={`Descargar ${name}`} className={linkStyle}>
           {working === "download" ? "Descargando..." : "Descargar"}
         </button>
-        <button onClick={onEdit} disabled={!!working} aria-label={`Corregir ${name}`} className={linkStyle}>
+        <button onClick={onEdit} disabled={isBusy || !!working} aria-label={`Corregir ${name}`} className={linkStyle}>
           Corregir
         </button>
-        <button onClick={handleRemove} disabled={!!working} aria-label={`Quitar ${name}`} className={linkStyle}>
+        <button onClick={handleRemove} disabled={isBusy || !!working} aria-label={`Quitar ${name}`} className={linkStyle}>
           {working === "remove" ? "Quitando..." : "Quitar"}
         </button>
       </div>
@@ -72,6 +73,8 @@ const StudyCard = ({ patientId, study, onEdit, onRemoved }) => {
 StudyCard.propTypes = {
   patientId: PropTypes.number.isRequired,
   study: studyShape.isRequired,
+  change: PropTypes.func.isRequired,
+  isBusy: PropTypes.bool.isRequired,
   onEdit: PropTypes.func.isRequired,
   onRemoved: PropTypes.func.isRequired,
 };

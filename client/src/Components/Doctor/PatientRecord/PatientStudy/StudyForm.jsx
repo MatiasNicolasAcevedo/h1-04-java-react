@@ -42,7 +42,7 @@ const validate = ({ file, name, date, type }, isNew) => {
 };
 
 const failureMessage = (status, isNew) => {
-  if (status === 404) return NOT_IN_RECORD;
+  if (!isNew && status === 404) return NOT_IN_RECORD;
   if (!isNew) return "No pudimos guardar los cambios. Probá de nuevo en unos minutos.";
   // Without an answer the study may be saved: trying again could add it twice
   if (!status)

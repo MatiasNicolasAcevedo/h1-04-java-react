@@ -46,6 +46,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
 - Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
 - Test con servidor real del límite de subida (10 MB → 200, un byte más → 413); hoy se comprobó a mano · P3 · 🤖
+- La API acepta un número donde va una opción (`"type": 0` en `updateFile` se guarda como `LABORATORY`): evaluar rechazarlo en todos los enums · P3 · 🤖
 - `StudyForm.jsx` rechaza un PDF válido si el navegador no informa su tipo (`file.type` vacío) · P3 · 🤖
 - Quien use la API directo con archivos mucho más grandes que el límite puede no ver el 413: evaluar `server.tomcat.max-swallow-size` · P3 · 🧠
 - Corregir un estudio reemplaza los datos anteriores sin dejar registro, y restaurarlo borra quién lo había quitado: evaluar un historial de cambios de la ficha · P2 · 🧠

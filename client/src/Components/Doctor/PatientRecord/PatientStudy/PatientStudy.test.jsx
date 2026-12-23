@@ -118,6 +118,7 @@ describe('studies of the patient, seen by the doctor', () => {
     [415, 'El archivo tiene que ser un PDF o una imagen PNG o JPG'],
     [413, 'El archivo no puede superar los 10 MB'],
     [500, 'No pudimos cargar el estudio. Probá de nuevo en unos minutos.'],
+    [404, 'No pudimos cargar el estudio. Probá de nuevo en unos minutos.'],
     ['no answer', /No pudimos confirmar si el estudio se cargó/],
   ])('says what happened after %s, and keeps the form to try again', async (status, message) => {
     server.use(
@@ -259,6 +260,61 @@ describe('studies of the patient, seen by the doctor', () => {
       await userEvent.click(await screen.findByRole('button', { name: 'Restaurar Tórax' }))
       expect(await screen.findByRole('alert')).toHaveTextContent(message)
       expect(titles()).toEqual(['Hemograma', 'Tórax'])
+    })
+
+    // What opens or closes something else would take away the form or card that has to tell the result
+    it.each([
+      ['adding', 'Cargar estudio', async () => { await fillForm(); await save() }],
+      ['correcting', 'Corregir Hemograma', async () => { await click('Corregir Hemograma'); await click('Guardar cambios') }],
+      ['removing', null, () => click('Quitar Hemograma')],
+      ['restoring', null, () => click('Restaurar Vieja')],
+    ])('blocks the other changes while %s, and then says that it failed', async (_, opener, start) => {
+      let answer
+      const slowFailure = () =>
+        new Promise((resolve) => {
+          answer = () => resolve(HttpResponse.json({}, { status: 500 }))
+        })
+      server.use(
+        http.post(uploadUrl, slowFailure),
+        http.put('*/v1/api/patients/updateFile/7/1', slowFailure),
+        http.delete('*/v1/api/patients/removeFile/7/1', slowFailure),
+        http.put('*/v1/api/patients/restoreFile/7/9', slowFailure),
+        http.get('*/v1/api/patients/getRemovedFiles/7', () =>
+          HttpResponse.json({ files: [{ ...removed, id: 9, name: 'Vieja' }] })
+        )
+      )
+      await renderPage([bloodTest, xRay])
+      await click('Ver estudios quitados')
+      await screen.findByText('Vieja')
+      const others = ['Cargar estudio', 'Corregir Tórax', 'Quitar Tórax', 'Ocultar estudios quitados', 'Restaurar Vieja']
+        .filter((name) => name !== opener)
+
+      await start()
+      await vi.waitFor(() => expect(answer).toBeDefined())
+      for (const name of others) expect(screen.getByRole('button', { name })).toBeDisabled()
+      answer()
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(/^No pudimos/)
+      for (const name of others) expect(screen.getByRole('button', { name })).toBeEnabled()
+    })
+
+    it('shows the new list of removed studies after another one is removed', async () => {
+      const removedNow = []
+      server.use(
+        http.get('*/v1/api/patients/getRemovedFiles/7', () => HttpResponse.json({ files: removedNow })),
+        http.delete('*/v1/api/patients/removeFile/7/2', () => {
+          removedNow.push(removed)
+          return HttpResponse.json({})
+        })
+      )
+      await renderPage([xRay])
+      await click('Ver estudios quitados')
+      await screen.findByText('No hay estudios quitados.')
+
+      await click('Quitar Tórax')
+      await userEvent.click(await screen.findByRole('button', { name: 'Ver estudios quitados' }))
+
+      expect(await screen.findByRole('button', { name: 'Restaurar Tórax' })).toBeInTheDocument()
     })
 
     it('says when the removed studies cannot be loaded, and can try again', async () => {

@@ -7,8 +7,9 @@ import { formatDate, localDay } from "../../../../utils/dates";
 import RecordCard from "../RecordCard";
 import StudyDetails from "./StudyDetails";
 
-// Loaded only when the doctor opens it: almost nobody needs it
-const RemovedStudies = ({ patientId, onRestored }) => {
+// Loaded only when the doctor opens it: almost nobody needs it.
+// `change` runs a change to the studies, and `isBusy` says that there is one in progress
+const RemovedStudies = ({ patientId, change, isBusy, onRestored }) => {
   const { authData } = useContext(DoctorContext);
   const [studies, setStudies] = useState(null);
   const [failure, setFailure] = useState(null);
@@ -33,7 +34,7 @@ const RemovedStudies = ({ patientId, onRestored }) => {
     setRestoring(id);
     setFailure(null);
     try {
-      const restored = await restorePatientFile(token, patientId, id);
+      const restored = await change(() => restorePatientFile(token, patientId, id));
       setStudies((current) => current.filter((study) => study.id !== id));
       onRestored(restored);
     } catch (error) {
@@ -65,7 +66,7 @@ const RemovedStudies = ({ patientId, onRestored }) => {
           </p>
           <button
             onClick={() => handleRestore(study.id)}
-            disabled={restoring !== null}
+            disabled={isBusy}
             aria-label={`Restaurar ${study.name}`}
             className='text-blueColor font-bold mt-2'
           >
@@ -79,6 +80,8 @@ const RemovedStudies = ({ patientId, onRestored }) => {
 
 RemovedStudies.propTypes = {
   patientId: PropTypes.number.isRequired,
+  change: PropTypes.func.isRequired,
+  isBusy: PropTypes.bool.isRequired,
   onRestored: PropTypes.func.isRequired,
 };
 
