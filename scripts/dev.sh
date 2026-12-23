@@ -23,7 +23,7 @@ for url in http://localhost:8080 http://localhost:5173; do
   code=0
   curl -s -o /dev/null --max-time 5 "$url" || code=$?
   if [ "$code" -ne 7 ]; then # 7 = connection refused, the port is free
-    echo "❌ Something is already running on $url. If it is the app in containers: ./scripts/dev.sh --down"; exit 1
+    echo "❌ Something is already running on $url. Stop it: Ctrl+C in the other dev.sh, or ./scripts/dev.sh --down for the app in containers"; exit 1
   fi
 done
 

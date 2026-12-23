@@ -38,7 +38,7 @@ Se tomó la opción más restrictiva que no rompe ninguna pantalla actual. El du
 3. **Turnos de un paciente pedidos por un doctor:** responde 200 con los propios en lugar de 403 (lo pedía «Pre-Consulta»; desde T-028 ninguna pantalla lo usa). La ficha del paciente incluye además día, hora, tipo y descripción de todos sus turnos, sin decir con qué doctor.
 
 ## Respuestas
-- Sin token, o con uno inválido o vencido: 401.
+- Sin token, con uno inválido o vencido, o con el de un usuario desactivado: 401. El login de un usuario desactivado responde igual que una clave incorrecta.
 - Con token y sin permiso: 403, exista o no el recurso.
 
 ## Cómo se implementa

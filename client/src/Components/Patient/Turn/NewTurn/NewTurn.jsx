@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect, useCallback } from "react";
+import { useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   createAppointment,
@@ -10,6 +10,8 @@ import {
   translateAppointmentType,
   translateSpecialty,
 } from "../../../../utils/hourMapping";
+import { activeAppointments } from "../../../../utils/appointments";
+import Alert from "../../../../helpers/atoms/Alert";
 import check from "../../../../Assets/Imgs/checkOrange.svg";
 import DoctorContext from "../../../../context/DoctorContext";
 import SuccesModal from "../../../../Components/Modals/SucessModal";
@@ -42,7 +44,10 @@ const NewTurn = () => {
   const [selectedHour, setSelectedHour] = useState(null);
   const [availableHours, setAvailableHours] = useState([]);
   const [doctor, setDoctor] = useState(null);
+  const [hoursLoaded, setHoursLoaded] = useState(false);
   const [error, setError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const lastHoursRequest = useRef(0);
   const [showVerificando, setShowVerificando] = useState();
   const navigate = useNavigate();
 
@@ -76,6 +81,7 @@ const NewTurn = () => {
     loading,
     error: doctorError,
     authData,
+    fetchDoctorById,
   } = useContext(DoctorContext);
 
   const uniqueSpecialties =
@@ -98,38 +104,45 @@ const NewTurn = () => {
     });
   }
 
-  const updateAvailableHours = useCallback(async (selectedDoctor, day) => {
-    if (selectedDoctor && day) {
-      const allHours = selectedDoctor.schedule || [];
-      const doctorAppointments = selectedDoctor.appointments
+  const resetHours = () => {
+    lastHoursRequest.current++; // Ignores an answer still on its way
+    setAvailableHours([]);
+    setHoursLoaded(false);
+    setSelectedHour(null);
+    setError(null);
+  };
+
+  // Asks for the appointments every time: the ones in the context are from when the session started
+  const selectDay = async (day, notice = null) => {
+    setSelectedDay(day);
+    resetHours();
+    const request = lastHoursRequest.current;
+
+    try {
+      const [{ doctor: currentDoctor }, patientAppointments] = await Promise.all([
+        fetchDoctorById(doctor.doctorId),
+        getAppointmentsByPatient(authData.token, authData.id),
+      ]);
+      if (request !== lastHoursRequest.current) return;
+
+      const occupiedHours = activeAppointments([
+        ...currentDoctor.appointments,
+        ...patientAppointments,
+      ])
         .filter((appt) => appt.appointmentDay === day)
         .map((appt) => appt.appointmentHour);
 
-      const patientAppointments = await getAppointmentsByPatient(
-        authData.token,
-        authData.id
+      setAvailableHours(
+        (currentDoctor.schedule || []).filter((hour) => !occupiedHours.includes(hour))
       );
-      const patientAppointmentsOnDay = patientAppointments
-        .filter((appt) => appt.appointmentDay === day)
-        .map((appt) => appt.appointmentHour);
-
-      const occupiedHours = [
-        ...new Set([...doctorAppointments, ...patientAppointmentsOnDay]),
-      ];
-
-      // Filtra las horas ocupadas
-      const available = allHours.filter(
-        (hour) => !occupiedHours.includes(hour)
-      );
-      setAvailableHours(available);
+      setHoursLoaded(true);
+      setError(notice);
+    } catch (err) {
+      if (request !== lastHoursRequest.current) return;
+      console.error(err);
+      setError("No pudimos cargar los horarios. Elegí el día otra vez para reintentar.");
     }
-  }, [authData]);
-
-  useEffect(() => {
-    if (doctor && selectedDay) {
-      updateAvailableHours(doctor, selectedDay);
-    }
-  }, [doctor, selectedDay, updateAvailableHours]);
+  };
 
   const handleProfesionalSelect = (prof) => {
     const selectedDoctor = doctors.doctors.find(
@@ -139,12 +152,14 @@ const NewTurn = () => {
     setDoctor(selectedDoctor);
     setIsTipoCitaOpen(true);
 
-    setAvailableHours([]); // Reset available hours when selecting a new professional
+    // Another professional has other days and hours
+    setSelectedDay(null);
+    resetHours();
   };
 
   const handleCreateAppointment = async () => {
     if (!selectedDay || !selectedHour || !selectedTipoCita || !doctor) {
-      setError("Please select all fields.");
+      setError("Completá todos los datos del turno.");
       return;
     }
 
@@ -157,11 +172,19 @@ const NewTurn = () => {
       appointmentDescription: "Consulta programada",
     };
 
+    setError(null);
+    setIsSaving(true);
     try {
       await createAppointment(authData.token, appointmentData);
       setShowVerificando(true);
     } catch (err) {
-      setError(`Failed to create appointment: ${err.message}`);
+      if (err.status === 409) {
+        selectDay(selectedDay, "Ese horario ya no está libre. Elegí otro.");
+      } else {
+        setError("No pudimos agendar el turno. Probá de nuevo en unos minutos.");
+      }
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -172,7 +195,7 @@ const NewTurn = () => {
 
   if (loading) return <Spinner />;
   if (doctorError)
-    return <div className='text-center mt-10'>{doctorError}</div>;
+    return <Alert type='error' message='No pudimos cargar los profesionales. Probá de nuevo en unos minutos.' />;
 
   return (
     <div className='md:m-4  '>
@@ -258,6 +281,8 @@ const NewTurn = () => {
                     setSelectedEspecialidad(esp);
                     setSelectedProfesional("");
                     setSelectedTipoCita("");
+                    setSelectedDay(null);
+                    resetHours();
                     setIsProfesionalOpen(true);
                   }}
                 >
@@ -398,10 +423,7 @@ const NewTurn = () => {
                       ? "bg-purpleClear text-white"
                       : "bg-purpleTransparent text-purpleClear"
                   }`}
-                  onClick={() => {
-                    setSelectedDay(day);
-                    updateAvailableHours(doctor, day);
-                  }}
+                  onClick={() => selectDay(day)}
                 >
                   {translateDay(day)}
                 </button>
@@ -434,11 +456,22 @@ const NewTurn = () => {
         </div>
       )}
 
+      {selectedDay && hoursLoaded && availableHours.length === 0 && (
+        <p className='mt-10 md:ml-0 ml-5 text-gray'>No hay horarios libres para este día.</p>
+      )}
+
+      {error && (
+        <div className='mt-5 mb-5'>
+          <Alert type='error' message={error} />
+        </div>
+      )}
+
       {/* Botón para Crear Cita */}
       {selectedHour && (
         <button
           className='mt-4 w-full  py-3 rounded-xl mb-5 bg-purpleClear text-white'
           onClick={handleCreateAppointment}
+          disabled={isSaving}
         >
           Confirmar
         </button>
@@ -465,17 +498,6 @@ const NewTurn = () => {
             check
           />
         </>
-      )}
-
-      {/* Mensaje Error */}
-      {error && (
-        <SuccesModal
-          title={error}
-          text={""}
-          show={showVerificando}
-          onClose={() => closeModal()}
-          check
-        />
       )}
     </div>
   );

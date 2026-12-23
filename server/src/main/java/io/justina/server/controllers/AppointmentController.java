@@ -72,6 +72,8 @@ public class AppointmentController {
             return ResponseEntity.ok(updatedAppointment);
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        } catch (DoctorNotAvailableException | PatientNotAvailableException e) {
+            throw e; // GlobalExceptionHandler answers 409 with the reason
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }

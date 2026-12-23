@@ -11,8 +11,9 @@ export const createAppointment = async (token, appointmentData) => {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(`Error creating appointment: ${errorData.message}`);
+      const error = new Error('Error creating appointment');
+      error.status = response.status;
+      throw error;
     }
 
     return await response.json();

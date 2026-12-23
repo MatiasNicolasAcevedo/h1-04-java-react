@@ -172,6 +172,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public Optional<UserDetails> loadUserById(Long id) {
         return userRepository.findById(id)
+                .filter(User::isEnabled) // A token does not outlive the deactivation of its account
                 .map(user -> new org.springframework.security.core.userdetails.User(
                         user.getId().toString(),
                         user.getPassword(),

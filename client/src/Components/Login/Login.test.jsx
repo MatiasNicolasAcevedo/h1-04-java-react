@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import { server } from '../../test/msw/server'
 import { renderWithProviders } from '../../test/renderWithProviders'
 import Login from './Login'
@@ -41,6 +41,26 @@ describe('Login', () => {
 
     expect(await screen.findByRole('heading', { name: 'Pacientes del doctor' })).toBeInTheDocument()
     expect(sentCredentials).toEqual({ email: 'doctor@example.com', password: 'any-password' })
+  })
+
+  it('does not stay in the history after login, so Back works', async () => {
+    const BackButton = () => {
+      const navigate = useNavigate()
+      return <button onClick={() => navigate(-1)}>Atrás</button>
+    }
+    renderWithProviders(
+      <Routes>
+        <Route path='/' element={<Link to='/login'>Ingresar</Link>} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/doctorPatient' element={<BackButton />} />
+      </Routes>
+    )
+
+    await userEvent.click(screen.getByRole('link', { name: 'Ingresar' }))
+    await submitCredentials('doctor@example.com', 'any-password')
+    await userEvent.click(await screen.findByRole('button', { name: 'Atrás' }))
+
+    expect(await screen.findByRole('link', { name: 'Ingresar' })).toBeInTheDocument()
   })
 
   it.each([

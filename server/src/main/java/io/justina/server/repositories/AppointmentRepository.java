@@ -17,7 +17,11 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     List<Appointment> findByPatientIdAndDoctorUserId(Long patientId, Long userId);
     boolean existsByIdAndPatientUserId(Long id, Long userId);
     boolean existsByIdAndDoctorUserId(Long id, Long userId);
-    boolean existsByDoctorAndAppointmentDayAndAppointmentHour(Doctor doctor, Day appointmentDay, AvailableHours appointmentHour);
-    boolean existsByPatientAndAppointmentDayAndAppointmentHour(Patient patient, Day appointmentDay, AvailableHours appointmentHour);
+
+    // Only active appointments take an hour: a cancelled one leaves it free
+    boolean existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrue(Doctor doctor, Day appointmentDay, AvailableHours appointmentHour);
+    boolean existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrue(Patient patient, Day appointmentDay, AvailableHours appointmentHour);
+    boolean existsByDoctorAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(Doctor doctor, Day appointmentDay, AvailableHours appointmentHour, Long id);
+    boolean existsByPatientAndAppointmentDayAndAppointmentHourAndIsActiveTrueAndIdNot(Patient patient, Day appointmentDay, AvailableHours appointmentHour, Long id);
 
 }
