@@ -1,5 +1,5 @@
 # T-016 · Redirect unauthenticated users in PrivateRoute instead of loading forever
-- Estado: En curso · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-016-private-route-redirect` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-006 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca el flujo de sesión)
@@ -27,12 +27,14 @@ Sin sesión → redirección a `/`; con sesión de otro rol → `/`; con el rol 
 3. `authData` con `role: "DOCTOR"` en una ruta `role="DOCTOR"` → renderiza el hijo.
 
 ## Criterios de aceptación
-- [ ] `npx vitest run src/Router/PrivateRoute.test.jsx` pasa (3 casos); el caso 1 fallaba antes del fix (evidencia en el PR).
-- [ ] Manual: sin sesión, abrir http://localhost:5173/patient redirige a `/`; logueado como paciente y recargando `/patient` se queda en `/patient`.
-- [ ] `./scripts/verify.sh client` sin regresiones; cobertura no baja.
+- [x] `npx vitest run src/Router/PrivateRoute.test.jsx` pasa (3 casos); el caso 1 fallaba antes del fix (evidencia en el PR).
+- [x] Manual: sin sesión, abrir http://localhost:5173/patient redirige a `/`; logueado como paciente y recargando `/patient` se queda en `/patient`.
+- [x] `./scripts/verify.sh client` sin regresiones; cobertura no baja.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Antes del fix fallaban 2 de los 4 casos: sin sesión (quedaba en «Loading...») y con un `authData` que no es JSON válido (la app se rompía al arrancar). Ese segundo caso se sumó a los 3 pedidos porque el `try/catch` del alcance lo cubre.
+- La sesión se lee de `localStorage` antes del primer render, así que al recargar no se confunde con «sin sesión».
+- Comprobado en el navegador contra el back local, con los 3 roles: sin sesión va a `/`, al recargar se queda en su página y la de otro rol lleva a `/`.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24) · Qué cambió: `PrivateRoute` sin estado de carga y `DoctorContext` con la sesión desde el primer render · Tests agregados: `PrivateRoute.test.jsx` (4 casos) · Pendientes → nuevas tareas: ninguna

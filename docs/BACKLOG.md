@@ -7,7 +7,7 @@
 > Próximo ID libre: T-027
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-016 · P0 · S · 🤖 gratuito · `PrivateRoute` redirige sin sesión → [tarea](tasks/T-016-client-private-route-redirect.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -86,6 +86,7 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Deploy desde CI (Render + Firebase) · P3 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)
 - T-009 · Permisos por rol en todos los endpoints · 2026-12-22 · [PR #22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22)
@@ -95,4 +96,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-018 · Dependencias de los hooks del front: lint sin problemas y `verify.sh` en verde · 2026-12-22 · [PR #17](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/17)
 - T-013 · Ping keep-alive de Render solo si está habilitado · 2026-12-22 · [PR #14](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/14)
 - T-005 · PropTypes en los 12 componentes que fallaban (34 → 3 problemas de lint) · 2026-12-22 · [PR #16](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/16)
-- T-004 · Errores de ESLint del front, salvo prop-types y hooks (87 → 34 problemas) · 2026-12-22 · [PR #15](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/15)
