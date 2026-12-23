@@ -12,6 +12,7 @@ import io.justina.server.repositories.*;
 import io.justina.server.services.PatientService;
 import io.justina.server.util.PasswordGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -44,6 +45,9 @@ public class PatientServiceImpl implements PatientService {
 
     @Autowired
     private EmailService emailService;
+
+    @Value("${app.client-url}")
+    private String clientUrl;
 
     @Override
     public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
@@ -204,7 +208,7 @@ public class PatientServiceImpl implements PatientService {
                 "        <p>A continuación, encontrarás tus credenciales para acceder a Justina:</p>\n" +
                 "        <p><strong>Email:</strong> " + userEmail + "</p>\n" +
                 "        <p><strong>Contraseña:</strong> " + password + "</p>\n" +
-                "        <p>Puedes iniciar sesión <a href=\"https://hackaton-no-country.vercel.app/login\">aquí</a>.</p>\n" +
+                "        <p>Puedes iniciar sesión <a href=\"" + clientUrl + "/login\">aquí</a>.</p>\n" +
                 "        <div class=\"footer\">\n" +
                 "            <p>Saludos cordiales,<br>El equipo de Justina</p>\n" +
                 "        </div>\n" +

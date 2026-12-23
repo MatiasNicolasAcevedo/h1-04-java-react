@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-031
+> Próximo ID libre: T-032
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -63,6 +63,8 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
 - `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) y de `deleteUser` (admin) · P2 · 🤖
 - Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
+- El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
+- Impedir que se desactive al último admin · P2 · 🧠
 - `deleteUser` da 500 al borrar un paciente · P1 · 🤖
 - Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
 - Mensaje de error fijo cuando falla la subida en `addDocumentImages` · P1 · 🤖
@@ -75,16 +77,16 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
-- Fallar el build de producción del front si falta `VITE_API_URL` (hoy cae a `localhost:8080`) · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Nombres consistentes (`Pacient/`, `Weekk.jsx`, `DataLoaderAppoinment`) · P3 · 🤖
 - Licencia del proyecto · P3 · 👤 dueño
-- Deploy desde CI (Render + Firebase) · P3 · 🧠
+- Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 - `Appointments.jsx:119`: en 375 px, los turnos con nombres largos se salen de su tarjeta, que tiene alto fijo · P2 · 🤖
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-031 · El proyecto ya no supone que hay algo desplegado · 2026-12-23 · [PR #31](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/31)
 - T-020 · App completa en contenedores (`--profile app`), y `verify.sh` y `dev.sh` completos · 2026-12-23 · [PR #28](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/28)
 - T-030 · Un usuario desactivado no puede entrar ni seguir usando su sesión · 2026-12-23 · [PR #30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30)
 - T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)
@@ -94,4 +96,3 @@ _Al terminar: cada rol ve solo lo suyo, con tests de punta a punta. Cierra la fa
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)
-- T-009 · Permisos por rol en todos los endpoints · 2026-12-22 · [PR #22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22)

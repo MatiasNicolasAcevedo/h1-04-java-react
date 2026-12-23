@@ -19,6 +19,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @IntegrationTest
 class ServerWakeUpSchedulerIT {
@@ -28,7 +29,13 @@ class ServerWakeUpSchedulerIT {
         assertThat(scheduler.getIfAvailable()).isNull();
     }
 
-    /** Pings a server of its own: with the default URL it would call production. */
+    @Test
+    void scheduler_explainsWhatIsMissing_whenItHasNoUrl() {
+        assertThatThrownBy(() -> new ServerWakeUpScheduler(""))
+                .hasMessageContaining("KEEP_ALIVE_URL");
+    }
+
+    /** Pings a server of its own. */
     @Nested
     @TestPropertySource(properties = "app.keep-alive.enabled=true")
     class WhenEnabled {

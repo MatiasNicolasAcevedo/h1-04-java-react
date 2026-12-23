@@ -17,8 +17,7 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(
                 contact = @Contact(
                         name = "Justina.io",
-                        email = "h104.justina@gmail.com",
-                        url = "https://hackathon-por-justina.web.app/"
+                        email = "h104.justina@gmail.com"
                 ),
                 description = "Justina.io - Multiplicate x7",
                 title = "OpenApi specification - justina.io",
@@ -33,10 +32,6 @@ import org.springframework.context.annotation.Configuration;
                 @Server(
                         description = "Local ENV",
                         url = "http://localhost:8080"
-                ),
-                @Server(
-                        description = "PROD ENV",
-                        url = "https://h1-04-java-react-qrtk.onrender.com"
                 )
         },
         security = {

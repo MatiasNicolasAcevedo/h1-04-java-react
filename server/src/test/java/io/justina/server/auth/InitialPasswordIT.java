@@ -121,6 +121,7 @@ class InitialPasswordIT {
     private String emailedPassword(String email) throws Exception {
         ArgumentCaptor<String> html = ArgumentCaptor.forClass(String.class);
         verify(emailService).sendHtmlEmail(eq(email), anyString(), html.capture());
+        assertThat(html.getValue()).contains("href=\"http://client.test/login\"");
         Matcher matcher = PASSWORD_IN_EMAIL.matcher(html.getValue());
         assertThat(matcher.find()).as("password in the welcome email").isTrue();
         return HtmlUtils.htmlUnescape(matcher.group(1));

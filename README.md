@@ -36,7 +36,7 @@ Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/RO
 |---|---|
 | Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 3.3.1, Spring Security + JWT (jjwt 0.11), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 2.2, Lombok, Maven 3.9 (wrapper) |
 | Front (`client/`) | React 18.3, Vite 5.3, React Router 6, Tailwind CSS 3.4, Formik, JavaScript |
-| Infra | Docker Compose (base de datos o app completa, en local), Render (back), Firebase Hosting (front) |
+| Infra | Docker Compose (base de datos o app completa, en local). Hoy no hay nada desplegado |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -257,7 +257,7 @@ Para retomar con Claude Code: `/estado` dice en qué quedó y qué sigue; `/tare
 
 ## Diseño y enlaces
 
-- Demo publicada: https://hackathon-por-justina.web.app/ (el back en Render free tier puede tardar en despertar).
+- No hay una demo publicada: se prueba en local. Para volver a publicarla: [docs/SETUP.md](docs/SETUP.md#publicar-opcional).
 - [Diseño en Figma](https://www.figma.com/design/JqCxyf2Hfotlruh2glaqN6/Hackaton-Justina?node-id=25-19&t=abhMHMih64wc2uEW-1) · [Diagrama entidad-relación (PDF)](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing) · [Video](https://youtu.be/RtNjyRXNGm8)
 
 <p align="center">

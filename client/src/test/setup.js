@@ -10,7 +10,8 @@ beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 
 afterEach(() => {
   server.resetHandlers()
-  localStorage.clear()
+  // Missing in the tests that run in the node environment
+  globalThis.localStorage?.clear()
 })
 
 afterAll(() => server.close())

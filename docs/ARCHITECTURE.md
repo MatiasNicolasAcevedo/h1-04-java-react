@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
-  U[Usuario<br/>navegador] --> C[client<br/>React + Vite SPA<br/>:5173 / Firebase Hosting]
-  C -- "fetch + Bearer JWT<br/>/v1/api/**" --> S[server<br/>Spring Boot<br/>:8080 / Render]
+  U[Usuario<br/>navegador] --> C[client<br/>React + Vite SPA<br/>:5173]
+  C -- "fetch + Bearer JWT<br/>/v1/api/**" --> S[server<br/>Spring Boot<br/>:8080]
   S -- JPA/Hibernate --> DB[(PostgreSQL 16)]
   S -- SMTP --> M[Gmail]
   S -- SDK --> CL[Cloudinary<br/>imágenes]

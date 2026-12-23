@@ -12,19 +12,20 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 
 | Nombre | Para qué | Valor local | Obligatoria | En un deploy |
 |---|---|---|---|---|
-| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
-| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
-| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
-| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | sí | variables del servicio del back (Render u otro), con los datos de la base de ahí |
+| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí | variables del servicio del back con los datos de la base de ahí |
+| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | sí | variables del servicio del back con los datos de la base de ahí |
+| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí | variables del servicio del back con los datos de la base de ahí |
+| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | sí | variables del servicio del back con los datos de la base de ahí |
 | `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí | variables del servicio del back, con un valor propio y secreto |
 | `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
 | `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | variables del servicio del back, con un valor propio y secreto |
-| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min para que Render no lo duerma. Solo para el deploy en Render | `false` | no (sin ella no hay ping) | variables del servicio del back, solo si se duerme sin uso |
-| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | no (sin ella usa la URL del deploy en Render) | variables del servicio del back, solo si se duerme sin uso |
+| `CLIENT_URL` | Dirección del front, sin barra final: único origen que acepta el CORS y enlace de los emails de bienvenida | `http://localhost:5173` | no (sin ella usa ese mismo valor) | variables del servicio del back, con la dirección del front publicado |
+| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min. Solo para publicarlo donde un servidor sin uso se apaga | `false` | no (sin ella no hay ping) | variables del servicio del back, solo si se duerme sin uso |
+| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | solo con `KEEP_ALIVE_ENABLED=true` | variables del servicio del back, solo si se duerme sin uso |
 
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
-- Alternativa sin archivo (así funciona Render): exportar las variables en la shell.
+- Alternativa sin archivo: exportar las variables en la shell.
 - Generar un `SECRET` propio: `openssl rand -base64 48`.
 - La contraseña inicial de un doctor o paciente nuevo es aleatoria y viaja solo en el email de bienvenida. Sin email configurado nadie la conoce: un admin fija otra con `PUT /v1/api/users/updateUserPassword/{id}`.
 - Para emails reales con Gmail hace falta una *contraseña de aplicación* de la cuenta. Para imágenes, una cuenta de Cloudinary.
@@ -33,12 +34,22 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 
 | Nombre | Para qué | Valor local | Obligatoria | En un deploy |
 |---|---|---|---|---|
-| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | no (sin ella usa ese mismo valor) | `client/.env.production`, antes del build que se sube a Firebase |
+| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | en desarrollo no (usa ese mismo valor); en `npm run build` sí | exportada al compilar (ver «Publicar») |
 | `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) | no definirla: cualquiera la puede leer |
 
 - `VITE_API_URL` se lee en un solo lugar: `client/src/services/api.js`.
-- `npm run build` usa `client/.env.production` (commiteado: la URL de Render es pública). Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.
+- `npm run build` no usa los valores de `client/.env`: `client/.env.production` los vacía. Hay que exportar `VITE_API_URL`; sin ella falla y dice qué falta. Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.
 - Después de cambiar `client/.env` hay que reiniciar `npm run dev`.
+
+## Publicar (opcional)
+
+Hoy no hay nada desplegado. Antes el back estaba en Render (`server/Dockerfile`) y el front en Firebase Hosting (`client/firebase.json`); los dos archivos se conservan. Para volver a publicar, ahí o en otro servicio:
+
+1. **Back:** definir en el servicio todas las variables obligatorias de la tabla, con valores propios. `SECRET` y `SEED_DEFAULT_PASSWORD` nunca los de `server/.env.example`, que son públicos. `CLIENT_URL` es la dirección del front publicado: sin ella el navegador rechaza los pedidos.
+2. **Front:** `VITE_API_URL=https://<dirección del back> npm run build` y subir `client/dist/`.
+3. Solo si el servicio apaga el back cuando no se usa: `KEEP_ALIVE_ENABLED=true` y `KEEP_ALIVE_URL` con la dirección pública del back.
+
+Cada arranque del back borra la base y recarga los datos de ejemplo (`ddl-auto=create-drop`): hasta resolverlo ([ADR 0001](adr/0001-postgresql-as-only-database.md)), no cargar datos reales.
 
 ## Correr sin Docker
 

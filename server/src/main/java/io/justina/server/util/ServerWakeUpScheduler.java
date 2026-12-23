@@ -7,9 +7,10 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.util.Assert;
 import org.springframework.web.client.RestTemplate;
 
-/** Keeps the free Render instance awake. Only exists where KEEP_ALIVE_ENABLED=true. */
+/** For hosts that stop an idle server: keeps it awake. Only exists where KEEP_ALIVE_ENABLED=true. */
 @Component
 @EnableScheduling
 @ConditionalOnProperty(name = "app.keep-alive.enabled", havingValue = "true")
@@ -22,6 +23,7 @@ public class ServerWakeUpScheduler {
     private final RestTemplate restTemplate = new RestTemplate();
 
     public ServerWakeUpScheduler(@Value("${app.keep-alive.url}") String serverUrl) {
+        Assert.hasText(serverUrl, "KEEP_ALIVE_ENABLED=true needs KEEP_ALIVE_URL, the public URL of this server");
         this.healthUrl = serverUrl + "/v1/api/render/health";
     }
 
