@@ -33,4 +33,4 @@ Solo los turnos activos ocupan horario, al crear y al modificar, y quien reserva
 - «Nuevo turno» pide los datos una vez por día elegido (antes, dos) y descarta la respuesta si se eligió otro día.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) · Qué cambió: ver Alcance · Tests agregados: 20 · Pendientes → backlog: reservas simultáneas; turnos fuera del horario del doctor
+- PR: [#29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29) · Qué cambió: ver Alcance · Tests agregados: 20 · Pendientes → backlog: reservas simultáneas; turnos fuera del horario del doctor
