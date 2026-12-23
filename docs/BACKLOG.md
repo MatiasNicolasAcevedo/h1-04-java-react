@@ -4,10 +4,10 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-042
+> Próximo ID libre: T-044 (T-042: Spring Boot 4, en paralelo)
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-043 · P1 · M · 🧠 frontera · Datos reales del paciente en las pantallas del doctor → [tarea](tasks/T-043-real-patient-data-for-the-doctor.md)
 
 ## ✅ Listas (la cola)
 
