@@ -18,7 +18,7 @@ El paciente ve lo que su médico cargó, y lo que todavía es un ejemplo lo dice
 - `client/src/Components/PatientRecord/`, `client/src/Components/Patient/Treatment/`
 
 ## Tests
-- `myRecordPages.test.jsx`; los de la ficha que ve el doctor (`patientRecordPages.test.jsx`, `PatientStudy.test.jsx`) pasan sin cambios.
+- `myRecordPages.test.jsx`, `e2e/tests/patient-record.spec.js` (el recorrido con la API real); los de la ficha que ve el doctor (`patientRecordPages.test.jsx`, `PatientStudy.test.jsx`) pasan sin cambios.
 
 ## Criterios de aceptación
 - [x] Medicación y tratamientos salen de la API, los actuales primero, con sus estados vacío y de error con «Reintentar».
@@ -33,4 +33,4 @@ El paciente ve lo que su médico cargó, y lo que todavía es un ejemplo lo dice
 - El plan de ejemplo muestra un solo día y una sola comida: antes todos los días y comidas repetían lo mismo.
 
 ## Resultado
-- PR: [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52) · Qué cambió: el paciente ve sus datos reales · Tests: 9 más en el front · Pendientes: historia clínica para el paciente (decisión del dueño)
+- PR: [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52) · Qué cambió: el paciente ve sus datos reales · Tests: 9 más en el front y 1 E2E · Pendientes: historia clínica para el paciente (decisión del dueño)
