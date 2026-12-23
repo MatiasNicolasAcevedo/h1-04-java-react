@@ -5,12 +5,21 @@ import { getPatientById } from "../services/patientServices";
 
 const DoctorContext = createContext();
 
+// Read before the first render, so a reload does not look like "no session"
+const readStoredAuthData = () => {
+  try {
+    return JSON.parse(localStorage.getItem("authData"));
+  } catch {
+    return null;
+  }
+};
+
 export const DoctorProvider = ({ children }) => {
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notes, setNotes] = useState("");
-  const [authData, setAuthData] = useState(null);
+  const [authData, setAuthData] = useState(readStoredAuthData);
   const [recognizedText, setRecognizedText] = useState("");
 
   const login = (data) => {
@@ -22,14 +31,6 @@ export const DoctorProvider = ({ children }) => {
     setAuthData(null);
     localStorage.removeItem("authData");
   };
-
-  useEffect(() => {
-    // Restaurar authData desde localStorage
-    const storedAuthData = localStorage.getItem("authData");
-    if (storedAuthData) {
-      setAuthData(JSON.parse(storedAuthData));
-    }
-  }, []);
 
   useEffect(() => {
     if (authData) {
