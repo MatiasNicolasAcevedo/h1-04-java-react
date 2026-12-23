@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,10 +21,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.STAFF;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/patients")
 @Tag(name = "Patient", description = "Endpoints to manage patients")
 public class PatientController {
+
+    private static final String OR_OWN_PATIENT = " or @userAccess.isPatient(#patientId, authentication)";
 
     @Autowired
     private PatientService patientService;
@@ -62,6 +69,7 @@ public class PatientController {
     }
 
     @GetMapping("/getPatientById/{patientId}")
+    @PreAuthorize(STAFF + OR_OWN_PATIENT)
     @Operation(summary = "Get patient by ID", description = "Retrieve detailed information about a patient by their ID")
     public ResponseEntity<Map<String, Object>> getPatientById(@PathVariable Long patientId) {
         Map<String, Object> response = new HashMap<>();
@@ -79,6 +87,7 @@ public class PatientController {
     }
 
     @GetMapping("/getAllPatients")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Get all patients", description = "Retrieve a list of all patients in the system")
     public ResponseEntity<Map<String, Object>> getAllPatients() {
         Map<String, Object> response = new HashMap<>();
@@ -93,6 +102,7 @@ public class PatientController {
     }
 
     @GetMapping("/getPatientFiles/{patientId}")
+    @PreAuthorize(STAFF + OR_OWN_PATIENT)
     @Operation(summary = "Get patient files", description = "Retrieve a list of files associated with a patient by ID")
     public ResponseEntity<Map<String, Object>> getPatientFiles(@PathVariable Long patientId) {
         Map<String, Object> response = new HashMap<>();
@@ -127,6 +137,7 @@ public class PatientController {
     }
 
     @PostMapping("/uploadFile/{patientId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Upload a file for a patient", description = "Uploads a file for a specific patient by ID")
     public ResponseEntity<Map<String, Object>> uploadPatientFile(@PathVariable Long patientId, @RequestParam("file") MultipartFile file) {
         Map<String, Object> response = new HashMap<>();
@@ -144,6 +155,7 @@ public class PatientController {
     }
 
     @PutMapping("/addMedicalHistory/{patientId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Add medical history entry", description = "Add a new entry to the medical history of an existing patient by ID")
     public ResponseEntity<Map<String, Object>> addMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody AddMedicalHistoryDTO addMedicalHistoryDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -161,6 +173,7 @@ public class PatientController {
     }
 
     @PutMapping("/updateMedicalHistory/{patientId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Update medical history", description = "Update medical history of an existing patient by ID")
     public ResponseEntity<Map<String, Object>> updateMedicalHistory(@PathVariable Long patientId, @Valid @RequestBody MedicalHistoryUpdateDTO medicalHistoryUpdateDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -178,6 +191,7 @@ public class PatientController {
     }
 
     @PutMapping("/addPathology/{patientId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Add a pathology", description = "Add a new pathology to the existing list of pathologies for a patient by ID")
     public ResponseEntity<Map<String, Object>> addPathology(@PathVariable Long patientId, @Valid @RequestBody AddPathologyDTO addPathologyDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -195,6 +209,7 @@ public class PatientController {
     }
 
     @PutMapping("/updatePathologies/{patientId}")
+    @PreAuthorize(STAFF)
     @Operation(summary = "Update pathologies", description = "Update pathologies of an existing patient by ID")
     public ResponseEntity<Map<String, Object>> updatePathologies(@PathVariable Long patientId, @Valid @RequestBody PathologiesUpdateDTO pathologiesUpdateDTO) {
         Map<String, Object> response = new HashMap<>();

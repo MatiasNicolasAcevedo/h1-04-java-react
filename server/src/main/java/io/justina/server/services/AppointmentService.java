@@ -12,6 +12,8 @@ public interface AppointmentService {
     AppointmentResponseDTO getAppointmentById(Long appointmentId);
     List<AppointmentResponseDTO> getAppointmentsByDoctorId(Long doctorId);
     List<AppointmentResponseDTO> getAppointmentsByPatientId(Long patientId);
+    /** The appointments of a patient with one doctor, identified by their user id. */
+    List<AppointmentResponseDTO> getAppointmentsByPatientIdAndDoctorUserId(Long patientId, Long doctorUserId);
     List<AppointmentResponseDTO> getAllAppointments();
 
 }

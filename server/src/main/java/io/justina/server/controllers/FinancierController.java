@@ -10,10 +10,15 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.ANY_ROLE;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/financiers")
 @Tag(name = "Financier", description = "Endpoints to manage financiers")
 public class FinancierController {
@@ -33,6 +38,7 @@ public class FinancierController {
     }
 
     @GetMapping("/getFinancierById/{id}")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get financier by ID", description = "Retrieve detailed information about a financier by their ID")
     public ResponseEntity<FinancierResponseDTO> getFinancier(@PathVariable Long id) {
         try {
@@ -46,6 +52,7 @@ public class FinancierController {
     }
 
     @GetMapping("/getAllFinanciers")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get all financiers", description = "Retrieve a list of all financiers in the system")
     public ResponseEntity<List<FinancierResponseDTO>> getAllFinanciers() {
         try {

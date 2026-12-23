@@ -1,7 +1,7 @@
 # T-009 · Enforce role-based authorization on all endpoints
-- Estado: Bloqueada (decisión del dueño) · Prioridad: P0 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
-- Rama: `fix/T-009-role-based-authorization` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-008, T-015, T-024 (que resuelve las filas de `users`) · Spec/ADR: matriz abajo (pasa a `docs/specs/authorization.md` al confirmarse)
+- Rama: `fix/T-009-role-based-authorization` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-008, T-015, T-024 (que resuelve las filas de `users`) · Spec/ADR: [docs/specs/authorization.md](../specs/authorization.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
 
 ## Por qué
@@ -10,7 +10,7 @@
 ## Objetivo
 Cada endpoint aplica la matriz de permisos confirmada por el dueño, cubierta por tests.
 
-## Matriz propuesta (confirmar o corregir; bloquea la tarea)
+## Matriz propuesta (aprobada el 2026-12-22; la versión final está en [docs/specs/authorization.md](../specs/authorization.md))
 | Recurso | ADMIN | DOCTOR | PATIENT |
 |---|---|---|---|
 | users (listar, editar otros, borrar) | ✅ | ❌ | ❌ |
@@ -42,14 +42,17 @@ Cada endpoint aplica la matriz de permisos confirmada por el dueño, cubierta po
 - `AuthorizationMatrixIT`: una fila por (endpoint, rol) con el status esperado; incluye "paciente lee otro paciente → 403".
 
 ## Criterios de aceptación
-- [ ] Con token de PATIENT: `GET /v1/api/users/getAllUsers` → 403; `GET /v1/api/patients/getPatientById/<otro>` → 403.
-- [ ] Sin token cualquier endpoint protegido → 401.
-- [ ] `AuthorizationMatrixIT` cubre todas las filas de la matriz; `verify.sh` verde; cobertura no baja.
-- [ ] El front sigue funcionando para los 3 roles (login y home de cada uno; E2E de T-010 si ya existe).
-- [ ] Matriz final copiada a `docs/specs/authorization.md` y enlazada desde ARCHITECTURE.md.
+- [x] Con token de PATIENT: `GET /v1/api/users/getAllUsers` → 403; `GET /v1/api/patients/getPatientById/<otro>` → 403.
+- [x] Sin token cualquier endpoint protegido → 401.
+- [x] `AuthorizationMatrixIT` cubre todas las filas de la matriz; `verify.sh` verde; cobertura no baja.
+- [x] El front sigue funcionando para los 3 roles (login y home de cada uno; E2E de T-010 si ya existe).
+- [x] Matriz final copiada a `docs/specs/authorization.md` y enlazada desde ARCHITECTURE.md.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Los casos que la matriz no definía se resolvieron con la opción más restrictiva que no rompe pantallas; están en la spec, junto con lo que se oculta de los doctores vistos por otros.
+- `AuthorizationMatrixIT` corre cada endpoint con los 3 roles y sin token. Uno de sus casos falla si aparece un endpoint sin regla.
+- Sin permiso para `DispatcherType.ERROR`, todos los errores que pasan por `/error` responderían 401.
+- Pantallas probadas a mano con los 3 roles contra el back local; el E2E llega con T-010.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22) · Qué cambió: permisos por rol en los 71 endpoints y 401 sin sesión · Tests agregados: `AuthorizationMatrixIT` (298 casos) · Pendientes → 1 línea en el backlog (turnos cancelados)

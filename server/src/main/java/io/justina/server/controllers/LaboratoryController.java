@@ -10,10 +10,15 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+import static io.justina.server.config.security.AccessRules.ADMIN;
+import static io.justina.server.config.security.AccessRules.ANY_ROLE;
+
 @RestController
+@PreAuthorize(ADMIN)
 @RequestMapping("v1/api/laboratories")
 @Tag(name = "Laboratory", description = "Endpoints to manage laboratories")
 public class LaboratoryController {
@@ -33,6 +38,7 @@ public class LaboratoryController {
     }
 
     @GetMapping("/getLaboratoryById/{id}")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get laboratory by ID", description = "Retrieve detailed information about a laboratory by its ID")
     public ResponseEntity<LaboratoryResponseDTO> getLaboratoryById(@PathVariable Long id) {
         try {
@@ -46,6 +52,7 @@ public class LaboratoryController {
     }
 
     @GetMapping("/getAllLaboratories")
+    @PreAuthorize(ANY_ROLE)
     @Operation(summary = "Get all laboratories", description = "Retrieve a list of all laboratories in the system")
     public ResponseEntity<List<LaboratoryResponseDTO>> getAllLaboratories() {
         try {

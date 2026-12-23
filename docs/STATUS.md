@@ -1,11 +1,11 @@
 # Estado del proyecto
-_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-015_
+_Actualizado: 2026-12-22 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-009_
 
 ## En una línea
-MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y cerrar las fallas de seguridad 🔴 que quedan. Está planificado en 3 iteraciones cortas y listo para retomar.
+MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y terminar la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#19](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/19) (T-015); la revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- Último PR de tarea: [#22](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/22) (T-009); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
 - **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
 - **Próximo paso:** T-006 · Infraestructura de tests del front · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
@@ -13,12 +13,12 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 82 tests, necesita Docker · client: build ✅, lint ✅ |
+| verify.sh | server ✅ · client ✅ | server: 380 tests, necesita Docker · client: build ✅, lint ✅ |
 | CI en main | `ci.yml` corre `verify.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
-| Cobertura / E2E | back 45 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
+| Cobertura / E2E | back 73 % de líneas (umbral 24 %) · front sin tests · sin E2E | → T-006, T-010 |
 | Dependencias (npm) | 🔴 1 crítica, 9 altas (14 en total) | T-022 bajó de 35 a 14 · la crítica es del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
-| Seguridad | 🔴 reproducido 2026-12-22 en local | un paciente ve y modifica datos de otros pacientes y doctores → T-009 · resueltos: token que abría la cuenta de otro (T-026), registro de admin sin token (T-008), cambio de contraseñas ajenas (T-024), contraseña inicial pública (T-023) y contraseñas en los logs (T-025) |
+| Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · pendiente: los errores repiten lo que mandó la persona, también la contraseña (T-017) · un usuario desactivado todavía puede entrar (backlog) · antes resueltos: T-008, T-023, T-024, T-025 y T-026 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
 
 ## Fase actual
@@ -30,7 +30,6 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | # | Decisión | Recomendación | Bloquea |
 |---|---|---|---|
 | 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta publicar los arreglos de seguridad de la iteración 1**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
-| 2 | Matriz de permisos por rol | Aceptar la propuesta de [T-009](tasks/T-009-server-role-based-authorization.md) | T-009 (iteración 3) |
 | 3 | Variables en Render | Antes de deployar: `SEED_DEFAULT_PASSWORD` nueva; confirmar que `SECRET` no es el valor de `server/.env.example`, que es público; y borrar los logs viejos si se puede, porque guardan contraseñas. Si querés que Render no se duerma: `KEEP_ALIVE_ENABLED=true` (sin ella ya no hay ping) | el deploy |
 | 4 | Botones de login demo en producción | Dejarlos ocultos (así quedó). Para mostrarlos: definir `VITE_DEMO_PASSWORD` al compilar, sabiendo que cualquiera la puede leer | nada |
 | 5 | Historial del equipo | Copiar al fork las 2 ramas del original como tags (comandos en T-021): hoy la autoría de ~430 commits vive solo allá | nada |
@@ -41,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-22 · 🧠 Claude Code · implementó T-009 · cada rol ve y modifica solo lo que le corresponde; un paciente ya no accede a datos de otros · PR #22
 - 2026-12-22 · 🧠 Claude Code · implementó T-015 · los tests dejan escrito cómo responde hoy el login, antes de cambiar permisos y errores · PR #19
 - 2026-12-22 · 🧠 Claude Code · implementó T-012 · Dependabot configurado; arranca cuando el dueño lo habilite en Settings · PR #20
 - 2026-12-22 · 🧠 Claude Code · implementó T-007 · cada PR y `main` corren `verify.sh` en GitHub; vuelve a funcionar el control del título · PR #18
 - 2026-12-22 · 🧠 Claude Code · implementó T-018 · el lint del front pasa y `verify.sh` queda en verde · PR #17
-- 2026-12-22 · 🧠 Claude Code · implementó T-013 · el back solo hace el ping a Render si `KEEP_ALIVE_ENABLED=true`; en local y en los tests ya no llama a producción · PR #14

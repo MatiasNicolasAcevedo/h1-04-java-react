@@ -55,10 +55,10 @@ class AuthFlowIT {
     }
 
     @Test
-    void protectedEndpoint_returns403_withoutToken() throws Exception {
+    void protectedEndpoint_returns401_withoutToken() throws Exception {
         mockMvc.perform(get(PROTECTED))
 
-                .andExpect(status().isForbidden()); // T-009 may turn it into 401
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

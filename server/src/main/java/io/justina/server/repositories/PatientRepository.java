@@ -16,6 +16,8 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     Patient findByUser(User user);
 
+    boolean existsByIdAndUserId(Long id, Long userId);
+
     // Método para verificar la existencia de un email a través de la relación con User
     @Query("SELECT CASE WHEN COUNT(p) > 0 THEN TRUE ELSE FALSE END FROM Patient p WHERE p.user.email = :email")
     boolean existsByEmail(@Param("email") String email);
