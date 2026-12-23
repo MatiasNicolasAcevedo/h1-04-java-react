@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
 - T-016 · `PrivateRoute` redirige sin sesión · 2026-12-22 · [PR #24](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/24)
 - T-006 · Infraestructura de tests del front: Vitest, Testing Library y MSW · 2026-12-22 · [PR #21](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/21)
 - T-017 · Errores 400/404 correctos y sin filtrar detalles · 2026-12-22 · [PR #23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23)

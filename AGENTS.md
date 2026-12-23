@@ -39,7 +39,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 - Pasa **siempre** al 🧠: la primera de la cola es 🧠; una revisión que la matriz asigna a 🧠; el 🤖 escaló (2 intentos fallidos, decisión de diseño o algo fuera de alcance); hace falta una auditoría.
 
 ## 2. Stack (versiones reales)
-- Back: Java 17 (target; se corre con 21), Spring Boot 3.3.1, Spring Security + JWT (jjwt 0.11.5), JPA/Hibernate, PostgreSQL 16, springdoc 2.2, Lombok, Maven wrapper (3.9.7).
+- Back: Java 17 (target; se corre con 21), Spring Boot 3.5.16, Spring Security + JWT (jjwt 0.13.0), JPA/Hibernate, PostgreSQL 16, springdoc 2.8.17, Lombok, Maven wrapper (3.9.7).
 - Front: React 18.3, Vite 5.3, React Router 6.26, Tailwind 3.4, Formik, JavaScript (sin TS), ESLint 8.
 - Toolchain fijado: `.sdkmanrc` (Java 21), `.nvmrc` (Node 22).
 

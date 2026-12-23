@@ -62,11 +62,13 @@ verify_server() {
       build="❌ build"; tests="⏭️ tests (not run)"
     fi
   fi
-  local reports=(target/surefire-reports/*.txt)
+  # The XML reports, because the .txt ones leave out the @Nested classes.
+  local reports=(target/surefire-reports/TEST-*.xml)
   if [ "$build" = "✅ build" ] && [ -e "${reports[0]}" ]; then
     local counts
-    counts=$(grep -h "Tests run:" target/surefire-reports/*.txt \
-      | awk -F'[ ,]+' '{r+=$3; f+=$5; e+=$7; s+=$9} END {printf "%d run, %d failed, %d errors, %d skipped", r, f, e, s}')
+    counts=$(awk '
+      /<testcase / {r++} /<failure[ >]/ {f++} /<error[ >]/ {e++} /<skipped[ >\/]/ {s++}
+      END {printf "%d run, %d failed, %d errors, %d skipped", r, f, e, s}' "${reports[@]}")
     tests="$tests ($counts)"
   fi
   local jdk

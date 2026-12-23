@@ -3,13 +3,12 @@ package io.justina.server.config.jwt;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import io.justina.server.entities.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import java.security.Key;
+import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.Optional;
 
@@ -29,23 +28,23 @@ public class JwtService {
     public String getToken(User user) {
         return Jwts
                 .builder()
-                .setSubject(user.getId().toString())
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis()+1000*60*60*2))
-                .signWith(getKey(), SignatureAlgorithm.HS256)
+                .subject(user.getId().toString())
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis()+1000*60*60*2))
+                .signWith(getKey(), Jwts.SIG.HS256)
                 .compact();
     }
 
     /** The id of the user the token was issued to, or empty if the token is not valid. */
     public Optional<Long> getUserId(String token) {
-        Key key = getKey();
+        SecretKey key = getKey();
         try {
             Claims claims = Jwts
-                    .parserBuilder()
-                    .setSigningKey(key)
+                    .parser()
+                    .verifyWith(key)
                     .build()
-                    .parseClaimsJws(token)
-                    .getBody();
+                    .parseSignedClaims(token)
+                    .getPayload();
             if (claims.getIssuedAt() == null || claims.getIssuedAt().before(startedAt)) {
                 return Optional.empty();
             }
@@ -56,7 +55,7 @@ public class JwtService {
         }
     }
 
-    private Key getKey() {
+    private SecretKey getKey() {
         byte[] keyBytes= Decoders.BASE64.decode(SECRET_KEY);
         return Keys.hmacShaKeyFor(keyBytes);
     }

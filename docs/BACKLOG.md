@@ -7,15 +7,13 @@
 > Próximo ID libre: T-036
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-035 · Spring Boot 3.3 → 3.5 · [PR #35](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/35)
 
 ## ✅ Listas (la cola)
 
-### Iteración 4 · Red de tests para actualizar sin miedo
-_Al terminar: los flujos médicos tienen tests y el back corre en Spring Boot 3.5. Abre la fase P1._
-- T-035 · P1 · M · 🧠 frontera · Spring Boot 3.3 → 3.5 (antes, el dueño acepta el ADR 0003: decisión 8 de STATUS) → [tarea](tasks/T-035-spring-boot-3-5.md)
+- (vacío: hay que preparar la iteración 5 desde el backlog)
 
-_Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
+_Las iteraciones 1 a 4 están completas (la 4 dejó tests de los flujos médicos y Spring Boot 3.5): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -26,7 +24,9 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
 - Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
 - Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
-- Spring Boot 3.5 → 4.x con OpenRewrite · P1 · 🧠
+- Spring Boot 3.5 → 4.x con OpenRewrite; antes, reemplazar lo que ya está obsoleto en la 3.5: `AntPathRequestMatcher` (`SecurityConfig`), el constructor vacío de `DaoAuthenticationProvider` (`AppConfig`) y `@MockBean` (`IntegrationTest`) · P1 · 🧠 · [ADR 0003](adr/0003-upgrade-path-spring-boot.md)
+- Swagger UI no permite probar `addDocumentImages` ni `uploadFile`: no declaran `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
+- Test de `uploadFile` + `getPatientFiles`: guarda los bytes en la base, no usa Cloudinary y se prueba sin red · P2 · 🤖
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
@@ -93,4 +93,3 @@ _Las iteraciones 1 a 3 (fase P0) están completas: "Hecho reciente" y [archivo](
 - T-029 · Los turnos cancelados liberan el horario, y modificar uno controla que esté libre · 2026-12-23 · [PR #29](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/29)
 - T-028 · Sesión vencida, mensajes del login, botón Atrás y pantallas del doctor sin paciente · 2026-12-22 · [PR #27](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/27)
 - T-010 · Tests de punta a punta con Playwright y `scripts/e2e.sh` · 2026-12-23 · [PR #26](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/26)
-- T-027 · Las imágenes se envían a Cloudinary sin crear archivos en el servidor · 2026-12-22 · [PR #25](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/25)
