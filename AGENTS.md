@@ -78,7 +78,7 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
 
 ## 6. Configuración
 - **Regla:** todo archivo de configuración con valores por entorno tiene su **versión de ejemplo commiteada** (`*.example`) y el archivo real está en `.gitignore`.
-- Hoy: `server/.env.example` → `cp server/.env.example server/.env` (el back lo lee solo si arranca desde `server/`). Front: `client/.env.example` → `client/.env` (`VITE_API_URL`); el build usa `client/.env.production`, commiteado porque la URL es pública.
+- Hoy: `server/.env.example` → `cp server/.env.example server/.env` (el back lo lee solo si arranca desde `server/`). Front: `client/.env.example` → `client/.env` (`VITE_API_URL`); `npm run build` exige exportar `VITE_API_URL` y no usa la de `client/.env` (`client/.env.production` la vacía).
 - Los valores de ejemplo son inventados, válidos para local y coherentes con `docker-compose.yml`: alcanza con copiarlos sin editar.
 - **Al agregar o renombrar una variable**, en el mismo PR: su `.example` (con comentario), `docs/SETUP.md` (tabla de variables), README si cambia un paso y `docker-compose.yml` si la usa.
 - Nunca leas ni commitees el archivo real (`.env`); no copies valores reales en docs.

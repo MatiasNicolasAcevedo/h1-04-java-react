@@ -36,7 +36,7 @@ npm run dev
 
 Resultado esperado: `Local: http://localhost:5173/`. Al abrirla se ve la landing de Justina.io.
 
-El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por defecto `http://localhost:8080`); en `npm run build`, la de `.env.production` (Render). El back local se levanta con los pasos 3–5 del [README raíz](../README.md#paso-a-paso).
+El front usa la API de `VITE_API_URL`: en desarrollo, la de `client/.env` (por defecto `http://localhost:8080`); `npm run build` exige exportarla (`VITE_API_URL=https://… npm run build`) y falla si falta. El back local se levanta con los pasos 3–5 del [README raíz](../README.md#paso-a-paso).
 
 **4. Verificar.**
 
@@ -74,4 +74,4 @@ src/
   Assets/                   imágenes y PDFs
 ```
 
-Deploy: Firebase Hosting (`firebase.json`). Contexto para agentes: [AGENTS.md](AGENTS.md).
+Hoy no hay nada desplegado; para publicar: [docs/SETUP.md](../docs/SETUP.md#publicar-opcional). Contexto para agentes: [AGENTS.md](AGENTS.md).

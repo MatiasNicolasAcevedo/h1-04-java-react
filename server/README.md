@@ -69,4 +69,4 @@ src/main/java/io/justina/server/
 src/main/resources/application.properties   configuración (valores por variables de entorno)
 ```
 
-Variables de entorno: [docs/SETUP.md](../docs/SETUP.md#variables-de-entorno). Deploy: `Dockerfile` (Render). Contexto para agentes: [AGENTS.md](AGENTS.md).
+Variables de entorno: [docs/SETUP.md](../docs/SETUP.md#variables-de-entorno). Hoy no hay nada desplegado; para publicar: [docs/SETUP.md](../docs/SETUP.md#publicar-opcional). Contexto para agentes: [AGENTS.md](AGENTS.md).

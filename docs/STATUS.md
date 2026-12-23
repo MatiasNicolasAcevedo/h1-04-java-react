@@ -1,19 +1,19 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-030_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-031_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Falta lo que lo haría confiable: más tests y la última tarea de la iteración 3. Está planificado en 3 iteraciones cortas y listo para retomar.
 
 ## Foco
-- Último PR de tarea: [#30](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/30) (T-030); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
-- **Antes de deployar en Render**, definir ahí `SEED_DEFAULT_PASSWORD`: sin ella el back no arranca.
+- Último PR de tarea: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN) (T-031); lo revisa un 🧠 con contexto limpio y se mergea con la revisión aprobada y el CI en verde.
+- **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para volver a publicar: [SETUP](SETUP.md#publicar-opcional).
 - **Próximo paso:** T-020 · Contenerizar la app completa y completar el harness · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea».
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 406 tests, necesita Docker · client: build ✅, lint ✅, 36 tests |
+| verify.sh | server ✅ · client ✅ | server: 409 tests, necesita Docker · client: build ✅, lint ✅, 38 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ DB + back + front, 2026-12-22 | login de los 3 roles desde la pantalla, contra el back local |
 | Cobertura / E2E | back 74 % de líneas (umbral 24 %) · front 21 % (umbral 4 %) · E2E ✅ 4 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre solo el login por rol |
@@ -29,8 +29,6 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 
 | # | Decisión | Recomendación | Bloquea |
 |---|---|---|---|
-| 1 | Demo pública (Render + Firebase) | **Suspender el back en Render hasta publicar los arreglos de seguridad de la iteración 1**: esas fallas están en el código que se publica. No se pudo comprobar si sigue activa | nada; es lo más urgente |
-| 3 | Variables en Render | Antes de deployar: `SEED_DEFAULT_PASSWORD` nueva; confirmar que `SECRET` no es el valor de `server/.env.example`, que es público; y borrar los logs viejos si se puede, porque guardan contraseñas. Si querés que Render no se duerma: `KEEP_ALIVE_ENABLED=true` (sin ella ya no hay ping) | el deploy |
 | 4 | Botones de login demo en producción | Dejarlos ocultos (así quedó). Para mostrarlos: definir `VITE_DEMO_PASSWORD` al compilar, sabiendo que cualquiera la puede leer | nada |
 | 5 | Historial del equipo | Copiar al fork las 2 ramas del original como tags (comandos en T-021): hoy la autoría de ~430 commits vive solo allá | nada |
 | 6 | Protección de `main` | Completar [T-011](tasks/T-011-owner-branch-protection.md): faltan squash único y marcar como requeridos `verify`, `e2e` y `conventional-title`. Hoy exige 1 aprobación, que no podés darte en tus propios PR: bajarla a 0 | nada |
@@ -40,8 +38,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-031 · se quitó la dirección de Render: el build pide la de la API, y el CORS y los emails usan `CLIENT_URL` · PR #NN
 - 2026-12-23 · 🧠 Claude Code · implementó T-030 · un usuario desactivado ya no puede entrar ni seguir con la sesión abierta; el doble clic en «Confirmar» reserva una sola vez · PR #30
 - 2026-12-23 · 🧠 Claude Code · implementó T-029 · un turno cancelado ya no ocupa el horario ni aparece en las pantallas; no se puede mover un turno a un horario ocupado; «Nuevo turno» avisa si algo falla · PR #29
 - 2026-12-22 · 🧠 Claude Code · implementó T-028 · la sesión vencida se cierra y lo explica; el login dice qué pasó; el doctor ya no ve pantallas en blanco ni la historia de otro paciente · PR #27
 - 2026-12-23 · 🧠 Claude Code · implementó T-010 · el login de los 3 roles se prueba de punta a punta en un navegador, en local y en cada PR · PR #26
-- 2026-12-22 · 🧠 Claude Code · implementó T-027 · subir una imagen ya no crea ni modifica archivos en el servidor · PR #25

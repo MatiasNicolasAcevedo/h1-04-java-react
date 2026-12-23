@@ -76,7 +76,8 @@ verify_client() {
   else
     test="⚠️ tests (no 'test:coverage' script yet)"
   fi
-  if run "npm run build" "$LOG_DIR/client-build.log" npm run build; then build="✅ build"; else build="❌ build"; FAILED=1; fi
+  # Only checks that it compiles: a build to publish needs the real URL (client/.env.production)
+  if run "npm run build" "$LOG_DIR/client-build.log" env VITE_API_URL="${VITE_API_URL:-http://localhost:8080}" npm run build; then build="✅ build"; else build="❌ build"; FAILED=1; fi
   SUMMARY_CLIENT="client: $deps $lint $test $build"
 }
 

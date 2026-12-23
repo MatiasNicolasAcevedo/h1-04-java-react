@@ -14,6 +14,7 @@ import io.justina.server.repositories.*;
 import io.justina.server.services.DoctorService;
 import io.justina.server.util.PasswordGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import javax.management.relation.RoleNotFoundException;
@@ -45,6 +46,9 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Autowired
     private EmailService emailService;
+
+    @Value("${app.client-url}")
+    private String clientUrl;
 
     @Override
     public DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequestDTO) throws RoleNotFoundException, LicenceNumberAlreadyExistsException, EmailAlreadyExistsException, DocumentNumberAlreadyExistsException {
@@ -199,7 +203,7 @@ public class DoctorServiceImpl implements DoctorService {
                 "        <p>A continuación, encontrarás tus credenciales para acceder a Justina:</p>\n" +
                 "        <p><strong>Email:</strong> " + userEmail + "</p>\n" +
                 "        <p><strong>Contraseña:</strong> " + password + "</p>\n" +
-                "        <p>Puedes iniciar sesión <a href=\"https://hackaton-no-country.vercel.app/login\">aquí</a>.</p>\n" +
+                "        <p>Puedes iniciar sesión <a href=\"" + clientUrl + "/login\">aquí</a>.</p>\n" +
                 "        <div class=\"footer\">\n" +
                 "            <p>Saludos cordiales,<br>El equipo de Justina</p>\n" +
                 "        </div>\n" +
