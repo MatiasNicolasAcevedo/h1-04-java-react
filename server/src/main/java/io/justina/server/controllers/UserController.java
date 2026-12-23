@@ -22,11 +22,12 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
+@PreAuthorize(UserController.ADMIN_ONLY)
 @RequestMapping("v1/api/users")
 @Tag(name = "User", description = "Endpoints to manage users")
 public class UserController {
 
-    private static final String ADMIN_ONLY = "hasRole('ADMIN')";
+    static final String ADMIN_ONLY = "hasRole('ADMIN')";
     private static final String ADMIN_OR_SELF = ADMIN_ONLY + " or @userAccess.isSelf(#id, authentication)";
 
     @Autowired

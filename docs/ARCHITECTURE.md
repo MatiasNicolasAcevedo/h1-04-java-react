@@ -90,6 +90,8 @@ erDiagram
 | Imágenes | `/v1/api/images/upload` | subida a Cloudinary | ninguna |
 | Health | `/v1/api/render/health` | público, texto plano | ninguna (lo usa `ServerWakeUpScheduler`, si está habilitado) |
 
+Errores (`handler/GlobalExceptionHandler`): `{status, error, message}`, siempre en JSON. Un body inválido da 400 y suma `errors: [{field, message}]`; una ruta inexistente, 404; lo inesperado, 500 sin detalles, que quedan en el log. Nunca se repite lo que mandó la persona. Los controllers que atrapan sus excepciones responden solo `{message}`.
+
 Convención: rutas con verbo (`/getAllDoctors`), respuestas `Map` con `message` + dato.
 
 ## Arquitectura objetivo (resumen; decisiones en ADRs)

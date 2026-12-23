@@ -1,5 +1,5 @@
 # T-017 · Return 400/404 for validation and unknown routes without leaking internals
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (a pedido del dueño)
 - Fase: P0 Estabilizar
 - Rama: `fix/T-017-error-responses` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001, T-015 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (esfuerzo M y seguridad: fuga de detalles)
@@ -29,12 +29,14 @@ Validación inválida → 400 con la lista de campos y mensajes; ruta inexistent
 3. Un error inesperado → 500 y el JSON **no** tiene `details` (forzarlo con un `@MockBean` de un servicio que lance `RuntimeException`).
 
 ## Criterios de aceptación
-- [ ] Los 3 tests pasan y fallaban antes del cambio (evidencia en el PR).
-- [ ] `curl -s -X POST localhost:8080/v1/api/auth/login -H 'Content-Type: application/json' -d '{"email":"bad","password":"x"}' -w ' %{http_code}'` termina en ` 400` y no contiene `Validation failed for argument`.
-- [ ] `./scripts/verify.sh server` verde; cobertura no baja.
+- [x] Los 3 tests pasan y fallaban antes del cambio (evidencia en el PR).
+- [x] `curl -s -X POST localhost:8080/v1/api/auth/login -H 'Content-Type: application/json' -d '{"email":"bad","password":"x"}' -w ' %{http_code}'` termina en ` 400` y no contiene `Validation failed for argument`.
+- [x] `./scripts/verify.sh server` verde; cobertura no baja.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- `ErrorResponse` es la interfaz común de los errores de Spring y trae su código: con eso alcanza para 404, 405, 406 y 415, sin un handler por excepción.
+- El JSON mal formado también repetía la contraseña en `details`; responde 400.
+- El caso 3 usa un controller propio (`GlobalExceptionHandlerTest`) y no `@MockBean`: los controllers reales atrapan todo y el error nunca llega al handler.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: [#23](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/23) · Qué cambió: `GlobalExceptionHandler` · Tests agregados: `GlobalExceptionHandlerIT` (12 casos) y `GlobalExceptionHandlerTest` · Pendientes → ninguno de esta tarea
