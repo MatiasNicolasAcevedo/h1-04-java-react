@@ -9,6 +9,7 @@ public interface AppointmentService {
     AppointmentResponseDTO createAppointment(AppointmentRequestDTO appointmentRequestDTO);
     AppointmentResponseDTO updateAppointment(Long appointmentId, AppointmentRequestDTO appointmentRequestDTO);
     void deactivateAppointment(Long appointmentId);
+    AppointmentResponseDTO attendAppointment(Long appointmentId);
     AppointmentResponseDTO getAppointmentById(Long appointmentId);
     List<AppointmentResponseDTO> getAppointmentsByDoctorId(Long doctorId);
     List<AppointmentResponseDTO> getAppointmentsByPatientId(Long patientId);

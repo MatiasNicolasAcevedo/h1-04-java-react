@@ -21,6 +21,7 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
 | `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | variables del servicio del back, con un valor propio y secreto |
 | `CLIENT_URL` | Dirección del front, sin barra final: único origen que acepta el CORS y enlace de los emails de bienvenida | `http://localhost:5173` | no (sin ella usa ese mismo valor) | variables del servicio del back, con la dirección del front publicado |
+| `APP_TIME_ZONE` | Zona horaria de los pacientes y doctores: decide qué día y hora es al pedir un turno | `America/Argentina/Buenos_Aires` | no (sin ella usa ese mismo valor) | variables del servicio del back, solo si la app se usa en otra zona |
 | `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min. Solo para publicarlo donde un servidor sin uso se apaga | `false` | no (sin ella no hay ping) | variables del servicio del back, solo si se duerme sin uso |
 | `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | solo con `KEEP_ALIVE_ENABLED=true` | variables del servicio del back, solo si se duerme sin uso |
 

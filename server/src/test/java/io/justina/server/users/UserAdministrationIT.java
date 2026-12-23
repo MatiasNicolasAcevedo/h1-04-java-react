@@ -11,8 +11,8 @@ import io.justina.server.entities.Patient;
 import io.justina.server.entities.PatientFile;
 import io.justina.server.entities.Treatment;
 import io.justina.server.entities.User;
+import io.justina.server.enumerations.AppointmentStatus;
 import io.justina.server.enumerations.AvailableHours;
-import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.DocumentType;
 import io.justina.server.enumerations.TypeOfAppointment;
 import io.justina.server.enumerations.FileType;
@@ -188,8 +188,8 @@ class UserAdministrationIT {
 
     private Appointment book(Doctor doctor, Patient patient) {
         return appointmentRepository.save(Appointment.builder()
-                .doctor(doctor).patient(patient).appointmentDay(Day.SUNDAY).appointmentHour(AvailableHours.SEVEN_AM)
-                .typeOfAppointment(TypeOfAppointment.OFFICE_VISIT).isActive(true).build());
+                .doctor(doctor).patient(patient).appointmentDate(LocalDate.of(2026, 1, 4)).appointmentHour(AvailableHours.SEVEN_AM)
+                .typeOfAppointment(TypeOfAppointment.OFFICE_VISIT).status(AppointmentStatus.SCHEDULED).build());
     }
 
     private ResultActions call(HttpMethod method, String path, String body) throws Exception {
