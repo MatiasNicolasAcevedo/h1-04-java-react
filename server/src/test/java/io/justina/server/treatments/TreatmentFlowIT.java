@@ -242,6 +242,24 @@ class TreatmentFlowIT {
                 .andExpect(jsonPath("$.indications").value(indications));
     }
 
+    /** What can be written when creating a treatment can also be edited later. */
+    @ParameterizedTest
+    @CsvSource({"POST, addTreatmentToPatient", "PUT, updateTreatment"})
+    void saveTreatment_acceptsNumbersAndSymbols(String method, String path) throws Exception {
+        String name = "Vitamina B12 (2.ª etapa)";
+        String indications = "500mg cada 8 horas; si la fiebre es > 38°: consultar";
+        Long patientId = patientRepository.findByUser(user("juan@patient.com")).getId();
+        String target = method.equals("POST") ? "" : "/" + seedTreatment().getId();
+
+        call(HttpMethod.valueOf(method), "/treatments/" + path + target, """
+                {"treatmentName": "%s", "indications": "%s", "patientId": %d}
+                """.formatted(name, indications, patientId))
+
+                .andExpect(status().is2xxSuccessful())
+                .andExpect(jsonPath("$.treatment.treatmentName").value(name))
+                .andExpect(jsonPath("$.treatment.indications").value(indications));
+    }
+
     private ResultActions addTreatment(Long patientId) throws Exception {
         return call(HttpMethod.POST, "/treatments/addTreatmentToPatient", """
                 {"treatmentName": "Control renal", "indications": "Reposo y dieta", "patientId": %d}
