@@ -6,13 +6,17 @@ const people = {
   mobile: { email: 'maria@patient.com', specialty: 'Reumatología', doctor: 'Sofía Gutiérrez' },
 }
 
-test('the patient books an appointment for a date, sees it and cancels it', async ({ page }, testInfo) => {
-  const { email, specialty, doctor } = people[testInfo.project.name]
+const login = async (page, email, url) => {
   await page.goto('/login')
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Contraseña').fill(process.env.E2E_PASSWORD)
   await page.getByRole('button', { name: 'Continuar' }).click()
-  await expect(page).toHaveURL('/patient')
+  await expect(page).toHaveURL(url)
+}
+
+test('the patient books an appointment for a date, sees it and cancels it, and the admin sees it in the agenda', async ({ page, browser }, testInfo) => {
+  const { email, specialty, doctor } = people[testInfo.project.name]
+  await login(page, email, '/patient')
 
   await page.goto('/new-turn')
   await page.getByLabel('Especialidad').selectOption(specialty)
@@ -32,6 +36,15 @@ test('the patient books an appointment for a date, sees it and cancels it', asyn
   const appointment = page.getByRole('listitem').filter({ hasText: `${date}, 10:00 AM` })
   await expect(appointment).toContainText(doctor)
   await expect(appointment).toContainText('Pendiente')
+
+  // The admin sees it too, in the agenda of every doctor
+  const adminPage = await browser.newPage()
+  await login(adminPage, 'admin1@admin.com', '/admin')
+  await adminPage.getByLabel('Médico').selectOption(doctor)
+  await adminPage.getByRole('button', { name: /^Ir al próximo/ }).click()
+  await expect(adminPage.getByRole('heading', { name: date })).toBeVisible()
+  await expect(adminPage.getByRole('article').filter({ hasText: '10:00 AM' })).toContainText(`Con ${doctor}`)
+  await adminPage.close()
 
   await appointment.getByRole('button', { name: 'Cancelar turno' }).click()
   await page.getByRole('button', { name: 'Confirmar' }).click()
