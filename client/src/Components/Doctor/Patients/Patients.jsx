@@ -5,6 +5,7 @@ import Alert from "../../../helpers/atoms/Alert";
 import { activeAppointments, isUpcoming, sortByDate } from "../../../utils/appointments";
 import { addDays, formatLongDate, formatMonth, startOfWeek, today } from "../../../utils/dates";
 import { getAppointmentByDoctor } from "../../../services/appointmentService";
+import Button from "../../../helpers/atoms/Button";
 import Spinner from "../../../helpers/atoms/Spinner";
 
 const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
@@ -51,7 +52,7 @@ const CalendarPage = () => {
       type='button'
       aria-label={label}
       onClick={() => setSelectedDay(addDays(selectedDay, days))}
-      className='w-10 h-10 rounded-full bg-white shadow text-2xl leading-none text-brand'
+      className='w-10 h-10 rounded-full border border-gray-200 bg-white shadow-sm text-2xl leading-none text-brand'
     >
       {symbol}
     </button>
@@ -64,9 +65,9 @@ const CalendarPage = () => {
         <div className='text-center'>
           <p className='font-bold text-lg'>{formatMonth(selectedDay)}</p>
           {selectedDay !== today() && (
-            <button type='button' className='text-sm font-semibold text-brand' onClick={() => setSelectedDay(today())}>
+            <Button variant='link' onClick={() => setSelectedDay(today())}>
               Volver a hoy
-            </button>
+            </Button>
           )}
         </div>
         {arrow("Semana siguiente", 7, "›")}
@@ -85,7 +86,7 @@ const CalendarPage = () => {
               aria-label={`${formatLongDate(day)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`}
               onClick={() => setSelectedDay(day)}
               className={`flex flex-col items-center py-2 rounded-[10px] ${
-                isSelected ? "bg-brand text-white" : "bg-white shadow"
+                isSelected ? "bg-brand text-white" : "border border-gray-200 bg-white"
               }`}
             >
               <span className='text-xs'>{name}</span>
@@ -100,9 +101,9 @@ const CalendarPage = () => {
         })}
       </div>
 
-      <h3 className='mt-5 mb-2 text-brand font-bold'>
+      <h2 className='mt-6 mb-3 text-lg font-semibold text-gray-800'>
         {selectedDay === today() ? `Hoy, ${formatLongDate(selectedDay).toLowerCase()}` : formatLongDate(selectedDay)}
-      </h3>
+      </h2>
       {shown.map((appointment) => (
         <CardPatient
           key={appointment.appointmentId}
@@ -116,16 +117,12 @@ const CalendarPage = () => {
         />
       ))}
       {shown.length === 0 && (
-        <div className='bg-white rounded-[10px] shadow p-6 text-center text-gray-600'>
+        <div className='bg-white rounded-[10px] border border-gray-200 shadow-sm p-6 text-center text-gray-600'>
           <p>No tenés turnos este día.</p>
           {next && (
-            <button
-              type='button'
-              className='mt-2 font-semibold text-brand'
-              onClick={() => setSelectedDay(next.appointmentDate)}
-            >
+            <Button variant='link' className='mt-2' onClick={() => setSelectedDay(next.appointmentDate)}>
               Ir al próximo: {formatLongDate(next.appointmentDate).toLowerCase()}
-            </button>
+            </Button>
           )}
         </div>
       )}

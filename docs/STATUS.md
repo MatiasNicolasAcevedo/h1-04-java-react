@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-048_
+_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-051_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -13,7 +13,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 544 tests, necesita Docker · client: build ✅, lint ✅, 181 tests |
+| verify.sh | server ✅ · client ✅ | server: 544 tests, necesita Docker · client: build ✅, lint ✅, 187 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | login de los 3 roles desde la pantalla, en los tres casos |
 | Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 34 % (umbral 4 %) · E2E ✅ 9 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor; y el turno que pide y cancela el paciente |
@@ -38,8 +38,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-23 · 🧠 Claude Code · implementó T-051 · el inicio del paciente muestra su próximo turno real en lugar de actividades inventadas, y los turnos se ven igual en todos los roles · PR #PRNUM
 - 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #48
 - 2026-12-23 · 🧠 Claude Code · implementó T-046 · los turnos tienen fecha y estado «atendido»; antes eran «lunes a las 9» y ocupaban el horario para siempre · PR #46
 - 2026-12-23 · 🧠 Claude Code · implementó T-047 · paciente y doctor comparten menú, encabezado y colores, y «Urgencia» ya no simula una llamada · PR #47
 - 2026-12-23 · 🧠 Claude Code · implementó T-045 · un estudio cargado por error se puede corregir, quitar de la ficha y restaurar · PR #45
-- 2026-12-23 · 🧠 Claude Code · implementó T-044 · el doctor carga estudios en la ficha del paciente, con nombre, fecha y tipo; antes «Estudios» salía siempre vacío · PR #44
