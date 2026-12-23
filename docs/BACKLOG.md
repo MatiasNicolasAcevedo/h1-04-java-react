@@ -4,10 +4,10 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-045
+> Próximo ID libre: T-047
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-046 · P1 · L · 🧠 frontera · Fecha y estado «atendido» en los turnos → [tarea](tasks/T-046-appointments-with-date.md)
 
 ## ✅ Listas (la cola)
 
@@ -44,7 +44,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - OWASP dependency-check en CI · P1 · 🧠
 - Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
 - Spec y seed de turnos (agenda del doctor y del admin desde la API) · P2 · 🧠
-- Turnos con fecha: hoy son «lunes a las 9», sin semana, y ninguno pasa a «atendido», así que el horario queda ocupado para siempre. Definir el modelo · P1 · 🧠 · decisión del dueño
 - Borrar o corregir un estudio cargado por error (p. ej. en la ficha de otro paciente): hoy no se puede. Definir quién puede y si queda registro · P1 · 🧠
 - Las entradas de la historia clínica no tienen fecha ni autor, y la base no garantiza su orden (falta `@OrderColumn` en `Patient.java`); los estudios tampoco guardan quién los cargó · P1 · 🧠
 - «Pre-Consulta» muestra como «Motivo de la cita» los tratamientos del paciente, no el motivo del turno (`PreviousConsultation.jsx`) · P2 · 🤖
