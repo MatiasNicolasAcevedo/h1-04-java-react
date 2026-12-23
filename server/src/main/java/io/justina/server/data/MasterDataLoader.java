@@ -37,8 +37,8 @@ public class MasterDataLoader implements CommandLineRunner {
     @Autowired
     private DataLoaderPatient dataLoaderPatient;
 
-//    @Autowired
-//    private DataLoaderAppoinment dataLoaderAppoinment;
+    @Autowired
+    private DataLoaderAppointment dataLoaderAppointment;
 
     @Override
     public void run(String... args) throws Exception {
@@ -52,7 +52,7 @@ public class MasterDataLoader implements CommandLineRunner {
         dataLoaderPatient.run(args);
         dataLoaderAdmin.run(args);
         dataLoaderDoctor.run(args);
-//        dataLoaderAppoinment.run(args);
+        dataLoaderAppointment.run(args);
     }
 
 }

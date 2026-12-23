@@ -76,6 +76,7 @@ class AppointmentHoursIT {
 
     @BeforeEach
     void loadPeople() {
+        appointmentRepository.deleteAllInBatch(); // Those of the seed take hours too
         monday = LocalDate.now(clock).with(TemporalAdjusters.next(DayOfWeek.MONDAY));
         doctor = doctorRepository.findByUser(user("doctor1@doctor.com"));
         otherDoctor = doctorRepository.findByUser(user("doctor2@doctor.com"));
