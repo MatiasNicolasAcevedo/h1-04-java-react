@@ -8,17 +8,21 @@ import io.justina.server.entities.Doctor;
 import io.justina.server.entities.Document;
 import io.justina.server.entities.MedicalPrescription;
 import io.justina.server.entities.Patient;
+import io.justina.server.entities.PatientFile;
 import io.justina.server.entities.Treatment;
 import io.justina.server.entities.User;
 import io.justina.server.enumerations.AvailableHours;
 import io.justina.server.enumerations.Day;
 import io.justina.server.enumerations.DocumentType;
 import io.justina.server.enumerations.TypeOfAppointment;
+import io.justina.server.enumerations.FileType;
+import io.justina.server.enumerations.StudyType;
 import io.justina.server.repositories.AppointmentRepository;
 import io.justina.server.repositories.DoctorRepository;
 import io.justina.server.repositories.DocumentRepository;
 import io.justina.server.repositories.MedicalPrescriptionRepository;
 import io.justina.server.repositories.MedicationRepository;
+import io.justina.server.repositories.PatientFileRepository;
 import io.justina.server.repositories.PatientRepository;
 import io.justina.server.repositories.TreatmentRepository;
 import io.justina.server.repositories.UserRepository;
@@ -35,6 +39,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -63,6 +68,9 @@ class UserAdministrationIT {
     private PatientRepository patientRepository;
 
     @Autowired
+    private PatientFileRepository patientFileRepository;
+
+    @Autowired
     private DoctorRepository doctorRepository;
 
     @Autowired
@@ -89,12 +97,16 @@ class UserAdministrationIT {
         long prescriptionsBefore = medicalPrescriptionRepository.count();
         Patient patient = newPatient("deleted.patient@example.com", "70000001");
         Appointment appointment = book(doctorRepository.findByUser(user("doctor1@doctor.com")), patient);
+        PatientFile file = patientFileRepository.save(PatientFile.builder()
+                .patient(patient).name("Análisis").date(LocalDate.of(2026, 1, 1))
+                .type(StudyType.LABORATORY).fileType(FileType.PDF).content("%PDF-1.7".getBytes()).build());
 
         call(HttpMethod.DELETE, "/deleteUser/" + patient.getUser().getId(), "").andExpect(status().isOk());
 
         assertThat(userRepository.findByEmail("deleted.patient@example.com")).isEmpty();
         assertThat(patientRepository.existsById(patient.getId())).isFalse();
         assertThat(appointmentRepository.existsById(appointment.getId())).isFalse();
+        assertThat(patientFileRepository.existsById(file.getId())).isFalse();
         assertThat(treatmentRepository.existsById(patient.getTreatments().get(0).getId())).isFalse();
         assertThat(medicalPrescriptionRepository.count()).isEqualTo(prescriptionsBefore);
         assertThat(documentRepository.count()).isEqualTo(documentsBefore);

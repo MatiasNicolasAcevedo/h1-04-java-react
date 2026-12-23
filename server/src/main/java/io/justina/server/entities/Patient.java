@@ -57,11 +57,6 @@ public class Patient {
     @Column(name = "tutor_phone", length = 100)
     private String tutorPhone;
 
-    @ElementCollection
-    @CollectionTable(name = "patient_files", joinColumns = @JoinColumn(name = "patient_id"))
-    @Column(name = "file", columnDefinition = "BYTEA")
-    private List<byte[]> files;
-
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDate createdAt;

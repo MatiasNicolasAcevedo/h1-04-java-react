@@ -42,7 +42,7 @@ const PatientData = ({ patientId, load, onRetry, children }) => {
         </button>
       </>
     );
-  return children(result.data);
+  return children(result.data, patientId);
 };
 
 PatientData.propTypes = {
@@ -53,7 +53,7 @@ PatientData.propTypes = {
 };
 
 // What the pages of the record share: the chosen patient, and loading their data with `load(token, patientId)`.
-// `load` must be the same function on every render. `children` receives what it returned.
+// `load` must be the same function on every render. `children` receives what it returned and the id.
 const PatientRecordPage = ({ title, load, children }) => {
   const { patient } = useLocation().state || {};
   const [attempt, setAttempt] = useState(0);

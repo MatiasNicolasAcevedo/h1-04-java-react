@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 const password = process.env.E2E_PASSWORD
@@ -109,12 +110,6 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
 test('the doctor sees the real record of the patient', async ({ page }) => {
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   const [treatment] = patient.treatments
-  const { token } = JSON.parse(await page.evaluate(() => localStorage.getItem('authData')))
-  const upload = await page.request.post(`${apiUrl}/patients/uploadFile/${patientId}`, {
-    headers: { Authorization: `Bearer ${token}` },
-    multipart: { file: { name: 'study.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 study') } },
-  })
-  expect(upload.ok()).toBe(true)
   const goBack = () => page.locator('.backPage').click()
 
   await page.getByRole('link', { name: 'Historia Clinica' }).click()
@@ -130,9 +125,27 @@ test('the doctor sees the real record of the patient', async ({ page }) => {
   await expect(page.getByRole('heading', { name: prescription.medication.medicationName }).first()).toBeVisible()
   await expect(page.getByText(`Tratamiento: ${treatment.treatmentName}`).first()).toBeVisible()
   await goBack()
+})
 
+test('the doctor adds a study to the record of the patient and downloads it', async ({ page }) => {
+  // Without accents: where the system has no UTF-8 locale, Chromium replaces the whole name of the download
+  const name = `Hemograma ${Date.now()}`
+  const study = Buffer.from('%PDF-1.7 study')
   await page.getByRole('link', { name: 'Estudios' }).click()
-  const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: /^Descargar/ }).last().click()
-  expect((await download).suggestedFilename()).toMatch(/^archivo-\d+\.pdf$/)
+  await page.getByRole('button', { name: 'Cargar estudio' }).click()
+  await page.getByLabel(/^Archivo/).setInputFiles({ name: 'scan.pdf', mimeType: 'application/pdf', buffer: study })
+  await page.getByLabel('Nombre del estudio').fill(name)
+  await page.getByLabel('Fecha del estudio').fill('2026-03-10')
+  await page.getByLabel('Tipo de estudio').selectOption('Análisis de laboratorio')
+  await page.getByRole('button', { name: 'Guardar estudio' }).click()
+  await expect(page.getByText(`«${name}» quedó guardado en la ficha del paciente.`)).toBeVisible()
+
+  await page.reload() // What is seen now comes from the API
+  const card = page.getByRole('article').filter({ hasText: name })
+  await expect(card).toContainText('10/03/2026 · PDF')
+  const downloading = page.waitForEvent('download')
+  await card.getByRole('button', { name: `Descargar ${name}` }).click()
+  const download = await downloading
+  expect(download.suggestedFilename()).toBe(`${name}.pdf`)
+  expect(await readFile(await download.path())).toEqual(study)
 })
