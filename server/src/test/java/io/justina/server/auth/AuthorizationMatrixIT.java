@@ -39,6 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -151,6 +152,11 @@ class AuthorizationMatrixIT {
                 read("/patients/getPatientFiles/{otherPatient}", STAFF),
                 read("/patients/downloadFile/{ownPatient}/{ownFile}", ALL),
                 read("/patients/downloadFile/{otherPatient}/{otherFile}", STAFF),
+                endpoint("PUT", "/patients/updateFile/{ownPatient}/{ownFile}",
+                        "{\"name\": \"New\", \"date\": \"2026-01-01\", \"type\": \"OTHER\"}", STAFF),
+                endpoint("DELETE", "/patients/removeFile/{ownPatient}/{ownFile}", "", STAFF),
+                read("/patients/getRemovedFiles/{ownPatient}", STAFF),
+                endpoint("PUT", "/patients/restoreFile/{ownPatient}/{removedFile}", "", STAFF),
                 endpoint("POST", "/patients/create", "{\"transplanted\": false," + PERSON, ADMIN),
                 endpoint("PUT", "/patients/updatePatient/{ownPatient}",
                         "{\"transplanted\": true, \"idFinancier\": {financier}}", ADMIN),
@@ -255,6 +261,8 @@ class AuthorizationMatrixIT {
 
         ids.put("ownFile", createFile(ownPatient));
         ids.put("otherFile", createFile(otherPatient));
+        ids.put("removedFile", createFile(ownPatient));
+        entityManager.find(PatientFile.class, ids.get("removedFile")).setRemovedAt(Instant.now());
         ids.put("ownPatient", ownPatient.getId());
         ids.put("otherPatient", otherPatient.getId());
         ids.put("otherPatientUser", otherPatient.getUser().getId());

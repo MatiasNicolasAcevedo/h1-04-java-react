@@ -1,5 +1,6 @@
 package io.justina.server.controllers;
 
+import io.justina.server.config.security.UserAccess;
 import io.justina.server.dtos.request.*;
 import io.justina.server.dtos.response.PatientFileResponseDTO;
 import io.justina.server.dtos.response.PatientResponseDTO;
@@ -20,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
@@ -165,6 +167,51 @@ public class PatientController {
             return error(HttpStatus.NOT_FOUND, e);
         } catch (UnsupportedFileTypeException e) {
             return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, e);
+        }
+    }
+
+    @PutMapping("/updateFile/{patientId}/{fileId}")
+    @PreAuthorize(STAFF)
+    @Operation(summary = "Correct a patient file", description = "Changes the name, date and type of a study of a patient")
+    public ResponseEntity<Map<String, Object>> updatePatientFile(@PathVariable Long patientId, @PathVariable Long fileId, @Valid @RequestBody StudyDetailsDTO studyDetailsDTO) {
+        try {
+            return ResponseEntity.ok(Map.of("file", patientFileService.update(patientId, fileId, studyDetailsDTO)));
+        } catch (PatientFileNotFoundException e) {
+            return error(HttpStatus.NOT_FOUND, e);
+        }
+    }
+
+    @DeleteMapping("/removeFile/{patientId}/{fileId}")
+    @PreAuthorize(STAFF)
+    @Operation(summary = "Remove a patient file", description = "Takes a study out of the record of a patient. It is kept, and can be restored")
+    public ResponseEntity<Map<String, Object>> removePatientFile(@PathVariable Long patientId, @PathVariable Long fileId, Authentication authentication) {
+        try {
+            patientFileService.remove(patientId, fileId, UserAccess.userId(authentication));
+            return ResponseEntity.ok(Map.of("message", "File removed successfully"));
+        } catch (PatientFileNotFoundException e) {
+            return error(HttpStatus.NOT_FOUND, e);
+        }
+    }
+
+    @GetMapping("/getRemovedFiles/{patientId}")
+    @PreAuthorize(STAFF)
+    @Operation(summary = "Get removed patient files", description = "Retrieve the studies taken out of the record of a patient, with who did it and when")
+    public ResponseEntity<Map<String, Object>> getRemovedPatientFiles(@PathVariable Long patientId) {
+        try {
+            return ResponseEntity.ok(Map.of("files", patientFileService.getRemovedByPatientId(patientId)));
+        } catch (PatientNotFoundException e) {
+            return error(HttpStatus.NOT_FOUND, e);
+        }
+    }
+
+    @PutMapping("/restoreFile/{patientId}/{fileId}")
+    @PreAuthorize(STAFF)
+    @Operation(summary = "Restore a patient file", description = "Puts a removed study back in the record of a patient")
+    public ResponseEntity<Map<String, Object>> restorePatientFile(@PathVariable Long patientId, @PathVariable Long fileId) {
+        try {
+            return ResponseEntity.ok(Map.of("file", patientFileService.restore(patientId, fileId)));
+        } catch (PatientFileNotFoundException e) {
+            return error(HttpStatus.NOT_FOUND, e);
         }
     }
 

@@ -40,15 +40,42 @@ export const downloadPatientFile = async (token, patientId, fileId) => {
   return await response.blob();
 };
 
-// Returns the saved study. An error without status means that the answer never arrived: it may be saved or not
-export const uploadPatientFile = async (token, patientId, { file, name, date, type }) => {
-  const body = new FormData();
-  Object.entries({ file, name, date, type }).forEach(([field, value]) => body.append(field, value));
-  const response = await authFetch(token, `patients/uploadFile/${patientId}`, { method: 'POST', body });
+// For the changes to the studies. An error without status means that the answer never arrived: it may be saved or not
+const send = async (token, path, options) => {
+  const response = await authFetch(token, path, options);
   if (!response.ok) {
-    const error = new Error('Error uploading the file');
+    const error = new Error(`Error in ${path}`);
     error.status = response.status;
     throw error;
   }
-  return (await response.json()).file;
+  return await response.json();
 };
+
+// Returns the saved study
+export const uploadPatientFile = async (token, patientId, { file, name, date, type }) => {
+  const body = new FormData();
+  Object.entries({ file, name, date, type }).forEach(([field, value]) => body.append(field, value));
+  return (await send(token, `patients/uploadFile/${patientId}`, { method: 'POST', body })).file;
+};
+
+// Returns the corrected study
+export const updatePatientFile = async (token, patientId, fileId, { name, date, type }) => {
+  const data = await send(token, `patients/updateFile/${patientId}/${fileId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, date, type }),
+  });
+  return data.file;
+};
+
+// The API keeps it, to restore it later
+export const removePatientFile = (token, patientId, fileId) =>
+  send(token, `patients/removeFile/${patientId}/${fileId}`, { method: 'DELETE' });
+
+// The removed studies, the last one first: also with removedAt and removedBy
+export const getRemovedPatientFiles = async (token, patientId) =>
+  (await send(token, `patients/getRemovedFiles/${patientId}`)).files;
+
+// Returns the restored study
+export const restorePatientFile = async (token, patientId, fileId) =>
+  (await send(token, `patients/restoreFile/${patientId}/${fileId}`, { method: 'PUT' })).file;
