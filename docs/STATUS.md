@@ -38,7 +38,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · implementó T-051 · el inicio del paciente muestra su próximo turno real en lugar de actividades inventadas, y los turnos se ven igual en todos los roles · PR #PRNUM
+- 2026-12-23 · 🧠 Claude Code · implementó T-051 · el inicio del paciente muestra su próximo turno real en lugar de actividades inventadas, y los turnos se ven igual en todos los roles · PR #50
 - 2026-12-23 · 🧠 Claude Code · implementó T-048 · las pantallas del doctor y los ajustes comparten botones, tarjetas y campos, y avisan qué es de ejemplo o todavía no existe · PR #48
 - 2026-12-23 · 🧠 Claude Code · implementó T-046 · los turnos tienen fecha y estado «atendido»; antes eran «lunes a las 9» y ocupaban el horario para siempre · PR #46
 - 2026-12-23 · 🧠 Claude Code · implementó T-047 · paciente y doctor comparten menú, encabezado y colores, y «Urgencia» ya no simula una llamada · PR #47

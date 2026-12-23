@@ -97,7 +97,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
-- T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · #PRNUM
+- T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
 - T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48)
 - T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
 - T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
