@@ -24,7 +24,8 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - ✅ Autenticación con JWT y redirección por rol (administrador, doctor, paciente).
 - ✅ API de usuarios, doctores, pacientes, turnos, tratamientos, recetas, medicamentos, laboratorios, financiadores e instituciones ([Swagger](#levantar-el-proyecto-en-local) en local).
 - ✅ Agenda de turnos para los tres roles, con turnos de ejemplo alrededor del día en que se levanta el back.
-- 🚧 Planes de tratamiento del paciente, trasplante cruzado y descarga de historia clínica: pantallas con datos de ejemplo.
+- ✅ Listas y altas de pacientes y médicos por el administrador.
+- 🚧 Ejercicio y nutrición del paciente y trasplante cruzado del doctor: pantallas con datos de ejemplo.
 - 🚧 Subida de archivos (Cloudinary) y emails (Gmail SMTP): requieren credenciales propias.
 - 🧪 Dictado por voz en la consulta médica ([Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility)).
 
