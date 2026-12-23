@@ -44,22 +44,21 @@ export default function TurnCalendar() {
   );
 
   return (
-    <div className='m-4 max-w-2xl md:mx-auto'>
-      <PatientHeader text='Turnos' color='#5A5555' />
+    <div className='max-w-2xl'>
+      <PatientHeader text='Turnos' />
 
       <MonthCalendar
-        theme='patient'
         selected={selectedDay}
         onSelect={(day) => setSelectedDay(day === selectedDay ? null : day)}
         isEnabled={(day) => appointments.some(({ appointmentDate }) => appointmentDate === day)}
       />
 
       <div className='flex items-baseline justify-between mt-6 mb-3'>
-        <h2 className='text-lg font-bold text-purple'>
+        <h2 className='text-lg font-bold text-brand-dark'>
           {selectedDay ? formatLongDate(selectedDay) : "Próximos turnos"}
         </h2>
         {selectedDay && (
-          <button className='text-sm font-semibold text-purple' onClick={() => setSelectedDay(null)}>
+          <button className='text-sm font-semibold text-brand-dark' onClick={() => setSelectedDay(null)}>
             Ver los próximos
           </button>
         )}
@@ -80,7 +79,7 @@ export default function TurnCalendar() {
 
       <Link
         to='/new-turn'
-        className='block mt-8 mb-5 rounded-xl p-4 text-center font-semibold text-white bg-purpleClear'
+        className='block mt-8 mb-5 rounded-[10px] p-4 text-center font-semibold text-white bg-brand hover:bg-brand-dark'
       >
         Agendar turno
       </Link>

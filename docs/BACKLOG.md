@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-047
+> Próximo ID libre: T-049 (T-048: diseño de las pantallas del doctor)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -37,7 +37,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - `Login.jsx:168` usa `theme="purpleClear"`, que `ButtonComponent` no acepta: aviso en la consola · P3 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
 - Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
-- Borrar componentes sin uso: `DoctorCard`, `HomeLayout`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
+- Borrar componentes sin uso: `DoctorCard`, `Pacient.jsx` y `ProfileButton` · P3 · 🤖
 - «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
 - "Mi Perfil" del admin (`Settings.jsx`) no guarda nada · P2 · 🤖
 - Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
@@ -94,9 +94,12 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La agenda del admin en el celular sale vacía los domingos: `daysOfWeek[new Date().getDay() - 1]` (`Appointments.jsx`) da -1 · P2 · 🤖
 - `Appointments.jsx:119`: en 375 px, los turnos con nombres largos se salen de su tarjeta, que tiene alto fijo · P2 · 🤖
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
+- «Pacientes» del doctor junta por nombre y apellido: si dos pacientes se llaman igual, solo se ve uno (`PatientList.jsx`); hay que usar el id · P1 · 🤖
+- Admin: agregar y editar pacientes y doctores, y «Transplante cruzado», dicen que guardaron o enviaron y no lo hacen · P1 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-046 · Fecha y estado «atendido» en los turnos · 2026-12-23 · [PR #46](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/46)
+- T-047 · Un solo menú, encabezado y colores para paciente y doctor · 2026-12-23 · [PR #47](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/47)
 - T-045 · Corregir, quitar y restaurar estudios · 2026-12-23 · [PR #45](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/45)
 - T-044 · El doctor carga estudios en la ficha del paciente · 2026-12-23 · [PR #44](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/44)
 - T-042 · Spring Boot 3.5 → 4.2 · 2026-12-23 · [PR #43](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/43)
@@ -105,4 +108,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-040 · El doctor agenda el próximo turno y guarda las notas de verdad · 2026-12-23 · [PR #40](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/40)
 - T-039 · El resumen de la consulta muestra al paciente atendido · 2026-12-23 · [PR #39](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/39)
 - T-038 · Borrar pacientes, 404 en usuarios, error al subir imágenes y emails en UTF-8 · 2026-12-23 · [PR #38](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/38)
-- T-037 · Turnos solo en el horario del doctor, y números en los tratamientos · 2026-12-23 · [PR #37](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/37)

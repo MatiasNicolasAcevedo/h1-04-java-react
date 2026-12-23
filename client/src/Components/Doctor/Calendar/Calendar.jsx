@@ -103,7 +103,7 @@ export default function CalendarDoctor() {
             id='appointment-type'
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className='mt-2 border-2 border-blue-300 bg-white rounded-md p-2'
+            className='mt-2 border-2 border-gray-300 bg-white rounded-md p-2'
           >
             {appointmentTypes.map((option) => (
               <option key={option} value={option}>
@@ -114,7 +114,6 @@ export default function CalendarDoctor() {
 
           <div className='mt-5'>
             <AppointmentPicker
-              theme='doctor'
               availability={{ workdays: doctor.workdays, schedule: doctor.schedule, busy }}
               date={date}
               hour={hour}

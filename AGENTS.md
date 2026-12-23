@@ -89,6 +89,7 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
 | `docs/STATUS.md` | Dónde estamos, salud, próximo paso | Siempre, al empezar |
 | `docs/BACKLOG.md` | Tablero de tareas | Siempre, al empezar |
 | `docs/tasks/T-NNN-*.md` | Spec de la tarea | Al tomarla |
+| `docs/DESIGN.md` | Guía de diseño del front | Al tocar una pantalla |
 | `docs/TESTING.md` | Estrategia y convenciones de tests | Al escribir tests |
 | `CONTRIBUTING.md` | Ramas, commits, PR, revisión, merge | Al abrir PR o revisar |
 | `docs/ARCHITECTURE.md` | Componentes, modelo, endpoints | Si la tarea toca estructura |

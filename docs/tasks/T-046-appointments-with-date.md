@@ -33,7 +33,7 @@ Cada turno tiene una fecha y un estado (pendiente, atendido o cancelado), y las 
 - Un turno pasado que nadie marcó sigue `SCHEDULED`; las pantallas lo muestran como «Sin atender». El doctor todavía puede iniciar esa consulta y dejarlo atendido.
 - «Terminar» guarda primero las notas y después marca el turno. Si falla lo segundo, el reintento no repite las notas. Si el paciente canceló mientras tanto, avisa y deja salir.
 - `APP_TIME_ZONE` (por defecto, Buenos Aires) decide qué día es: un servidor en UTC cambia de día a las 21 h de Argentina.
-- `AppointmentPicker` y `MonthCalendar` (`client/src/helpers/atoms/`) son los mismos para el paciente y el doctor, cada uno con su color; reemplazan a dos calendarios que no elegían nada. Solo se pueden tocar los días con horarios libres.
+- `AppointmentPicker` y `MonthCalendar` (`client/src/helpers/atoms/`) son los mismos para el paciente y el doctor; reemplazan a dos calendarios que no elegían nada. Solo se pueden tocar los días con horarios libres.
 - «Modificar turno» del paciente solo decía «No disponible»: se quitó (backlog).
 - `e2e.sh` elige una zona horaria en la que son las 3 de la mañana, para que los turnos de hoy se puedan reservar a cualquier hora del día en que corra. En los tests del front, `fixToday()` fija la fecha.
 

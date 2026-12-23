@@ -91,17 +91,17 @@ const Turn = () => {
   );
 
   return (
-    <section className='m-4 max-w-2xl md:mx-auto'>
-      <PatientHeader text='Mis turnos' color='#5A5555' />
+    <section className='max-w-2xl'>
+      <PatientHeader text='Mis turnos' />
 
       {error && <Alert type='error' message={error} />}
       {(!error || appointments.length > 0) && (
         <>
-          <h2 className='mt-4 mb-3 text-lg font-bold text-purple'>Próximos</h2>
+          <h2 className='mt-4 mb-3 text-lg font-bold text-brand-dark'>Próximos</h2>
           {upcoming.length > 0 ? list(upcoming, true) : <p>No tenés turnos próximos.</p>}
           {previous.length > 0 && (
             <>
-              <h2 className='mt-8 mb-3 text-lg font-bold text-purple'>Anteriores</h2>
+              <h2 className='mt-8 mb-3 text-lg font-bold text-brand-dark'>Anteriores</h2>
               {list(previous, false)}
             </>
           )}
@@ -109,7 +109,7 @@ const Turn = () => {
       )}
       <Link
         to='/new-turn'
-        className='block mt-8 mb-5 rounded-xl p-4 text-center font-semibold text-white bg-purpleClear'
+        className='block mt-8 mb-5 rounded-[10px] p-4 text-center font-semibold text-white bg-brand hover:bg-brand-dark'
       >
         Agendar turno
       </Link>

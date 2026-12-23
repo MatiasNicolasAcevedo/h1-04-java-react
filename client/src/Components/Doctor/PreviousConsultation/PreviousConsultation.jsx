@@ -117,7 +117,7 @@ const PreviousConsultation = () => {
             Iniciar consulta
           </button>
         ) : (
-          <p className='mt-5 text-center text-gray'>
+          <p className='mt-5 text-center text-gray-600'>
             {patient.status === "ATTENDED"
               ? "Ya atendiste este turno."
               : `Vas a poder iniciar la consulta el ${formatLongDate(patient.date).toLowerCase()}.`}

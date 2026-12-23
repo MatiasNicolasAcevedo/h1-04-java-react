@@ -1,0 +1,32 @@
+# Guía de diseño del front
+
+Para que las pantallas nuevas se vean y se usen igual que las demás. La identidad (logo, corazón, celeste de fondo y los colores de cada área) es la del diseño original del equipo.
+
+## Marco
+- Toda pantalla de paciente o doctor va dentro de `PatientLayout` o `DoctorLayout` (`client/src/Components/Layout/`). Los dos usan `AppLayout`: menú lateral desde 768 px; en el celular, barra arriba (logo y salir) y secciones abajo. El admin todavía tiene su propio menú (`Admin.jsx`).
+- Una pantalla nueva se agrega a `paths` de su sección, para que el menú marque dónde está la persona.
+- El marco ya pone ancho y márgenes: las pantallas no usan `100vw`, `h-screen` ni su propio margen exterior.
+- Título y botón para volver: `PageHeader` (`DoctorHeader` y `PatientHeader` son el mismo componente).
+- Avisos sobre la pantalla: `Dialog` (`client/src/helpers/atoms/`), que maneja el foco y se cierra con Escape.
+
+## Colores (`client/tailwind.config.js`)
+| Uso | Clase |
+|---|---|
+| Botón principal, enlaces, opción elegida | `brand` (texto blanco encima) |
+| Texto sobre celeste, y al pasar el mouse | `brand-dark` |
+| Fondo de lo elegido o destacado | `brand-soft` |
+| Texto común / secundario | `gray-800` / `gray-600` |
+| Bordes | `gray-200`, `gray-300` en campos |
+| Error o borrar | `red-700` |
+
+El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral, verde agua, violeta, naranja) son para fondos e íconos, no para texto chico.
+
+## Formas
+- Esquinas de 10 px (`rounded-[10px]`), tarjetas blancas con borde gris claro.
+- Lo que se toca mide al menos 40 px y es un `<button>` o un `<a>`, con nombre accesible; el foco del teclado se ve siempre.
+- Íconos de `react-icons/fi`: vienen con la app y no dependen de internet.
+
+## Textos
+- Español rioplatense, con tildes y sin mayúsculas sostenidas: «Cerrar sesión», «Historia clínica», «Trasplante».
+- Una pantalla nunca dice que hizo algo que no hizo: si todavía no está, lo aclara.
+- Todo listado tiene sus tres estados: cargando (`Spinner`), vacío (qué significa) y error (`Alert`, con qué hacer).

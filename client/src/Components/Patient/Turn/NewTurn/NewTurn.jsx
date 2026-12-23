@@ -101,12 +101,12 @@ const NewTurn = () => {
   };
 
   return (
-    <div className='m-4 max-w-2xl md:mx-auto'>
-      <PatientHeader text='Agendar un turno' color='#5A5555' />
+    <div className='max-w-2xl'>
+      <PatientHeader text='Agendar un turno' />
 
       {/* What is being booked cannot change until the API answers */}
       <fieldset disabled={isSaving}>
-        <div className='flex flex-col gap-4 bg-purpleTransparent p-4 rounded-2xl text-purple'>
+        <div className='flex flex-col gap-4 bg-white border border-gray-200 p-4 rounded-[10px]'>
           <SelectComponent
             name='specialty'
             label='Especialidad'
@@ -159,7 +159,6 @@ const NewTurn = () => {
           {doctorId && !availability && !loadFailed && <p className='text-center'>Cargando horarios...</p>}
           {availability && (
             <AppointmentPicker
-              theme='patient'
               availability={availability}
               date={slot.date}
               hour={slot.hour}
@@ -181,19 +180,19 @@ const NewTurn = () => {
         </div>
       )}
       {loadFailed && (
-        <button className='mt-4 w-full py-3 rounded-xl bg-purpleClear text-white font-semibold' onClick={loadAvailability}>
+        <button className='mt-4 w-full py-3 rounded-[10px] bg-brand hover:bg-brand-dark text-white font-semibold' onClick={loadAvailability}>
           Reintentar
         </button>
       )}
 
       {slot.hour && (
         <div className='mt-6 mb-5'>
-          <p className='text-center text-gray'>
+          <p className='text-center text-gray-600'>
             {nameOf(chosenDoctor)} · {formatLongDate(slot.date)}, {formatHour(slot.hour)}
           </p>
-          {!type && <p className='mt-2 text-center text-gray'>Falta elegir el tipo de turno.</p>}
+          {!type && <p className='mt-2 text-center text-gray-600'>Falta elegir el tipo de turno.</p>}
           <button
-            className='mt-3 w-full py-3 rounded-xl bg-purpleClear text-white font-semibold disabled:opacity-50'
+            className='mt-3 w-full py-3 rounded-[10px] bg-brand hover:bg-brand-dark text-white font-semibold disabled:opacity-50'
             onClick={handleBook}
             disabled={isSaving || !type}
           >

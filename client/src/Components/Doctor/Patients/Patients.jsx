@@ -51,7 +51,7 @@ const CalendarPage = () => {
       type='button'
       aria-label={label}
       onClick={() => setSelectedDay(addDays(selectedDay, days))}
-      className='w-10 h-10 rounded-full bg-white shadow text-2xl leading-none text-blue-700'
+      className='w-10 h-10 rounded-full bg-white shadow text-2xl leading-none text-brand'
     >
       {symbol}
     </button>
@@ -64,7 +64,7 @@ const CalendarPage = () => {
         <div className='text-center'>
           <p className='font-bold text-lg'>{formatMonth(selectedDay)}</p>
           {selectedDay !== today() && (
-            <button type='button' className='text-sm font-semibold text-blue-700' onClick={() => setSelectedDay(today())}>
+            <button type='button' className='text-sm font-semibold text-brand' onClick={() => setSelectedDay(today())}>
               Volver a hoy
             </button>
           )}
@@ -84,15 +84,15 @@ const CalendarPage = () => {
               aria-current={day === today() ? "date" : undefined}
               aria-label={`${formatLongDate(day)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`}
               onClick={() => setSelectedDay(day)}
-              className={`flex flex-col items-center py-2 rounded-xl ${
-                isSelected ? "bg-blue-600 text-white" : "bg-white shadow"
+              className={`flex flex-col items-center py-2 rounded-[10px] ${
+                isSelected ? "bg-brand text-white" : "bg-white shadow"
               }`}
             >
               <span className='text-xs'>{name}</span>
               <span className={`text-lg ${day === today() ? "font-bold underline" : ""}`}>{Number(day.slice(8))}</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  amount === 0 ? "bg-transparent" : isSelected ? "bg-white" : "bg-blue-600"
+                  amount === 0 ? "bg-transparent" : isSelected ? "bg-white" : "bg-brand"
                 }`}
               />
             </button>
@@ -100,7 +100,7 @@ const CalendarPage = () => {
         })}
       </div>
 
-      <h3 className='mt-5 mb-2 text-blue-700 font-bold'>
+      <h3 className='mt-5 mb-2 text-brand font-bold'>
         {selectedDay === today() ? `Hoy, ${formatLongDate(selectedDay).toLowerCase()}` : formatLongDate(selectedDay)}
       </h3>
       {shown.map((appointment) => (
@@ -116,12 +116,12 @@ const CalendarPage = () => {
         />
       ))}
       {shown.length === 0 && (
-        <div className='bg-white rounded-xl shadow p-6 text-center text-gray'>
+        <div className='bg-white rounded-[10px] shadow p-6 text-center text-gray-600'>
           <p>No tenés turnos este día.</p>
           {next && (
             <button
               type='button'
-              className='mt-2 font-semibold text-blue-700'
+              className='mt-2 font-semibold text-brand'
               onClick={() => setSelectedDay(next.appointmentDate)}
             >
               Ir al próximo: {formatLongDate(next.appointmentDate).toLowerCase()}

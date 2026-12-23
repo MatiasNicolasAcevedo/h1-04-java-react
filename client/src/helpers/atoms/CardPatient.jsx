@@ -28,7 +28,7 @@ export default function CardPatient(props) {
       onClick={handleClick}
       className='flex gap-2 items-center w-full text-left'
     >
-      <div className='text-blue-700 w-24 shrink-0 border-l-2 border-blue-500 pl-3'>
+      <div className='text-brand w-24 shrink-0 border-l-2 border-brand pl-3'>
         {formatHour(props.time)}
       </div>
       <div className='flex bg-white w-full shadow-md items-center space-x-4 p-3 rounded mb-2'>
@@ -36,7 +36,7 @@ export default function CardPatient(props) {
           <img src={image} alt='Patient' />
         </div>
         <div>
-          <div className='text-blue-600'>{props.name}</div>
+          <div className='text-brand-dark'>{props.name}</div>
           <p className='text-sm text-gray-500'>{translateAppointmentType(props.description)}</p>
           <div className='mt-1'>
             <AppointmentStatus status={props.status} date={props.date} />

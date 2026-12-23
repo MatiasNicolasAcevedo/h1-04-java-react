@@ -3,20 +3,6 @@
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
 }
 
-.backPage {
-  display: flex;
-  align-items: center;
-  margin-bottom: 40px;
-}
-.backPage img {
-  width: 40px;
-  height: 40px;
-}
-.backPage p {
-  margin-left: 15px;
-  font-weight: 600;
-}
-
 .boxCotent {
   -webkit-box-shadow: 0px 0px 19px 1px rgba(189, 189, 189, 1);
   -moz-box-shadow: 0px 0px 19px 1px rgba(189, 189, 189, 1);
