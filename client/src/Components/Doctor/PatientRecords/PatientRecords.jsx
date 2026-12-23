@@ -27,27 +27,9 @@ const PatientRecords = () => {
 
         <div className='text-center'>
           <p className='font-bold'>{patient.name}</p>
-          <p className='text-[#5A5555]'>Paciente en tratamiento</p>
         </div>
       </section>
       <MainRecords patient={patient} />
-
-      {/* <Link to={"/medicalHistory"} className='treatmentsStylesRecords'>
-          <img src={consultation2} alt='Tratamiento' />
-          <p>Historial Medico</p>
-          </Link>
-          <Link to={"/treatmentFollowUp"} className='treatmentsStylesRecords'>
-          <img src={consultation1} alt='Tratamiento' />
-          <p>Tratamiento</p>
-          </Link>
-          <Link to={"/patientStudy"} className='treatmentsStylesRecords'>
-          <img src={consultation3} alt='Tratamiento' />
-          <p>Estudios</p>
-          </Link>
-          <Link to={"/patientMedication"} className='treatmentsStylesRecords'>
-          <img src={consultation4} alt='Tratamiento' />
-          <p>Medicación</p>
-          </Link> */}
 
       <section className='flex flex-wrap gap-5 mt-5'>
         <Record
