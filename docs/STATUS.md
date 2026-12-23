@@ -38,7 +38,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-23 · 🧠 Claude Code · implementó T-055 · el admin comparte menú y piezas con los demás, y sus listas y altas usan la API; antes eran inventadas y decían que guardaban · PR #PRNUM
+- 2026-12-23 · 🧠 Claude Code · implementó T-055 · el admin comparte menú y piezas con los demás, y sus listas y altas usan la API; antes eran inventadas y decían que guardaban · PR #55
 - 2026-12-23 · 🧠 Claude Code · implementó T-052 · el paciente ve su tratamiento, su medicación y sus estudios de verdad; antes eran inventados, iguales para todos · PR #52
 - 2026-12-23 · 🧠 Claude Code · implementó T-053 · la app arranca con turnos de ejemplo alrededor del día de hoy; antes las agendas aparecían vacías · PR #53
 - 2026-12-23 · 🧠 Claude Code · implementó T-050 · el doctor puede cambiar la fecha y la hora de un turno; antes «Reagendar» solo avisaba que no estaba · PR #51

@@ -96,7 +96,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
-- T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · #PRNUM
+- T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)
 - T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52)
 - T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)

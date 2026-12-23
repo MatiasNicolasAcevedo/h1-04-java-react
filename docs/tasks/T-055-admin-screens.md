@@ -33,4 +33,4 @@ El admin usa la app con el mismo menú y las mismas piezas que los demás, y lo 
 - El número de documento acepta solo 8 números porque la API lo valida así, también para un pasaporte.
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: el admin ve y agrega personas de verdad · Tests: 14 más en el front y 1 E2E · Pendientes: editar y desactivar cuentas (backlog)
+- PR: [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55) · Qué cambió: el admin ve y agrega personas de verdad · Tests: 14 más en el front y 1 E2E · Pendientes: editar y desactivar cuentas (backlog)
