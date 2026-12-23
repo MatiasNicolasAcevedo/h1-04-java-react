@@ -114,6 +114,31 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   await expect(page.getByText('Atendido').first()).toBeVisible()
 })
 
+test('the doctor moves an appointment to another date', async ({ page }) => {
+  await page.goto('/doctorPatient')
+  await page.getByRole('button', { name: /Pendiente/ }).first().click()
+  await page.getByRole('button', { name: 'Reagendar' }).click()
+  await page.getByRole('button', { name: 'Mes siguiente' }).click()
+  const day = page.getByRole('button', { name: / de /, disabled: false }).last()
+  const date = await day.getAttribute('aria-label')
+  await day.click()
+  await page.getByRole('button', { name: /[AP]M$/ }).last().click()
+  await page.getByRole('button', { name: 'Confirmar el cambio' }).click()
+  await expect(page.getByText('¡Turno reagendado!')).toBeVisible()
+  await closeMessage(page)
+
+  await page.reload()
+  await expect(page.getByText(date, { exact: true })).toBeVisible()
+  await expect(page.getByText(/^Vas a poder iniciar la consulta el/)).toBeVisible()
+  await page.getByRole('button', { name: 'Volver' }).click()
+  await page.getByRole('button', { name: 'Semana siguiente' }).waitFor()
+  const appointments = await api('get', `appointments/getByDoctorId/${doctorId}`)
+  const dayNumber = date.match(/\d+/)[0].padStart(2, '0')
+  expect(appointments).toContainEqual(
+    expect.objectContaining({ patientId, status: 'SCHEDULED', appointmentDate: expect.stringMatching(new RegExp(`-${dayNumber}$`)) })
+  )
+})
+
 test('the doctor sees the real record of the patient', async ({ page }) => {
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   const [treatment] = patient.treatments
