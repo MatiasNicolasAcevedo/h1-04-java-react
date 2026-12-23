@@ -33,4 +33,4 @@ El paciente ve lo que su médico cargó, y lo que todavía es un ejemplo lo dice
 - El plan de ejemplo muestra un solo día y una sola comida: antes todos los días y comidas repetían lo mismo.
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: el paciente ve sus datos reales · Tests: 9 más en el front · Pendientes: historia clínica para el paciente (decisión del dueño)
+- PR: [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52) · Qué cambió: el paciente ve sus datos reales · Tests: 9 más en el front · Pendientes: historia clínica para el paciente (decisión del dueño)
