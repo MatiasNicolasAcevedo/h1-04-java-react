@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import DoctorContext, { DoctorProvider } from '../../context/DoctorContext'
+import { fixToday } from '../../test/fixedToday'
 import { server } from '../../test/msw/server'
 import Calendar from './Calendar/Calendar'
 import Consultation from './Consultation/Consultation'
@@ -25,7 +26,7 @@ const microphone = vi.hoisted(() => {
   return microphone
 })
 
-const ana = { id: 7, name: 'Ana Gómez', description: 'FOLLOW_UP', image: 'ana.png' }
+const ana = { id: 7, appointmentId: 30, name: 'Ana Gómez', description: 'FOLLOW_UP', image: 'ana.png' }
 const luis = { id: 8, name: 'Luis Paz', description: 'SURGERY', image: 'luis.png' }
 
 const Appointments = () => {
@@ -88,10 +89,14 @@ const saveSummary = async () => {
 }
 
 describe('summary of a consultation', () => {
+  fixToday()
+
   let savedNotes
+  let attended
 
   beforeEach(() => {
     savedNotes = []
+    attended = []
     server.use(
       http.get('*/v1/api/doctors/getAllDoctors', () => HttpResponse.json({ doctors: [] })),
       http.get('*/v1/api/doctors/getDoctorById/1', () =>
@@ -106,6 +111,10 @@ describe('summary of a consultation', () => {
       http.post('*/v1/api/medical-prescriptions/createMedicalPrescription', () => HttpResponse.json({ id: 90 }, { status: 201 })),
       http.put('*/v1/api/treatments/addMedicalPrescription/20', () => HttpResponse.json({ treatment: {} })),
       http.post('*/v1/api/appointments/createAppointment', () => HttpResponse.json({ message: 'ok' }, { status: 201 })),
+      http.put('*/v1/api/appointments/attendAppointment/:id', ({ params }) => {
+        attended.push(params.id)
+        return HttpResponse.json({ status: 'ATTENDED' })
+      }),
       http.put('*/v1/api/patients/addMedicalHistory/:id', async ({ params, request }) => {
         savedNotes.push([params.id, (await request.json()).medicalHistoryEntry])
         return HttpResponse.json({ patient: {} })
@@ -147,6 +156,55 @@ describe('summary of a consultation', () => {
 
     await saveSummary()
     expect(savedNotes).toEqual([['7', 'Presión normal']])
+  })
+
+  it('marks the appointment as attended, with or without notes', async () => {
+    startConsultation()
+    await finishConsultation('Presión normal')
+    expect(attended).toEqual([])
+    await saveSummary()
+    expect(attended).toEqual(['30'])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ir al principio' }))
+    await finishConsultation()
+    await closeSummary()
+    expect(attended).toEqual(['30', '30'])
+  })
+
+  it('does not mark it as attended when the notes were not saved', async () => {
+    server.use(http.put('*/v1/api/patients/addMedicalHistory/:id', () => new HttpResponse(null, { status: 500 })))
+    startConsultation()
+    await finishConsultation('Presión normal')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos guardar las notas')
+    expect(attended).toEqual([])
+  })
+
+  it('retries only the attended mark when the notes were already saved', async () => {
+    server.use(
+      http.put('*/v1/api/appointments/attendAppointment/30', () => new HttpResponse(null, { status: 500 }), { once: true })
+    )
+    startConsultation()
+    await finishConsultation('Presión normal')
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar notas y terminar' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos marcar el turno como atendido')
+
+    await closeSummary()
+
+    expect(savedNotes).toHaveLength(1)
+    expect(attended).toEqual(['30'])
+  })
+
+  it('lets the doctor finish when the patient cancelled the appointment meanwhile', async () => {
+    server.use(http.put('*/v1/api/appointments/attendAppointment/30', () => HttpResponse.json({}, { status: 409 })))
+    startConsultation()
+    await finishConsultation()
+    await userEvent.click(screen.getByRole('button', { name: 'Terminar' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('figura como cancelado')
+
+    await closeSummary()
   })
 
   it('saves the notes once when the button is clicked twice', async () => {
@@ -270,7 +328,7 @@ describe('summary of a consultation', () => {
     expect(await screen.findByRole('heading', { name: 'Ana Gómez' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('link', { name: /Agendar turno/ }))
-    await userEvent.click(await screen.findByRole('button', { name: 'Lunes' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Lunes 28 de diciembre' }))
     await userEvent.click(screen.getByRole('button', { name: '9:00 AM' }))
     await userEvent.click(screen.getByRole('button', { name: 'Agendar' }))
     await userEvent.click((await screen.findByText('¡Turno agendado!')).closest('.fixed'))

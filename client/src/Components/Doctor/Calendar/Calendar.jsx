@@ -3,34 +3,22 @@ import { Navigate, useNavigate } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import { createAppointment } from "../../../services/appointmentService";
 import { activeAppointments } from "../../../utils/appointments";
-import {
-  appointmentTypes,
-  daysOfWeek,
-  formatHour,
-  sortHours,
-  translateAppointmentType,
-  translateDay,
-} from "../../../utils/hourMapping";
+import { formatLongDate } from "../../../utils/dates";
+import { appointmentTypes, formatHour, translateAppointmentType } from "../../../utils/hourMapping";
 import Alert from "../../../helpers/atoms/Alert";
+import AppointmentPicker from "../../../helpers/atoms/AppointmentPicker";
 import Spinner from "../../../helpers/atoms/Spinner";
 import SuccesModal from "../../Modals/SucessModal";
 import checkImgSuccess from "../../../Assets/Imgs/checkImgSuccess.svg";
 import DoctorHeader from "../DoctorHeader/DoctorHeader";
-
-const optionStyle = (selected) =>
-  `rounded-md border-2 w-32 text-center py-2 ${
-    selected
-      ? "bg-blue-500 text-white border-blue-500"
-      : "border-blue-300 text-blue-400 bg-white"
-  }`;
 
 export default function CalendarDoctor() {
   const { authData, consultationPatient: patient, fetchDoctorById, fetchPatientById } =
     useContext(DoctorContext);
   const [doctor, setDoctor] = useState(null);
   const [busy, setBusy] = useState([]);
-  const [selectedDay, setSelectedDay] = useState(null);
-  const [selectedHour, setSelectedHour] = useState(null);
+  const [date, setDate] = useState(null);
+  const [hour, setHour] = useState(null);
   const [type, setType] = useState("FOLLOW_UP");
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -77,8 +65,8 @@ export default function CalendarDoctor() {
       await createAppointment(authData.token, {
         doctorId,
         patientId,
-        appointmentDay: selectedDay,
-        appointmentHour: selectedHour,
+        appointmentDate: date,
+        appointmentHour: hour,
         typeOfAppointment: type,
         appointmentDescription: "Consulta programada",
       });
@@ -86,8 +74,8 @@ export default function CalendarDoctor() {
     } catch (err) {
       if (err.status === 409) {
         setError("Ese horario ya no está disponible. Elegí otro.");
-        setSelectedDay(null);
-        setSelectedHour(null);
+        setDate(null);
+        setHour(null);
         loadHours();
       } else {
         setError("No pudimos agendar el turno. Probá de nuevo en unos minutos.");
@@ -101,15 +89,9 @@ export default function CalendarDoctor() {
   if (!patient) return <Navigate to='/doctorPatient' replace />;
   if (loading) return <Spinner />;
 
-  const workdays = daysOfWeek.filter((day) => doctor?.workdays?.includes(day));
-  const freeHours = sortHours(doctor?.schedule || []).filter(
-    (hour) =>
-      !busy.some((appt) => appt.appointmentDay === selectedDay && appt.appointmentHour === hour)
-  );
-
   return (
     <div className='flex flex-col'>
-      <DoctorHeader text={"Proxima consulta"} />
+      <DoctorHeader text={"Próxima consulta"} />
       <h2 className='font-bold'>{patient.name}</h2>
 
       {doctor && (
@@ -130,42 +112,19 @@ export default function CalendarDoctor() {
             ))}
           </select>
 
-          <h3 className='mt-5 font-medium'>Día</h3>
-          {workdays.length === 0 && <p>No tenés días de atención cargados.</p>}
-          <div className='flex flex-wrap mt-2 gap-2'>
-            {workdays.map((day) => (
-              <button
-                key={day}
-                aria-pressed={selectedDay === day}
-                className={optionStyle(selectedDay === day)}
-                onClick={() => {
-                  setSelectedDay(day);
-                  setSelectedHour(null);
-                }}
-              >
-                {translateDay(day)}
-              </button>
-            ))}
+          <div className='mt-5'>
+            <AppointmentPicker
+              theme='doctor'
+              availability={{ workdays: doctor.workdays, schedule: doctor.schedule, busy }}
+              date={date}
+              hour={hour}
+              onChange={(chosen) => {
+                setDate(chosen.date);
+                setHour(chosen.hour);
+                setError(null);
+              }}
+            />
           </div>
-
-          {selectedDay && (
-            <>
-              <h3 className='mt-5 font-medium'>Horario</h3>
-              {freeHours.length === 0 && <p>No hay horarios libres para este día.</p>}
-              <div className='flex flex-wrap mt-2 gap-2'>
-                {freeHours.map((hour) => (
-                  <button
-                    key={hour}
-                    aria-pressed={selectedHour === hour}
-                    className={optionStyle(selectedHour === hour)}
-                    onClick={() => setSelectedHour(hour)}
-                  >
-                    {formatHour(hour)}
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
         </>
       )}
 
@@ -187,7 +146,7 @@ export default function CalendarDoctor() {
         </button>
       )}
 
-      {selectedHour && (
+      {hour && (
         <button onClick={handleBook} disabled={isSaving} className='start-consultation'>
           {isSaving ? "Agendando..." : "Agendar"}
         </button>
@@ -199,7 +158,7 @@ export default function CalendarDoctor() {
         check
         checkImg={checkImgSuccess}
         title='¡Turno agendado!'
-        text={`${patient.name}: ${translateDay(selectedDay || "")}, ${formatHour(selectedHour)}`}
+        text={`${patient.name}: ${formatLongDate(date).toLowerCase()}, ${formatHour(hour)}`}
       />
     </div>
   );

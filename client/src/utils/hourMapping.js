@@ -21,16 +21,6 @@ const hourMappings = {
   TWELVE_AM: "12:00 AM",
 };
 
-const dayTranslations = {
-  MONDAY: "Lunes",
-  TUESDAY: "Martes",
-  WEDNESDAY: "Miércoles",
-  THURSDAY: "Jueves",
-  FRIDAY: "Viernes",
-  SATURDAY: "Sábado",
-  SUNDAY: "Domingo",
-};
-
 const appointmentTypeTranslations = {
   OFFICE_VISIT: "Consulta en el consultorio",
   FOLLOW_UP: "Seguimiento",
@@ -65,8 +55,7 @@ const specialtiesTranslation = {
   ALLERGY_AND_IMMUNOLOGY: "Alergología e Inmunología",
 }
 
-// In the order of the week, of the day and of the list the patient sees
-const daysOfWeek = Object.keys(dayTranslations);
+// In the order of the list the patient sees, and of the day
 const appointmentTypes = Object.keys(appointmentTypeTranslations);
 const sortHours = (hours) => {
   const order = Object.keys(hourMappings);
@@ -74,7 +63,6 @@ const sortHours = (hours) => {
 };
 
 const formatHour = (hour) => hourMappings[hour] || hour;
-const translateDay = (day) => dayTranslations[day.toUpperCase()] || day;
 const translateAppointmentType = (type) => appointmentTypeTranslations[type.toUpperCase()] || type;
 const translateSpecialty = (specialty) => specialtiesTranslation[specialty.toUpperCase()] || specialty;
-export { appointmentTypes, daysOfWeek, sortHours, formatHour, translateDay, translateAppointmentType, translateSpecialty };
+export { appointmentTypes, sortHours, formatHour, translateAppointmentType, translateSpecialty };

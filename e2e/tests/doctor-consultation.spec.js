@@ -34,21 +34,24 @@ test.beforeEach(async ({ page, request }, testInfo) => {
   doctorId = session.doctorId
   const { patients } = await api('get', 'patients/getAllPatients')
   patientId = patients.find(({ user }) => `${user.firstName} ${user.lastName}` === patientName).id
+  // A consultation can only start on the day of the appointment: the doctor works today, whatever day it is
+  await api('put', `doctors/updateDoctor/${doctorId}`, {
+    workdays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'],
+  })
+  const today = await page.evaluate(() => new Date().toLocaleDateString('sv')) // 2026-12-23
   const { doctor } = await api('get', `doctors/getDoctorById/${doctorId}`)
-  const isTaken = (day, hour) =>
-    doctor.appointments.some((a) => a.isActive && a.appointmentDay === day && a.appointmentHour === hour)
-  const [day, hour] = doctor.workdays
-    .flatMap((day) => doctor.schedule.map((hour) => [day, hour]))
-    .find((slot) => !isTaken(...slot))
+  const appointmentHour = doctor.schedule.find((hour) =>
+    !doctor.appointments.some((a) => a.appointmentDate === today && a.appointmentHour === hour)
+  )
   await api('post', 'appointments/createAppointment', {
-    doctorId, patientId, appointmentDay: day, appointmentHour: hour, typeOfAppointment: 'FOLLOW_UP',
+    doctorId, patientId, appointmentDate: today, appointmentHour, typeOfAppointment: 'FOLLOW_UP',
   })
 
   await page.goto('/login')
   await page.getByLabel('Email').fill(doctorEmail)
   await page.getByLabel('Contraseña').fill(password)
   await page.getByRole('button', { name: 'Continuar' }).click()
-  await page.getByText(patientName).first().click()
+  await page.getByRole('button', { name: new RegExp(`${patientName}.*Pendiente`) }).first().click()
   await page.getByRole('button', { name: 'Iniciar consulta' }).click()
 })
 
@@ -89,13 +92,14 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
 
   await page.getByRole('link', { name: 'Agendar turno' }).click()
   await page.getByLabel('Tipo de turno').selectOption('Laboratorio')
-  await page.getByRole('button', { name: /^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)$/ }).last().click()
+  await page.getByRole('button', { name: 'Mes siguiente' }).click()
+  await page.getByRole('button', { name: / de /, disabled: false }).first().click()
   await page.getByRole('button', { name: /[AP]M$/ }).first().click()
   await page.getByRole('button', { name: 'Agendar', exact: true }).click()
   await expect(page.getByText('¡Turno agendado!')).toBeVisible()
   const appointments = await api('get', `appointments/getByDoctorId/${doctorId}`)
   expect(appointments).toContainEqual(
-    expect.objectContaining({ patientId, typeOfAppointment: 'LAB', isActive: true })
+    expect.objectContaining({ patientId, typeOfAppointment: 'LAB', status: 'SCHEDULED' })
   )
   await closeMessage(page)
 
@@ -105,6 +109,9 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   await expect(page).toHaveURL('/doctorPatient')
   const { patient } = await api('get', `patients/getPatientById/${patientId}`)
   expect(patient.medicalHistory).toContain(notes)
+  const finished = await api('get', `appointments/getByDoctorId/${doctorId}`)
+  expect(finished.filter((a) => a.status === 'ATTENDED').length).toBeGreaterThan(0)
+  await expect(page.getByText('Atendido').first()).toBeVisible()
 })
 
 test('the doctor sees the real record of the patient', async ({ page }) => {

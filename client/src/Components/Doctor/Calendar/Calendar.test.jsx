@@ -4,11 +4,14 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import DoctorContext from '../../../context/DoctorContext'
 import { server } from '../../../test/msw/server'
+import { fixToday } from '../../../test/fixedToday'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import Calendar from './Calendar'
 
 const ana = { id: 7, name: 'Ana Gómez' }
-const appointment = (appointmentHour, isActive = true) => ({ appointmentDay: 'MONDAY', appointmentHour, isActive })
+const monday = 'Lunes 28 de diciembre'
+const friday = 'Viernes 25 de diciembre'
+const appointment = (appointmentHour, status = 'SCHEDULED') => ({ appointmentDate: '2026-12-28', appointmentHour, status })
 
 const CalendarOfAna = () => {
   const { consultationPatient, setConsultationPatient } = useContext(DoctorContext)
@@ -52,23 +55,25 @@ const choose = async (name) => userEvent.click(await screen.findByRole('button',
 const offeredHours = () => screen.getAllByRole('button', { name: /[AP]M$/ }).map((button) => button.textContent)
 
 describe('next appointment chosen by the doctor', () => {
+  fixToday()
+
   it('books the chosen day, hour and type for the patient of the consultation', async () => {
     apiAnswers()
     const requests = bookingAnswers(created)
     openCalendar()
 
     await userEvent.selectOptions(await screen.findByLabelText('Tipo de turno'), 'Laboratorio')
-    await choose('Lunes')
+    await choose(monday)
     await choose('2:00 PM')
     await choose('Agendar')
 
     expect(await screen.findByText('¡Turno agendado!')).toBeInTheDocument()
-    expect(screen.getByText('Ana Gómez: Lunes, 2:00 PM')).toBeInTheDocument()
+    expect(screen.getByText('Ana Gómez: lunes 28 de diciembre, 2:00 PM')).toBeInTheDocument()
     expect(requests).toEqual([
       {
         doctorId: 3,
         patientId: 7,
-        appointmentDay: 'MONDAY',
+        appointmentDate: '2026-12-28',
         appointmentHour: 'TWO_PM',
         typeOfAppointment: 'LAB',
         appointmentDescription: 'Consulta programada',
@@ -79,15 +84,25 @@ describe('next appointment chosen by the doctor', () => {
   it('offers only the days the doctor works and the hours that neither of them has taken', async () => {
     apiAnswers({
       doctorAppointments: [appointment('NINE_AM')],
-      patientAppointments: [appointment('TEN_AM'), appointment('TWO_PM', false)],
+      patientAppointments: [appointment('TEN_AM'), appointment('TWO_PM', 'CANCELLED')],
     })
     openCalendar()
 
-    await choose('Lunes')
+    await choose(monday)
     expect(offeredHours()).toEqual(['2:00 PM'])
-    expect(screen.queryByRole('button', { name: 'Martes' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Martes 29 de diciembre' })).toBeDisabled()
 
-    await choose('Viernes')
+    await choose(friday)
+    expect(offeredHours()).toEqual(['9:00 AM', '10:00 AM', '2:00 PM'])
+  })
+
+  it('offers the same hour of another week', async () => {
+    apiAnswers({ doctorAppointments: [appointment('NINE_AM')] })
+    openCalendar()
+
+    await choose('Mes siguiente')
+    await choose('Lunes 4 de enero de 2027')
+
     expect(offeredHours()).toEqual(['9:00 AM', '10:00 AM', '2:00 PM'])
   })
 
@@ -95,7 +110,7 @@ describe('next appointment chosen by the doctor', () => {
     apiAnswers()
     bookingAnswers(() => HttpResponse.json({ message: 'Busy' }, { status: 409 }))
     openCalendar()
-    await choose('Lunes')
+    await choose(monday)
     await choose('9:00 AM')
     apiAnswers({ doctorAppointments: [appointment('NINE_AM')] })
 
@@ -103,7 +118,7 @@ describe('next appointment chosen by the doctor', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Ese horario ya no está disponible')
     expect(screen.queryByText('¡Turno agendado!')).not.toBeInTheDocument()
-    await choose('Lunes')
+    await choose(monday)
     expect(offeredHours()).toEqual(['10:00 AM', '2:00 PM'])
   })
 
@@ -111,7 +126,7 @@ describe('next appointment chosen by the doctor', () => {
     apiAnswers()
     bookingAnswers(() => HttpResponse.json({ message: 'Error' }, { status: 500 }))
     openCalendar()
-    await choose('Lunes')
+    await choose(monday)
     await choose('9:00 AM')
 
     await choose('Agendar')
@@ -126,12 +141,12 @@ describe('next appointment chosen by the doctor', () => {
     openCalendar()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar tus horarios')
-    expect(screen.queryByRole('button', { name: 'Lunes' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: monday })).not.toBeInTheDocument()
 
     apiAnswers()
     await choose('Reintentar')
 
-    expect(await screen.findByRole('button', { name: 'Lunes' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: monday })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
@@ -142,7 +157,7 @@ describe('next appointment chosen by the doctor', () => {
       return created()
     })
     openCalendar()
-    await choose('Lunes')
+    await choose(monday)
     await choose('9:00 AM')
 
     await userEvent.dblClick(screen.getByRole('button', { name: 'Agendar' }))
@@ -154,10 +169,10 @@ describe('next appointment chosen by the doctor', () => {
   it('asks for the hour again when the day changes', async () => {
     apiAnswers()
     openCalendar()
-    await choose('Lunes')
+    await choose(monday)
     await choose('9:00 AM')
 
-    await choose('Viernes')
+    await choose(friday)
 
     expect(screen.queryByRole('button', { name: 'Agendar' })).not.toBeInTheDocument()
   })
