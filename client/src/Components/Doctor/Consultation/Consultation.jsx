@@ -42,6 +42,7 @@ const Consultation = () => {
       <DoctorHeader text='Consulta' />
       <PatientBanner patient={patient} detail={translateAppointmentType(patient.description)} />
       <MainRecords patient={patient} />
+      <p className='-mb-2 mt-5 text-sm text-gray-600'>El paciente puede leer estas notas en su historia clínica.</p>
       {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
       <SpeechRecognition key={location.key} consultationKey={location.key} />
       {error && (

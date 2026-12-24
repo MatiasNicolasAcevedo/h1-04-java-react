@@ -30,7 +30,7 @@ El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral
 | Para | Pieza |
 |---|---|
 | Acción principal (una por pantalla), secundaria o enlace | `Button` con `variant` |
-| Acceso a una sección; sin `to`, dice «Próximamente» | `Tile`, con el color del área en `tone` |
+| Acceso a una sección | `Tile`, con el color del área en `tone` |
 | Persona en una lista | `PersonCard` |
 | Paciente del que trata la pantalla (doctor) | `Components/Doctor/PatientBanner` |
 | Campos | `InputComponent`, `SelectComponent`, `FieldError`; para otros, `fieldStyle.js` |

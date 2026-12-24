@@ -13,7 +13,7 @@ const TREATMENT = {
   label: "Tratamiento",
   icon: FiActivity,
   to: "/treatments",
-  paths: ["/treatment-treatment", "/treatment-studies", "/treatment-medication"],
+  paths: ["/treatment-treatment", "/treatment-history", "/treatment-studies", "/treatment-medication"],
 };
 const APPOINTMENTS = {
   label: "Turnos",
