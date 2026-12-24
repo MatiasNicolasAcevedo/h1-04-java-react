@@ -5,7 +5,7 @@ Para que las pantallas nuevas se vean y se usen igual que las demás. La identid
 ## Marco
 - Toda pantalla con sesión va dentro de `PatientLayout`, `DoctorLayout` o `AdminLayout` (`client/src/Components/Layout/`). Los tres usan `AppLayout`: menú lateral desde 768 px; en el celular, barra arriba (logo y salir) y secciones abajo.
 - Una pantalla nueva se agrega a `paths` de su sección, para que el menú marque dónde está la persona.
-- Y al manual: su dirección va en `screens` del capítulo que la explica (`client/src/Components/Manual/content/`), que es el que abre «Ayuda» desde ahí. Un test avisa si falta. Cómo se actualiza: [T-075](tasks/T-075-user-manual.md#cómo-se-actualiza).
+- Y al manual: su dirección va en `screens` del capítulo que la explica (`client/src/Components/Manual/content/`), que es el que abre «Ayuda» desde ahí. Un test avisa si falta. Cómo se actualiza: [T-075](archive/tasks/T-075-user-manual.md#cómo-se-actualiza).
 - El marco ya pone ancho y márgenes: las pantallas no usan `100vw`, `h-screen` ni su propio margen exterior.
 - Título y botón para volver: `PageHeader` (`DoctorHeader` y `PatientHeader` son el mismo componente).
 - Avisos sobre la pantalla: `Dialog` (`client/src/helpers/atoms/`), que maneja el foco y se cierra con Escape.

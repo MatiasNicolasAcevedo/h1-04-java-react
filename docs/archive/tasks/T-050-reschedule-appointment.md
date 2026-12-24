@@ -1,7 +1,7 @@
 # T-050 · Let the doctor reschedule an appointment
 - Estado: Hecha · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/t-050-reschedule` · Depende de: T-046, T-048 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/t-050-reschedule` · Depende de: T-046, T-048 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

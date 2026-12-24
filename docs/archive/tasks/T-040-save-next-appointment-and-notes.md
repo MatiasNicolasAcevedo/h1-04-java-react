@@ -1,7 +1,7 @@
 # T-040 · Save the next appointment and the notes of a consultation
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-7fg7rw` (asignada por la nube) · Depende de: T-037, T-039 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-7fg7rw` (asignada por la nube) · Depende de: T-037, T-039 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

@@ -1,7 +1,7 @@
 # T-001 · Set up server test infrastructure (Testcontainers + JaCoCo)
 - Estado: Hecha · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
-- Rama: `test/T-001-server-test-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: [ADR 0002](../adr/0002-testcontainers-postgresql-for-tests.md)
+- Rama: `test/T-001-server-test-infrastructure` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: [ADR 0002](../../adr/0002-testcontainers-postgresql-for-tests.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
 
 ## Por qué

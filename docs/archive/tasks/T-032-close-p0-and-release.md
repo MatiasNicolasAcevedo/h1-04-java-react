@@ -1,7 +1,7 @@
 # T-032 · Close phase P0 and release v0.1.0
 - Estado: Hecha · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
-- Rama: `claude/…` (asignada por la nube) · Depende de: T-031 · Spec/ADR: [ROADMAP](../ROADMAP.md) P0
+- Rama: `claude/…` (asignada por la nube) · Depende de: T-031 · Spec/ADR: [ROADMAP](../../ROADMAP.md) P0
 - Revisa: 🧠 modelo de frontera (sub-agente, a pedido del dueño)
 
 ## Por qué

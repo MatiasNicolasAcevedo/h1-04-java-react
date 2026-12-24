@@ -1,7 +1,7 @@
 # T-055 · Admin screens with the shared menu, real lists and forms that save
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-047, T-049 · Spec/ADR: [guía de diseño](../DESIGN.md), [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-047, T-049 · Spec/ADR: [guía de diseño](../../DESIGN.md), [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

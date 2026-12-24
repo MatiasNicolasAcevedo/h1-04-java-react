@@ -1,7 +1,7 @@
 # T-061 · Deploy in one container or in several, and keep the data
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-2iu6eg` (asignada por la nube) · Depende de: T-060 · Spec/ADR: [DEPLOY](../DEPLOY.md)
+- Rama: `claude/project-thread-2iu6eg` (asignada por la nube) · Depende de: T-060 · Spec/ADR: [DEPLOY](../../DEPLOY.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

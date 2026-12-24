@@ -1,7 +1,7 @@
 # T-046 · Give appointments a date and an "attended" status
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-ek973q` (asignada por la nube) · Depende de: T-044 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-ek973q` (asignada por la nube) · Depende de: T-044 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

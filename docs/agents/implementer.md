@@ -58,7 +58,7 @@ Si pasa algo de esto: **2 intentos fallidos sobre lo mismo**, hace falta una dec
 ## 10. Cerrar
 - Marcá los criterios de aceptación uno por uno en el archivo de la tarea.
 - Completá "Notas de implementación" y "Resultado" (PR, qué cambió, tests, pendientes).
-- Tablero: tarea a "🏁 Hecho reciente" con el número de PR (si hay > 10, mové las más viejas a `docs/archive/tasks/`).
+- Tablero: tarea a "🏁 Hecho reciente" con el número de PR (si hay > 10, mové las más viejas a `docs/archive/tasks/hecho.md`). El archivo de la tarea queda en `docs/tasks/` hasta que se mergea; el PR siguiente lo mueve a `docs/archive/tasks/` y corrige sus enlaces.
 - `docs/STATUS.md`: fecha, ejecutor, Salud (verify, cobertura), "Foco" con el traspaso de la revisión, una línea en "Últimas sesiones" (si hay > 5, mové la más vieja a `docs/archive/log/AAAA-MM.md`).
 - Push. Descripción del PR completa (resumen de `verify.sh`, capturas 375 y 1280 px si hay UI) y "ready": `gh pr ready <N>`; sin `gh`: pedíselo al dueño junto con el cuerpo final del PR.
 

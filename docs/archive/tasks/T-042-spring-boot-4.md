@@ -1,7 +1,7 @@
 # T-042 · Upgrade Spring Boot 3.5 to 4.2
 - Estado: Hecha (2026-12-23) · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-nwx010` (asignada por la nube) · Depende de: T-035 · Spec/ADR: [ADR 0003](../adr/0003-upgrade-path-spring-boot.md)
+- Rama: `claude/project-thread-nwx010` (asignada por la nube) · Depende de: T-035 · Spec/ADR: [ADR 0003](../../adr/0003-upgrade-path-spring-boot.md)
 - Revisa: 🧠 modelo de frontera (seguridad y dependencias)
 
 ## Por qué

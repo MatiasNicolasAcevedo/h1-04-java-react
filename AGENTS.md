@@ -90,7 +90,7 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
 |---|---|---|
 | `docs/STATUS.md` | Dónde estamos, salud, próximo paso | Siempre, al empezar |
 | `docs/BACKLOG.md` | Tablero de tareas | Siempre, al empezar |
-| `docs/tasks/T-NNN-*.md` | Spec de la tarea | Al tomarla |
+| `docs/tasks/T-NNN-*.md` | Spec de cada tarea pendiente (las hechas, en `docs/archive/tasks/`) | Al tomarla |
 | `docs/DESIGN.md` | Guía de diseño del front | Al tocar una pantalla |
 | `docs/MANUAL.md` | Manual de usuario (generado: no se edita a mano) | Al cambiar lo que ve una persona en la app |
 | `docs/TESTING.md` | Estrategia y convenciones de tests | Al escribir tests |

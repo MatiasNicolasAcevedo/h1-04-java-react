@@ -1,7 +1,7 @@
 # T-051 · Real home for the patient, and the same look for appointments
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-046, T-048 · Spec/ADR: [guía de diseño](../DESIGN.md)
+- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-046, T-048 · Spec/ADR: [guía de diseño](../../DESIGN.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

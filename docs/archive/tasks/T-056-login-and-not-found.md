@@ -1,7 +1,7 @@
 # T-056 · Login and not found pages with the shared pieces
 - Estado: Hecha · Prioridad: P2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-055 · Spec/ADR: [guía de diseño](../DESIGN.md)
+- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-055 · Spec/ADR: [guía de diseño](../../DESIGN.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

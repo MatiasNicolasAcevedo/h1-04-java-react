@@ -1,7 +1,7 @@
 # T-075 · Crear el manual de usuario
 - Estado: Hecha · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P2 Terminar
-- Rama: `claude/project-thread-k0ewbx` (asignada por la nube) · Depende de: T-060 y los cambios de pantallas en curso (capturas finales) · Spec/ADR: [guía de diseño](../DESIGN.md)
+- Rama: `claude/project-thread-k0ewbx` (asignada por la nube) · Depende de: T-060 y los cambios de pantallas en curso (capturas finales) · Spec/ADR: [guía de diseño](../../DESIGN.md)
 - Revisa: 🧠 modelo de frontera (sub-agente)
 
 ## Por qué

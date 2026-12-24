@@ -1,5 +1,5 @@
 # T-062 · Remove unused server code and log errors properly
-- Estado: En revisión · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
 - Rama: `claude/project-thread-2iu6eg` (asignada por la nube) · Depende de: T-061 · Spec/ADR: —
 - Revisa: 🧠 sub-agente

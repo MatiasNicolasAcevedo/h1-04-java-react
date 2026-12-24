@@ -1,7 +1,7 @@
 # T-044 · Let the doctor add studies to the record of a patient
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-612g0n` (asignada por la nube) · Depende de: T-043 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-612g0n` (asignada por la nube) · Depende de: T-043 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

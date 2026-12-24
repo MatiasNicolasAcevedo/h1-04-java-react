@@ -1,7 +1,7 @@
 # T-030 · Keep deactivated users out
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
-- Rama: `claude/…` (asignada por la nube) · Depende de: T-026, T-029 · Spec/ADR: [permisos por rol](../specs/authorization.md)
+- Rama: `claude/…` (asignada por la nube) · Depende de: T-026, T-029 · Spec/ADR: [permisos por rol](../../specs/authorization.md)
 - Revisa: 🧠 modelo de frontera (seguridad)
 
 ## Por qué
