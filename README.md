@@ -246,7 +246,7 @@ docker compose down -v
 
 Más detalle (variables, sin Docker, IDE, debugging): [docs/SETUP.md](docs/SETUP.md).
 
-_Verificado el 2026-12-23 en Linux (Ubuntu 24.04) con Java 21 y Node 22, en un clon nuevo._
+_Verificado el 2026-12-24 en Linux (Ubuntu 24.04) con Java 21 y Node 22, en un clon nuevo._
 
 ## Tests y calidad
 
@@ -266,8 +266,8 @@ Para retomar con Claude Code: `/estado` dice en qué quedó y qué sigue; `/tare
 - [Diseño en Figma](https://www.figma.com/design/JqCxyf2Hfotlruh2glaqN6/Hackaton-Justina?node-id=25-19&t=abhMHMih64wc2uEW-1) · [Diagrama entidad-relación (PDF)](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing) · [Video](https://youtu.be/RtNjyRXNGm8)
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d95c666e-19d8-436a-af03-4119b3583ff7" alt="Captura de Justina.io" width="420">
-  <img src="https://github.com/user-attachments/assets/51dc5524-62bb-4a3e-bb05-b3a016df7a7f" alt="Captura de Justina.io" width="420">
+  <img src="client/src/Assets/Landing/screens/doctor-agenda.webp" alt="Agenda del doctor en la computadora" width="560">
+  <img src="client/src/Assets/Landing/screens/patient-appointments.webp" alt="Turnos del paciente en el celular" width="162">
 </p>
 
 ## Equipo

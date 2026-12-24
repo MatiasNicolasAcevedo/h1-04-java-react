@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-085
+> Próximo ID libre: T-086
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -63,6 +63,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Licencia del proyecto · P3 · 👤 dueño
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-085 · Segundo chequeo final antes de `v0.1.0` · 2026-12-24 · [PR #66](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/66)
 - T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65)
 - T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64)
 - T-080 · Dictar las notas de la consulta con Groq (opcional) · 2026-12-24 · [PR #63](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/63)
@@ -72,4 +73,3 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
-- T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
