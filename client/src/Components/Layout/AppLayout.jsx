@@ -1,10 +1,11 @@
 import { useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
-import { FiLogOut } from "react-icons/fi";
+import { FiHelpCircle, FiLogOut } from "react-icons/fi";
 import logo from "../../Assets/Imgs/logo.png";
 import miniLogo from "../../Assets/Imgs/miniLogo.png";
 import DoctorContext from "../../context/DoctorContext";
+import { helpFor } from "../Manual/content";
 
 const isCurrent = ({ to, paths = [] }, pathname) =>
   [to, ...paths].some((path) => path === pathname || pathname.startsWith(`${path}/`));
@@ -39,7 +40,7 @@ SectionLink.propTypes = {
 // The frame of every private page: side menu from 768 px, and top and bottom bars on phones.
 // `sections` are the main sections of the role, the same in both menus.
 const AppLayout = ({ sections, children }) => {
-  const { logout } = useContext(DoctorContext);
+  const { authData, logout } = useContext(DoctorContext);
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -52,6 +53,14 @@ const AppLayout = ({ sections, children }) => {
   const handleLogout = () => {
     logout();
     navigate("/");
+  };
+
+  // In another tab: the notes of a consultation or a form with something written are not lost
+  const help = {
+    href: helpFor(authData?.role, pathname),
+    target: "_blank",
+    rel: "noopener",
+    "aria-label": "Ayuda (se abre en otra pestaña)",
   };
 
   const isActive = (section) => Boolean(section.to) && isCurrent(section, pathname);
@@ -75,10 +84,17 @@ const AppLayout = ({ sections, children }) => {
             </SectionLink>
           ))}
         </nav>
+        <a
+          {...help}
+          className='mt-auto flex items-center gap-3 rounded-[10px] px-4 py-3 font-medium text-gray-700 hover:bg-gray-100 transition-colors'
+        >
+          <FiHelpCircle className='w-5 h-5' aria-hidden='true' />
+          Ayuda
+        </a>
         <button
           type='button'
           onClick={handleLogout}
-          className='mt-auto flex items-center gap-3 rounded-[10px] px-4 py-3 font-medium text-gray-700 hover:bg-red-50 hover:text-red-700 transition-colors'
+          className='flex items-center gap-3 rounded-[10px] px-4 py-3 font-medium text-gray-700 hover:bg-red-50 hover:text-red-700 transition-colors'
         >
           <FiLogOut className='w-5 h-5' aria-hidden='true' />
           Cerrar sesión
@@ -87,14 +103,19 @@ const AppLayout = ({ sections, children }) => {
 
       <header className='md:hidden sticky top-0 z-40 flex items-center justify-between bg-white border-b border-gray-200 pl-4 pr-2 h-14'>
         <img src={miniLogo} alt='Justina.io' className='h-7' />
-        <button
-          type='button'
-          onClick={handleLogout}
-          aria-label='Cerrar sesión'
-          className='flex items-center justify-center w-11 h-11 rounded-full text-gray-600 hover:bg-gray-100'
-        >
-          <FiLogOut className='w-5 h-5' aria-hidden='true' />
-        </button>
+        <div className='flex'>
+          <a {...help} className='flex items-center justify-center w-11 h-11 rounded-full text-gray-600 hover:bg-gray-100'>
+            <FiHelpCircle className='w-5 h-5' aria-hidden='true' />
+          </a>
+          <button
+            type='button'
+            onClick={handleLogout}
+            aria-label='Cerrar sesión'
+            className='flex items-center justify-center w-11 h-11 rounded-full text-gray-600 hover:bg-gray-100'
+          >
+            <FiLogOut className='w-5 h-5' aria-hidden='true' />
+          </button>
+        </div>
       </header>
 
       <main className='mx-auto w-full max-w-2xl px-4 pt-5 pb-24 md:px-8 md:py-8'>{children}</main>

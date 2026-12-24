@@ -48,6 +48,15 @@ describe('the frame of the private pages', () => {
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
   })
 
+  it('gives the help of the page, without leaving it', () => {
+    renderPage(DoctorLayout, '/consultation')
+
+    screen.getAllByRole('link', { name: /^Ayuda/ }).forEach((help) => {
+      expect(help).toHaveAttribute('href', '/manual/doctor#consulta')
+      expect(help).toHaveAttribute('target', '_blank')
+    })
+  })
+
   it('closes the session', async () => {
     renderPage(DoctorLayout, '/doctorPatient')
 

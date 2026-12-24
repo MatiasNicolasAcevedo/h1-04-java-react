@@ -41,6 +41,7 @@ import TransplantProfile from "../Components/Doctor/Transplant/TransplantProfile
 import TransplantMedicalData from "../Components/Doctor/Transplant/TransplantMedicalData.jsx";
 import TransplantSearch from "../Components/Doctor/Transplant/TransplantSearch.jsx";
 import RecipeRegister from "../Components/Doctor/Recipe/RecipeRegister.jsx";
+import Manual from "../Components/Manual/Manual.jsx";
 
 const Router = () => {
   return (
@@ -52,6 +53,8 @@ const Router = () => {
         <Route exact path='/login' element={<Login />} />
         {/* Download */}
         <Route exact path='/download' element={<Download />} />
+        {/* Manual: public, so it can be read before having an account */}
+        <Route exact path='/manual/:guide?' element={<Manual />} />
         {/* Admin */}
         <Route
           exact

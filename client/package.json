@@ -10,7 +10,8 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "manual:docs": "node scripts/build-manual.js"
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.5.7",

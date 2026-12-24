@@ -30,6 +30,8 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - 🚧 Emails (Gmail SMTP) y fotos del documento (Cloudinary, solo por la API): requieren credenciales propias. Sin email, la contraseña de una cuenta nueva no le llega a nadie: [cómo fijarla](docs/SETUP.md#back-serverenv-copiado-de-serverenvexample).
 - 🧪 Dictado por voz en la consulta médica ([Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility)).
 
+**Cómo se usa:** [manual de usuario](docs/MANUAL.md), con capturas para paciente, doctor y administrador. En la app se abre desde «Ayuda» o en `/manual`, sin necesidad de una cuenta.
+
 Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack
