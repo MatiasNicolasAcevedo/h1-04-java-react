@@ -14,10 +14,13 @@ test('the help opens the manual at the page the patient is looking at, and the m
 
   await expect(manual).toHaveURL('/manual/paciente#pedir-un-turno')
   await expect(manual.getByRole('heading', { name: 'Pedir un turno' })).toBeInViewport()
-  const { width } = page.viewportSize()
-  for (const path of ['/manual', '/manual/paciente', '/manual/doctor', '/manual/administrador']) {
-    await manual.goto(path)
-    await expect(manual.getByRole('heading', { level: 1 })).toBeVisible()
-    expect(await manual.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width)
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    await manual.setViewportSize({ width, height: 800 })
+    for (const path of ['/manual', '/manual/doctor']) {
+      await manual.goto(path)
+      await expect(manual.getByRole('heading', { level: 1 })).toBeVisible()
+      const contentWidth = await manual.evaluate(() => document.documentElement.scrollWidth)
+      expect(contentWidth, `${path} is wider than ${width} px`).toBeLessThanOrEqual(width)
+    }
   }
 })

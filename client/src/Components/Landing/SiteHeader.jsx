@@ -70,7 +70,7 @@ const SiteHeader = () => {
           </ul>
         </nav>
         <div className='flex items-center gap-1'>
-          <PublicButton to='/login' className='whitespace-nowrap !px-4 text-sm sm:text-base'>
+          <PublicButton to='/login' className='!px-4 sm:whitespace-nowrap text-sm sm:text-base'>
             Iniciar sesión
           </PublicButton>
           <button
