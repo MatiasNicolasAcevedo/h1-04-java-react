@@ -27,10 +27,10 @@ const PreviousConsultation = () => {
       if (authData && patientId) {
         try {
           const data = await fetchPatientById(patientId);
-          setTreatments(data.patient.treatments ?? []);
+          setTreatments((data.patient.treatments ?? []).filter(({ active }) => active));
         } catch (error) {
           setTreatments([]);
-          console.log(error);
+          console.error(error);
         }
       }
     };
@@ -90,16 +90,22 @@ const PreviousConsultation = () => {
       ) : (
         <>
           <section className={CARD}>
-            <h3 className='mb-2 font-semibold text-gray-800'>Motivo de la cita</h3>
-            <div className='text-gray-700'>
-              {treatments.map((treatment, index) => (
-                <p key={index}>{treatment.indications}.</p>
-              ))}
-              {treatments.map((treatment, index) => (
-                <p key={index}>{treatment.treatmentName}.</p>
-              ))}
-            </div>
+            <h3 className='mb-2 font-semibold text-gray-800'>Motivo del turno</h3>
+            <p className='text-gray-700'>{patient.reason || "Sin aclarar."}</p>
           </section>
+          {treatments.length > 0 && (
+            <section className={CARD}>
+              <h3 className='mb-2 font-semibold text-gray-800'>Tratamientos activos</h3>
+              <ul className='flex flex-col gap-2 text-gray-700'>
+                {treatments.map(({ id, treatmentName, indications }) => (
+                  <li key={id}>
+                    <span className='font-medium'>{treatmentName}</span>
+                    {indications && <span className='block text-sm text-gray-600'>{indications}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <div className='flex flex-col gap-3'>
             <Button variant='secondary' to='/medicalHistory' state={{ patient }}>

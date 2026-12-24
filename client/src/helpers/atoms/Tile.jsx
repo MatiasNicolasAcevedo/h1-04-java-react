@@ -12,28 +12,19 @@ const TONES = {
 
 const BASE = "flex flex-col items-center justify-center gap-3 min-h-32 rounded-[10px] p-4 text-center font-semibold";
 
-// A big shortcut to a section. Without `to`, the section does not exist yet
-const Tile = ({ label, image, tone = "blue", to, state }) =>
-  to ? (
-    <Link to={to} state={state} className={`${BASE} ${TONES[tone]} transition hover:brightness-95`}>
-      <img src={image} alt='' className='h-8 w-8 object-contain' />
-      <span>{label}</span>
-    </Link>
-  ) : (
-    <div className={`${BASE} bg-gray-100 text-gray-600`}>
-      <img src={image} alt='' className='h-8 w-8 object-contain grayscale opacity-60' />
-      <span>
-        {label}
-        <span className='block text-sm font-normal'>Próximamente</span>
-      </span>
-    </div>
-  );
+// A big shortcut to a section
+const Tile = ({ label, image, tone = "blue", to, state }) => (
+  <Link to={to} state={state} className={`${BASE} ${TONES[tone]} transition hover:brightness-95`}>
+    <img src={image} alt='' className='h-8 w-8 object-contain' />
+    <span>{label}</span>
+  </Link>
+);
 
 Tile.propTypes = {
   label: PropTypes.string.isRequired,
   image: PropTypes.string.isRequired,
   tone: PropTypes.oneOf(Object.keys(TONES)),
-  to: PropTypes.string,
+  to: PropTypes.string.isRequired,
   state: PropTypes.object,
 };
 

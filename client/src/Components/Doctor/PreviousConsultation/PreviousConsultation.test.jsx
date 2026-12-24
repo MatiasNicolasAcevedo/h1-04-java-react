@@ -63,6 +63,31 @@ const heldAnswer = () => {
   return { release, answer: async (body) => { await held; return moved(body) } }
 }
 
+describe('before the consultation', () => {
+  fixToday()
+
+  it('shows why the patient comes, and only their active treatments', async () => {
+    apiAnswers()
+    server.use(
+      http.get('*/v1/api/patients/getPatientById/7', () =>
+        HttpResponse.json({
+          patient: {
+            treatments: [
+              { id: 1, treatmentName: 'Hipertensión', indications: 'Bajar la presión', active: true },
+              { id: 2, treatmentName: 'Anemia', indications: 'Hierro', active: false },
+            ],
+          },
+        })
+      )
+    )
+    openAppointment({ reason: 'Traer estudios' })
+
+    expect(await screen.findByText('Hipertensión')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Motivo del turno' }).nextSibling).toHaveTextContent('Traer estudios')
+    expect(screen.queryByText('Anemia')).not.toBeInTheDocument()
+  })
+})
+
 describe('rescheduling an appointment', () => {
   fixToday()
 

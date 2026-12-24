@@ -41,7 +41,6 @@ const CrossTransplant = () => (
         </li>
       ))}
     </ul>
-    <p className='mt-5 text-sm text-gray-600'>Enviar estos documentos por correo desde la app: próximamente.</p>
   </section>
 );
 

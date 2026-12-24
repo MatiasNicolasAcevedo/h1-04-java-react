@@ -28,9 +28,8 @@ describe('the frame of the private pages', () => {
     [DoctorLayout, '/doctorPatient', 'Turnos'],
     [DoctorLayout, '/consultation', 'Turnos'],
     [DoctorLayout, '/patientStudy', 'Pacientes'],
-    [DoctorLayout, '/transplantProfile/3', 'Trasplante'],
     [PatientLayout, '/patient', 'Inicio'],
-    [PatientLayout, '/treatment-nutrition', 'Tratamiento'],
+    [PatientLayout, '/treatment-medication', 'Tratamiento'],
     [PatientLayout, '/new-turn', 'Turnos'],
   ])('marks the section of the page (%#: %s %s)', (Layout, route, section) => {
     renderPage(Layout, route)

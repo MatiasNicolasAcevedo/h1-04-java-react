@@ -7,9 +7,7 @@ import Alert from "../../../helpers/atoms/Alert";
 import Button from "../../../helpers/atoms/Button";
 import Tile from "../../../helpers/atoms/Tile";
 import Turns from "../Turn/Turns";
-import nutrition from "../../../Assets/Imgs/apple.svg";
 import medication from "../../../Assets/Imgs/pill.svg";
-import exercise from "../../../Assets/Imgs/running.svg";
 import studies from "../../../Assets/Imgs/studyDoctor.svg";
 
 const HomePatient = () => {
@@ -82,11 +80,9 @@ const HomePatient = () => {
       )}
 
       <h2 className='mb-3 mt-8 text-lg font-semibold text-gray-800'>Tu tratamiento</h2>
-      <div className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
+      <div className='grid grid-cols-2 gap-4'>
         <Tile label='Medicación' image={medication} tone='teal' to='/treatment-medication' />
         <Tile label='Estudios' image={studies} tone='purple' to='/treatment-studies' />
-        <Tile label='Nutrición' image={nutrition} tone='pink' to='/treatment-nutrition' />
-        <Tile label='Actividad física' image={exercise} tone='orange' to='/treatment-physical-activity' />
       </div>
     </section>
   );
