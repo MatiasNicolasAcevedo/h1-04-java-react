@@ -1,5 +1,6 @@
 # Tareas hechas que salieron del tablero
 
+- T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
 - T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)

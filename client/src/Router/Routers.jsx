@@ -39,6 +39,7 @@ const DoctorConfiguration = lazy(() => import("../Components/Doctor/DoctorConfig
 const PatientList = lazy(() => import("../Components/Doctor/PatientList/PatientList.jsx"));
 const Download = lazy(() => import("../Components/Download/Download.jsx"));
 const RecipeRegister = lazy(() => import("../Components/Doctor/Recipe/RecipeRegister.jsx"));
+const Manual = lazy(() => import("../Components/Manual/Manual.jsx"));
 
 const Router = () => {
   return (
@@ -50,6 +51,8 @@ const Router = () => {
         <Route exact path='/login' element={<Login />} />
         {/* Download */}
         <Route exact path='/download' element={<Download />} />
+        {/* Manual: public, so it can be read before having an account */}
+        <Route exact path='/manual/:guide?' element={<Manual />} />
         {/* Admin */}
         <Route
           exact
