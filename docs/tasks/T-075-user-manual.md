@@ -1,5 +1,5 @@
 # T-075 · Crear el manual de usuario
-- Estado: En revisión · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P2 Terminar
 - Rama: `claude/project-thread-k0ewbx` (asignada por la nube) · Depende de: T-060 y los cambios de pantallas en curso (capturas finales) · Spec/ADR: [guía de diseño](../DESIGN.md)
 - Revisa: 🧠 modelo de frontera (sub-agente)
@@ -33,3 +33,6 @@ Cada persona encuentra, en el celular o en la computadora, cómo hacer lo que ne
 - Incluye lo que cambiaron T-058 (historia clínica), T-060 (limpieza) y T-070 (landing, que ahora enlaza al manual y le presta el encabezado).
 - El dictado se describe como está hoy, con la voz del navegador: quien lo cambie actualiza el capítulo «Atender una consulta».
 - «Ayuda» abre otra pestaña para no perder las notas de una consulta ni un formulario a medio completar.
+
+## Resultado
+- PR: #60 · Qué cambió: manual por rol en la app y en `docs/MANUAL.md`, «Ayuda» en cada pantalla y capturas automáticas · Tests agregados: `Manual.test.jsx`, un caso en `layouts.test.jsx` y `e2e/tests/manual.spec.js` · Pendientes: el capítulo de la consulta cambia con el dictado nuevo

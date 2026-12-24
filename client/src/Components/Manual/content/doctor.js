@@ -34,7 +34,7 @@ const doctor = {
         "Tocá el turno en la agenda. En **Pre-Consulta** ves el motivo y sus tratamientos activos, y podés repasar la **Historia clínica**.",
         "Tocá **Iniciar consulta**. Se puede desde el día del turno, no antes.",
         "Desde la consulta podés abrir la historia clínica, el tratamiento, los estudios y la medicación del paciente. Al volver, lo que escribiste sigue ahí.",
-        "Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y hablá. Tocá el mismo botón para parar y revisá el texto.",
+        "Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y decí una frase. El dictado se corta solo en la primera pausa: para seguir, tocá el botón otra vez. Revisá siempre el texto.",
         "Tocá **Finalizar consulta** para ir al cierre. Todavía no se guarda nada.",
       ],
       notes: ["Si el botón para dictar no aparece, tu navegador no reconoce la voz: probá con Chrome o Edge."],
@@ -52,6 +52,7 @@ const doctor = {
       ],
       notes: [
         "El paciente puede leer las notas en su historia clínica: escribilas pensando en eso.",
+        "Si no escribiste notas, el último botón dice **Terminar**.",
         "Las notas se guardan recién en el último paso. Si recargás la página antes, se pierden.",
       ],
       screens: ["/query-completion", "/doctorCalendar"],

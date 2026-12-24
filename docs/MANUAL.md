@@ -204,7 +204,7 @@ Al entrar ves tus turnos de hoy. Los días con turnos tienen un punto.
 1. Tocá el turno en la agenda. En **Pre-Consulta** ves el motivo y sus tratamientos activos, y podés repasar la **Historia clínica**.
 2. Tocá **Iniciar consulta**. Se puede desde el día del turno, no antes.
 3. Desde la consulta podés abrir la historia clínica, el tratamiento, los estudios y la medicación del paciente. Al volver, lo que escribiste sigue ahí.
-4. Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y hablá. Tocá el mismo botón para parar y revisá el texto.
+4. Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y decí una frase. El dictado se corta solo en la primera pausa: para seguir, tocá el botón otra vez. Revisá siempre el texto.
 5. Tocá **Finalizar consulta** para ir al cierre. Todavía no se guarda nada.
 
 > 💡 Si el botón para dictar no aparece, tu navegador no reconoce la voz: probá con Chrome o Edge.
@@ -222,6 +222,8 @@ En **Cierre de la consulta** ves el resumen de tus notas y lo que falta hacer.
 3. Tocá **Guardar notas y terminar**. Las notas pasan a la historia clínica y el turno queda como **Atendido**.
 
 > 💡 El paciente puede leer las notas en su historia clínica: escribilas pensando en eso.
+>
+> 💡 Si no escribiste notas, el último botón dice **Terminar**.
 >
 > 💡 Las notas se guardan recién en el último paso. Si recargás la página antes, se pierden.
 
@@ -294,7 +296,7 @@ Creá las cuentas de pacientes y médicos, y mirá la agenda de toda la instituc
 1. Entrá a **Pacientes** o a **Médicos**.
 2. Escribí el nombre, el documento o el correo. La lista se filtra mientras escribís.
 
-> 💡 Todavía no se pueden editar ni desactivar cuentas desde la app.
+> 💡 Todavía no se pueden editar ni desactivar cuentas desde la app. Si alguien olvidó su contraseña o tiene un dato mal, pedí el cambio a quien instaló Justina: se hace desde la API.
 
 <img src="../client/public/manual-images/admin-patients-desktop.webp" alt="Lista de pacientes, con el buscador" width="560"> <img src="../client/public/manual-images/admin-patients-mobile.webp" alt="Lista de pacientes, con el buscador, en el celular" width="162">
 

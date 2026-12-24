@@ -23,7 +23,7 @@ const admin = {
         "Entrá a **Pacientes** o a **Médicos**.",
         "Escribí el nombre, el documento o el correo. La lista se filtra mientras escribís.",
       ],
-      notes: ["Todavía no se pueden editar ni desactivar cuentas desde la app."],
+      notes: ["Todavía no se pueden editar ni desactivar cuentas desde la app. Si alguien olvidó su contraseña o tiene un dato mal, pedí el cambio a quien instaló Justina: se hace desde la API."],
       screens: ["/adminPatients"],
       shot: { name: "admin-patients", alt: "Lista de pacientes, con el buscador" },
     },
