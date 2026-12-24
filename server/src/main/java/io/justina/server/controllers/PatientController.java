@@ -15,6 +15,8 @@ import io.justina.server.services.PatientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -38,6 +40,7 @@ import static io.justina.server.config.security.AccessRules.STAFF;
 @Tag(name = "Patient", description = "Endpoints to manage patients")
 public class PatientController {
 
+    private static final Logger logger = LoggerFactory.getLogger(PatientController.class);
     private static final String OR_OWN_PATIENT = " or @userAccess.isPatient(#patientId, authentication)";
 
     @Autowired
@@ -73,6 +76,7 @@ public class PatientController {
             response.put("message", e.getMessage());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         } catch (RuntimeException e) {
+            logger.warn("The patient could not be created: {}", e.getClass().getSimpleName());
             response.put("message", e.getMessage());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         }

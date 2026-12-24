@@ -109,6 +109,9 @@ const Login = () => {
           Olvidé mi contraseña
         </Button>
       </form>
+      <Button variant='link' to='/manual' className='mt-4'>
+        ¿Cómo se usa? Leé el manual
+      </Button>
 
       {DEMO_PASSWORD && (
         <section aria-labelledby='demo' className='mt-6 w-full text-center'>

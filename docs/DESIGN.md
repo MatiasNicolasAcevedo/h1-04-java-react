@@ -5,6 +5,7 @@ Para que las pantallas nuevas se vean y se usen igual que las demás. La identid
 ## Marco
 - Toda pantalla con sesión va dentro de `PatientLayout`, `DoctorLayout` o `AdminLayout` (`client/src/Components/Layout/`). Los tres usan `AppLayout`: menú lateral desde 768 px; en el celular, barra arriba (logo y salir) y secciones abajo.
 - Una pantalla nueva se agrega a `paths` de su sección, para que el menú marque dónde está la persona.
+- Y al manual: su dirección va en `screens` del capítulo que la explica (`client/src/Components/Manual/content/`), que es el que abre «Ayuda» desde ahí. Un test avisa si falta. Cómo se actualiza: [T-075](tasks/T-075-user-manual.md#cómo-se-actualiza).
 - El marco ya pone ancho y márgenes: las pantallas no usan `100vw`, `h-screen` ni su propio margen exterior.
 - Título y botón para volver: `PageHeader` (`DoctorHeader` y `PatientHeader` son el mismo componente).
 - Avisos sobre la pantalla: `Dialog` (`client/src/helpers/atoms/`), que maneja el foco y se cierra con Escape.
@@ -41,7 +42,7 @@ El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral
 - Una pantalla nunca dice que hizo algo que no hizo: si algo todavía no existe, no se muestra.
 - Todo listado tiene sus tres estados: cargando (`Spinner`), vacío (qué significa) y error (`Alert`, con qué hacer).
 
-## Páginas públicas (landing y `/download`)
+## Páginas públicas (landing, `/download` y el encabezado de `/manual`)
 - Tienen marca propia, la de la landing original: durazno de fondo, violeta en los botones, y coral, verde agua y violeta para cada rol. Son los colores `landing` de `client/tailwind.config.js`, oscurecidos donde llevan texto. Los títulos usan Josefin Sans (`font-display`), que viene con la app.
 - Piezas en `client/src/Components/Landing/`: `SiteHeader`, `FooterLanding`, `PublicButton`, `ExternalLink` y `DeviceFrame` (celular y notebook).
 - Las pantallas que se muestran son reales. Si cambian, se sacan de nuevo con `e2e/landing-screens.mjs`.
