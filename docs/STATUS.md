@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar la versión | Una sola, `v0.1.0`, sobre el último commit de `main` cuando esté todo revisado. No publicar la preparada sobre el PR #57: le falta la iteración 7 | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-24 · 🧠 Claude Code · implementó T-064 · tráiler de 0:42 y demo de 3:15, con guiones, miniaturas y textos para YouTube; se vuelven a generar con un comando · PR #68
+- 2026-12-24 · 🧠 Claude Code · implementó T-064 · tráiler de 0:42 y demo de 3:15, con guiones, miniaturas y textos para YouTube; se vuelven a generar con los programas de `videos/` · PR #68
 - 2026-12-24 · 🧠 Claude Code · implementó T-086 · en la agenda semanal, los días se pueden elegir por voz con el texto que muestran y los títulos siguen un orden; la pantalla se ve igual · PR #67
 - 2026-12-24 · 🧠 Claude Code · implementó T-085 · segundo chequeo desde un clon nuevo; el email de bienvenida ya no promete funciones que no existen · PR #66
 - 2026-12-24 · 🧠 Claude Code · implementó T-063 · las tareas hechas pasan al archivo y el backlog queda en lo que vale la pena retomar · PR #65

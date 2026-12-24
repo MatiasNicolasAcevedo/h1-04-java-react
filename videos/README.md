@@ -17,7 +17,7 @@ Los `.mp4` y `.srt` quedan en `videos/build/`, que no se sube al repo.
 Hace falta `ffmpeg`, Python 3 y las dependencias de `client/` y `e2e/` instaladas (`npm ci`). Todo desde la raíz.
 
 1. **Voz**, una sola vez: `pip install kokoro-onnx soundfile` y bajar a una carpeta `kokoro-v1.0.onnx` y `voices-v1.0.bin` de [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
-2. **Grabar** (solo si cambió la app): con la base recién creada y vacío el buzón de prueba, levantar todo con `./scripts/dev.sh` y correr `E2E_PASSWORD=<SEED_DEFAULT_PASSWORD de server/.env> node videos/capture.mjs`. Hacerlo un día hábil antes de las 10, para que haya turnos libres ese día. Para repetirlo, reiniciar el back: la paciente de ejemplo ya existe.
+2. **Grabar** (solo si cambió la app): con la base recién creada y vacío el buzón de prueba, levantar todo con `./scripts/dev.sh` y correr `E2E_PASSWORD=<SEED_DEFAULT_PASSWORD de server/.env> node videos/capture.mjs`. Hacerlo un **lunes, miércoles o viernes antes de las 10**: son los días que atiende el doctor de ejemplo, y la consulta se hace en el momento. Otro día, se puede levantar el back con otra fecha (por ejemplo, con `faketime`) y pasarle la misma al navegador: `VIDEO_NOW=2026-12-16T08:05:00-03:00`. Para repetirlo, reiniciar el back: la paciente de ejemplo ya existe.
 3. **Leer los guiones:** `KOKORO_DIR=<carpeta> node videos/voice.mjs demo` y `… trailer`.
 4. **Armar:** `node videos/render.mjs demo` y `… trailer`. Con `--stills 5,20` dibuja solo esos segundos, para mirar antes.
 5. **Lo demás:** `node videos/thumbnails.mjs` y `node videos/guion.mjs`. Si cambiaron los tiempos, corregir los capítulos de `youtube/textos.md`.

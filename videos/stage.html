@@ -157,10 +157,7 @@ const blobs = (root, places) => {
 const layouts = {
   logo(root, scene) {
     const box = element(root, 'center')
-    blobs(root, [])
     const heart = picture(box, `${ASSETS}Landing/heart.webp`, { width: '560px' })
-    const name = picture(box, `${ASSETS}Imgs/miniLogo.png`, {})
-    name.remove()
     const title = text(box, 'display', 'Justina.io', 'h1')
     Object.assign(title.style, { fontSize: '170px', marginTop: '34px' })
     const subtitle = text(box, '', scene.subtitle)

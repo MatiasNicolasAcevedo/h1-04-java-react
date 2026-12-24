@@ -15,6 +15,8 @@ const PHONE = { width: 360, height: 740 }
 const password = process.env.E2E_PASSWORD
 if (!password) throw new Error('E2E_PASSWORD is missing')
 
+// Another date than the one of this computer, if the server also runs with it: see the README
+const today = new Date(process.env.VIDEO_NOW ?? Date.now())
 const LUCIA = { firstName: 'Lucía', lastName: 'Sosa', document: '38456120', email: 'lucia.sosa@example.com' }
 const NOTES = 'Se siente bien y sin fiebre. Presión 120/80. Toma la medicación todos los días. Repetimos los análisis en un mes.'
 
@@ -44,8 +46,7 @@ class Camera {
     })
     camera.page = await camera.context.newPage()
     camera.page.setDefaultTimeout(10_000)
-    // Only if the server runs with another date: see the README
-    if (process.env.VIDEO_NOW) await camera.page.clock.setFixedTime(new Date(process.env.VIDEO_NOW))
+    if (process.env.VIDEO_NOW) await camera.page.clock.setFixedTime(today)
     return camera
   }
 
@@ -134,12 +135,6 @@ class Camera {
       await this.page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), from + (to - from) * eased)
       await this.shot(34)
     }
-  }
-
-  // The camera gets closer to one part of the screen, or goes back
-  async zoom(target, scale = 1.35) {
-    const box = target && (await target.boundingBox())
-    this.events.push({ type: 'zoom', scale: box ? scale : 1, x: box ? box.x + box.width / 2 : 0, y: box ? box.y + box.height / 2 : 0 })
   }
 
   async still(name) {
@@ -296,7 +291,7 @@ await doctor.scene('doctor-study', async (page) => {
   })
   await doctor.shot()
   await doctor.type(page.getByLabel('Nombre del estudio'), 'Ecocardiograma', 2)
-  await page.getByLabel('Fecha del estudio').fill('2026-12-14')
+  await page.getByLabel('Fecha del estudio').fill(new Date(today - 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10))
   await doctor.choose(page.getByLabel('Tipo de estudio'), 'Cardiológico')
   await doctor.tap(page.getByRole('button', { name: 'Guardar estudio' }))
   await page.getByText('quedó guardado en la ficha del paciente').waitFor()
@@ -308,7 +303,7 @@ await doctor.scene('doctor-next', async (page) => {
   await doctor.tap(page.getByRole('link', { name: 'Agendar turno' }))
   await doctor.choose(page.getByLabel('Tipo de turno'), 'Laboratorio')
   await doctor.tap(page.getByRole('button', { name: 'Mes siguiente' }))
-  await doctor.tap(day(page, /13 de enero/))
+  await doctor.tap(day(page, / de /).nth(4))
   await doctor.tap(page.getByRole('button', { name: '9:00 AM' }).or(page.getByRole('button', { name: '10:00 AM' })).first())
   await doctor.tap(page.getByRole('button', { name: 'Agendar', exact: true }))
   await page.getByText('¡Turno agendado!').waitFor()

@@ -17,7 +17,7 @@ const required = (variable) => {
   if (!process.env[variable]) throw new Error(`${variable} is missing. See videos/README.md`)
   return process.env[variable]
 }
-export const sentences = (text) => text.split(/(?<=[.!?:])\s+/)
+const sentences = (text) => text.split(/(?<=[.!?:])\s+/)
 
 const wav = (samples) => {
   const header = Buffer.alloc(44)
