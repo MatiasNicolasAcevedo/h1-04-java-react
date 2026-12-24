@@ -16,7 +16,7 @@ Con 58 tareas hechas mezcladas con las pendientes y un backlog de más de 50 lí
 
 ## Criterios de aceptación
 - [x] Ningún enlace interno de la documentación apunta a un archivo que no existe.
-- [x] Restaurar dos veces seguidas con `ON_ERROR_STOP` y `--single-transaction` funciona en PostgreSQL 16.
+- [x] El comando de restauración funciona dos veces seguidas en PostgreSQL 16 y, con un respaldo dañado, no toca los datos.
 
 ## Resultado
 - PR: [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65) · Tests: — (solo documentación)

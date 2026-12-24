@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-085 
+> Próximo ID libre: T-085
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -48,6 +48,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Guardar una receta en un solo pedido: hoy son tres, y un reintento puede repetir un paso · P2 · 🧠
 - Imágenes del documento: comprobar que lo sean, rechazar las vacías y borrarlas de Cloudinary con el usuario · P1 · 🧠
 - Login: límite de intentos, y que una cuenta desactivada no se distinga por el tiempo de respuesta · P2 · 🧠
+- La API deja que un paciente cancele un turno pasado sin atender, y acepta un número donde va una opción · P3 · 🧠
 - JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
 
 **Plataforma y código**
@@ -56,8 +57,9 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Errores con `ProblemDetail` y sin try/catch en los controllers · P1 · 🧠
 - Tests: editar y desactivar doctores; que `AuthorizationMatrixIT` detecte un endpoint sin fila en la matriz · P2 · 🧠
 - Separar `AuthContext` de `DoctorContext`, un solo cliente HTTP y partir `Routers.jsx` · P2 · 🧠
+- Análisis de dependencias del back en CI (OWASP dependency-check) · P1 · 🧠
 - Paginación en los listados (`getAll*`) y revisión de N+1 · P2 · 🧠
-- Prettier y Spotless en un PR de solo formato · análisis de dependencias del back en CI · badges de cobertura · P3 · 🧠
+- Prettier y Spotless en un PR de solo formato · badges de cobertura · P3 · 🧠
 - Licencia del proyecto · P3 · 👤 dueño
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
