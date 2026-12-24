@@ -30,4 +30,4 @@ El paciente lee su historia clínica completa, y el doctor sabe que lo que escri
 - Las notas guardadas antes de este cambio también se ven. No hay nada desplegado, así que solo existen las de ejemplo.
 
 ## Resultado
-- PR: #PRNUM · Qué cambió: el paciente lee su historia clínica · Tests: 3 más en el front · Pendientes: fecha y autor de cada entrada (backlog)
+- PR: [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58) · Qué cambió: el paciente lee su historia clínica · Tests: 3 más en el front · Pendientes: fecha y autor de cada entrada (backlog)

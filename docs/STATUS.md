@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 12 | «Historia clínica» del paciente | Hoy dice «Próximamente». Decidir si ve las notas que el doctor escribe en la consulta | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #PRNUM
+- 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #58
 - 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57
 - 2026-12-23 · 🧠 Claude Code · implementó T-056 · el botón para entrar se ve, la página no encontrada dice cómo seguir y los íconos ya no dependen de internet · PR #56
 - 2026-12-23 · 🧠 Claude Code · implementó T-055 · el admin comparte menú y piezas con los demás, y sus listas y altas usan la API; antes eran inventadas y decían que guardaban · PR #55
