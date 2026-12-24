@@ -1,8 +1,8 @@
 # T-064 · Record the trailer and the demo video
-- Estado: Pendiente, **no empezar** hasta que el dueño dé por buena la versión final · Prioridad: P3 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera + 👤 dueño
+- Estado: Videos hechos; falta que el 👤 los publique y pase los enlaces · Prioridad: P3 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera + 👤 dueño
 - Fase: P3 Pulir
-- Rama: `docs/T-064-videos` · Depende de: todo lo demás terminado y revisado dos veces · Spec/ADR: —
-- Revisa: 👤 dueño
+- Rama: `claude/project-thread-e2izkk` (asignada por la nube) · Depende de: todo lo demás terminado y revisado dos veces · Spec/ADR: —
+- Revisa: 🧠 sub-agente (el PR) + 👤 dueño (los videos)
 
 ## Por qué
 El dueño quiere mostrar el proyecto en YouTube y en su portfolio, con el estilo de los videos de sus otros proyectos.
@@ -20,12 +20,19 @@ El dueño quiere mostrar el proyecto en YouTube y en su portfolio, con el estilo
 5. Cierre: landing, manual y despliegue en un solo Docker.
 
 ## Antes de grabar
-- [ ] El dueño pasa un enlace o un archivo de los videos que quiere tomar como modelo.
-- [ ] El dueño elige voz propia, voz generada o solo texto y música (con licencia para YouTube).
+- [x] El dueño pasa un enlace o un archivo de los videos que quiere tomar como modelo: DevNotes y Becas.
+- [x] El dueño elige la voz: generada, genérica.
 - Grabar con la base recién creada y solo con datos de ejemplo. Que no se vean contraseñas, claves ni correos reales.
 - Playwright (`e2e/`) puede grabar la pantalla en celular (375 px) y en computadora (1280 px), siempre igual.
 
 ## Criterios de aceptación
-- [ ] Los dos videos se entienden sin sonido (textos o subtítulos en español).
-- [ ] Título, descripción y miniatura listos para YouTube. Los publica el dueño.
-- [ ] README con los enlaces.
+- [x] Los dos videos se entienden sin sonido (textos o subtítulos en español).
+- [x] Título, descripción y miniatura listos para YouTube. Los publica el dueño.
+- [ ] README con los enlaces (y el botón «Ver la demostración» de la landing, `Demo.jsx`): cuando estén publicados.
+
+## Notas de implementación
+- Todo está en [`videos/`](../../videos/README.md): guiones, textos de YouTube, miniaturas y los programas que graban y arman los videos. Los `.mp4` no se suben al repo: los recibió el dueño por el proyecto.
+- Tráiler de 0:42 y demo de 3:15, en 1080p. La demo tiene los subtítulos en la imagen; el tráiler tiene textos en pantalla y un `.srt` para subir.
+- La voz es Kokoro (`ef_dora`, libre) y no ElevenLabs: su plan gratis obliga a nombrarla en el título y no permite uso comercial. Se comprobó transcribiendo el audio; falta que la escuche una persona.
+- El dictado se ve con una transcripción de ejemplo, avisada en pantalla: no se grabó con una clave de Groq.
+- **Falta (👤):** publicar los dos videos y pasar los enlaces. **Después (🧠):** ponerlos en README, `Demo.jsx` y archivar esta tarea.
