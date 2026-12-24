@@ -7,6 +7,12 @@ describe('footer of the landing', () => {
     render(<FooterLanding />)
 
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
-    expect(screen.getByText(/Próximamente vas a poder recibir novedades por correo/)).toBeInTheDocument()
+    expect(screen.queryByText(/newsletter/i)).not.toBeInTheDocument()
+  })
+
+  it('credits the eight members of the team', () => {
+    render(<FooterLanding />)
+
+    expect(screen.getAllByRole('link', { name: /LinkedIn/ })).toHaveLength(8)
   })
 })

@@ -49,6 +49,7 @@ Hoy no hay nada desplegado. Antes el back estaba en Render (`server/Dockerfile`)
 1. **Back:** definir en el servicio todas las variables obligatorias de la tabla, con valores propios. `SECRET` y `SEED_DEFAULT_PASSWORD` nunca los de `server/.env.example`, que son públicos. `CLIENT_URL` es la dirección del front publicado: sin ella el navegador rechaza los pedidos.
 2. **Front:** `VITE_API_URL=https://<dirección del back> npm run build` y subir `client/dist/`.
 3. Solo si el servicio apaga el back cuando no se usa: `KEEP_ALIVE_ENABLED=true` y `KEEP_ALIVE_URL` con la dirección pública del back.
+4. La app se puede instalar desde el navegador (`/download`, `client/public/manifest.webmanifest`) solo si el front se sirve con HTTPS o en `localhost`.
 
 Cada arranque del back borra la base y recarga los datos de ejemplo (`ddl-auto=create-drop`): hasta resolverlo ([ADR 0001](adr/0001-postgresql-as-only-database.md)), no cargar datos reales.
 
