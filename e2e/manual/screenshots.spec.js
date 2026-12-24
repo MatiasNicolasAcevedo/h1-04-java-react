@@ -112,6 +112,10 @@ test('patient', async ({ page }) => {
   await page.goto('/treatment-studies')
   await expect(page.getByRole('button', { name: /^Descargar/ })).toHaveCount(2)
   await shoot(page, 'patient-studies')
+
+  await page.goto('/treatment-history')
+  await expect(page.getByRole('heading', { name: 'Historia clínica' })).toBeVisible()
+  await shoot(page, 'patient-history')
 })
 
 test('doctor', async ({ page }) => {

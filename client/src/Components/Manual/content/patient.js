@@ -3,7 +3,7 @@ const patient = {
   slug: "paciente",
   role: "PATIENT",
   name: "Paciente",
-  summary: "Pedí turnos y mirá tu tratamiento, tu medicación y tus estudios.",
+  summary: "Pedí turnos y mirá tu tratamiento, tus estudios y tu historia clínica.",
   chapters: [
     {
       id: "inicio",
@@ -66,6 +66,15 @@ const patient = {
       notes: ["Los estudios los carga tu doctor. Si falta uno, pedíselo."],
       screens: ["/treatment-studies"],
       shot: { name: "patient-studies", alt: "Estudios del paciente, con el botón para descargar cada uno" },
+    },
+    {
+      id: "historia-clinica",
+      title: "Leer tu historia clínica",
+      text: "Son las notas que tus doctores escribieron en cada consulta.",
+      steps: ["Entrá a **Tratamiento** y después a **Historia clínica**."],
+      notes: ["Si algo no se entiende, anotalo y preguntalo en la próxima consulta."],
+      screens: ["/treatment-history"],
+      shot: { name: "patient-history", alt: "Historia clínica del paciente, con las notas de sus consultas" },
     },
     {
       id: "urgencia",

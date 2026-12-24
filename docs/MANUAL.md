@@ -17,6 +17,7 @@ Es el mismo manual que se abre desde la app, en **Ayuda** o en `/manual`.
   - [Ver o cancelar tus turnos](#paciente-ver-o-cancelar-turnos)
   - [Seguir tu tratamiento y tu medicación](#paciente-tratamiento-y-medicacion)
   - [Descargar tus estudios](#paciente-estudios)
+  - [Leer tu historia clínica](#paciente-historia-clinica)
   - [Si tenés una urgencia](#paciente-urgencia)
   - [Revisar tus datos](#paciente-ajustes)
 - [Doctor](#doctor)
@@ -73,7 +74,7 @@ Las secciones son las mismas en la computadora y en el celular; cambia dónde es
 
 ## Paciente
 
-Pedí turnos y mirá tu tratamiento, tu medicación y tus estudios.
+Pedí turnos y mirá tu tratamiento, tus estudios y tu historia clínica.
 
 <a id="paciente-inicio"></a>
 
@@ -138,6 +139,18 @@ Entrá a **Tratamiento** en el menú. Es lo que cargaron tus doctores: desde ac�
 
 <img src="../client/public/manual-images/patient-studies-desktop.webp" alt="Estudios del paciente, con el botón para descargar cada uno" width="560"> <img src="../client/public/manual-images/patient-studies-mobile.webp" alt="Estudios del paciente, con el botón para descargar cada uno, en el celular" width="162">
 
+<a id="paciente-historia-clinica"></a>
+
+### Leer tu historia clínica
+
+Son las notas que tus doctores escribieron en cada consulta.
+
+1. Entrá a **Tratamiento** y después a **Historia clínica**.
+
+> 💡 Si algo no se entiende, anotalo y preguntalo en la próxima consulta.
+
+<img src="../client/public/manual-images/patient-history-desktop.webp" alt="Historia clínica del paciente, con las notas de sus consultas" width="560"> <img src="../client/public/manual-images/patient-history-mobile.webp" alt="Historia clínica del paciente, con las notas de sus consultas, en el celular" width="162">
+
 <a id="paciente-urgencia"></a>
 
 ### Si tenés una urgencia
@@ -188,7 +201,7 @@ Al entrar ves tus turnos de hoy. Los días con turnos tienen un punto.
 
 ### Atender una consulta
 
-1. Tocá el turno en la agenda. En **Pre-Consulta** podés repasar la **Historia clínica**.
+1. Tocá el turno en la agenda. En **Pre-Consulta** ves el motivo y sus tratamientos activos, y podés repasar la **Historia clínica**.
 2. Tocá **Iniciar consulta**. Se puede desde el día del turno, no antes.
 3. Desde la consulta podés abrir la historia clínica, el tratamiento, los estudios y la medicación del paciente. Al volver, lo que escribiste sigue ahí.
 4. Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y hablá. Tocá el mismo botón para parar y revisá el texto.
@@ -208,6 +221,8 @@ En **Cierre de la consulta** ves el resumen de tus notas y lo que falta hacer.
 2. Para indicar un medicamento, tocá **Agregar receta**.
 3. Tocá **Guardar notas y terminar**. Las notas pasan a la historia clínica y el turno queda como **Atendido**.
 
+> 💡 El paciente puede leer las notas en su historia clínica: escribilas pensando en eso.
+>
 > 💡 Las notas se guardan recién en el último paso. Si recargás la página antes, se pierden.
 
 <img src="../client/public/manual-images/doctor-closing-desktop.webp" alt="Cierre de la consulta, con el resumen y los botones para agendar y recetar" width="560"> <img src="../client/public/manual-images/doctor-closing-mobile.webp" alt="Cierre de la consulta, con el resumen y los botones para agendar y recetar, en el celular" width="162">

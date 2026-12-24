@@ -31,7 +31,7 @@ const doctor = {
       id: "consulta",
       title: "Atender una consulta",
       steps: [
-        "Tocá el turno en la agenda. En **Pre-Consulta** podés repasar la **Historia clínica**.",
+        "Tocá el turno en la agenda. En **Pre-Consulta** ves el motivo y sus tratamientos activos, y podés repasar la **Historia clínica**.",
         "Tocá **Iniciar consulta**. Se puede desde el día del turno, no antes.",
         "Desde la consulta podés abrir la historia clínica, el tratamiento, los estudios y la medicación del paciente. Al volver, lo que escribiste sigue ahí.",
         "Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y hablá. Tocá el mismo botón para parar y revisá el texto.",
@@ -50,7 +50,10 @@ const doctor = {
         "Para indicar un medicamento, tocá **Agregar receta**.",
         "Tocá **Guardar notas y terminar**. Las notas pasan a la historia clínica y el turno queda como **Atendido**.",
       ],
-      notes: ["Las notas se guardan recién en el último paso. Si recargás la página antes, se pierden."],
+      notes: [
+        "El paciente puede leer las notas en su historia clínica: escribilas pensando en eso.",
+        "Las notas se guardan recién en el último paso. Si recargás la página antes, se pierden.",
+      ],
       screens: ["/query-completion", "/doctorCalendar"],
       shot: { name: "doctor-closing", alt: "Cierre de la consulta, con el resumen y los botones para agendar y recetar" },
     },
