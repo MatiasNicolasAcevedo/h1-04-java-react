@@ -6,8 +6,6 @@ import io.justina.server.exceptions.ResourceNotFoundException;
 import io.justina.server.repositories.MedicalPrescriptionRepository;
 import io.justina.server.repositories.TreatmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
@@ -15,8 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-@Order(7)
-public class DataLoaderTreatment implements CommandLineRunner {
+public class DataLoaderTreatment {
 
     @Autowired
     private TreatmentRepository treatmentRepository;
@@ -24,9 +21,8 @@ public class DataLoaderTreatment implements CommandLineRunner {
     @Autowired
     private MedicalPrescriptionRepository medicalPrescriptionRepository;
 
-    @Override
     @Transactional
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (treatmentRepository.count() == 0) {
             List<MedicalPrescription> medicalPrescriptions = medicalPrescriptionRepository.findAll();
 

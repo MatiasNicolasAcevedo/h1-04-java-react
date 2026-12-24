@@ -16,10 +16,14 @@ import java.util.Optional;
 public class JwtService {
 
     /**
-     * Every start recreates the database (ddl-auto=create-drop) and may give a known id to someone else, so
-     * tokens issued before it are rejected. Remove this check once the data survives a restart.
+     * When every start recreates the database (ddl-auto=create-drop) a known id may be someone else's afterwards, so
+     * tokens issued before it are rejected. When the data survives a restart, so do the sessions.
      */
-    private final Date startedAt = new Date();
+    private final Date validSince;
+
+    public JwtService(@Value("${spring.jpa.hibernate.ddl-auto}") String ddlAuto) {
+        validSince = ddlAuto.startsWith("create") ? new Date() : new Date(0);
+    }
 
     @Value("${SECRET}")
     private String SECRET_KEY;
@@ -45,7 +49,7 @@ public class JwtService {
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();
-            if (claims.getIssuedAt() == null || claims.getIssuedAt().before(startedAt)) {
+            if (claims.getIssuedAt() == null || claims.getIssuedAt().before(validSince)) {
                 return Optional.empty();
             }
             return Optional.of(Long.valueOf(claims.getSubject()));

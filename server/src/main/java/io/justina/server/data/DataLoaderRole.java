@@ -2,20 +2,16 @@ package io.justina.server.data;
 
 import io.justina.server.entities.Role;
 import io.justina.server.repositories.RoleRepository;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Component
-@Order(1)
-public class DataLoaderRole implements CommandLineRunner {
+public class DataLoaderRole {
 
     @Autowired
     private RoleRepository roleRepository;
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (roleRepository.count() == 0) {
             roleRepository.save(new Role(null, "DOCTOR"));
             roleRepository.save(new Role(null, "PATIENT"));

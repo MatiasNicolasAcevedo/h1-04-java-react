@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('the admin moves between the sections and adds a patient, who is then in the list', async ({ page }, testInfo) => {
+test('the admin moves between the sections and adds a patient, who gets the password by email and logs in', async ({ page, request }, testInfo) => {
   // Desktop and mobile share the database: another document and email in each run
   const document = String(10_000_000 + Math.floor(Math.random() * 80_000_000))
   const email = `${testInfo.project.name}-${document}@example.com`
@@ -34,4 +34,17 @@ test('the admin moves between the sections and adds a patient, who is then in th
   await expect(page.getByRole('alert')).toContainText('Paciente De Prueba ya tiene su cuenta')
   await page.getByLabel('Buscar paciente por nombre o documento').fill(document)
   await expect(page.getByRole('listitem').filter({ hasText: email })).toContainText(`DNI ${document}`)
+
+  // Mailpit, from docker-compose.yml, keeps the emails
+  const mailbox = 'http://localhost:8025/api/v1'
+  const { messages } = await (await request.get(`${mailbox}/search?query=to:${email}`)).json()
+  const { HTML } = await (await request.get(`${mailbox}/message/${messages[0].ID}`)).json()
+  const [, password] = HTML.match(/Contraseña:<\/strong> (.+?)<\/p>/)
+
+  await page.getByRole('button', { name: 'Cerrar sesión' }).filter({ visible: true }).first().click()
+  await page.goto('/login')
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Contraseña').fill(password)
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(page.getByRole('heading', { name: '¡Hola Paciente De Prueba!' })).toBeVisible()
 })

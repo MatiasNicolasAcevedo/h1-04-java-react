@@ -77,3 +77,12 @@ jobs:
             .dev-logs/
           include-hidden-files: true
           if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: ./scripts/docker-smoke.sh

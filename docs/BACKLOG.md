@@ -11,7 +11,6 @@
 
 ## ✅ Listas (la cola)
 
-- T-061 · P1 · M · 🧠 frontera · Desplegar en un solo Docker o en varios, sin perder los datos al reiniciar
 - T-062 · P1 · S · 🧠 frontera · Limpiar el back: dependencias, clases y registros que sobran
 - T-063 · P1 · S · 🧠 frontera · Ordenar los documentos y recortar el backlog
 
@@ -32,14 +31,14 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Swagger UI no permite probar `addDocumentImages`: no declara `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
 - `Appointment`, `Doctor` y `Patient` se incluyen entre sí en su `@ToString`: imprimir uno termina en `StackOverflowError`; excluir las relaciones · P3 · 🤖
 - Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
-- Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
+- Java 21 como target (`java.version`) · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
-- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
+- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL y `javax.mail-api` · P1 · 🤖
 - Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
-- Avisar al admin si falla el email de bienvenida y ponerle tiempo límite al SMTP · P1 · 🤖
+- Avisar al admin si falla el email de bienvenida · P1 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
 - Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
 - «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
@@ -64,7 +63,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
 - «Historia clínica» para el paciente: decidir si ve las notas de sus consultas, que la API ya le permite leer · P2 · decisión del dueño
 - Recuperar contraseña (endpoint + email) · P2 · 🧠
-- Mailpit en docker-compose para probar emails en local · P2 · 🤖
 - Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
 - Separar `AuthContext` de `DoctorContext`; cliente HTTP único · P2 · 🧠
 - Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
@@ -89,8 +87,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Regla `no-console` en ESLint · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Licencia del proyecto · P3 · 👤 dueño
-- Antes de volver a publicar (revisión del PR #31): con `CLIENT_URL` vacía el CORS rechaza todo sin avisar, y con barra final los emails enlazan a `//login`; `npm run build -- --mode staging` acepta la URL local de `client/.env`; `firebase.json` compila al desplegar y necesita `VITE_API_URL` exportada · P3 · 🧠
-- Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
+- Automatizar el despliegue desde CI · P3 · 🧠
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 - Admin: editar y desactivar cuentas de pacientes y médicos; desactivar necesita antes cómo volver a activarlas, que falta en la API · P2 · 🧠
 - Al crear una cuenta, buscar el correo y el documento repetidos entre todos los usuarios y contestar 409 con el motivo: hoy un médico con el correo de un paciente recibe un 500, y el 400 de pacientes incluye el texto del error de SQL · P2 · 🧠
@@ -98,6 +95,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-061 · Desplegar en un solo Docker o en varios, sin perder los datos · 2026-12-24 · PR_LINK
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
@@ -107,4 +105,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
-- T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)

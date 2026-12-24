@@ -9,7 +9,8 @@ Justina.io: MVP de hackatón para gestión médica de pacientes trasplantados (p
 server/   API REST Spring Boot (puerto 8080)        → server/AGENTS.md
 client/   SPA React + Vite (puerto 5173)             → client/AGENTS.md
 e2e/      tests de punta a punta (Playwright)
-scripts/  verify.sh (gate) · dev.sh (entorno local) · e2e.sh
+deploy/   compose y scripts para desplegar (con el Dockerfile de la raíz) → docs/DEPLOY.md
+scripts/  verify.sh (gate) · dev.sh (entorno local) · e2e.sh · docker-smoke.sh
 docs/     estado, tablero, tareas, specs, ADRs, auditorías, protocolos de agentes
 docker-compose.yml   PostgreSQL para desarrollo; con `--profile app`, la app completa
 ```
@@ -54,6 +55,7 @@ Al terminar una tarea, revisión o auditoría, o al no poder seguir, la respuest
 | Lint del front | `cd client && npm run lint` |
 | Base de datos | `docker compose up -d --wait db` |
 | App completa en contenedores | `docker compose --profile app up -d --build` (necesita los dos `.env`) |
+| Imágenes de despliegue | `./scripts/docker-smoke.sh` (las construye y las prueba) |
 | E2E (levanta y apaga todo solo) | `./scripts/e2e.sh` (un proyecto: `--project=mobile`) |
 
 Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla, mirá `docs/STATUS.md` → Salud para saber si es esperable.
@@ -94,6 +96,7 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
 | `CONTRIBUTING.md` | Ramas, commits, PR, revisión, merge | Al abrir PR o revisar |
 | `docs/ARCHITECTURE.md` | Componentes, modelo, endpoints | Si la tarea toca estructura |
 | `docs/SETUP.md` | Variables, IDE, agentes, problemas de entorno | Si el entorno falla |
+| `docs/DEPLOY.md` | Desplegar en uno o en varios contenedores | Si se toca `Dockerfile` o `deploy/` |
 | `docs/ROADMAP.md` | Fases e hitos | Auditorías / planificación |
 | `docs/adr/` | Decisiones de arquitectura | Si la tarea lo enlaza |
 | `docs/specs/` | Specs de features multi-tarea | Si la tarea lo enlaza |
@@ -118,13 +121,13 @@ Hoy `verify.sh` pasa completo (la parte `server` necesita Docker). Si algo falla
 - Versiones mayores de dependencias, Java, Node, Spring Boot, React.
 - Seguridad/autenticación (`server/.../config/`), CORS, JWT.
 - Modelo de datos, entidades y seed (`server/.../entities/`, `data/`).
-- Deploy y configuración de producción (`server/Dockerfile`, `client/firebase.json`) y CI (`.github/workflows/`).
+- Deploy y configuración de producción (`Dockerfile`, `deploy/`) y CI (`.github/workflows/`).
 - Secretos: nunca commitear `.env` ni credenciales; no copiar contraseñas del seed en docs.
 - Tests: nunca borrar, saltear, deshabilitar ni debilitar; nunca bajar umbrales de cobertura.
 - Nunca commitear a `main`, forzar push ni mergear sin revisión aprobada.
 
 ## 11. Gotchas del entorno
-- `ddl-auto=create-drop`: cada arranque del back borra la base y recarga el seed.
+- En local, `DB_DDL_AUTO` vale `create-drop`: cada arranque del back borra la base y recarga el seed. En los despliegues vale `update` y los datos quedan.
 - Si `./mvnw` da *Permission denied*: `chmod +x server/mvnw`.
 - Docker Hub y Maven Central pueden devolver 429 en entornos compartidos: reintentar, o ver `docs/SETUP.md` § Claude Code en la nube.
 - En Claude Code en la nube `gh pr …` no funciona y Docker arranca apagado: mismos pasos, en `docs/SETUP.md` § Claude Code en la nube.

@@ -26,5 +26,6 @@ test('the patient sees their own treatment, medication and studies, and no inven
   await open('Estudios')
   await expect(page.getByText(/Todavía no tenés estudios/)).toBeVisible()
   await page.getByRole('button', { name: 'Volver' }).click()
+  await expect(page.getByRole('main').getByRole('link', { name: 'Medicación' })).toBeVisible()
   await expect(page.getByRole('main').getByRole('link', { name: /Actividad física|Nutrición/ })).toHaveCount(0)
 })

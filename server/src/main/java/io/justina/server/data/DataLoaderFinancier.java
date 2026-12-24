@@ -5,15 +5,12 @@ import io.justina.server.entities.Financier;
 import io.justina.server.repositories.AddressRepository;
 import io.justina.server.repositories.FinancierRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.List;
 
 @Component
-@Order(3)
-public class DataLoaderFinancier implements CommandLineRunner {
+public class DataLoaderFinancier {
 
     @Autowired
     private FinancierRepository financierRepository;
@@ -21,8 +18,7 @@ public class DataLoaderFinancier implements CommandLineRunner {
     @Autowired
     private AddressRepository addressRepository;
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (financierRepository.count() == 0) {
             List<Financier> financiers = List.of(
                     createFinancier("OSDE", "20304050601", "+541143169000", "osde@osde.com.ar", "Carlos Pérez", "Av. Córdoba 5000", "5000", "Palermo", "Buenos Aires", "Ciudad Autónoma de Buenos Aires", "C1000"),
