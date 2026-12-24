@@ -21,13 +21,13 @@ public class CloudinaryHelper {
 
     private Cloudinary cloudinary;
 
-    @Value("${CLOUDINARY_NAME}")
+    @Value("${CLOUDINARY_NAME:}")
     private String cloudName;
 
-    @Value("${CLOUDINARY_API_KEY}")
+    @Value("${CLOUDINARY_API_KEY:}")
     private String apiKey;
 
-    @Value("${CLOUDINARY_API_SECRET}")
+    @Value("${CLOUDINARY_API_SECRET:}")
     private String apiSecret;
 
     /**

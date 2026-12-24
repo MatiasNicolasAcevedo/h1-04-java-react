@@ -4,55 +4,51 @@ Complementa el [paso a paso del README](../README.md#paso-a-paso); no lo repite.
 
 ## Variables de entorno
 
-Hoy no hay nada desplegado: la columna «En un deploy» dice dónde iría cada valor si se vuelve a publicar.
+La columna «En un despliegue» dice qué valor lleva con [DEPLOY](DEPLOY.md).
 
 En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL` la fija `docker-compose.yml`, porque ahí la base se llama `db`. Compose interpreta los `$`: si ponés una contraseña propia con ese signo, en contenedores llega cambiada; usá otro símbolo.
 
 ### Back (`server/.env`, copiado de `server/.env.example`)
 
-| Nombre | Para qué | Valor local | Obligatoria | En un deploy |
+| Nombre | Para qué | Valor local | Obligatoria | En un despliegue |
 |---|---|---|---|---|
-| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí | variables del servicio del back con los datos de la base de ahí |
-| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | sí | variables del servicio del back con los datos de la base de ahí |
-| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí | variables del servicio del back con los datos de la base de ahí |
-| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | sí | variables del servicio del back con los datos de la base de ahí |
-| `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí | variables del servicio del back, con un valor propio y secreto |
-| `MAIL_PORT` / `MAIL_USER` / `MAIL_PASSWORD` | SMTP de Gmail (`spring.mail.*`) | valores ficticios: la app arranca, el envío falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
-| `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Subida de imágenes | valores ficticios: la subida falla | sí (para arrancar) | variables del servicio del back, con un valor propio y secreto |
-| `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo. En un deploy público tiene que ser propia y secreta | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | variables del servicio del back, con un valor propio y secreto |
-| `CLIENT_URL` | Dirección del front, sin barra final: único origen que acepta el CORS y enlace de los emails de bienvenida | `http://localhost:5173` | no (sin ella usa ese mismo valor) | variables del servicio del back, con la dirección del front publicado |
-| `APP_TIME_ZONE` | Zona horaria de los pacientes y doctores: decide qué día y hora es al pedir un turno | `America/Argentina/Buenos_Aires` | no (sin ella usa ese mismo valor) | variables del servicio del back, solo si la app se usa en otra zona |
-| `GROQ_API_KEY` | Dictado de las notas con Groq (ver [Dictado por voz](#dictado-por-voz-opcional)) | vacía: apagado | no | variables del servicio del back, secreta |
-| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min. Solo para publicarlo donde un servidor sin uso se apaga | `false` | no (sin ella no hay ping) | variables del servicio del back, solo si se duerme sin uso |
-| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | solo con `KEEP_ALIVE_ENABLED=true` | variables del servicio del back, solo si se duerme sin uso |
+| `DB_URL` | JDBC de la base | `jdbc:postgresql://localhost:5432/justina` | sí | ya viene definida |
+| `DB_DRIVER_CLASS_NAME` | Driver JDBC | `org.postgresql.Driver` | no (sin ella usa ese mismo valor) | no hace falta |
+| `DB_USER` / `DB_PASSWORD` | Credenciales de la base | `justina` / `justina` (las de `docker-compose.yml`) | sí | `DB_PASSWORD` propia en `deploy/.env` |
+| `DB_DIALECT` | Dialecto de Hibernate | `org.hibernate.dialect.PostgreSQLDialect` | no (sin ella usa ese mismo valor) | no hace falta |
+| `DB_DDL_AUTO` | `create-drop` borra los datos en cada arranque; `update` los conserva | sin definir: `create-drop` | no | ya viene en `update` |
+| `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí | propia y secreta; con un solo contenedor se genera sola |
+| `MAIL_HOST` / `MAIL_PORT` | Servidor de correo (SMTP) | `localhost` / `1025`: Mailpit, un buzón de prueba que no envía nada; se lee en http://localhost:8025 | no (sin ellas usa Gmail) | `smtp.gmail.com` / `587`, o los de tu correo |
+| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta del correo | vacías | no | las de tu cuenta |
+| `MAIL_AUTH` | Entrar con cuenta y cifrar el envío (STARTTLS) | `false`: Mailpit no lo pide | no (sin ella, `true`) | no hace falta |
+| `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Fotos del documento (solo por la API) | valores ficticios: la subida falla | no | las de tu cuenta, si las usás |
+| `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | propia y secreta |
+| `CLIENT_URL` | Dirección del front, sin barra final: enlace de los emails de bienvenida y único origen que acepta el CORS | `http://localhost:5173` | no (sin ella usa ese mismo valor) | la dirección pública de la app |
+| `APP_TIME_ZONE` | Zona horaria de los pacientes y doctores: decide qué día y hora es al pedir un turno | `America/Argentina/Buenos_Aires` | no (sin ella usa ese mismo valor) | solo si la app se usa en otra zona |
+| `GROQ_API_KEY` | Dictado de las notas con Groq (ver [Dictado por voz](#dictado-por-voz-opcional)) | vacía: apagado | no | la de tu cuenta, si lo usás |
+| `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min. Solo para un servicio que apaga lo que no se usa | `false` | no (sin ella no hay ping) | solo en ese caso |
+| `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | solo con `KEEP_ALIVE_ENABLED=true` | solo en ese caso |
 
 - Cómo se cargan: `application.properties:1` importa `server/.env` (`optional:file:.env`), con la ruta **relativa a la carpeta desde donde se arranca**: hay que arrancar desde `server/`. Si no existe, valen las variables exportadas. Una variable exportada en la shell le gana al archivo.
 - Alternativa sin archivo: exportar las variables en la shell.
 - Generar un `SECRET` propio: `openssl rand -base64 48`.
-- La contraseña inicial de un doctor o paciente nuevo es aleatoria y viaja solo en el email de bienvenida. Sin email configurado nadie la conoce: un admin fija otra con `PUT /v1/api/users/updateUserPassword/{id}`.
+- La contraseña inicial de un doctor o paciente nuevo es aleatoria y viaja solo en el email de bienvenida. En local se lee en http://localhost:8025. Sin email configurado nadie la conoce: un admin fija otra con `PUT /v1/api/users/updateUserPassword/{id}`.
 - Para emails reales con Gmail hace falta una *contraseña de aplicación* de la cuenta. Para imágenes, una cuenta de Cloudinary.
 
 ### Front (`client/.env`, copiado de `client/.env.example`)
 
-| Nombre | Para qué | Valor local | Obligatoria | En un deploy |
+| Nombre | Para qué | Valor local | Obligatoria | En un despliegue |
 |---|---|---|---|---|
-| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | en desarrollo no (usa ese mismo valor); en `npm run build` sí | exportada al compilar (ver «Publicar») |
-| `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) | no definirla: cualquiera la puede leer |
+| `VITE_API_URL` | URL base de la API, sin barra final | `http://localhost:8080` | en desarrollo no (usa ese mismo valor); en `npm run build` sí | ya viene en `/`: la misma dirección que la página |
+| `VITE_DEMO_PASSWORD` | Contraseña que completan los botones de demo del login: la misma de `SEED_DEFAULT_PASSWORD` | valor de ejemplo del `.env.example` | no (sin ella los botones no se muestran) | solo en una demo abierta: cualquiera la puede leer |
 
 - `VITE_API_URL` se lee en un solo lugar: `client/src/services/api.js`.
 - `npm run build` no usa los valores de `client/.env`: `client/.env.production` los vacía. Hay que exportar `VITE_API_URL`; sin ella falla y dice qué falta. Vite copia los valores `VITE_*` al bundle, así que ahí no van secretos.
 - Después de cambiar `client/.env` hay que reiniciar `npm run dev`.
 
-## Publicar (opcional)
+## Publicar
 
-Hoy no hay nada desplegado. Antes el back estaba en Render (`server/Dockerfile`) y el front en Firebase Hosting (`client/firebase.json`); los dos archivos se conservan. Para volver a publicar, ahí o en otro servicio:
-
-1. **Back:** definir en el servicio todas las variables obligatorias de la tabla, con valores propios. `SECRET` y `SEED_DEFAULT_PASSWORD` nunca los de `server/.env.example`, que son públicos. `CLIENT_URL` es la dirección del front publicado: sin ella el navegador rechaza los pedidos.
-2. **Front:** `VITE_API_URL=https://<dirección del back> npm run build` y subir `client/dist/`.
-3. Solo si el servicio apaga el back cuando no se usa: `KEEP_ALIVE_ENABLED=true` y `KEEP_ALIVE_URL` con la dirección pública del back.
-4. La app se puede instalar desde el navegador (`/download`, `client/public/manifest.webmanifest`) solo si el front se sirve con HTTPS o en `localhost`.
-
-Cada arranque del back borra la base y recarga los datos de ejemplo (`ddl-auto=create-drop`): hasta resolverlo ([ADR 0001](adr/0001-postgresql-as-only-database.md)), no cargar datos reales.
+Está en [DEPLOY](DEPLOY.md): un solo contenedor, o uno para cada parte.
 
 ## Dictado por voz (opcional)
 
@@ -60,13 +56,14 @@ El doctor puede dictar las notas de la consulta. Sin configurar nada funciona el
 
 1. Entrá a https://console.groq.com/keys, creá una cuenta y tocá *Create API Key*.
 2. En la configuración de esa cuenta, *Data Controls*, activá [*Zero Data Retention*](https://console.groq.com/docs/your-data). Por defecto Groq no guarda el audio, pero puede hacerlo hasta 30 días si investiga una falla o un abuso.
-3. Pegá la clave en `server/.env`, en `GROQ_API_KEY=`, y reiniciá el back. No la pongas en `client/.env`: lo que va ahí lo puede leer cualquiera.
+3. Pegá la clave en `server/.env`, en `GROQ_API_KEY=`, y reiniciá el back (en un despliegue: [DEPLOY](DEPLOY.md#publicarla-en-internet)). No la pongas en `client/.env`: lo que va ahí lo puede leer cualquiera.
 4. Entrá como doctor e iniciá una consulta: el aviso debajo de «Dictar las notas» tiene que nombrar a Groq.
 
 - **Costo:** `whisper-large-v3` cuesta USD 0,111 por hora de audio, con un mínimo de 10 segundos por dictado; hay un plan gratuito con límites (precios de 2026-12).
 - **Privacidad:** el audio sale a un servicio externo de Estados Unidos. Justina no guarda ni registra el audio, y se lo avisa al doctor antes de dictar. Con pacientes reales, antes hay que revisar la ley de protección de datos que corresponda.
 - El navegador solo da acceso al micrófono en `localhost` o con HTTPS: en `http://192.168…` el botón no aparece.
 - Para apagarlo, vaciá la variable y reiniciá.
+- Si el aviso no nombra a Groq y el log del back dice `GROQ_API_KEY has characters…`, la clave se pegó con comillas o caracteres de más.
 - Si falla, el log del back dice `Groq answered <código>`: 401 es una clave inválida y 429, el límite del plan.
 
 ## Correr sin Docker
@@ -77,10 +74,10 @@ Con un PostgreSQL 16 instalado localmente:
 sudo -u postgres psql -c "CREATE USER justina WITH PASSWORD 'justina';" -c "CREATE DATABASE justina OWNER justina;"
 ```
 
-y usar el mismo `server/.env`. Con MySQL 8 también funciona cambiando `DB_URL` (`jdbc:mysql://localhost:3306/justina`), `DB_DRIVER_CLASS_NAME` (`com.mysql.cj.jdbc.Driver`) y `DB_DIALECT` (`org.hibernate.dialect.MySQLDialect`) — ⚠️ no verificado (la base de producción es PostgreSQL).
+y usar el mismo `server/.env`.
 
 ## Datos de ejemplo
-- `spring.jpa.hibernate.ddl-auto=create-drop`: **cada arranque borra y recrea el esquema** y vuelve a cargar el seed (`server/.../data/`). Para "resetear datos", reiniciá el back.
+- En local, sin `DB_DDL_AUTO`: **cada arranque borra y recrea el esquema** y vuelve a cargar el seed (`server/.../data/`). Para "resetear datos", reiniciá el back.
 - Usuarios: `admin1..5@admin.com`, `doctor1@doctor.com` (y otros doctores), `juan@patient.com`, `maria@patient.com`, `carlos@patient.com`, … Contraseña de todos: `SEED_DEFAULT_PASSWORD` de `server/.env`.
 - Turnos: pasados, de hoy y próximos, calculados según el día en que arranca el back y los días que atiende cada doctor (`DataLoaderAppointment.java`). `doctor1@doctor.com` atiende lunes, miércoles y viernes: los demás días, su agenda de hoy está vacía y ofrece ir al próximo turno.
 

@@ -138,6 +138,19 @@ describe('dictation with the server', () => {
     expect(track.stop).toHaveBeenCalled()
     expect(requests).toEqual([])
   })
+
+  it('never turns on the microphone when the doctor left before allowing it', async () => {
+    let allow
+    navigator.mediaDevices.getUserMedia.mockReturnValue(new Promise((resolve) => { allow = resolve }))
+    const start = vi.spyOn(MediaRecorder.prototype, 'start')
+    await userEvent.click(await openConsultation())
+    await userEvent.click(screen.getByRole('link', { name: 'Salir' }))
+
+    await act(async () => allow({ getTracks: () => [track] }))
+
+    expect(track.stop).toHaveBeenCalled()
+    expect(start).not.toHaveBeenCalled()
+  })
 })
 
 describe('dictation with the browser, when the server has no key', () => {

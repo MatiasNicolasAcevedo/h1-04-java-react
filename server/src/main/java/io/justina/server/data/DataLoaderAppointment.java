@@ -11,8 +11,6 @@ import io.justina.server.repositories.AppointmentRepository;
 import io.justina.server.repositories.DoctorRepository;
 import io.justina.server.repositories.PatientRepository;
 import io.justina.server.repositories.UserRepository;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,8 +26,7 @@ import static io.justina.server.enumerations.TypeOfAppointment.*;
 
 /** Example appointments around the day the server starts, so every agenda has previous and next ones. */
 @Component
-@Order(11)
-public class DataLoaderAppointment implements CommandLineRunner {
+public class DataLoaderAppointment {
 
     /**
      * The day counts the workdays of the doctor: 0 is the first one from today on, and -1 the last one before today.
@@ -84,9 +81,8 @@ public class DataLoaderAppointment implements CommandLineRunner {
         this.clock = clock;
     }
 
-    @Override
     @Transactional
-    public void run(String... args) {
+    public void run() {
         if (appointmentRepository.count() > 0) {
             return;
         }

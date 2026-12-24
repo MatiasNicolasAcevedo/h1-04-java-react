@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.mock.web.MockMultipartFile;
@@ -119,6 +120,17 @@ class DictationTest {
         transcribe(" ", WEBM, "voice").andExpect(status().isServiceUnavailable());
 
         assertThat(receivedForm).isNull();
+    }
+
+    /** The HTTP client rejects these keys with an error that contains them. */
+    @ParameterizedTest
+    @ValueSource(strings = {"\u201Cgsk_secret\u201D", "\u200Bgsk_secret", "gsk_\nsecret"})
+    void withABadlyPastedKey_isOff_andNeverShowsIt(String key, CapturedOutput log) throws Exception {
+        String response = transcribe(key, WEBM, "voice").andExpect(status().isServiceUnavailable())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(response).doesNotContain("secret");
+        assertThat(log.getAll()).contains("GROQ_API_KEY has characters").doesNotContain("secret");
     }
 
     @Test

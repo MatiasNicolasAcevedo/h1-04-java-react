@@ -1,6 +1,7 @@
 # Local development only. Credentials match server/.env.example.
 #   docker compose up -d --wait db                 → database (the app runs with ./scripts/dev.sh)
-#   docker compose --profile app up -d --build     → database + server + client
+#   docker compose --profile app up -d --build     → everything: database, mail, server and client
+# To deploy the app, see docs/DEPLOY.md.
 services:
   db:
     image: postgres:16-alpine
@@ -19,15 +20,23 @@ services:
       timeout: 3s
       retries: 30
 
+  # Receives every email of the app, and sends none: read them in http://localhost:8025
+  mail:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
   server:
     profiles: [app]
     build:
-      context: ./server
-      dockerfile: Dockerfile.dev
+      context: .
+      target: server
     env_file: ./server/.env
     environment:
       # Inside the compose network the database is not on localhost
       DB_URL: jdbc:postgresql://db:5432/justina
+      MAIL_HOST: mail
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:

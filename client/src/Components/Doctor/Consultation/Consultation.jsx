@@ -28,7 +28,7 @@ const Consultation = () => {
 
   const handleSubmitNotes = () => {
     if (dictating) {
-      setError("Todavía hay un dictado en curso. Paralo y esperá a que aparezca el texto, así no se pierde.");
+      setError("Todavía hay un dictado en curso. Esperá a que aparezca el texto en las notas, así no se pierde.");
       return;
     }
     // Checked here, where the notes can still be shortened

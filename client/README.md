@@ -74,4 +74,4 @@ src/
   Assets/                   imágenes
 ```
 
-Hoy no hay nada desplegado; para publicar: [docs/SETUP.md](../docs/SETUP.md#publicar-opcional). Contexto para agentes: [AGENTS.md](AGENTS.md).
+Para publicar: [docs/DEPLOY.md](../docs/DEPLOY.md). Contexto para agentes: [AGENTS.md](AGENTS.md).

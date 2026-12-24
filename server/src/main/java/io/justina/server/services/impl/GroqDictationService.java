@@ -45,12 +45,21 @@ public class GroqDictationService implements DictationService {
     public GroqDictationService(@Value("${app.dictation.api-key}") String apiKey,
                                 @Value("${app.dictation.model}") String model,
                                 @Value("${app.dictation.url}") String url) {
-        this.apiKey = apiKey.trim();
+        this.apiKey = usable(apiKey.trim());
         this.model = model;
         HttpClient httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
         requestFactory.setReadTimeout(Duration.ofSeconds(45));
         this.groq = RestClient.builder().baseUrl(url).requestFactory(requestFactory).build();
+    }
+
+    /** A key pasted with a quote or a hidden character cannot be sent, and the error of the HTTP client repeats it. */
+    private static String usable(String key) {
+        if (key.chars().allMatch(character -> character > ' ' && character < 127)) {
+            return key;
+        }
+        log.error("Dictation is off: GROQ_API_KEY has characters that a key cannot have. Copy it again");
+        return "";
     }
 
     @Override

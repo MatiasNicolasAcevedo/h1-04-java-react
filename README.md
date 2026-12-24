@@ -27,7 +27,8 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - ✅ Consulta del doctor: notas en la historia clínica, recetas, estudios y próximo turno. El paciente ve su tratamiento, su medicación, sus estudios y su historia clínica.
 - ✅ Listas y altas de pacientes y médicos por el administrador.
 - ✅ Documentación sobre trasplante cruzado para el administrador.
-- 🚧 Emails (Gmail SMTP) y fotos del documento (Cloudinary, solo por la API): requieren credenciales propias. Sin email, la contraseña de una cuenta nueva no le llega a nadie: [cómo fijarla](docs/SETUP.md#back-serverenv-copiado-de-serverenvexample).
+- ✅ Email de bienvenida con la contraseña de cada cuenta nueva. En local llega a un buzón de prueba, http://localhost:8025; para enviarlos de verdad, [configurá tu correo](docs/SETUP.md#variables-de-entorno).
+- 🚧 Fotos del documento (Cloudinary, solo por la API): requieren una cuenta propia.
 - 🧪 Dictado por voz de las notas de la consulta: con [Groq](docs/SETUP.md#dictado-por-voz-opcional) si se configura una clave; si no, con el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility).
 
 Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -38,7 +39,7 @@ Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/RO
 |---|---|
 | Back (`server/`) | Java 17 (corre con 17+; probado con 21), Spring Boot 4.2.1, Spring Security + JWT (jjwt 0.13), Spring Data JPA/Hibernate, PostgreSQL 16, springdoc-openapi 3.3, Lombok, Maven 3.9 (wrapper) |
 | Front (`client/`) | React 18.3, Vite 5.4, React Router 6.30, Tailwind CSS 3.4, Formik, JavaScript |
-| Infra | Docker Compose (base de datos o app completa, en local). Hoy no hay nada desplegado |
+| Infra | Docker: todo en un contenedor o por partes ([cómo desplegarla](docs/DEPLOY.md)) |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -56,7 +57,7 @@ Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECT
 
 No hace falta instalar Maven ni PostgreSQL: se usan el wrapper `./mvnw` y un contenedor.
 
-Hay dos formas de levantarlo: la **opción A** solo necesita Git y Docker, y sirve para ver la app andando. La **opción B** usa Java y Node de tu compu, y es la cómoda para programar: los cambios del front se ven al guardar.
+¿Querés publicarla en un servidor? Seguí [docs/DEPLOY.md](docs/DEPLOY.md). Para usarla en tu compu hay dos formas: la **opción A** solo necesita Git y Docker, y sirve para ver la app andando. La **opción B** usa Java y Node de tu compu, y es la cómoda para programar: los cambios del front se ven al guardar.
 
 ### Configurar variables de entorno
 
@@ -85,7 +86,7 @@ cp client/.env.example client/.env
 docker compose --profile app up -d --build
 ```
 
-**Resultado esperado:** la primera vez tarda unos minutos por las descargas. Después, `docker compose --profile app ps` muestra `db`, `server` y `client` con estado `Up`. A los ~20 s abrí http://localhost:5173/login y entrá con el botón **Doctor**, o con los usuarios del [paso 6](#paso-a-paso). La API queda en http://localhost:8080/swagger-ui/index.html.
+**Resultado esperado:** la primera vez tarda unos minutos por las descargas. Después, `docker compose --profile app ps` muestra `db`, `mail`, `server` y `client` con estado `Up`. A los ~20 s abrí http://localhost:5173/login y entrá con el botón **Doctor**, o con los usuarios del [paso 6](#paso-a-paso). La API queda en http://localhost:8080/swagger-ui/index.html.
 
 - Ver los logs del back: `docker compose logs -f server`.
 - Después de cambiar código, repetí el `up -d --build`.
@@ -137,10 +138,10 @@ cp server/.env.example server/.env
 
 Resultado esperado: existe `server/.env`. Qué es cada variable: [docs/SETUP.md](docs/SETUP.md#variables-de-entorno).
 
-**4. Levantar la base de datos** (desde la raíz del repo).
+**4. Levantar la base de datos y el buzón de prueba** (desde la raíz del repo).
 
 ```bash
-docker compose up -d --wait db
+docker compose up -d --wait db mail
 ```
 
 Resultado esperado: termina con `Container justina-db Healthy`. Comprobalo con:
@@ -231,8 +232,9 @@ docker compose down -v
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `./mvnw: Permission denied` | El wrapper perdió el permiso de ejecución | `chmod +x server/mvnw` |
-| `Cannot load driver class: ${DB_DRIVER_CLASS_NAME}` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar desde `server/` (paso 5) |
+| `Could not resolve placeholder 'SECRET'` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar desde `server/` (paso 5) |
 | `Could not resolve placeholder 'SEED_DEFAULT_PASSWORD'` | Tu `server/.env` es anterior a esa variable | Copiarla de `server/.env.example`. Para ver los botones de demo del login, copiar también `VITE_DEMO_PASSWORD` de `client/.env.example` a `client/.env` |
+| Los emails no llegan a http://localhost:8025 | Tu `server/.env` es anterior al buzón de prueba | Copiar las variables `MAIL_…` de `server/.env.example` |
 | `Connection to localhost:5432 refused` | La base no está levantada | `docker compose up -d --wait db` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Hay otro PostgreSQL local en el 5432 | Detenerlo (p. ej. `sudo service postgresql stop`) o cambiar el puerto en `docker-compose.yml` (`"5433:5432"`) y en `DB_URL` de `server/.env` |
 | `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o arrancar el back con `SERVER_PORT=8081 ./mvnw spring-boot:run` y cambiar `VITE_API_URL` en `client/.env` |
@@ -258,7 +260,7 @@ Para retomar con Claude Code: `/estado` dice en qué quedó y qué sigue; `/tare
 
 ## Diseño y enlaces
 
-- No hay una demo publicada: se prueba en local. Para volver a publicarla: [docs/SETUP.md](docs/SETUP.md#publicar-opcional).
+- No hay una demo publicada: se prueba en local. Para publicarla: [docs/DEPLOY.md](docs/DEPLOY.md).
 - [Diseño en Figma](https://www.figma.com/design/JqCxyf2Hfotlruh2glaqN6/Hackaton-Justina?node-id=25-19&t=abhMHMih64wc2uEW-1) · [Diagrama entidad-relación (PDF)](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing) · [Video](https://youtu.be/RtNjyRXNGm8)
 
 <p align="center">

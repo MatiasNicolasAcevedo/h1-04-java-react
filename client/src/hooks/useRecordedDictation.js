@@ -38,22 +38,23 @@ const useRecordedDictation = (transcribe, onText) => {
     setStatus("idle");
   };
 
+  const stop = () => {
+    if (recorder.current.state !== "inactive") recorder.current.stop();
+  };
+
   const record = (stream, signal) => {
     const chunks = [];
     // Enough for a voice, and small to send
     recorder.current = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
     const { mimeType } = recorder.current;
-    const stopRecording = () => {
-      if (recorder.current.state !== "inactive") recorder.current.stop();
-    };
-    const limit = setTimeout(stopRecording, MAX_MINUTES * 60 * 1000);
+    const limit = setTimeout(stop, MAX_MINUTES * 60 * 1000);
     recorder.current.ondataavailable = ({ data }) => chunks.push(data);
     recorder.current.onstop = () => {
       clearTimeout(limit);
       stream.getTracks().forEach((track) => track.stop());
       if (!signal.aborted) send(new Blob(chunks, { type: recorder.current.mimeType || mimeType }), signal);
     };
-    signal.addEventListener("abort", stopRecording);
+    signal.addEventListener("abort", stop);
     recorder.current.start();
     setStatus("listening");
   };
@@ -74,8 +75,6 @@ const useRecordedDictation = (transcribe, onText) => {
     // Left while the browser asked for permission, or it cannot record
     stream?.getTracks().forEach((track) => track.stop());
   };
-
-  const stop = () => recorder.current.stop();
 
   const retry = failedRecording && (() => send(failedRecording, newSession()));
 
