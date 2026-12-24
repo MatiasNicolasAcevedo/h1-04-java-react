@@ -6,6 +6,10 @@ import Button from "./Button";
 
 const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
+// Starts with the text of the button ("Lun 28"), so whoever dictates what they see can choose it
+const dayLabel = (name, day, amount) =>
+  `${formatLongDate(day).replace(/^\S+/, name)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`;
+
 // The appointments must come sorted by date
 const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
   const [selectedDay, setSelectedDay] = useState(today);
@@ -54,13 +58,13 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
               type='button'
               aria-pressed={isSelected}
               aria-current={day === today() ? "date" : undefined}
-              aria-label={`${formatLongDate(day)}: ${amount === 1 ? "1 turno" : `${amount} turnos`}`}
+              aria-label={dayLabel(name, day, amount)}
               onClick={() => setSelectedDay(day)}
               className={`flex flex-col items-center py-2 rounded-[10px] ${
                 isSelected ? "bg-brand text-white" : "border border-gray-200 bg-white"
               }`}
             >
-              <span className='text-xs'>{name}</span>
+              <span className='text-xs'>{name}</span>{" "}
               <span className={`text-lg ${day === today() ? "font-bold underline" : ""}`}>{Number(day.slice(8))}</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
@@ -72,9 +76,9 @@ const WeekAgenda = ({ appointments, renderAppointment, emptyMessage }) => {
         })}
       </div>
 
-      <h3 className='mt-6 mb-3 text-lg font-semibold text-gray-800'>
+      <h2 className='mt-6 mb-3 text-lg font-semibold text-gray-800'>
         {selectedDay === today() ? `Hoy, ${formatLongDate(selectedDay).toLowerCase()}` : formatLongDate(selectedDay)}
-      </h3>
+      </h2>
       {shown.map(renderAppointment)}
       {shown.length === 0 && (
         <div className='bg-white rounded-[10px] border border-gray-200 shadow-sm p-6 text-center text-gray-600'>

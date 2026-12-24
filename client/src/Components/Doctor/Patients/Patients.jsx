@@ -32,27 +32,35 @@ const CalendarPage = () => {
     fetchAppointments();
   }, [authData]);
 
-  if (loading) return <Spinner />;
-  if (error) return <Alert type='error' message={error} />;
+  const renderContent = () => {
+    if (loading) return <Spinner />;
+    if (error) return <Alert type='error' message={error} />;
+    return (
+      <WeekAgenda
+        appointments={appointments}
+        emptyMessage='No tenés turnos este día.'
+        renderAppointment={(appointment) => (
+          <CardPatient
+            key={appointment.appointmentId}
+            appointmentId={appointment.appointmentId}
+            id={appointment.patientId}
+            time={appointment.appointmentHour}
+            name={appointment.fullnamePatient}
+            description={appointment.typeOfAppointment}
+            reason={appointment.appointmentDescription}
+            date={appointment.appointmentDate}
+            status={appointment.status}
+          />
+        )}
+      />
+    );
+  };
 
   return (
-    <WeekAgenda
-      appointments={appointments}
-      emptyMessage='No tenés turnos este día.'
-      renderAppointment={(appointment) => (
-        <CardPatient
-          key={appointment.appointmentId}
-          appointmentId={appointment.appointmentId}
-          id={appointment.patientId}
-          time={appointment.appointmentHour}
-          name={appointment.fullnamePatient}
-          description={appointment.typeOfAppointment}
-          reason={appointment.appointmentDescription}
-          date={appointment.appointmentDate}
-          status={appointment.status}
-        />
-      )}
-    />
+    <section>
+      <h1 className='sr-only'>Turnos</h1>
+      {renderContent()}
+    </section>
   );
 };
 

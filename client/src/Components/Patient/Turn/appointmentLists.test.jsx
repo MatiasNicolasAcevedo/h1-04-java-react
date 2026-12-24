@@ -151,11 +151,12 @@ describe('appointments by date', () => {
   it('shows the doctor the agenda of today, and the one of any other day', async () => {
     const user = userEvent.setup()
     renderAs('DOCTOR', <Patients />)
-    expect(await screen.findByText('Hoy, miércoles 23 de diciembre')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Turnos')
+    expect(await screen.findByRole('heading', { level: 2 })).toHaveTextContent('Hoy, miércoles 23 de diciembre')
     expect(screen.getByText('Seguimiento')).toBeInTheDocument()
     expect(screen.queryByText('Cirugía')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Lunes 21 de diciembre: 1 turno' }))
+    await user.click(screen.getByRole('button', { name: 'Lun 21 de diciembre: 1 turno' }))
     expect(screen.getByText('Cirugía')).toBeInTheDocument()
     expect(screen.getByText('Atendido')).toBeInTheDocument()
 
@@ -163,8 +164,16 @@ describe('appointments by date', () => {
     expect(screen.getAllByText(/^(Vacunación|Estudios por imágenes)$/).map((type) => type.textContent))
       .toEqual(['Vacunación', 'Estudios por imágenes'])
 
-    await user.click(screen.getByRole('button', { name: /^Domingo 3 de enero/ }))
+    await user.click(screen.getByRole('button', { name: /^Dom 3 de enero/ }))
     await user.click(screen.getByRole('button', { name: 'Ir al próximo: lunes 4 de enero de 2027' }))
     expect(screen.getByText('Laboratorio')).toBeInTheDocument()
+  })
+  it('names each day of the agenda with the text it shows, and the date and appointments after it', async () => {
+    renderAs('DOCTOR', <Patients />)
+    const monday = await screen.findByRole('button', { name: 'Lun 21 de diciembre: 1 turno' })
+
+    expect(monday).toHaveTextContent(/^Lun 21$/)
+    expect(screen.getByRole('button', { name: 'Mié 23 de diciembre: 1 turno' })).toHaveAttribute('aria-current', 'date')
+    expect(screen.getByRole('button', { name: 'Sáb 26 de diciembre: 0 turnos' })).toBeInTheDocument()
   })
 })

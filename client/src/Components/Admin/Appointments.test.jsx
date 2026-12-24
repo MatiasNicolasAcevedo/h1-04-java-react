@@ -55,11 +55,21 @@ describe('agenda of the admin', () => {
     expect(screen.queryByText('Juan Perez')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Semana siguiente' }))
-    await user.click(screen.getByRole('button', { name: 'Lunes 28 de diciembre: 1 turno' }))
+    await user.click(screen.getByRole('button', { name: 'Lun 28 de diciembre: 1 turno' }))
     expect(screen.getByText('Ana Ruiz')).toBeInTheDocument()
 
     await user.selectOptions(screen.getByLabelText('Médico'), 'Martín Álvarez')
     expect(screen.getByText('No hay turnos este día.')).toBeInTheDocument()
+  })
+
+  it('has its titles in order, without skipping a level', async () => {
+    answer(() => HttpResponse.json([appointments[0]]))
+
+    renderAgenda()
+
+    expect(await screen.findByRole('heading', { level: 2 })).toHaveTextContent('Hoy, miércoles 23 de diciembre')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Turnos')
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Juan Perez')
   })
 
   it('says so when there are none', async () => {
