@@ -18,9 +18,12 @@ const microphone = vi.hoisted(() => {
   const microphone = {
     on: false,
     start() { this.on = true },
-    stop() { this.on = false },
+    stop() {
+      this.on = false
+      this.onend?.()
+    },
     abort() { this.on = false },
-    hear(text) { if (this.on) this.onresult({ results: [[{ transcript: text }]] }) },
+    hear(text) { if (this.on) this.onresult({ resultIndex: 0, results: [[{ transcript: text }]] }) },
   }
   window.webkitSpeechRecognition = function () { return microphone }
   return microphone
@@ -374,6 +377,7 @@ describe('summary of a consultation', () => {
     startConsultation()
     await userEvent.click(await screen.findByRole('button', { name: 'Dictar las notas' }))
     act(() => microphone.hear('Presión normal'))
+    await userEvent.click(screen.getByRole('button', { name: 'Escuchando... tocá para parar' }))
     await finishConsultation()
 
     expect(screen.getByText('Presión normal')).toBeInTheDocument()
@@ -382,9 +386,8 @@ describe('summary of a consultation', () => {
   it('does not write for the next patient what the microphone heard after leaving', async () => {
     startConsultation()
     await userEvent.click(await screen.findByRole('button', { name: 'Dictar las notas' }))
-    await finishConsultation()
-    await closeSummary()
-    await userEvent.click(screen.getByRole('link', { name: 'Atender a Luis' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Ir a la consulta de Luis' }))
+    expect(await screen.findByRole('heading', { name: 'Luis Paz' })).toBeInTheDocument()
 
     act(() => microphone.hear('Sigue siendo de Ana'))
 

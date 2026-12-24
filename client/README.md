@@ -69,7 +69,7 @@ src/
   services/                 llamadas HTTP a la API
   Components/<Área>/        pantallas: Admin, Doctor, Patient, Landing, Login, ...
   helpers/atoms/            componentes reutilizables (botones, inputs, cards)
-  hooks/                    useSpeechRecognition
+  hooks/                    useRecordedDictation (dictado con Groq), useSpeechRecognition (dictado del navegador)
   test/                     preparación de los tests: MSW y renderWithProviders
   Assets/                   imágenes
 ```

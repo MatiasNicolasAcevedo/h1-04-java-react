@@ -25,6 +25,7 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 | `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | propia y secreta |
 | `CLIENT_URL` | Dirección del front, sin barra final: enlace de los emails de bienvenida y único origen que acepta el CORS | `http://localhost:5173` | no (sin ella usa ese mismo valor) | la dirección pública de la app |
 | `APP_TIME_ZONE` | Zona horaria de los pacientes y doctores: decide qué día y hora es al pedir un turno | `America/Argentina/Buenos_Aires` | no (sin ella usa ese mismo valor) | solo si la app se usa en otra zona |
+| `GROQ_API_KEY` | Dictado de las notas con Groq (ver [Dictado por voz](#dictado-por-voz-opcional)) | vacía: apagado | no | la de tu cuenta, si lo usás |
 | `KEEP_ALIVE_ENABLED` | Con `true`, el back llama a su propia URL pública cada 14 min. Solo para un servicio que apaga lo que no se usa | `false` | no (sin ella no hay ping) | solo en ese caso |
 | `KEEP_ALIVE_URL` | URL base a la que llama ese ping, sin barra final | sin definir | solo con `KEEP_ALIVE_ENABLED=true` | solo en ese caso |
 
@@ -48,6 +49,22 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 ## Publicar
 
 Está en [DEPLOY](DEPLOY.md): un solo contenedor, o uno para cada parte.
+
+## Dictado por voz (opcional)
+
+El doctor puede dictar las notas de la consulta. Sin configurar nada funciona el reconocimiento del navegador, si lo tiene (Chrome, Edge y Safari). Con una clave de [Groq](https://console.groq.com/docs/speech-to-text) funciona también en Firefox y no depende del navegador:
+
+1. Entrá a https://console.groq.com/keys, creá una cuenta y tocá *Create API Key*.
+2. En la configuración de esa cuenta, *Data Controls*, activá [*Zero Data Retention*](https://console.groq.com/docs/your-data). Por defecto Groq no guarda el audio, pero puede hacerlo hasta 30 días si investiga una falla o un abuso.
+3. Pegá la clave en `server/.env`, en `GROQ_API_KEY=`, y reiniciá el back (en un despliegue: [DEPLOY](DEPLOY.md#publicarla-en-internet)). No la pongas en `client/.env`: lo que va ahí lo puede leer cualquiera.
+4. Entrá como doctor e iniciá una consulta: el aviso debajo de «Dictar las notas» tiene que nombrar a Groq.
+
+- **Costo:** `whisper-large-v3` cuesta USD 0,111 por hora de audio, con un mínimo de 10 segundos por dictado; hay un plan gratuito con límites (precios de 2026-12).
+- **Privacidad:** el audio sale a un servicio externo de Estados Unidos. Justina no guarda ni registra el audio, y se lo avisa al doctor antes de dictar. Con pacientes reales, antes hay que revisar la ley de protección de datos que corresponda.
+- El navegador solo da acceso al micrófono en `localhost` o con HTTPS: en `http://192.168…` el botón no aparece.
+- Para apagarlo, vaciá la variable y reiniciá.
+- Si el aviso no nombra a Groq y el log del back dice `GROQ_API_KEY has characters…`, la clave se pegó con comillas tipográficas o caracteres invisibles.
+- Si falla, el log del back dice `Groq answered <código>`: 401 es una clave inválida y 429, el límite del plan.
 
 ## Correr sin Docker
 

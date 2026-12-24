@@ -53,6 +53,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 2. Definí `CLIENT_URL=https://tu-dominio`: es el enlace que llevan los emails.
 3. Usá una `SEED_DEFAULT_PASSWORD` que nadie conozca, salvo que quieras una demo abierta.
 4. Para que cada cuenta nueva reciba su contraseña, configurá el email. Con Gmail: `MAIL_USER` y `MAIL_PASSWORD`, que es una [contraseña de aplicación](https://support.google.com/accounts/answer/185833). Sin email, las cuentas nuevas se crean pero nadie recibe la contraseña.
+5. Para dictar las notas con Groq (opcional), definí `GROQ_API_KEY` y necesitás el HTTPS del paso 1. Qué audio sale y cómo crear la clave: [SETUP](SETUP.md#dictado-por-voz-opcional).
 
 Es un proyecto de portfolio: antes de cargar datos de pacientes reales hacen falta, por lo menos, una auditoría de seguridad y copias de respaldo automáticas.
 

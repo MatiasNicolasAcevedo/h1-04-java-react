@@ -12,7 +12,14 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     // Only the local app: the icons and fonts it downloads must not decide a result
-    launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] },
+    launchOptions: {
+      args: [
+        '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost',
+        // A microphone that beeps, allowed without asking
+        '--use-fake-device-for-media-stream',
+        '--use-fake-ui-for-media-stream',
+      ],
+    },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },

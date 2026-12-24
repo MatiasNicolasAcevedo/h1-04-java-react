@@ -11,4 +11,7 @@ export const handlers = [
   ),
 
   http.get('*/v1/api/doctors/getAllDoctors', () => HttpResponse.json({ doctors: [] })),
+
+  // Off, as in a server without a key
+  http.get('*/v1/api/dictation/getStatus', () => HttpResponse.json({ enabled: false })),
 ]

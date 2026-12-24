@@ -204,10 +204,12 @@ Al entrar ves tus turnos de hoy. Los días con turnos tienen un punto.
 1. Tocá el turno en la agenda. En **Pre-Consulta** ves el motivo y sus tratamientos activos, y podés repasar la **Historia clínica**.
 2. Tocá **Iniciar consulta**. Se puede desde el día del turno, no antes.
 3. Desde la consulta podés abrir la historia clínica, el tratamiento, los estudios y la medicación del paciente. Al volver, lo que escribiste sigue ahí.
-4. Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y decí una frase. El dictado se corta solo en la primera pausa: para seguir, tocá el botón otra vez. Revisá siempre el texto.
+4. Escribí las **Notas de la consulta**, o tocá **Dictar las notas** y hablá. Para terminar, tocá el mismo botón y esperá a que aparezca el texto. Revisalo siempre: puede entender mal una palabra o un número.
 5. Tocá **Finalizar consulta** para ir al cierre. Todavía no se guarda nada.
 
-> 💡 Si el botón para dictar no aparece, tu navegador no reconoce la voz: probá con Chrome o Edge.
+> 💡 Para pasarlo a texto, el audio se envía a un servicio externo: el aviso debajo del botón dice a cuál. No digas el nombre ni el documento del paciente.
+>
+> 💡 Si el botón para dictar no aparece, probá con Chrome o Edge. Si tampoco aparece ahí, avisale a quien instaló Justina.
 
 <img src="../client/public/manual-images/doctor-consultation-desktop.webp" alt="Consulta en curso, con los accesos a la ficha y las notas" width="560"> <img src="../client/public/manual-images/doctor-consultation-mobile.webp" alt="Consulta en curso, con los accesos a la ficha y las notas, en el celular" width="162">
 
