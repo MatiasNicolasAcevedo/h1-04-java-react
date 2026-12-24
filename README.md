@@ -234,6 +234,7 @@ docker compose down -v
 | `./mvnw: Permission denied` | El wrapper perdió el permiso de ejecución | `chmod +x server/mvnw` |
 | `Could not resolve placeholder 'SECRET'` | El back no leyó `server/.env` | Crear `server/.env` (paso 3) y arrancar desde `server/` (paso 5) |
 | `Could not resolve placeholder 'SEED_DEFAULT_PASSWORD'` | Tu `server/.env` es anterior a esa variable | Copiarla de `server/.env.example`. Para ver los botones de demo del login, copiar también `VITE_DEMO_PASSWORD` de `client/.env.example` a `client/.env` |
+| Los emails no llegan a http://localhost:8025 | Tu `server/.env` es anterior al buzón de prueba | Copiar las variables `MAIL_…` de `server/.env.example` |
 | `Connection to localhost:5432 refused` | La base no está levantada | `docker compose up -d --wait db` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Hay otro PostgreSQL local en el 5432 | Detenerlo (p. ej. `sudo service postgresql stop`) o cambiar el puerto en `docker-compose.yml` (`"5433:5432"`) y en `DB_URL` de `server/.env` |
 | `Port 8080 was already in use` | Otra app usa el 8080 | Cerrarla, o arrancar el back con `SERVER_PORT=8081 ./mvnw spring-boot:run` y cambiar `VITE_API_URL` en `client/.env` |

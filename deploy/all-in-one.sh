@@ -24,10 +24,14 @@ mkdir -p /data
 
 if [ -z "${DB_URL:-}" ]; then
   PG=/usr/lib/postgresql/16/bin
-  install -d -o postgres -g postgres -m 700 /data/postgres /run/postgresql
+  install -d -o postgres -g postgres /run/postgresql
   # Without a password, because it is reachable only from inside the container
   if [ ! -s /data/postgres/PG_VERSION ]; then
-    runuser -u postgres -- "$PG/initdb" -D /data/postgres -U justina -E UTF8 --locale=C.UTF-8 --auth=trust >/dev/null
+    # In another folder until it is complete: if it is cut off halfway, the next start begins again
+    rm -rf /data/postgres.new
+    install -d -o postgres -g postgres -m 700 /data/postgres.new
+    runuser -u postgres -- "$PG/initdb" -D /data/postgres.new -U justina -E UTF8 --locale=C.UTF-8 --auth=trust >/dev/null
+    mv -T /data/postgres.new /data/postgres
   fi
   setpriv --reuid=postgres --regid=postgres --init-groups \
     "$PG/postgres" -D /data/postgres -c listen_addresses=localhost &
@@ -56,6 +60,6 @@ envsubst '${PORT} ${API_UPSTREAM}' </etc/justina/nginx.conf.template >/etc/nginx
 nginx -g 'daemon off;' &
 PIDS+=($!)
 
-wait -n
+wait -n || true
 echo "❌ One of the processes stopped: stopping the container" >&2
 exit 1

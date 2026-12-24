@@ -1,196 +1,92 @@
-import { useState } from 'react';
-import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube, FaLinkedin } from 'react-icons/fa';
-import { IoOpenOutline } from "react-icons/io5";
+import { FaFacebookF, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import miniLogo from "../../Assets/Imgs/miniLogo.png";
-import camilo from "../../Assets/Imgs/team/camilo.jpg";
-import cyn from "../../Assets/Imgs/team/cyn.jpg";
-import diego from "../../Assets/Imgs/team/diego.png";
-import facu from "../../Assets/Imgs/team/facu.jpg";
-import lisandro from "../../Assets/Imgs/team/lisandro.jpg";
-import marli from "../../Assets/Imgs/team/marli.jpg";
-import matias from "../../Assets/Imgs/team/matias.png";
-import valerie from "../../Assets/Imgs/team/valerie.jpg";
+import camilo from "../../Assets/Landing/team/camilo.webp";
+import cyn from "../../Assets/Landing/team/cyn.webp";
+import diego from "../../Assets/Landing/team/diego.webp";
+import facu from "../../Assets/Landing/team/facu.webp";
+import lisandro from "../../Assets/Landing/team/lisandro.webp";
+import marli from "../../Assets/Landing/team/marli.webp";
+import matias from "../../Assets/Landing/team/matias.webp";
+import valerie from "../../Assets/Landing/team/valerie.webp";
+import ExternalLink from "./ExternalLink";
+import { REPOSITORY } from "./links";
 
-const FooterLanding = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const TEAM = [
+  { name: "Diego Gonzalez", role: "Team Leader", linkedin: "https://www.linkedin.com/in/diego-gonzalez-7937aa16/", avatar: diego },
+  { name: "Yosmarli Parica", role: "QA Tester", linkedin: "https://www.linkedin.com/in/yosmarli-parica-1156461a2/", avatar: marli },
+  { name: "Cynthia Olocco", role: "Diseño UX/UI", linkedin: "https://www.linkedin.com/in/cynthia-olocco-141081295/", avatar: cyn },
+  { name: "Lisandro Argüello", role: "Diseño UX/UI", linkedin: "https://www.linkedin.com/in/lisandroarguello/", avatar: lisandro },
+  { name: "Facundo Bacigalupo", role: "Frontend", linkedin: "https://www.linkedin.com/in/facundomarcobacigalupo/", avatar: facu },
+  { name: "Camilo Martinez", role: "Frontend", linkedin: "https://www.linkedin.com/in/camilomartinez01/", avatar: camilo },
+  { name: "Valerie Ramos", role: "Backend", linkedin: "https://www.linkedin.com/in/valeriedramosg/", avatar: valerie },
+  { name: "Matias Acevedo", role: "Backend", linkedin: "https://www.linkedin.com/in/matias-nicolas-acevedo/", avatar: matias },
+];
 
-  const teamMembers = [
-    {
-      name: 'Diego Gonzalez',
-      role: 'Team Leader',
-      linkedin: 'https://www.linkedin.com/in/diego-gonzalez-7937aa16/',
-      avatar: diego,
-    },
-    {
-      name: 'Yosmarli Parica',
-      role: 'QA Tester',
-      linkedin: 'https://www.linkedin.com/in/yosmarli-parica-1156461a2/',
-      avatar: marli,
-    },
-    {
-      name: 'Cynthia Olocco',
-      role: 'Diseño UX/UI',
-      linkedin: 'https://www.linkedin.com/in/cynthia-olocco-141081295/',
-      avatar: cyn,
-    },
-    {
-      name: 'Lisandro Argüello',
-      role: 'Diseño UX/UI',
-      linkedin: 'https://www.linkedin.com/in/lisandroarguello/',
-      avatar: lisandro,
-    },
-    {
-      name: 'Facundo Bacigalupo',
-      role: 'Frontend',
-      linkedin: 'https://www.linkedin.com/in/facundomarcobacigalupo/',
-      avatar: facu,
-    },
-    {
-      name: 'Camilo Martinez',
-      role: 'Frontend',
-      linkedin: 'https://www.linkedin.com/in/camilomartinez01/',
-      avatar: camilo,
-    },
-    {
-      name: 'Valerie Ramos',
-      role: 'Backend',
-      linkedin: 'https://www.linkedin.com/in/valeriedramosg/',
-      avatar: valerie,
-    },
-    {
-      name: 'Matias Acevedo',
-      role: 'Backend',
-      linkedin: 'https://www.linkedin.com/in/matias-nicolas-acevedo/',
-      avatar: matias,
-    }
-  ];
+const CAMPAIGN = [
+  { name: "Facebook", href: "https://www.facebook.com/multiplicatex7/", icon: FaFacebookF },
+  { name: "Instagram", href: "https://www.instagram.com/MultiplicateX7/", icon: FaInstagram },
+  { name: "X", href: "https://x.com/zeke_lo_cane", icon: FaXTwitter },
+  { name: "YouTube", href: "https://www.youtube.com/@multiplicatex7lacampanadej631", icon: FaYoutube },
+];
 
-  return (
-    <footer className="w-full bg-[#fceade] py-12">
-      <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex flex-col lg:flex-row justify-between px-8 md:px-14">
-          {/* Logo y Descripción */}
-          <div className="w-[100%] md:w-[20rem] mb-8 lg:mb-0">
-            <div className="mb-4">
-              <img src={miniLogo} alt="Logo" className="w-28 h-7" />
-            </div>
-            <div className="text-[#1a1a1a] text-base font-semibold leading-tight">
-              Te presentamos una aplicación innovadora, amigable y de fácil uso,
-              que posibilita a los profesionales de la salud y a los pacientes participar de
-              una manera activa en el cuidado de la salud.
-            </div>
-            <div className="flex mt-4 space-x-4">
-              <a
-                href="https://www.facebook.com/multiplicatex7/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-6 h-6 bg-[#25ced1] rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-[#1da1f2] transition-colors"
-              >
-                <FaFacebookF />
-              </a>
-              <a
-                href="https://www.instagram.com/MultiplicateX7/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-6 h-6 bg-[#25ced1] rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-[#e1306c] transition-colors"
-              >
-                <FaInstagram />
-              </a>
-              <a
-                href="https://x.com/zeke_lo_cane"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-6 h-6 bg-[#25ced1] rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-[#1da1f2] transition-colors"
-              >
-                <FaTwitter />
-              </a>
-              <a
-                href="https://www.youtube.com/@multiplicatex7lacampanadej631"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-6 h-6 bg-[#25ced1] rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-[#ff0000] transition-colors"
-              >
-                <FaYoutube />
-              </a>
-            </div>
-            <div className='mt-2'>
-              <div
-                className="text-[#8163b0] text-base font-semibold cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center"
-                onClick={() => setIsModalOpen(true)}
-              >
-                Desarrollado por &nbsp; <IoOpenOutline />
-              </div>
-            </div>
+const FooterLanding = () => (
+  <footer className='bg-landing-peach'>
+    <div className='mx-auto max-w-6xl px-4 py-12 sm:px-6'>
+      <h2 className='font-display text-2xl font-bold text-gray-800'>El equipo</h2>
+      <ul className='mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+        {TEAM.map(({ name, role, linkedin, avatar }) => (
+          <li key={name}>
+            <a
+              href={linkedin}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='flex items-center gap-3 rounded-[10px] bg-white p-3 hover:bg-[#F1ECF8]'
+            >
+              <img src={avatar} alt='' loading='lazy' width='128' height='128' className='h-12 w-12 rounded-full' />
+              <span className='min-w-0 flex-1'>
+                <span className='block font-semibold leading-tight text-gray-800'>{name}</span>
+                <span className='text-sm text-gray-600'>{role}</span>
+              </span>
+              <FaLinkedin aria-hidden='true' className='shrink-0 text-xl text-landing-violet' />
+              <span className='sr-only'>LinkedIn (abre en otra pestaña)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-          </div>
-          {/* Newsletter */}
-          <div className="lg:w-1/3">
-            <div className="text-[#ea526f] text-xl font-semibold uppercase mb-4">Newsletter</div>
-            <div className="text-[#1a1a1a] font-semibold mb-4">
-              Próximamente vas a poder recibir novedades por correo. Mientras tanto, seguí la campaña de Justina en sus redes.
-            </div>
-          </div>
-        </div>
-        <div className="mt-12 border-t border-[#ea526f]"></div>
-        <div className="flex justify-center mt-4 text-[#ea526f] text-base font-semibold">
-          <p>© Copyright 2024 .JUSTINA.IO. Todos los derechos reservados.</p>
-          <p
-            className="text-[#ea526f] text-base font-semibold cursor-pointer hover:scale-110 transition-transform duration-300"
-            onClick={() => setIsModalOpen(true)}
-          >
-            &nbsp; Equipo Desarrollo.
+      <div className='mt-10 grid gap-8 border-t border-[#E8BFA8] pt-8 md:grid-cols-2'>
+        <div>
+          <img src={miniLogo} alt='Justina.io' width='235' height='56' className='h-7 w-auto' />
+          <p className='mt-3 max-w-md text-gray-700'>
+            Hecha en 2024 por el equipo h1-04-java-react en la hackatón de No Country. No es un sitio oficial de la
+            campaña de Justina.
           </p>
+          <ExternalLink href={REPOSITORY} className='mt-1'>
+            Código en GitHub
+          </ExternalLink>
+        </div>
+        <div className='md:justify-self-end'>
+          <h2 className='font-semibold text-gray-800'>Seguí la campaña de Justina</h2>
+          <ul className='mt-3 flex gap-3'>
+            {CAMPAIGN.map(({ name, href, icon: Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  aria-label={`La campaña en ${name} (abre en otra pestaña)`}
+                  className='flex h-11 w-11 items-center justify-center rounded-full bg-landing-teal text-lg text-white hover:bg-[#084A4C]'
+                >
+                  <Icon aria-hidden='true' />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white m-4 md:m-0 p-4 md:p-8 rounded-lg shadow-lg max-w-3xl max-h-[96vh] overflow-y-auto">
-            <h2 className="text-black text-base text-center font-semibold mb-4">
-              💗 h1-04-java-react | No Country 🌎
-            </h2>
-            <div className="grid grid-cols-2 gap-4 ">
-              {teamMembers.map((member) => (
-                <a
-                  key={member.name}
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-2 text-blue-500 hover:scale-105 transition-transform duration-300"
-                >
-                  <div className="flex flex-col md:flex-row text-[#8163b0] bg-[#fceade] items-center p-2 border border-[#ea526f] rounded-lg">
-                    <img
-                      src={member.avatar || 'https://via.placeholder.com/150'}
-                      alt={`${member.name}'s avatar`}
-                      className="w-10 h-10 rounded-full md:mr-4"
-                    />
-                    <div className="flex flex-col items-center md:items-start">
-                      <p className="font-semibold text-xs md:text-base text-center">{member.name}</p>
-                      <div className="flex items-center mt-1">
-                        <p className="text-xs md:text-sm text-black font-semibold ">{member.role}&nbsp; </p>
-                        <div className='text-blue-500'>
-                          <FaLinkedin />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-            <div className="flex justify-end">
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="mt-4 px-4 py-2 bg-[#25ced1] text-white rounded"
-              >
-                Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default FooterLanding;

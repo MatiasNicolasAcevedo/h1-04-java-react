@@ -29,6 +29,12 @@ server {
         expires 1y;
     }
 
+    # What the browser reads to install the app
+    location = /manifest.webmanifest {
+        types { }
+        default_type application/manifest+json;
+    }
+
     # Every other address is a page of the app
     location / {
         try_files $uri /index.html;

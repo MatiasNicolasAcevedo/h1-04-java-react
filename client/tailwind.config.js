@@ -8,7 +8,18 @@ export default {
       backgroundImage: {
         pattern: "url('/img/pattern.webp')",
       },
+      fontFamily: {
+        // Titles of the public pages (landing and /download); the app uses the font of the system
+        display: ['"Josefin Sans Variable"', 'system-ui', 'sans-serif'],
+      },
       colors: {
+        // Public pages: the colors of the original landing, darkened where they carry text
+        landing: {
+          peach: '#FCEADE',
+          violet: { DEFAULT: '#6F4FA3', dark: '#573C85' },
+          coral: '#B3283F',
+          teal: '#0B6668',
+        },
         primary: '#EA526F',
         secondary: '#25CED1',
         secondaryDark: '#1E999B',
