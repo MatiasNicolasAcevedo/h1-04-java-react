@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-057_
+_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-060_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -7,8 +7,9 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Foco
 - La fase P0 está cerrada. Su versión, `v0.1.0`, incluye todo hasta el PR #57 y la publica el dueño (decisión 11): si ya está en [Releases](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/releases), sacá esta aclaración. Es un buen punto para pausar: no queda trabajo a medias.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para volver a publicar: [SETUP](SETUP.md#publicar-opcional).
-- **Próximo paso:** preparar la iteración 7 · **ejecuta: 🧠 modelo de frontera**
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Prepará la iteración 7 desde el backlog de `docs/BACKLOG.md`».
+- **Iteración 7, de cierre:** quitar lo inconcluso, dejar el despliegue resuelto, limpiar el back y los documentos, y sumar landing, manual, dictado por voz e historia clínica del paciente. Después, solo los videos (T-064).
+- **Próximo paso:** T-061 · Desplegar en un solo Docker o en varios · **ejecuta: 🧠 modelo de frontera**
+- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea»
 
 ## Salud
 | Check | Estado | Nota |
@@ -40,8 +41,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 12 | «Historia clínica» del paciente | Hoy dice «Próximamente». Decidir si ve las notas que el doctor escribe en la consulta | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-24 · 🧠 Claude Code · implementó T-060 · salen de la app las pantallas con datos inventados y los accesos «Próximamente»; «Pre-Consulta» muestra el motivo real del turno · PR_REF
 - 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57
 - 2026-12-23 · 🧠 Claude Code · implementó T-056 · el botón para entrar se ve, la página no encontrada dice cómo seguir y los íconos ya no dependen de internet · PR #56
 - 2026-12-23 · 🧠 Claude Code · implementó T-055 · el admin comparte menú y piezas con los demás, y sus listas y altas usan la API; antes eran inventadas y decían que guardaban · PR #55
 - 2026-12-23 · 🧠 Claude Code · implementó T-054 · en la ficha del paciente, un doctor ve solo fecha, hora y estado de los turnos con otros doctores; antes también veía el motivo · PR #54
-- 2026-12-23 · 🧠 Claude Code · implementó T-052 · el paciente ve su tratamiento, su medicación y sus estudios de verdad; antes eran inventados, iguales para todos · PR #52

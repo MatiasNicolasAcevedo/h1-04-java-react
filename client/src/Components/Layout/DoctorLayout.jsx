@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { FiCalendar, FiRepeat, FiSettings, FiUsers } from "react-icons/fi";
+import { FiCalendar, FiSettings, FiUsers } from "react-icons/fi";
 import AppLayout from "./AppLayout";
 
 const SECTIONS = [
@@ -21,12 +21,6 @@ const SECTIONS = [
     icon: FiUsers,
     to: "/patientLists",
     paths: ["/patientRecord", "/medicalHistory", "/treatmentFollowUp", "/patientStudy", "/patientMedication"],
-  },
-  {
-    label: "Trasplante",
-    icon: FiRepeat,
-    to: "/transplantHome",
-    paths: ["/transplantProfile", "/transplantMedicalData", "/transplantSearch"],
   },
   { label: "Ajustes", icon: FiSettings, to: "/doctorConfiguration" },
 ];

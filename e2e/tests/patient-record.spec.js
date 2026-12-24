@@ -25,8 +25,6 @@ test('the patient sees their own treatment, medication and studies, and no inven
   await expect(page.getByRole('heading', { name: medication.medicationName }).first()).toBeVisible()
   await open('Estudios')
   await expect(page.getByText(/Todavía no tenés estudios/)).toBeVisible()
-  for (const plan of ['Actividad física', 'Nutrición']) {
-    await open(plan)
-    await expect(page.getByText(/no una indicación médica/)).toBeVisible()
-  }
+  await page.getByRole('button', { name: 'Volver' }).click()
+  await expect(page.getByRole('main').getByRole('link', { name: /Actividad física|Nutrición/ })).toHaveCount(0)
 })
