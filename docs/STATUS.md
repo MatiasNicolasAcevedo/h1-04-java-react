@@ -14,7 +14,7 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 560 tests, necesita Docker · client: build ✅, lint ✅, 232 tests |
+| verify.sh | server ✅ · client ✅ | server: 560 tests, necesita Docker · client: build ✅, lint ✅, 234 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | con los 3 roles desde la pantalla: alta de un médico, turno, consulta, estudio, receta y lo que ve cada uno después (T-057) |
 | Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 92 % (umbral 4 %) · E2E ✅ 16 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre la landing y la página de instalación en 5 anchos, de 320 a 1440 px; el login por rol; el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios que ve el paciente; y el alta de un paciente por el admin |

@@ -1,7 +1,7 @@
 // Takes the screens of the app that the landing shows: client/src/Assets/Landing/screens/*.webp
 // Run it again when those pages change. With the app running (./scripts/dev.sh), from e2e/:
 //   E2E_PASSWORD=<SEED_DEFAULT_PASSWORD of server/.env> node landing-screens.mjs
-// It books one appointment for today; the next start of the server removes it.
+// It books up to three appointments for today and makes doctor1 work every day; the next start of the server undoes it.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 

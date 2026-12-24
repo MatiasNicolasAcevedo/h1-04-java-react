@@ -51,8 +51,10 @@ describe('landing', () => {
 
     await user.click(screen.getByRole('button', { name: 'Abrir menú' }))
     expect(menu()).toBeInTheDocument()
+    await user.tab()
     await user.keyboard('{Escape}')
     expect(menu()).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveFocus()
 
     await user.click(screen.getByRole('button', { name: 'Abrir menú' }))
     await user.click(within(menu()).getByRole('link', { name: 'Ley Justina' }))

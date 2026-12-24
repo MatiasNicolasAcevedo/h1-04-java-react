@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import "@fontsource-variable/josefin-sans";
@@ -19,6 +19,7 @@ const MENU_ID = "site-menu";
 // The header of the landing and of /download. Below 1024 px, the links go in a menu that opens with a button
 const SiteHeader = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef(null);
   const { pathname, hash, key } = useLocation();
 
   // The router changes the address but does not move the page
@@ -31,7 +32,11 @@ const SiteHeader = () => {
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    const closeWithEscape = (event) => event.key === "Escape" && setIsOpen(false);
+    const closeWithEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current.focus(); // The link that had the focus is hidden now
+    };
     document.addEventListener("keydown", closeWithEscape);
     return () => document.removeEventListener("keydown", closeWithEscape);
   }, [isOpen]);
@@ -68,6 +73,7 @@ const SiteHeader = () => {
             Iniciar sesión
           </PublicButton>
           <button
+            ref={menuButton}
             type='button'
             aria-expanded={isOpen}
             aria-controls={MENU_ID}
