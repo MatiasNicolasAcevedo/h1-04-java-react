@@ -7,6 +7,13 @@ body{
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
 }
 
+/* The manual is made to be printed: on white, without spending ink */
+@media print {
+    body {
+        background-color: white !important;
+    }
+}
+
 /* The same mark for whoever moves with the keyboard, on every screen */
 :focus-visible {
     outline: 2px solid #0077B8;

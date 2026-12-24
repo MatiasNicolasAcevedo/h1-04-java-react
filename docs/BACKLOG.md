@@ -78,7 +78,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Partir `Routers.jsx` (441 líneas, casi todas repiten `PrivateRoute` y el menú de cada rol) · P3 · 🤖
 - Si el navegador corta un pedido, el back lo registra como `ERROR Unexpected error`: tratar aparte `AsyncRequestNotUsableException` (`GlobalExceptionHandler`) · P3 · 🤖
 - Accesibilidad con axe en E2E · P3 · 🤖
-- Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
+- Badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
 - Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
 - Licencia del proyecto · P3 · 👤 dueño
@@ -92,6 +92,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-080 · Dictar las notas de la consulta con Groq (opcional) · 2026-12-24 · [PR #63](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/63)
+- T-075 · Manual de usuario y ayuda en cada pantalla · 2026-12-24 · [PR #60](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/60)
 - T-061 · Desplegar en un solo Docker o en varios, sin perder los datos · 2026-12-24 · [PR #62](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/62)
 - T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
@@ -100,4 +101,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
 - T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)
 - T-054 · Un doctor no ve el motivo de los turnos con otros doctores · 2026-12-23 · [PR #54](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/54)
-- T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52)

@@ -8,6 +8,7 @@ import PublicButton from "./PublicButton";
 
 const LINKS = [
   { to: "/#funciones", label: "Funciones" },
+  { to: "/manual", label: "Cómo se usa" },
   { to: "/#justina", label: "Quién era Justina" },
   { to: "/#ley", label: "Ley Justina" },
   { to: "/#preguntas", label: "Preguntas" },
@@ -16,7 +17,7 @@ const LINKS = [
 
 const MENU_ID = "site-menu";
 
-// The header of the landing and of /download. Below 1024 px, the links go in a menu that opens with a button
+// The header of the public pages: the landing, /download and /manual. Below 1024 px, the links go in a menu that opens with a button
 const SiteHeader = () => {
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef(null);
@@ -60,7 +61,7 @@ const SiteHeader = () => {
               <li key={to}>
                 <Link
                   to={to}
-                  className='flex min-h-11 items-center rounded-[10px] px-3 font-semibold text-gray-800 hover:bg-white/70 hover:text-landing-violet'
+                  className='flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-2 text-sm font-semibold text-gray-800 hover:bg-white/70 hover:text-landing-violet xl:px-3 xl:text-base'
                 >
                   {label}
                 </Link>
@@ -69,7 +70,7 @@ const SiteHeader = () => {
           </ul>
         </nav>
         <div className='flex items-center gap-1'>
-          <PublicButton to='/login' className='!px-4 text-sm sm:text-base'>
+          <PublicButton to='/login' className='!px-4 sm:whitespace-nowrap text-sm sm:text-base'>
             Iniciar sesión
           </PublicButton>
           <button

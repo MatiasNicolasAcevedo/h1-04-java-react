@@ -31,6 +31,8 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - 🚧 Fotos del documento (Cloudinary, solo por la API): requieren una cuenta propia.
 - 🧪 Dictado por voz de las notas de la consulta: con [Groq](docs/SETUP.md#dictado-por-voz-opcional) si se configura una clave; si no, con el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility).
 
+**Cómo se usa:** [manual de usuario](docs/MANUAL.md), con capturas para paciente, doctor y administrador. En la app se abre desde «Ayuda» o en `/manual`, sin necesidad de una cuenta.
+
 Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack

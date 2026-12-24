@@ -63,7 +63,7 @@ El doctor puede dictar las notas de la consulta. Sin configurar nada funciona el
 - **Privacidad:** el audio sale a un servicio externo de Estados Unidos. Justina no guarda ni registra el audio, y se lo avisa al doctor antes de dictar. Con pacientes reales, antes hay que revisar la ley de protección de datos que corresponda.
 - El navegador solo da acceso al micrófono en `localhost` o con HTTPS: en `http://192.168…` el botón no aparece.
 - Para apagarlo, vaciá la variable y reiniciá.
-- Si el aviso no nombra a Groq y el log del back dice `GROQ_API_KEY has characters…`, la clave se pegó con comillas o caracteres de más.
+- Si el aviso no nombra a Groq y el log del back dice `GROQ_API_KEY has characters…`, la clave se pegó con comillas tipográficas o caracteres invisibles.
 - Si falla, el log del back dice `Groq answered <código>`: 401 es una clave inválida y 429, el límite del plan.
 
 ## Correr sin Docker
