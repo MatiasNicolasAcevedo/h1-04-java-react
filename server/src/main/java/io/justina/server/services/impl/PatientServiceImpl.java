@@ -1,5 +1,7 @@
 package io.justina.server.services.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import io.justina.server.dtos.request.*;
 import io.justina.server.dtos.response.PatientResponseDTO;
 import io.justina.server.entities.*;
@@ -21,6 +23,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class PatientServiceImpl implements PatientService {
+
+    private static final Logger logger = LoggerFactory.getLogger(PatientServiceImpl.class);
 
     @Autowired
     private PatientRepository patientRepository;
@@ -56,71 +60,66 @@ public class PatientServiceImpl implements PatientService {
             throw new DocumentNumberAlreadyExistsException("Document number already exists.");
         }
 
-        try {
-            Role patientRole = roleRepository.findByName("PATIENT")
-                    .orElseThrow(() -> new RuntimeException("Role PATIENT not found"));
+        Role patientRole = roleRepository.findByName("PATIENT")
+                .orElseThrow(() -> new RuntimeException("Role PATIENT not found"));
 
-            Financier financier = financierRepository.findById(patientRequestDTO.getIdFinancier())
-                    .orElseThrow(() -> new RuntimeException("Financier not found"));
+        Financier financier = financierRepository.findById(patientRequestDTO.getIdFinancier())
+                .orElseThrow(() -> new RuntimeException("Financier not found"));
 
-            Institution noCountryInstitution = institutionRepository.findByName("NO_COUNTRY")
-                    .orElseThrow(() -> new RuntimeException("Institution NO_COUNTRY not found"));
+        Institution noCountryInstitution = institutionRepository.findByName("NO_COUNTRY")
+                .orElseThrow(() -> new RuntimeException("Institution NO_COUNTRY not found"));
 
-            Document document = Document.builder()
-                    .documentType(DocumentType.valueOf(patientRequestDTO.getDocumentType()))
-                    .documentNumber(patientRequestDTO.getDocumentNumber())
-                    .build();
+        Document document = Document.builder()
+                .documentType(DocumentType.valueOf(patientRequestDTO.getDocumentType()))
+                .documentNumber(patientRequestDTO.getDocumentNumber())
+                .build();
 
-            Address address = Address.builder()
-                    .street(patientRequestDTO.getStreet())
-                    .number(patientRequestDTO.getNumber())
-                    .district(patientRequestDTO.getDistrict())
-                    .city(patientRequestDTO.getCity())
-                    .province(patientRequestDTO.getProvince())
-                    .postalCode(patientRequestDTO.getPostalCode())
-                    .build();
+        Address address = Address.builder()
+                .street(patientRequestDTO.getStreet())
+                .number(patientRequestDTO.getNumber())
+                .district(patientRequestDTO.getDistrict())
+                .city(patientRequestDTO.getCity())
+                .province(patientRequestDTO.getProvince())
+                .postalCode(patientRequestDTO.getPostalCode())
+                .build();
 
-            String initialPassword = PasswordGenerator.generate();
+        String initialPassword = PasswordGenerator.generate();
 
-            User user = User.builder()
-                    .email(patientRequestDTO.getEmail())
-                    .password(passwordEncoder.encode(initialPassword))
-                    .firstName(patientRequestDTO.getFirstName())
-                    .lastName(patientRequestDTO.getLastName())
-                    .birthDate(patientRequestDTO.getBirthDate())
-                    .phone(patientRequestDTO.getPhone())
-                    .role(patientRole)
-                    .isActive(true)
-                    .institution(noCountryInstitution)
-                    .document(document)
-                    .address(address)
-                    .build();
+        User user = User.builder()
+                .email(patientRequestDTO.getEmail())
+                .password(passwordEncoder.encode(initialPassword))
+                .firstName(patientRequestDTO.getFirstName())
+                .lastName(patientRequestDTO.getLastName())
+                .birthDate(patientRequestDTO.getBirthDate())
+                .phone(patientRequestDTO.getPhone())
+                .role(patientRole)
+                .isActive(true)
+                .institution(noCountryInstitution)
+                .document(document)
+                .address(address)
+                .build();
 
-            user = userRepository.save(user);
+        user = userRepository.save(user);
 
-            Patient patient = Patient.builder()
-                    .user(user)
-                    .medicalHistory(patientRequestDTO.getMedicalHistory() != null ? patientRequestDTO.getMedicalHistory() : new ArrayList<>())
-                    .pathologies(patientRequestDTO.getPathologies() != null ? patientRequestDTO.getPathologies() : new ArrayList<>())
-                    .transplanted(patientRequestDTO.getTransplanted())
-                    .bloodType(patientRequestDTO.getBloodType())
-                    .civilStatus(patientRequestDTO.getCivilStatus())
-                    .children(patientRequestDTO.getChildren())
-                    .crossTransplant(patientRequestDTO.getCrossTransplant())
-                    .tutorFullName(patientRequestDTO.getTutorFullName())
-                    .tutorPhone(patientRequestDTO.getTutorPhone())
-                    .financier(financier)
-                    .build();
+        Patient patient = Patient.builder()
+                .user(user)
+                .medicalHistory(patientRequestDTO.getMedicalHistory() != null ? patientRequestDTO.getMedicalHistory() : new ArrayList<>())
+                .pathologies(patientRequestDTO.getPathologies() != null ? patientRequestDTO.getPathologies() : new ArrayList<>())
+                .transplanted(patientRequestDTO.getTransplanted())
+                .bloodType(patientRequestDTO.getBloodType())
+                .civilStatus(patientRequestDTO.getCivilStatus())
+                .children(patientRequestDTO.getChildren())
+                .crossTransplant(patientRequestDTO.getCrossTransplant())
+                .tutorFullName(patientRequestDTO.getTutorFullName())
+                .tutorPhone(patientRequestDTO.getTutorPhone())
+                .financier(financier)
+                .build();
 
-            patient = patientRepository.save(patient);
+        patient = patientRepository.save(patient);
 
-            sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), initialPassword);
+        sendWelcomeEmail(user.getEmail(), user.getFirstName(), user.getLastName(), initialPassword);
 
-            return new PatientResponseDTO(patient);
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
+        return new PatientResponseDTO(patient);
     }
 
     private void sendWelcomeEmail(String userEmail, String firstName, String lastName, String password) {
@@ -128,7 +127,7 @@ public class PatientServiceImpl implements PatientService {
             String htmlContent = getWelcomeEmailBody(firstName, lastName, userEmail, password);
             emailService.sendHtmlEmail(userEmail, "Bienvenido a Justina", htmlContent);
         } catch (Exception e) {
-            System.err.println("Error sending Welcome Email: " + e.getMessage());
+            logger.warn("The welcome email could not be sent: {}", e.getClass().getSimpleName());
         }
     }
 

@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
-import io.swagger.v3.oas.annotations.info.License;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.servers.Server;
@@ -19,14 +18,9 @@ import org.springframework.context.annotation.Configuration;
                         name = "Justina.io",
                         email = "h104.justina@gmail.com"
                 ),
-                description = "Justina.io - Multiplicate x7",
-                title = "OpenApi specification - justina.io",
-                version = "1.0",
-                license = @License(
-                        name = "Licence name",
-                        url = "https://springdoc.org"
-                ),
-                termsOfService = "Terms of service"
+                description = "Turnos, historia clínica, tratamientos y recetas de pacientes trasplantados",
+                title = "Justina.io API",
+                version = "1.0"
         ),
         servers = {
                 @Server(

@@ -11,7 +11,6 @@
 
 ## ✅ Listas (la cola)
 
-- T-062 · P1 · S · 🧠 frontera · Limpiar el back: dependencias, clases y registros que sobran
 - T-063 · P1 · S · 🧠 frontera · Ordenar los documentos y recortar el backlog
 
 **Última etapa, después de cerrar y revisar dos veces todo lo anterior (no empezar antes):**
@@ -29,14 +28,11 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
 - Resto de `npm audit` (Vite, Vitest y React Router: versiones mayores) · P1 · 🧠
 - Swagger UI no permite probar `addDocumentImages`: no declara `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
-- `Appointment`, `Doctor` y `Patient` se incluyen entre sí en su `@ToString`: imprimir uno termina en `StackOverflowError`; excluir las relaciones · P3 · 🤖
 - Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
 - Java 21 como target (`java.version`) · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
-- Quitar driver MySQL y `javax.mail-api` · P1 · 🤖
-- Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
 - Avisar al admin si falla el email de bienvenida · P1 · 🤖
 - `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
 - Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
@@ -90,6 +86,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · PR_LINK
 - T-061 · Desplegar en un solo Docker o en varios, sin perder los datos · 2026-12-24 · [PR #62](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/62)
 - T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
@@ -99,4 +96,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)
 - T-054 · Un doctor no ve el motivo de los turnos con otros doctores · 2026-12-23 · [PR #54](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/54)
 - T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52)
-- T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)

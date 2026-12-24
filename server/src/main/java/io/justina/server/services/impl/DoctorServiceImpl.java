@@ -1,5 +1,7 @@
 package io.justina.server.services.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import io.justina.server.dtos.request.DoctorRequestDTO;
 import io.justina.server.dtos.request.DoctorUpdateRequestDTO;
 import io.justina.server.dtos.response.DoctorResponseDTO;
@@ -25,6 +27,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class DoctorServiceImpl implements DoctorService {
+
+    private static final Logger logger = LoggerFactory.getLogger(DoctorServiceImpl.class);
 
     @Autowired
     private DoctorRepository doctorRepository;
@@ -126,7 +130,7 @@ public class DoctorServiceImpl implements DoctorService {
             String htmlContent = getWelcomeEmailBody(firstName, lastName, userEmail, password);
             emailService.sendHtmlEmail(userEmail, "Bienvenido a Justina", htmlContent);
         } catch (Exception e) {
-            System.err.println("Error sending Welcome Email: " + e.getMessage());
+            logger.warn("The welcome email could not be sent: {}", e.getClass().getSimpleName());
         }
     }
 

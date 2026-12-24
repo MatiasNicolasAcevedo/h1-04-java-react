@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-061_
+_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-062_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -8,13 +8,13 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 - La fase P0 está cerrada. Su versión, `v0.1.0`, incluye todo hasta el PR #57 y la publica el dueño (decisión 11): si ya está en [Releases](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/releases), sacá esta aclaración. Es un buen punto para pausar: no queda trabajo a medias.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para publicar, en un solo Docker o en varios: [DEPLOY](DEPLOY.md).
 - **Iteración 7, de cierre:** quitar lo inconcluso, dejar el despliegue resuelto, limpiar el back y los documentos, y sumar landing, manual, dictado por voz e historia clínica del paciente. Después, solo los videos (T-064).
-- **Próximo paso:** T-062 · Limpiar el back · **ejecuta: 🧠 modelo de frontera**
+- **Próximo paso:** T-063 · Ordenar los documentos y recortar el backlog · **ejecuta: 🧠 modelo de frontera**
 - **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «/tarea»
 
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 563 tests, necesita Docker · client: build ✅, lint ✅, 237 tests |
+| verify.sh | server ✅ · client ✅ | server: 564 tests, necesita Docker · client: build ✅, lint ✅, 237 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | con los 3 roles desde la pantalla: alta de un médico, turno, consulta, estudio, receta y lo que ve cada uno después (T-057) |
 | Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 92 % (umbral 4 %) · E2E ✅ 16 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre la landing y la página de instalación en 5 anchos, de 320 a 1440 px; el login por rol; el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios y la historia clínica que ve el paciente; y el alta de un paciente por el admin |
@@ -39,8 +39,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar `v0.1.0` | Una sola versión con todo lo actual, sobre el commit del PR #57 en `main`. Reemplaza a la que se había preparado en T-032, que quedó vieja | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-24 · 🧠 Claude Code · implementó T-062 · salen dependencias, clases y una tabla sin uso del back, y los errores de correo se registran sin datos personales · PR_REF
 - 2026-12-24 · 🧠 Claude Code · implementó T-061 · la app se despliega en un contenedor o en varios, conserva los datos al reiniciar, y en local los emails llegan a un buzón de prueba · PR #62
 - 2026-12-24 · 🧠 Claude Code · implementó T-070 · landing y página de instalación nuevas para celular, tablet y computadora; salen los testimonios inventados, las descargas que no existían, el newsletter y el chatbot · PR #61
 - 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #58
 - 2026-12-24 · 🧠 Claude Code · implementó T-060 · salen de la app las pantallas con datos inventados y los accesos «Próximamente»; «Pre-Consulta» muestra el motivo real del turno · PR #59
-- 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57

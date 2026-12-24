@@ -1,6 +1,8 @@
 package io.justina.server.services.impl;
 
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,8 @@ import java.nio.charset.StandardCharsets;
 
 @Service
 public class EmailService {
+
+    private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
 
     @Autowired
     private JavaMailSender javaMailSender;
@@ -32,8 +36,8 @@ public class EmailService {
 
             javaMailSender.send(message);
         } catch (Exception e) {
-            // Handle the exception or log it
-            System.err.println("Error sending email: " + e.getMessage());
+            // Without its message, which can bring the address of the patient
+            logger.warn("An email could not be sent: {}", e.getClass().getSimpleName());
         }
 
     }
