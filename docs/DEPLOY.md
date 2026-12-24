@@ -71,10 +71,10 @@ Las demás variables están explicadas en [SETUP](SETUP.md#variables-de-entorno)
 | Volver a los datos de ejemplo (**borra todo**) | `docker rm -f justina` y `docker volume rm justina-data` | `docker compose -f deploy/docker-compose.yml down -v` |
 
 - Los datos de ejemplo se cargan solo la primera vez, con turnos alrededor de ese día. En una demo vieja los turnos quedan en el pasado: volvé a los datos de ejemplo.
-- Restaurar un respaldo **reemplaza todos los datos**. Si el archivo está dañado, el comando da error y la base queda como estaba. Con uno solo:
+- Restaurar un respaldo **reemplaza todos los datos**. El `grep` comprueba que el archivo esté completo: si falta el final o hay un error, la base queda como estaba. Con uno solo:
 
   ```bash
-  docker exec -i justina runuser -u postgres -- psql -q -v ON_ERROR_STOP=1 --single-transaction -h localhost -p 5432 -U justina postgres -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' -f - < respaldo.sql
+  grep -q 'PostgreSQL database dump complete' respaldo.sql && docker exec -i justina runuser -u postgres -- psql -q -v ON_ERROR_STOP=1 --single-transaction -h localhost -p 5432 -U justina postgres -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' -f - < respaldo.sql
   docker restart justina
   ```
 
@@ -82,7 +82,7 @@ Las demás variables están explicadas en [SETUP](SETUP.md#variables-de-entorno)
 
   ```bash
   docker compose -f deploy/docker-compose.yml stop server
-  docker compose -f deploy/docker-compose.yml exec -T db psql -q -v ON_ERROR_STOP=1 --single-transaction -U justina justina -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' -f - < respaldo.sql
+  grep -q 'PostgreSQL database dump complete' respaldo.sql && docker compose -f deploy/docker-compose.yml exec -T db psql -q -v ON_ERROR_STOP=1 --single-transaction -U justina justina -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' -f - < respaldo.sql
   docker compose -f deploy/docker-compose.yml up -d
   ```
 - Cambiar `SEED_DEFAULT_PASSWORD` o `DB_PASSWORD` después del primer arranque no cambia las contraseñas que ya existen. Con varios contenedores, el back se queda sin acceso a la base si cambiás `DB_PASSWORD`: dejá la original.
