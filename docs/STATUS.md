@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-23 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-057_
+_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-058_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -13,10 +13,10 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 560 tests, necesita Docker · client: build ✅, lint ✅, 234 tests |
+| verify.sh | server ✅ · client ✅ | server: 560 tests, necesita Docker · client: build ✅, lint ✅, 237 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
 | Levantar en local | ✅ 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | con los 3 roles desde la pantalla: alta de un médico, turno, consulta, estudio, receta y lo que ve cada uno después (T-057) |
-| Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 77 % (umbral 4 %) · E2E ✅ 12 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios que ve el paciente; y el alta de un paciente por el admin |
+| Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 77 % (umbral 4 %) · E2E ✅ 12 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre el login por rol, y el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación, los estudios y la historia clínica que ve el paciente; y el alta de un paciente por el admin |
 | Dependencias (npm) | 🔴 3 críticas, 9 altas (21 en total); sin las de desarrollo, 0 críticas y 9 altas | T-022 bajó de 35 a 14 y T-006 sumó 7, todas de herramientas de test que no llegan a la app · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · 8 altas vienen del chatbot y 1 de React Router: piden versiones mayores → P1 |
 | Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026, T-027 y T-030 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](tasks/T-021-stage-closure-and-resume-plan.md) |
@@ -40,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 12 | «Historia clínica» del paciente | Hoy dice «Próximamente». Decidir si ve las notas que el doctor escribe en la consulta | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #PRNUM
 - 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57
 - 2026-12-23 · 🧠 Claude Code · implementó T-056 · el botón para entrar se ve, la página no encontrada dice cómo seguir y los íconos ya no dependen de internet · PR #56
 - 2026-12-23 · 🧠 Claude Code · implementó T-055 · el admin comparte menú y piezas con los demás, y sus listas y altas usan la API; antes eran inventadas y decían que guardaban · PR #55
 - 2026-12-23 · 🧠 Claude Code · implementó T-054 · en la ficha del paciente, un doctor ve solo fecha, hora y estado de los turnos con otros doctores; antes también veía el motivo · PR #54
-- 2026-12-23 · 🧠 Claude Code · implementó T-052 · el paciente ve su tratamiento, su medicación y sus estudios de verdad; antes eran inventados, iguales para todos · PR #52

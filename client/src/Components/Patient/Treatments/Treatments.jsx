@@ -16,7 +16,7 @@ const Treatments = () => (
       <Tile label='Medicación' image={medication} tone='teal' to='/treatment-medication' />
       <Tile label='Actividad física' image={exercise} tone='orange' to='/treatment-physical-activity' />
       <Tile label='Nutrición' image={nutrition} tone='pink' to='/treatment-nutrition' />
-      <Tile label='Historia clínica' image={medicalHistory} />
+      <Tile label='Historia clínica' image={medicalHistory} to='/treatment-history' />
     </div>
   </section>
 );

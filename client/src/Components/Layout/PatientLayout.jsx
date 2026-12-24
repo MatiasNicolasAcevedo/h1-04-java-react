@@ -15,6 +15,7 @@ const TREATMENT = {
   to: "/treatments",
   paths: [
     "/treatment-treatment",
+    "/treatment-history",
     "/treatment-studies",
     "/treatment-medication",
     "/treatment-physical-activity",

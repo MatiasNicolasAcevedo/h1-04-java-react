@@ -13,6 +13,7 @@ import HomePatient from "../Components/Patient/HomePatient/HomePaciente.jsx";
 import Patients from "../Components/Doctor/Patients/Patients.jsx";
 import Turn from "../Components/Patient/Turn/Turn.jsx";
 import Treatments from "../Components/Patient/Treatments/Treatments.jsx";
+import MyHistory from "../Components/Patient/Treatment/MyHistory";
 import MyMedication from "../Components/Patient/Treatment/MyMedication";
 import MyStudies from "../Components/Patient/Treatment/MyStudies";
 import MyTreatments from "../Components/Patient/Treatment/MyTreatments";
@@ -172,6 +173,17 @@ const Router = () => {
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
                 <MyTreatments />
+              </PatientLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/treatment-history'
+          element={
+            <PrivateRoute role='PATIENT'>
+              <PatientLayout>
+                <MyHistory />
               </PatientLayout>
             </PrivateRoute>
           }

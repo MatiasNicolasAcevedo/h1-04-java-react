@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { server } from '../../../test/msw/server'
 import { renderWithProviders } from '../../../test/renderWithProviders'
+import MyHistory from './MyHistory'
 import MyMedication from './MyMedication'
 import MyStudies from './MyStudies'
 import MyTreatments from './MyTreatments'
@@ -21,9 +22,9 @@ const treatments = [
 ]
 const bloodTest = { id: 5, name: 'Hemograma', date: '2026-03-10', type: 'LABORATORY', fileType: 'PDF' }
 
-const answers = ({ treatments = [], files = [] }) =>
+const answers = ({ treatments = [], files = [], medicalHistory = null }) =>
   server.use(
-    http.get('*/v1/api/patients/getPatientById/7', () => HttpResponse.json({ patient: { treatments } })),
+    http.get('*/v1/api/patients/getPatientById/7', () => HttpResponse.json({ patient: { treatments, medicalHistory } })),
     http.get('*/v1/api/patients/getPatientFiles/7', () => HttpResponse.json({ files }))
   )
 const renderPage = (page) => {
@@ -52,6 +53,14 @@ describe('record of the patient, seen by themselves', () => {
     const card = within(await screen.findByRole('article'))
     expect(card.getByRole('heading', { name: 'Hipertensión' })).toBeInTheDocument()
     expect(card.getByText('Medicación: Losartán')).toBeInTheDocument()
+  })
+
+  it('shows everything the doctors wrote in their history, as they wrote it', async () => {
+    answers({ medicalHistory: ['Cirugía en 2019', 'Primera línea\nSegunda línea'] })
+    renderPage(<MyHistory />)
+
+    const entries = (await screen.findAllByRole('article')).map((entry) => entry.textContent)
+    expect(entries).toEqual(['Cirugía en 2019', 'Primera línea\nSegunda línea'])
   })
 
   it('downloads a study, and says when it fails', async () => {
@@ -85,6 +94,7 @@ describe('record of the patient, seen by themselves', () => {
   it.each([
     ['medication', <MyMedication key='page' />, 'No tenés medicación activa.'],
     ['treatments', <MyTreatments key='page' />, 'No tenés tratamientos activos.'],
+    ['history', <MyHistory key='page' />, /Tu historia clínica todavía no tiene entradas/],
     ['studies', <MyStudies key='page' />, /Todavía no tenés estudios/],
   ])('%s: says when it fails, tries again, and says when there is nothing', async (_name, page, message) => {
     answers({})

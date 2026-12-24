@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 // Nobody changes her record in the other tests, which run at the same time
-test('the patient sees their own treatment, medication and studies, and no invented data', async ({ page }) => {
+test('the patient sees their own treatment, history, medication and studies, and no invented data', async ({ page }) => {
   await page.goto('/login')
   await page.getByLabel('Email').fill('ana@patient.com')
   await page.getByLabel('Contraseña').fill(process.env.E2E_PASSWORD)
@@ -23,6 +23,8 @@ test('the patient sees their own treatment, medication and studies, and no inven
   await open('Medicación')
   const [{ medication }] = treatment.medicalPrescriptions
   await expect(page.getByRole('heading', { name: medication.medicationName }).first()).toBeVisible()
+  await open('Historia clínica')
+  await expect(page.getByText(patient.medicalHistory[0], { exact: true })).toBeVisible()
   await open('Estudios')
   await expect(page.getByText(/Todavía no tenés estudios/)).toBeVisible()
   for (const plan of ['Actividad física', 'Nutrición']) {
