@@ -25,4 +25,4 @@ El dueño pidió eliminar lo que haya quedado inconcluso y pueda restar puntos. 
 - Lo borrado se recupera desde el commit anterior a este PR (`2f8e404`).
 
 ## Resultado
-- PR: PR_LINK
+- PR: [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
