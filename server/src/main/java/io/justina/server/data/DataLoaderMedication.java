@@ -6,14 +6,11 @@ import io.justina.server.exceptions.ResourceNotFoundException;
 import io.justina.server.repositories.LaboratoryRepository;
 import io.justina.server.repositories.MedicationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Order(5)
-public class DataLoaderMedication implements CommandLineRunner {
+public class DataLoaderMedication {
 
     @Autowired
     private MedicationRepository medicationRepository;
@@ -21,8 +18,7 @@ public class DataLoaderMedication implements CommandLineRunner {
     @Autowired
     private LaboratoryRepository laboratoryRepository;
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (medicationRepository.count() == 0) {
             List<Laboratory> laboratories = laboratoryRepository.findAll();
 

@@ -49,7 +49,7 @@ cleanup() {
   trap - EXIT INT TERM
   echo; echo "Stopping server and client..."
   for pid in ${PIDS[@]+"${PIDS[@]}"}; do kill_tree "$pid"; done
-  (cd "$ROOT" && docker compose stop db >/dev/null 2>&1) || true
+  (cd "$ROOT" && docker compose stop db mail >/dev/null 2>&1) || true
   echo "Stopped. Data is kept in the Docker volume; remove it with: docker compose down -v"
 }
 trap cleanup EXIT
@@ -70,6 +70,8 @@ fi
 echo "Starting PostgreSQL..."
 (cd "$ROOT" && docker compose up -d --wait db)
 echo "✅ PostgreSQL ready on localhost:5432"
+# Without it the app works, but the password of a new account reaches nobody
+(cd "$ROOT" && docker compose up -d mail) || echo "⚠️  The local mailbox did not start: new accounts will not get their password"
 
 # 3. Server (loads server/.env; see docs/SETUP.md → Variables)
 echo "Starting server (log: .dev-logs/server.log)..."
@@ -91,6 +93,7 @@ cat <<'EOF'
  Justina.io running locally
    App (client):  http://localhost:5173
    API health:    http://localhost:8080/v1/api/render/health
+   Emails sent:   http://localhost:8025
    Swagger UI:    http://localhost:8080/swagger-ui/index.html
    Demo user:     doctor1@doctor.com (password: SEED_DEFAULT_PASSWORD in server/.env)
    More users:    README → "Iniciar sesión"
