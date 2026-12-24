@@ -1,5 +1,5 @@
 # T-070 · Rebuild the landing and the install page
-- Estado: En revisión · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P2 Terminar
 - Rama: `claude/project-thread-9o7123` (asignada por la nube) · Depende de: T-060 · Spec/ADR: [DESIGN](../DESIGN.md)
 - Revisa: 🧠 sub-agente

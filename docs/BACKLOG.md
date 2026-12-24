@@ -61,7 +61,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - Avisar al paciente por email cuando el doctor le reagenda o le agenda un turno: hoy solo lo ve al entrar · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
-- «Historia clínica» para el paciente: decidir si ve las notas de sus consultas, que la API ya le permite leer · P2 · decisión del dueño
 - Recuperar contraseña (endpoint + email) · P2 · 🧠
 - Mailpit en docker-compose para probar emails en local · P2 · 🤖
 - Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
@@ -95,6 +94,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
 - T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)
+- T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
@@ -103,4 +103,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-052 · Tratamiento, medicación y estudios reales para el paciente · 2026-12-23 · [PR #52](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/52)
 - T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
-- T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)

@@ -80,6 +80,9 @@ export const getRemovedPatientFiles = async (token, patientId) =>
 export const restorePatientFile = async (token, patientId, fileId) =>
   (await send(token, `patients/restoreFile/${patientId}/${fileId}`, { method: 'PUT' })).file;
 
+// The notes of every consultation, as the doctors wrote them
+export const getMedicalHistory = async (token, id) => (await getPatientById(token, id)).patient.medicalHistory || [];
+
 export const getTreatments = async (token, id) => (await getPatientById(token, id)).patient.treatments || [];
 
 // The prescriptions of every treatment, with its name

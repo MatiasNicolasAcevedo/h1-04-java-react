@@ -131,6 +131,14 @@ describe('summary of a consultation', () => {
     expect(savedNotes).toEqual([['7', 'Presión normal']])
   })
 
+  it('warns that the patient reads the notes, where they are written and before saving them', async () => {
+    startConsultation()
+    expect(await screen.findByText('El paciente puede leer estas notas en su historia clínica.')).toBeInTheDocument()
+
+    await finishConsultation('Presión normal')
+    expect(screen.getByText('Al guardarlas, el paciente las puede leer en su historia clínica.')).toBeInTheDocument()
+  })
+
   it('does not save anything when there are no notes', async () => {
     startConsultation()
     await finishConsultation()

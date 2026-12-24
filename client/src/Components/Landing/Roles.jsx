@@ -45,7 +45,7 @@ const ROLES = [
     features: [
       { icon: FiCalendar, title: "Turnos", text: "Pedí un turno en el día y la hora que te queden bien, y cancelalo si no podés ir." },
       { icon: FiActivity, title: "Medicación", text: "Consultá qué te recetaron, en qué dosis y cada cuánto tomarlo." },
-      { icon: FiFileText, title: "Estudios", text: "Encontrá los resultados que cargó tu equipo médico." },
+      { icon: FiFileText, title: "Historia clínica y estudios", text: "Leé tu historia y los resultados que cargó tu equipo médico." },
     ],
     picture: (
       <PhotoWithPhone

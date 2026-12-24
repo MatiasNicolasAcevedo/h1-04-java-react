@@ -18,6 +18,7 @@ const HomePatient = lazy(() => import("../Components/Patient/HomePatient/HomePac
 const Patients = lazy(() => import("../Components/Doctor/Patients/Patients.jsx"));
 const Turn = lazy(() => import("../Components/Patient/Turn/Turn.jsx"));
 const Treatments = lazy(() => import("../Components/Patient/Treatments/Treatments.jsx"));
+const MyHistory = lazy(() => import("../Components/Patient/Treatment/MyHistory"));
 const MyMedication = lazy(() => import("../Components/Patient/Treatment/MyMedication"));
 const MyStudies = lazy(() => import("../Components/Patient/Treatment/MyStudies"));
 const MyTreatments = lazy(() => import("../Components/Patient/Treatment/MyTreatments"));
@@ -169,6 +170,17 @@ const Router = () => {
             <PrivateRoute role='PATIENT'>
               <PatientLayout>
                 <MyTreatments />
+              </PatientLayout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          exact
+          path='/treatment-history'
+          element={
+            <PrivateRoute role='PATIENT'>
+              <PatientLayout>
+                <MyHistory />
               </PatientLayout>
             </PrivateRoute>
           }
