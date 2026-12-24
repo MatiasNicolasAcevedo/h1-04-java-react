@@ -66,7 +66,7 @@ Las demás variables están explicadas en [SETUP](SETUP.md#variables-de-entorno)
 |---|---|---|
 | Ver los logs | `docker logs -f justina` | `docker compose -f deploy/docker-compose.yml logs -f server` |
 | Actualizar | `git pull`, `docker build …`, `docker rm -f justina` y el mismo `docker run …` | `git pull` y el mismo `up -d --build` |
-| Respaldar | `docker exec justina runuser -u postgres -- pg_dump -U justina postgres > respaldo.sql` | `docker compose -f deploy/docker-compose.yml exec -T db pg_dump -U justina justina > respaldo.sql` |
+| Respaldar | `docker exec justina runuser -u postgres -- pg_dump -h localhost -p 5432 -U justina postgres > respaldo.sql` | `docker compose -f deploy/docker-compose.yml exec -T db pg_dump -U justina justina > respaldo.sql` |
 | Volver a los datos de ejemplo (**borra todo**) | `docker rm -f justina` y `docker volume rm justina-data` | `docker compose -f deploy/docker-compose.yml down -v` |
 
 - Los datos de ejemplo se cargan solo la primera vez, con turnos alrededor de ese día. En una demo vieja los turnos quedan en el pasado: volvé a los datos de ejemplo.

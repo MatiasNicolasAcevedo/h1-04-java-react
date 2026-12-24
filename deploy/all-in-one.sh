@@ -13,7 +13,7 @@ stop() {
   trap - EXIT INT TERM
   # The database last, so the server can finish what it was saving
   for ((i = ${#PIDS[@]} - 1; i >= 0; i--)); do
-    kill -INT "${PIDS[$i]}" 2>/dev/null || true
+    kill -TERM "${PIDS[$i]}" 2>/dev/null || true
     wait "${PIDS[$i]}" 2>/dev/null || true
   done
 }

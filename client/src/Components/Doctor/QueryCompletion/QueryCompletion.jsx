@@ -83,6 +83,9 @@ const QueryCompletion = () => {
       <div className='mb-5 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm'>
         <h3 className='font-semibold text-gray-800'>Resumen de la consulta</h3>
         <p className='mt-2 whitespace-pre-line break-words text-gray-700'>{savedNotes || notes || "No hay notas para guardar."}</p>
+        {hasNotes && (
+          <p className='mt-3 text-sm text-gray-600'>Al guardarlas, el paciente las puede leer en su historia clínica.</p>
+        )}
       </div>
 
       <div className='mb-4 grid gap-4 sm:grid-cols-2'>
