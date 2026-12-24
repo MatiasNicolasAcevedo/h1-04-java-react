@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import DoctorContext from "../../../context/DoctorContext";
 import SpeechRecognition from "./SpeechRecognition";
@@ -13,6 +13,7 @@ import MainRecords from "../PatientRecords/MainRecords";
 
 const Consultation = () => {
   const [error, setError] = useState(null);
+  const [dictating, setDictating] = useState(false);
 
   const location = useLocation();
   const { patient } = location.state || {}; // Access patient data from location state
@@ -20,7 +21,16 @@ const Consultation = () => {
   const navigate = useNavigate();
   const { setNotes, setConsultationPatient, recognizedText, savingNotes } = useContext(DoctorContext);
 
+  const handleDictatingChange = useCallback((isDictating) => {
+    setDictating(isDictating);
+    setError(null);
+  }, []);
+
   const handleSubmitNotes = () => {
+    if (dictating) {
+      setError("Todavía hay un dictado en curso. Paralo y esperá a que aparezca el texto, así no se pierde.");
+      return;
+    }
     // Checked here, where the notes can still be shortened
     if (recognizedText.trim().length > MAX_HISTORY_ENTRY) {
       setError(`Las notas no pueden superar los ${MAX_HISTORY_ENTRY} caracteres. Acortalas para continuar.`);
@@ -44,7 +54,11 @@ const Consultation = () => {
       <MainRecords patient={patient} />
       <p className='-mb-2 mt-5 text-sm text-gray-600'>El paciente puede leer estas notas en su historia clínica.</p>
       {/* The key gives each consultation its own notes, even when jumping from one to another in the history */}
-      <SpeechRecognition key={location.key} consultationKey={location.key} />
+      <SpeechRecognition
+        key={location.key}
+        consultationKey={location.key}
+        onDictatingChange={handleDictatingChange}
+      />
       {error && (
         <div className='mb-4'>
           <Alert type='error' message={error} />
