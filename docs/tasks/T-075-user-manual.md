@@ -1,5 +1,5 @@
 # T-075 · Crear el manual de usuario
-- Estado: En curso · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: En revisión · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P2 Terminar
 - Rama: `claude/project-thread-k0ewbx` (asignada por la nube) · Depende de: T-060 y los cambios de pantallas en curso (capturas finales) · Spec/ADR: [guía de diseño](../DESIGN.md)
 - Revisa: 🧠 modelo de frontera (sub-agente)
@@ -22,13 +22,14 @@ Cada persona encuentra, en el celular o en la computadora, cómo hacer lo que ne
 `Manual.test.jsx` falla si una pantalla con sesión no está en el manual, si falta o sobra una captura, o si `docs/MANUAL.md` quedó viejo.
 
 ## Criterios de aceptación (verificables, de a uno)
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
-- [ ] `/manual` y las 3 guías se leen sin cuenta, sin desborde horizontal en 375 y 1280 px
-- [ ] «Ayuda» abre en otra pestaña el capítulo de la pantalla (`layouts.test.jsx`, `Manual.test.jsx`)
-- [ ] Todas las pantallas con sesión tienen su capítulo (`Manual.test.jsx`)
-- [ ] Cada paso se siguió en la app real: las capturas se sacan haciéndolos
-- [ ] Impreso, ningún capítulo se corta entre dos hojas
+- [x] `./scripts/verify.sh` pasa y la cobertura no baja
+- [x] `/manual` y las 3 guías se leen sin cuenta, sin desborde horizontal en 375 y 1280 px
+- [x] «Ayuda» abre en otra pestaña el capítulo de la pantalla (`layouts.test.jsx`, `Manual.test.jsx`)
+- [x] Todas las pantallas con sesión tienen su capítulo (`Manual.test.jsx`)
+- [x] Cada paso se siguió en la app real: las capturas se sacan haciéndolos
+- [x] Impreso, ningún capítulo se corta entre dos hojas
 
 ## Notas de implementación
-- Hecho: páginas, textos, «Ayuda», capturas automáticas · Pendiente: textos y capturas finales cuando estén en `main` la limpieza (T-060), la landing, el dictado y la historia clínica del paciente · Próximo paso: sincronizar con `main`.
+- Incluye lo que cambiaron T-058 (historia clínica), T-060 (limpieza) y T-070 (landing, que ahora enlaza al manual y le presta el encabezado).
+- El dictado se describe como está hoy, con la voz del navegador: quien lo cambie actualiza el capítulo «Atender una consulta».
 - «Ayuda» abre otra pestaña para no perder las notas de una consulta ni un formulario a medio completar.

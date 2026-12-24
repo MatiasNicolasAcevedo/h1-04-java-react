@@ -339,6 +339,10 @@ En **Ajustes** están los datos de tu cuenta. Todavía no se pueden cambiar desd
 
 ## Preguntas frecuentes
 
+**¿Puedo tenerla como una aplicación?**
+
+Sí. En la página principal, entrá a «Instalar» y seguí los pasos de tu celular o tu computadora. Queda con su propio ícono y se usa con conexión a internet.
+
 **¿Justina me manda avisos de los turnos?**
 
 Todavía no. Los cambios se ven al entrar en la app. Si un doctor cambia la fecha de un turno, tiene que avisarle al paciente.

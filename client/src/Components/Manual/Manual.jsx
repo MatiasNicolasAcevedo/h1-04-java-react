@@ -15,7 +15,7 @@ const LOOKS = {
 const Cover = () => (
   <ManualFrame title={intro.title}>
     <div className='mx-auto max-w-3xl'>
-      <h1 className='text-3xl font-bold text-gray-800'>{intro.title}</h1>
+      <h1 className='font-display text-4xl font-bold leading-tight text-landing-violet'>{intro.title}</h1>
       <p className='mt-3 text-lg text-gray-700'>{intro.text}</p>
       <ul className='mt-6 grid gap-4 md:grid-cols-3 print:hidden'>
         {guides.map(({ slug, name, summary }) => {
@@ -47,7 +47,7 @@ const Cover = () => (
         <section
           id='preguntas-frecuentes'
           aria-labelledby='questions'
-          className='scroll-mt-20 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm md:p-8 print:border-0 print:p-0 print:shadow-none'
+          className='scroll-mt-24 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm md:p-8 print:border-0 print:p-0 print:shadow-none'
         >
           <h2 id='questions' className='text-xl font-semibold text-gray-800'>
             Preguntas frecuentes
@@ -76,10 +76,12 @@ const Manual = () => {
   const { name, summary, chapters } = guide;
   return (
     <ManualFrame title={`Manual: ${name}`}>
+      <h1 className='font-display text-4xl font-bold leading-tight text-landing-violet'>{name}</h1>
+      <p className='mb-6 mt-2 text-lg text-gray-700'>{summary}</p>
       <div className='lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10 print:block'>
         <nav
           aria-label='En esta página'
-          className='mb-6 self-start rounded-[10px] border border-gray-200 bg-white p-3 shadow-sm lg:sticky lg:top-20 print:hidden'
+          className='mb-6 self-start rounded-[10px] border border-gray-200 bg-white p-3 shadow-sm lg:sticky lg:top-24 print:hidden'
         >
           <ul>
             {chapters.map(({ id, title }) => (
@@ -91,14 +93,10 @@ const Manual = () => {
             ))}
           </ul>
         </nav>
-        <div className='min-w-0'>
-          <h1 className='text-3xl font-bold text-gray-800'>{name}</h1>
-          <p className='mb-6 mt-2 text-lg text-gray-700'>{summary}</p>
-          <div className='flex flex-col gap-6'>
-            {chapters.map((chapter) => (
-              <Chapter key={chapter.id} chapter={chapter} />
-            ))}
-          </div>
+        <div className='flex min-w-0 flex-col gap-6'>
+          {chapters.map((chapter) => (
+            <Chapter key={chapter.id} chapter={chapter} />
+          ))}
         </div>
       </div>
     </ManualFrame>

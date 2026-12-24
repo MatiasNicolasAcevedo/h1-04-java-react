@@ -40,6 +40,10 @@ export const basics = [
 
 export const questions = [
   {
+    question: "¿Puedo tenerla como una aplicación?",
+    answer: "Sí. En la página principal, entrá a «Instalar» y seguí los pasos de tu celular o tu computadora. Queda con su propio ícono y se usa con conexión a internet.",
+  },
+  {
     question: "¿Justina me manda avisos de los turnos?",
     answer: "Todavía no. Los cambios se ven al entrar en la app. Si un doctor cambia la fecha de un turno, tiene que avisarle al paciente.",
   },

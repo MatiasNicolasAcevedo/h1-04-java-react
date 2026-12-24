@@ -7,7 +7,7 @@ const Chapter = ({ chapter: { id, title, text, steps = [], notes = [], shot } })
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className='scroll-mt-20 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm md:p-8 print:break-inside-avoid print:border-0 print:p-0 print:shadow-none'
+    className='scroll-mt-24 rounded-[10px] border border-gray-200 bg-white p-5 shadow-sm md:p-8 print:break-inside-avoid print:border-0 print:p-0 print:shadow-none'
   >
     <h2 id={`${id}-title`} className='text-xl font-semibold text-gray-800'>
       {title}

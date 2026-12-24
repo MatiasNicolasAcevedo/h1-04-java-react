@@ -20,6 +20,13 @@ body{
     outline-offset: 2px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 /* Estilos para la barra de desplazamiento en navegadores basados en WebKit (Chrome, Safari) */
 ::-webkit-scrollbar {
     width: 12px; 
