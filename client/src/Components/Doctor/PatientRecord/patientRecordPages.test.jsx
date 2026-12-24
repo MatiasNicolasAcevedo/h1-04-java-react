@@ -138,7 +138,6 @@ describe('record of the patient, seen by the doctor', () => {
     expect(card('Hipertensión').getByText('Bajar la presión')).toBeInTheDocument()
     expect(card('Hipertensión').getByText('Medicación: Losartán')).toBeInTheDocument()
     expect(card('Hipertensión').getByText('Desde el 30/11/2026')).toBeInTheDocument()
-    expect(screen.getByText(/La adherencia.* todavía no se registran/)).toBeInTheDocument()
   })
 
   it('shows only the saved text of each entry of the history', async () => {

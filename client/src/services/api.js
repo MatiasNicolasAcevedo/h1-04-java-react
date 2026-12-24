@@ -1,5 +1,6 @@
 // Base URL of the API: from client/.env in development, exported for a build (see vite.config.js).
-const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+// "/" is the same address as the app, as in the images of the Dockerfile.
+const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
 
 export const API = `${baseUrl}/v1/api/`;
 

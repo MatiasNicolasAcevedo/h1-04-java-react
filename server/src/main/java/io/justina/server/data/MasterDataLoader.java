@@ -1,9 +1,15 @@
 package io.justina.server.data;
 
+import io.justina.server.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Loads the example data the first time, in the order each part needs. All or nothing: a start that fails halfway
+ * leaves the database empty, and the next one tries again. With data in the database, it changes nothing.
+ */
 @Component
 public class MasterDataLoader implements CommandLineRunner {
 
@@ -40,19 +46,26 @@ public class MasterDataLoader implements CommandLineRunner {
     @Autowired
     private DataLoaderAppointment dataLoaderAppointment;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @Override
+    @Transactional
     public void run(String... args) throws Exception {
-        dataLoaderRole.run(args);
-        dataLoaderInstitution.run(args);
-        dataLoaderFinancier.run(args);
-        dataLoaderLaboratory.run(args);
-        dataLoaderMedication.run(args);
-        dataLoaderMedicalPrescription.run(args);
-        dataLoaderTreatment.run(args);
-        dataLoaderPatient.run(args);
-        dataLoaderAdmin.run(args);
-        dataLoaderDoctor.run(args);
-        dataLoaderAppointment.run(args);
+        if (userRepository.count() > 0) {
+            return;
+        }
+        dataLoaderRole.run();
+        dataLoaderInstitution.run();
+        dataLoaderFinancier.run();
+        dataLoaderLaboratory.run();
+        dataLoaderMedication.run();
+        dataLoaderMedicalPrescription.run();
+        dataLoaderTreatment.run();
+        dataLoaderPatient.run();
+        dataLoaderAdmin.run();
+        dataLoaderDoctor.run();
+        dataLoaderAppointment.run();
     }
 
 }

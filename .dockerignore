@@ -1,0 +1,12 @@
+.git
+**/.env
+**/env.properties
+**/node_modules
+**/dist
+**/coverage
+**/target
+.dev-logs
+.verify-logs
+.claude
+docs
+e2e

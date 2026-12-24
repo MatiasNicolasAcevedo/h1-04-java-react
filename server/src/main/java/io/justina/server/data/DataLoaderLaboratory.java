@@ -4,20 +4,16 @@ import io.justina.server.entities.Address;
 import io.justina.server.entities.Laboratory;
 import io.justina.server.repositories.LaboratoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Order(4)
-public class DataLoaderLaboratory implements CommandLineRunner {
+public class DataLoaderLaboratory {
 
     @Autowired
     private LaboratoryRepository laboratoryRepository;
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (laboratoryRepository.count() == 0) {
             laboratoryRepository.saveAll(List.of(
                     createLaboratory("Laboratorio Bagó", "30567891234", "+541143567890", "contacto@bago.com.ar", "Responsable Bagó", "Avenida Libertador", "1010", "Recoleta", "Buenos Aires", "Buenos Aires", "C1000"),

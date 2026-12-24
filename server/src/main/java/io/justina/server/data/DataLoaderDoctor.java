@@ -8,8 +8,6 @@ import io.justina.server.enumerations.Specialty;
 import io.justina.server.repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,8 +16,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 @Component
-@Order(9)
-public class DataLoaderDoctor implements CommandLineRunner {
+public class DataLoaderDoctor {
 
     @Autowired
     private UserRepository userRepository;
@@ -42,9 +39,8 @@ public class DataLoaderDoctor implements CommandLineRunner {
     @Autowired
     private InstitutionRepository institutionRepository;
 
-    @Override
     @Transactional
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         if (roleRepository.findByName("DOCTOR").isEmpty()) {
             Role doctorRole = new Role();
             doctorRole.setName("DOCTOR");
@@ -54,7 +50,7 @@ public class DataLoaderDoctor implements CommandLineRunner {
         Role doctorRole = roleRepository.findByName("DOCTOR")
                 .orElseThrow(() -> new RuntimeException("Role DOCTOR not found"));
 
-        Financier financier = financierRepository.findById(1L)
+        Financier financier = financierRepository.findAll().stream().findFirst()
                 .orElseThrow(() -> new RuntimeException("Financier not found"));
 
         Institution defaultInstitution = institutionRepository.findByName("JUSTINA_IO")

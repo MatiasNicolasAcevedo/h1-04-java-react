@@ -7,14 +7,15 @@ flowchart LR
   U[Usuario<br/>navegador] --> C[client<br/>React + Vite SPA<br/>:5173]
   C -- "fetch + Bearer JWT<br/>/v1/api/**" --> S[server<br/>Spring Boot<br/>:8080]
   S -- JPA/Hibernate --> DB[(PostgreSQL 16)]
-  S -- SMTP --> M[Gmail]
+  S -- SMTP --> M[Gmail, o Mailpit<br/>en local]
   S -- SDK --> CL[Cloudinary<br/>imágenes]
   S -. ping cada 14 min, solo si está habilitado .-> S
 ```
 
 - **client** (`client/`): SPA sin SSR. Rutas por rol en `Router/Routers.jsx`; sesión en `context/DoctorContext.jsx` (`localStorage["authData"]`); HTTP en `services/*.js` (URL base en `services/api.js`, desde `VITE_API_URL`).
 - **server** (`server/`): API REST stateless. Capas `controllers → services (impl) → repositories → entities`, DTOs en `dtos/`. Seed al arrancar (`data/`). OpenAPI en `/v3/api-docs`, Swagger UI en `/swagger-ui`.
-- **DB**: esquema generado por Hibernate (`ddl-auto=create-drop`), sin migraciones versionadas.
+- **DB**: esquema generado por Hibernate (`DB_DDL_AUTO`: `create-drop` en local, `update` en los despliegues), sin migraciones versionadas.
+- **Despliegue**: nginx sirve la página y pasa `/v1/api` al back, todo en una dirección; en uno o en varios contenedores ([DEPLOY](DEPLOY.md)).
 
 ## Flujo de una request
 
@@ -41,7 +42,7 @@ sequenceDiagram
 1. `POST /v1/api/auth/login` (público) con email y contraseña → `LoginServiceImpl` autentica con `AuthenticationManager` (BCrypt) → devuelve `{ data: { token, role, id }, message }`.
 2. El front guarda `authData` en `localStorage` y redirige según `role` (`DOCTOR` → `/doctorPatient`, `PATIENT` → `/patient`, `ADMIN` → `/admin`).
 3. Cada request lleva `Authorization: Bearer <jwt>`; `JwtFilter` (`config/jwt/JwtFilter.java`) arma el `SecurityContext`. El `subject` del token es el **id del usuario** (`usuario.id`, no el `id` de doctor o paciente que devuelve el login) y nunca el email, que puede cambiar de cuenta; `authentication.getName()` devuelve ese id.
-   Un token vencido, mal firmado, con el formato viejo, de un usuario borrado o emitido antes del último arranque del back no autentica: 401 en los endpoints protegidos. Lo del arranque es porque `create-drop` recrea la base y puede repetir ids; se quita cuando haya migraciones ([ADR 0001](adr/0001-postgresql-as-only-database.md)).
+   Un token vencido, mal firmado, con el formato viejo, de un usuario borrado no autentica: 401 en los endpoints protegidos. Con `create-drop` tampoco sirve uno emitido antes del último arranque, porque la base se recrea y puede repetir ids.
 4. Públicos: `/v1/api/auth/login`, `/v1/api/render/*`, Swagger (`config/security/SecurityConfig.java`). `POST /v1/api/auth/admin-register` exige rol ADMIN.
 5. **Permisos por rol:** `SecurityConfig` solo deja pasar a ADMIN, DOCTOR y PATIENT; cada controller queda para ADMIN salvo que el método abra el acceso con `@PreAuthorize` (`config/security/AccessRules` y `UserAccess`). Matriz completa: [specs/authorization.md](specs/authorization.md). El front repite la restricción en `Router/PrivateRoute.jsx`, solo para la navegación.
 
