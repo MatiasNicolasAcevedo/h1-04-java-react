@@ -7,7 +7,7 @@
 > Próximo ID libre: T-087
 
 ## 🔨 En curso / en revisión (con su PR)
-- T-086 · P2 · S · 🧠 frontera · Accesibilidad de la agenda: nombres de los días y títulos → [tarea](tasks/T-086-agenda-accessibility.md)
+- (vacío)
 
 ## ✅ Listas (la cola)
 
@@ -63,6 +63,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Licencia del proyecto · P3 · 👤 dueño
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-086 · Accesibilidad de la agenda: nombres de los días y títulos · 2026-12-24 · [PR #67](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/67)
 - T-085 · Segundo chequeo final antes de `v0.1.0` · 2026-12-24 · [PR #66](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/66)
 - T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65)
 - T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64)
@@ -72,4 +73,3 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
-- T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
