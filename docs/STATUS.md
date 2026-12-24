@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-063_
+_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-085_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -14,10 +14,10 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 ## Salud
 | Check | Estado | Nota |
 |---|---|---|
-| verify.sh | server ✅ · client ✅ | server: 582 tests, necesita Docker · client: build ✅, lint ✅, 262 tests |
+| verify.sh | server ✅ · client ✅ | server: 592 tests, necesita Docker · client: build ✅, lint ✅, 262 tests |
 | CI en main | `ci.yml` corre `verify.sh` y `e2e.sh` en cada push a `main` y cada PR | resultado actual: badge del README · los checks todavía no son obligatorios → 👤 T-011 |
-| Levantar en local | ✅ 2026-12-24 con `dev.sh`: las pantallas de los 3 roles en 375 y 1280 px, sin desbordes ni errores en la consola (T-063) · 2026-12-23, siguiendo el README en un clon nuevo, con `dev.sh` y con contenedores (`--profile app`) | con los 3 roles desde la pantalla: alta de un médico, turno, consulta, estudio, receta y lo que ve cada uno después (T-057) |
-| Cobertura / E2E | back 82 % de líneas (umbral 24 %) · front 98 % (umbral 4 %) · E2E ✅ 18 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre la landing y la página de instalación en 5 anchos, de 320 a 1440 px; el manual y la ayuda que lo abre; el login por rol; el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios y la historia clínica que ve el paciente; y el alta de un paciente por el admin |
+| Levantar en local | ✅ 2026-12-24, en un clon nuevo: README con contenedores, `dev.sh`, un solo Docker y varios (T-085) | los 3 roles, la landing y el manual en 375, 768 y 1280 px, sin desbordes ni errores en la consola · un caso completo, del alta del médico a lo que ve el paciente · respaldo restaurado en las dos formas de desplegar |
+| Cobertura / E2E | back 83 % de líneas (umbral 24 %) · front 98 % (umbral 4 %) · E2E ✅ 18 tests en escritorio y celular | `./scripts/e2e.sh` · E2E cubre la landing y la página de instalación en 5 anchos, de 320 a 1440 px; el manual y la ayuda que lo abre; el login por rol; el turno, las notas, la receta, los estudios y la ficha del paciente que ve el doctor, y el turno que reagenda; y el turno que pide y cancela el paciente, que también ve el admin; y el tratamiento, la medicación y los estudios y la historia clínica que ve el paciente; y el alta de un paciente por el admin |
 | Dependencias (npm) | 🔴 3 críticas, 1 alta (11 en total); sin las de desarrollo, 0 críticas y 1 alta | T-070 bajó de 21 a 11 al quitar el chatbot · de las críticas, 2 son de Vitest y 1 del servidor de desarrollo de Vite expuesto a la red (no usar `--host`) · la alta es de React Router: pide una versión mayor → P1 |
 | Seguridad | 🟡 sin fallas 🔴 conocidas en el back | permisos por rol en todos los endpoints ([matriz](specs/authorization.md), T-009) · antes resueltos: T-008, T-017, T-023, T-024, T-025, T-026, T-027 y T-030 |
 | Última auditoría | 2026-10-10 | [initial](audits/2026-10-10-initial.md) · reverificada en [T-021](archive/tasks/T-021-stage-closure-and-resume-plan.md) |
@@ -39,8 +39,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar la versión | Una sola, `v0.1.0`, sobre el último commit de `main` cuando esté todo revisado. No publicar la preparada sobre el PR #57: le falta la iteración 7 | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-24 · 🧠 Claude Code · implementó T-085 · segundo chequeo desde un clon nuevo; el email de bienvenida ya no promete funciones que no existen · PR #66
 - 2026-12-24 · 🧠 Claude Code · implementó T-063 · las tareas hechas pasan al archivo y el backlog queda en lo que vale la pena retomar · PR #65
 - 2026-12-24 · 🧠 Claude Code · implementó T-062 · salen dependencias, clases y una tabla sin uso del back, y los errores de correo se registran sin datos personales · PR #64
 - 2026-12-24 · 🧠 Claude Code · implementó T-080 · el doctor dicta las notas con Groq si hay una clave, o con el navegador si no; antes el dictado se cortaba en la primera frase y no avisaba adónde iba el audio. Falta probarlo con una clave y una voz reales · PR #63
 - 2026-12-24 · 🧠 Claude Code · implementó T-075 · manual de usuario por rol en `/manual` y en `docs/MANUAL.md`, con capturas que se regeneran solas, y «Ayuda» en cada pantalla · PR #60
-- 2026-12-24 · 🧠 Claude Code · implementó T-061 · la app se despliega en un contenedor o en varios, conserva los datos al reiniciar, y en local los emails llegan a un buzón de prueba · PR #62

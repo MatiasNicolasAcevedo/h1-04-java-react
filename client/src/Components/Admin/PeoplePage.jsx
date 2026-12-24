@@ -78,7 +78,7 @@ const PeoplePage = ({ title, singular, load, Form }) => {
         <InputComponent
           name='search'
           type='search'
-          label={`Buscar ${singular} por nombre o documento`}
+          label={`Buscar ${singular} por nombre, documento o correo`}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />

@@ -9,6 +9,8 @@ Hay dos formas. Las dos construyen todo desde este repo, publican **una sola dir
 | Archivos | `Dockerfile` (última etapa) y `deploy/all-in-one.sh` | `deploy/docker-compose.yml` |
 | Memoria | 1 GB alcanza para una demo | 1 GB alcanza para una demo |
 
+Si la construcción se corta en `./mvnw … did not complete successfully`, suele ser un corte o un límite de descargas de Maven Central: repetí el mismo comando y sigue desde donde quedó.
+
 Para programar o probar en tu compu, usá el [README](../README.md#levantar-el-proyecto-en-local).
 
 ## Opción 1 · Un solo Docker

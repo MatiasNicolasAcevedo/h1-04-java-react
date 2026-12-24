@@ -19,7 +19,7 @@ En contenedores (`--profile app`) se leen los mismos dos archivos; solo `DB_URL`
 | `DB_DDL_AUTO` | `create-drop` borra los datos en cada arranque; `update` los conserva | sin definir: `create-drop` | no | ya viene en `update` |
 | `SECRET` | Clave HMAC del JWT, **Base64 de ≥ 32 bytes** | valor de ejemplo del `.env.example` | sí | propia y secreta; con un solo contenedor se genera sola |
 | `MAIL_HOST` / `MAIL_PORT` | Servidor de correo (SMTP) | `localhost` / `1025`: Mailpit, un buzón de prueba que no envía nada; se lee en http://localhost:8025 | no (sin ellas usa Gmail) | `smtp.gmail.com` / `587`, o los de tu correo |
-| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta del correo | vacías | no | las de tu cuenta |
+| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta del correo. Si `MAIL_USER` es una dirección, es también el remitente | vacías | no | las de tu cuenta |
 | `MAIL_AUTH` | Entrar con cuenta y cifrar el envío (STARTTLS) | `false`: Mailpit no lo pide | no (sin ella, `true`) | no hace falta |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Fotos del documento (solo por la API) | valores ficticios: la subida falla | no | las de tu cuenta, si las usás |
 | `SEED_DEFAULT_PASSWORD` | Contraseña de todos los usuarios de ejemplo | valor de ejemplo del `.env.example` | sí (sin ella el back no arranca) | propia y secreta |

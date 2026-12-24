@@ -32,7 +32,7 @@ test('the admin moves between the sections and adds a patient, who gets the pass
   await page.getByRole('button', { name: 'Guardar' }).click()
 
   await expect(page.getByRole('alert')).toContainText('Paciente De Prueba ya tiene su cuenta')
-  await page.getByLabel('Buscar paciente por nombre o documento').fill(document)
+  await page.getByLabel('Buscar paciente por nombre, documento o correo').fill(document)
   await expect(page.getByRole('listitem').filter({ hasText: email })).toContainText(`DNI ${document}`)
 
   // Mailpit, from docker-compose.yml, keeps the emails

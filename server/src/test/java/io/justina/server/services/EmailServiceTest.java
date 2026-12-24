@@ -3,10 +3,13 @@ package io.justina.server.services;
 import io.justina.server.services.impl.EmailService;
 import jakarta.mail.Part;
 import jakarta.mail.Session;
+import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.mail.MailSendException;
@@ -55,6 +58,22 @@ class EmailServiceTest {
         emailService.sendHtmlEmail("ana@example.com", "Bienvenido", "<p>Hola</p>");
 
         assertThat(output).contains("MailSendException").doesNotContain("ana@example.com");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "clinic@example.com, clinic@example.com",
+            "apikey, h104.justina@gmail.com", // Some mail services log in with a word that is not an address
+            "'', h104.justina@gmail.com"})
+    void sendHtmlEmail_isSentFromTheAccountThatLogsIn(String account, String sentFrom) throws Exception {
+        ReflectionTestUtils.setField(emailService, "javaMailSender", sender);
+        ReflectionTestUtils.setField(emailService, "account", account);
+        MimeMessage message = new MimeMessage((Session) null);
+        when(sender.createMimeMessage()).thenReturn(message);
+
+        emailService.sendHtmlEmail("ana@example.com", "Bienvenido", "<p>Hola</p>");
+
+        assertThat(((InternetAddress) message.getFrom()[0]).getAddress()).isEqualTo(sentFrom);
     }
 
     /** Written and read again, as it travels. */
