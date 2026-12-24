@@ -39,7 +39,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar `v0.1.0` | Una sola versión con todo lo actual, sobre el commit del PR #57 en `main`. Reemplaza a la que se había preparado en T-032, que quedó vieja | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-24 · 🧠 Claude Code · implementó T-062 · salen dependencias, clases y una tabla sin uso del back, y los errores de correo se registran sin datos personales · PR_REF
+- 2026-12-24 · 🧠 Claude Code · implementó T-062 · salen dependencias, clases y una tabla sin uso del back, y los errores de correo se registran sin datos personales · PR #64
 - 2026-12-24 · 🧠 Claude Code · implementó T-061 · la app se despliega en un contenedor o en varios, conserva los datos al reiniciar, y en local los emails llegan a un buzón de prueba · PR #62
 - 2026-12-24 · 🧠 Claude Code · implementó T-070 · landing y página de instalación nuevas para celular, tablet y computadora; salen los testimonios inventados, las descargas que no existían, el newsletter y el chatbot · PR #61
 - 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #58

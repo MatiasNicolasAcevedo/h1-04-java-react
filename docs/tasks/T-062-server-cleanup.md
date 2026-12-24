@@ -22,4 +22,4 @@ El back arrastraba dependencias, clases y una tabla que nadie usa, e imprimía e
 - En una base que ya existía, la tabla `cross_transplant` queda vacía y sin uso: `update` no borra tablas. No molesta.
 
 ## Resultado
-- PR: PR_LINK · Tests: `LinkedEntitiesToStringTest`
+- PR: [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64) · Tests: `LinkedEntitiesToStringTest`
