@@ -1,6 +1,6 @@
 # 0001 · PostgreSQL como única base de datos, con Flyway
 
-- Estado: **Propuesto** (confirma el dueño) · Fecha: 2026-10-10
+- Estado: **Propuesto** (confirma el dueño) · ya está: PostgreSQL como única base, sin el driver de MySQL (T-062) y datos que se conservan al desplegar (T-061) · pendiente: Flyway · Fecha: 2026-10-10
 
 ## Contexto
 El back trae drivers de MySQL y PostgreSQL (`server/pom.xml:72-81`) y configura la base por variables. El proyecto empezó en MySQL (historia de `application.properties`) y producción (Render) usa PostgreSQL. El esquema lo genera Hibernate con `ddl-auto=create-drop` (`application.properties:11`): cada arranque borra los datos, también en producción.

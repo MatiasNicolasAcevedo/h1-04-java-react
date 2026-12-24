@@ -1,7 +1,7 @@
 # T-080 · Dictate the notes with Groq
 - Estado: Hecha · Prioridad: P2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P2 Terminar
-- Rama: `claude/project-thread-qpwhsd` (asignada por la nube) · Depende de: T-058, T-061 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-qpwhsd` (asignada por la nube) · Depende de: T-058, T-061 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

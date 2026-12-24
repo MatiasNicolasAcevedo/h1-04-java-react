@@ -1,7 +1,7 @@
 # T-045 · Correct, remove and restore a study added by mistake
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/t-045-correct-studies-17980403281720` (desde la nube) · Depende de: T-044 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/t-045-correct-studies-17980403281720` (desde la nube) · Depende de: T-044 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

@@ -1,22 +1,22 @@
 # Tablero
-> Reglas: **una tarea a la vez** (máx. 1 PR de tarea abierto) · la **cola** está en orden de ejecución y ya respeta las dependencias: se toma siempre **la primera** ·
-> si la primera no te corresponde (🧠 y sos el 🤖, o 👤), **no saltees** a la siguiente: avisá con el formato de "Traspasos" (`AGENTS.md` §1) y terminá ·
-> las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
-> cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
+> Reglas: **una tarea a la vez** (máx. 1 PR de tarea abierto) · la **cola** está en orden de ejecución y ya respeta las dependencias: se toma siempre **la primera**
+> si la primera no te corresponde (🧠 y sos el 🤖, o 👤), **no saltees** a la siguiente: avisá con el formato de "Traspasos" (`AGENTS.md` §1) y terminá
+> las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada
+> cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-085 (T-058 a T-084 están reservados)
+> Próximo ID libre: T-085 
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
 
 ## ✅ Listas (la cola)
 
-- T-063 · P1 · S · 🧠 frontera · Ordenar los documentos y recortar el backlog
+- (vacía: la iteración 7, de cierre, está completa)
 
 **Última etapa, después de cerrar y revisar dos veces todo lo anterior (no empezar antes):**
-- T-064 · P3 · M · 🧠 frontera + 👤 dueño · Video tráiler y video de demostración general para YouTube
+- T-064 · P3 · M · 🧠 frontera + 👤 dueño · Video tráiler y video de demostración para YouTube → [tarea](tasks/T-064-videos.md)
 
-_Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor guarden de verdad): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
+_Las iteraciones 1 a 7 están completas: "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
 ### Sin orden (no bloquean la cola)
 - T-011 · P0 · S · 👤 dueño · Protección de `main` en GitHub → [tarea](tasks/T-011-owner-branch-protection.md)
@@ -25,68 +25,43 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - (vacío)
 
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
-- Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
-- Resto de `npm audit` (Vite, Vitest y React Router: versiones mayores) · P1 · 🧠
-- Swagger UI no permite probar `addDocumentImages`: no declara `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
-- Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
-- Java 21 como target (`java.version`) · P1 · 🧠
-- Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
-- Tailwind 3 → 4 · P1 · 🧠
-- Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
-- Avisar al admin si falla el email de bienvenida · P1 · 🤖
-- `AuthorizationMatrixIT` detecta un endpoint sin regla, pero no uno sin fila en la matriz · P2 · 🧠
-- Dos pedidos simultáneos pueden reservar el mismo horario (falta un índice único en la base, junto con Flyway), y cancelar y atender a la vez puede pisar un cambio con el otro (falta `@Version`) · P1 · 🧠
-- «Nuevo turno»: si el doctor cambió sus días con la pantalla abierta, el 409 dice que el horario ya no está libre, aunque el motivo sea otro · P3 · 🤖
-- Formateadores: Prettier (front) y Spotless (back) en un PR de solo formato · P1 · 🧠
-- OWASP dependency-check en CI · P1 · 🧠
-- Errores con `ProblemDetail` y sin try/catch en controllers · P1 · 🧠
-- Test con servidor real del límite de subida (10 MB → 200, un byte más → 413); hoy se comprobó a mano · P3 · 🤖
-- La API acepta un número donde va una opción (`"type": 0` en `updateFile` se guarda como `LABORATORY`): evaluar rechazarlo en todos los enums · P3 · 🤖
-- «Estudios»: abrir «Corregir» o «Cargar estudio» con otro formulario a medio escribir descarta lo escrito sin avisar · P3 · 🤖
-- `StudyForm.jsx` rechaza un PDF válido si el navegador no informa su tipo (`file.type` vacío) · P3 · 🤖
-- Quien use la API directo con archivos mucho más grandes que el límite puede no ver el 413: evaluar `server.tomcat.max-swallow-size` · P3 · 🧠
-- Corregir un estudio reemplaza los datos anteriores sin dejar registro, y restaurarlo borra quién lo había quitado: evaluar un historial de cambios de la ficha · P2 · 🧠
-- Las entradas de la historia clínica no tienen fecha ni autor, y la base no garantiza su orden (falta `@OrderColumn` en `Patient.java`); los estudios tampoco guardan quién los cargó · P1 · 🧠
-- Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
-- Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
-- Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
-- Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P3 · 🤖
-- «Hoy» en las pantallas sale de la zona horaria del navegador y en la API, de `APP_TIME_ZONE`: desde otra zona se ofrecen horas que la API rechaza (`client/src/utils/dates.js`) · P3 · 🧠
-- Por la API, un paciente puede cancelar un turno pasado sin atender, que así desaparece de la agenda (las pantallas no lo ofrecen): decidir si se rechaza · P3 · 🧠
-- El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
-- Avisar al paciente por email cuando el doctor le reagenda o le agenda un turno: hoy solo lo ve al entrar · P2 · 🧠
-- Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
-- Recuperar contraseña (endpoint + email) · P2 · 🧠
-- Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
-- Separar `AuthContext` de `DoctorContext`; cliente HTTP único · P2 · 🧠
-- Inyección por constructor al tocar cada clase; `Clock` inyectado · P2 · 🤖
-- `UserAccessIT`: falta el caso permitido de `addDocumentImages` (dueño y admin, con un archivo vacío para no usar Cloudinary) · P2 · 🤖
-- Un archivo vacío en `addDocumentImages` guarda el texto «No hay imagen disponible» como si fuera la dirección de una imagen (`ImageHelper`) · P3 · 🤖
-- Falta una forma de reactivar a un usuario desactivado (hoy, solo en la base) · P2 · 🧠
-- El login de un usuario desactivado responde más rápido que el resto y deja deducir que la cuenta existe: controlar la baja después de la clave (`AppConfig.authenticationProvider`) · P2 · 🧠
-- Impedir que se desactive o se borre (`deleteUser`) al último admin · P2 · 🧠
-- Al borrar un usuario, las fotos de su documento quedan en Cloudinary · P2 · 🧠
-- `addDocumentImages` con 51 imágenes o más da 413: Tomcat limita a 50 las partes de un envío (desde T-035). Avisarlo con un mensaje claro o subir el límite · P3 · 🤖
-- `verify.sh` puede contar de más si un log guardado en los reportes contiene `<testcase ` (solo afecta el número que muestra) · P3 · 🤖
-- Validar que lo que se sube como imagen lo sea (`ImageHelper`) · P1 · 🧠
-- Rate limiting del login · P2 · 🧠
-- JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
-- Partir `Routers.jsx` (441 líneas, casi todas repiten `PrivateRoute` y el menú de cada rol) · P3 · 🤖
-- Si el navegador corta un pedido, el back lo registra como `ERROR Unexpected error`: tratar aparte `AsyncRequestNotUsableException` (`GlobalExceptionHandler`) · P3 · 🤖
-- Accesibilidad con axe en E2E · P3 · 🤖
-- Badges de cobertura · P3 · 🤖
-- Regla `no-console` en ESLint · P3 · 🤖
-- Migrar el front a TypeScript (y quitar `eslint-disable react/prop-types`) · P3 · 🧠
-- Licencia del proyecto · P3 · 👤 dueño
-- Automatizar el despliegue desde CI · P3 · 🧠
-- Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
-- Admin: editar y desactivar cuentas de pacientes y médicos; desactivar necesita antes cómo volver a activarlas, que falta en la API · P2 · 🧠
-- Al crear una cuenta, buscar el correo y el documento repetidos entre todos los usuarios y contestar 409 con el motivo: hoy un médico con el correo de un paciente recibe un 500, y el 400 de pacientes incluye el texto del error de SQL · P2 · 🧠
-- Accesibilidad: unir cada `FieldError` a su campo (`aria-describedby`, `aria-invalid`) y mover el foco al abrir y cerrar los formularios · P2 · 🧠
-- La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
+_Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalles chicos que salieron están en el [historial](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/blob/308edcba1f298e0b8fd05603c19da4b54978c88c/docs/BACKLOG.md)._
+
+**Lo que nota quien usa la app**
+- Al crear una cuenta con un correo o un documento repetido, contestar 409 con el motivo: hoy un médico con el correo de un paciente recibe un 500, y el 400 de pacientes incluye el texto del error de SQL · P2 · 🧠
+- El documento pide 8 números para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
+- Al volver de la revisión de una receta para corregirla, el formulario aparece vacío · P2 · 🤖
+- Recuperar la contraseña desde el ingreso (endpoint + email) · P2 · 🧠
+- Admin: editar, desactivar y reactivar cuentas (reactivar falta en la API), sin poder dejar la app sin admins · P2 · 🧠
+- Avisar al admin si falla el email de bienvenida, y al paciente cuando le agendan o reagendan un turno · P2 · 🧠
+- El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro · P2 · 🧠
+- «Pre-Consulta» no avisa si los tratamientos no se pudieron cargar · P3 · 🤖
+- «Estudios»: abrir otro formulario descarta lo escrito sin avisar, y un PDF se rechaza si el navegador no informa su tipo · P3 · 🤖
+- Los pedidos a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
+- Accesibilidad: unir cada error a su campo, mover el foco al abrir y cerrar formularios, y controlarla con axe en los E2E · P2 · 🧠
 - Dictado con el navegador (sin clave de Groq): probarlo en Chrome para Android, donde puede repetir palabras · P3 · 👤 dueño
 
+**Datos y seguridad**
+- Flyway con `ddl-auto=validate`; el esquema de partida es el de Hibernate 7 · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
+- Dos pedidos simultáneos pueden reservar el mismo horario (índice único, con Flyway), y cancelar y atender a la vez puede pisar un cambio (`@Version`) · P1 · 🧠
+- La historia clínica no guarda fecha ni autor de cada entrada ni asegura su orden; los estudios no guardan quién los cargó ni sus cambios · P1 · 🧠
+- Guardar una receta en un solo pedido: hoy son tres, y un reintento puede repetir un paso · P2 · 🧠
+- Imágenes del documento: comprobar que lo sean, rechazar las vacías y borrarlas de Cloudinary con el usuario · P1 · 🧠
+- Login: límite de intentos, y que una cuenta desactivada no se distinga por el tiempo de respuesta · P2 · 🧠
+- JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
+
+**Plataforma y código**
+- Vite 5 → 7/8 (con Vitest y MSW), React 19, React Router 7, ESLint 9: resuelve lo que queda de `npm audit` · P1 · 🧠
+- Java 21 como target · Tailwind 4 · valores por defecto de Jackson 3 (antes, que `AvailableHours` no redefina `toString()`) · P2 · 🧠
+- Errores con `ProblemDetail` y sin try/catch en los controllers · P1 · 🧠
+- Tests: editar y desactivar doctores; que `AuthorizationMatrixIT` detecte un endpoint sin fila en la matriz · P2 · 🧠
+- Separar `AuthContext` de `DoctorContext`, un solo cliente HTTP y partir `Routers.jsx` · P2 · 🧠
+- Paginación en los listados (`getAll*`) y revisión de N+1 · P2 · 🧠
+- Prettier y Spotless en un PR de solo formato · análisis de dependencias del back en CI · badges de cobertura · P3 · 🧠
+- Licencia del proyecto · P3 · 👤 dueño
+
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · PR_LINK
 - T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64)
 - T-080 · Dictar las notas de la consulta con Groq (opcional) · 2026-12-24 · [PR #63](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/63)
 - T-075 · Manual de usuario y ayuda en cada pantalla · 2026-12-24 · [PR #60](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/60)
@@ -96,4 +71,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
-- T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)

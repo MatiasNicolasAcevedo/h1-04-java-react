@@ -1,7 +1,7 @@
 # T-057 · Final review before publishing v0.1.0
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-uy4c5m` (asignada por la nube) · Depende de: T-056 · Spec/ADR: [ROADMAP](../ROADMAP.md)
+- Rama: `claude/project-thread-uy4c5m` (asignada por la nube) · Depende de: T-056 · Spec/ADR: [ROADMAP](../../ROADMAP.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

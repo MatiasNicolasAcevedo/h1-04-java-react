@@ -75,7 +75,7 @@ Las demás variables están explicadas en [SETUP](SETUP.md#variables-de-entorno)
 
   ```bash
   docker exec justina runuser -u postgres -- psql -h localhost -p 5432 -U justina postgres -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
-  docker exec -i justina runuser -u postgres -- psql -q -h localhost -p 5432 -U justina postgres < respaldo.sql
+  docker exec -i justina runuser -u postgres -- psql -q -v ON_ERROR_STOP=1 --single-transaction -h localhost -p 5432 -U justina postgres < respaldo.sql
   docker restart justina
   ```
 
@@ -84,10 +84,10 @@ Las demás variables están explicadas en [SETUP](SETUP.md#variables-de-entorno)
   ```bash
   docker compose -f deploy/docker-compose.yml stop server
   docker compose -f deploy/docker-compose.yml exec -T db psql -U justina justina -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
-  docker compose -f deploy/docker-compose.yml exec -T db psql -q -U justina justina < respaldo.sql
+  docker compose -f deploy/docker-compose.yml exec -T db psql -q -v ON_ERROR_STOP=1 --single-transaction -U justina justina < respaldo.sql
   docker compose -f deploy/docker-compose.yml up -d
   ```
-- Cambiar `SEED_DEFAULT_PASSWORD` o `DB_PASSWORD` después del primer arranque no cambia las contraseñas que ya existen.
+- Cambiar `SEED_DEFAULT_PASSWORD` o `DB_PASSWORD` después del primer arranque no cambia las contraseñas que ya existen. Con varios contenedores, el back se queda sin acceso a la base si cambiás `DB_PASSWORD`: dejá la original.
 - Si la página responde «502» después de reiniciar solo el back, reiniciá también `web`.
 - La estructura de la base se actualiza sola al arrancar (`DB_DDL_AUTO=update`): agrega tablas y columnas, pero no cambia ni borra las que hay. Hacé un respaldo antes de actualizar.
 

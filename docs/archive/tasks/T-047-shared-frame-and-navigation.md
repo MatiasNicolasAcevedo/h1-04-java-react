@@ -1,7 +1,7 @@
 # T-047 · One frame and navigation for patients and doctors
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: — · Spec/ADR: [guía de diseño](../DESIGN.md)
+- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: — · Spec/ADR: [guía de diseño](../../DESIGN.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

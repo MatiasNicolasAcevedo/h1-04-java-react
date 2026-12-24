@@ -1,7 +1,7 @@
 # T-054 · Hide what the appointments with other doctors are about
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/t-054-patient-appointments-privacy` · Depende de: T-009, T-046 · Spec/ADR: [docs/specs/authorization.md](../specs/authorization.md) (nota 3)
+- Rama: `claude/t-054-patient-appointments-privacy` · Depende de: T-009, T-046 · Spec/ADR: [docs/specs/authorization.md](../../specs/authorization.md) (nota 3)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

@@ -1,7 +1,7 @@
 # T-058 · The patient reads their medical history
 - Estado: Hecha · Prioridad: P2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-052 · Spec/ADR: [guía de diseño](../DESIGN.md), [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-4kq9ot` (asignada por la nube) · Depende de: T-052 · Spec/ADR: [guía de diseño](../../DESIGN.md), [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

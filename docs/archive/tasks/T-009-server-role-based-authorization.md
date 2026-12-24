@@ -1,7 +1,7 @@
 # T-009 · Enforce role-based authorization on all endpoints
 - Estado: Hecha · Prioridad: P0 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
-- Rama: `fix/T-009-role-based-authorization` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-008, T-015, T-024 (que resuelve las filas de `users`) · Spec/ADR: [docs/specs/authorization.md](../specs/authorization.md)
+- Rama: `fix/T-009-role-based-authorization` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-008, T-015, T-024 (que resuelve las filas de `users`) · Spec/ADR: [docs/specs/authorization.md](../../specs/authorization.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva, o sub-agente si el dueño lo pide) + 👤 dueño
 
 ## Por qué
@@ -10,7 +10,7 @@
 ## Objetivo
 Cada endpoint aplica la matriz de permisos confirmada por el dueño, cubierta por tests.
 
-## Matriz propuesta (aprobada el 2026-12-22; la versión final está en [docs/specs/authorization.md](../specs/authorization.md))
+## Matriz propuesta (aprobada el 2026-12-22; la versión final está en [docs/specs/authorization.md](../../specs/authorization.md))
 | Recurso | ADMIN | DOCTOR | PATIENT |
 |---|---|---|---|
 | users (listar, editar otros, borrar) | ✅ | ❌ | ❌ |

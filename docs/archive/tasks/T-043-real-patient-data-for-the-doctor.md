@@ -1,7 +1,7 @@
 # T-043 · Show the doctor the real data of the patient
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/project-thread-xulgcv` (asignada por la nube) · Depende de: T-041 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/project-thread-xulgcv` (asignada por la nube) · Depende de: T-041 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

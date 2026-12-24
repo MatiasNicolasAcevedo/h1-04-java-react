@@ -1,7 +1,7 @@
 # T-041 · Save the prescription written by the doctor
 - Estado: Hecha · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `claude/t-041-save-prescription-179803252219607` (la asignada por la nube ya se usó en T-040) · Depende de: T-036, T-040 · Spec/ADR: [permisos](../specs/authorization.md)
+- Rama: `claude/t-041-save-prescription-179803252219607` (la asignada por la nube ya se usó en T-040) · Depende de: T-036, T-040 · Spec/ADR: [permisos](../../specs/authorization.md)
 - Revisa: 🧠 sub-agente
 
 ## Por qué

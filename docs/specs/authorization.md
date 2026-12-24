@@ -1,6 +1,6 @@
 # Permisos por rol
 
-Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../tasks/T-009-server-role-based-authorization.md). La prueba `server/src/test/java/io/justina/server/auth/AuthorizationMatrixIT.java`, endpoint por endpoint y rol por rol.
+Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../archive/tasks/T-009-server-role-based-authorization.md). La prueba `server/src/test/java/io/justina/server/auth/AuthorizationMatrixIT.java`, endpoint por endpoint y rol por rol.
 
 ## Matriz
 "Propio" = el recurso es de quien hace el pedido.

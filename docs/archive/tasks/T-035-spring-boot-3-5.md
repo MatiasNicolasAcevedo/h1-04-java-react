@@ -1,7 +1,7 @@
 # T-035 · Upgrade Spring Boot 3.3 to 3.5
 - Estado: Hecha (2026-12-23) · Prioridad: P1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P1 Actualizar
-- Rama: `build/T-035-spring-boot-3-5` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-033, T-034 y que el dueño acepte el [ADR 0003](../adr/0003-upgrade-path-spring-boot.md) (decisión 8 de STATUS) · Spec/ADR: ADR 0003
+- Rama: `build/T-035-spring-boot-3-5` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-033, T-034 y que el dueño acepte el [ADR 0003](../../adr/0003-upgrade-path-spring-boot.md) (decisión 8 de STATUS) · Spec/ADR: ADR 0003
 - Revisa: 🧠 modelo de frontera (seguridad y dependencias) + 👤 dueño
 
 ## Por qué
