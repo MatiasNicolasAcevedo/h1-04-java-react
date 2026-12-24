@@ -29,4 +29,4 @@ El dueño pidió una landing atractiva para el portfolio y optimizada para celul
 - Las fechas de las pantallas son las del día en que se sacaron.
 
 ## Resultado
-- PR: [#NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN)
+- PR: [#61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)

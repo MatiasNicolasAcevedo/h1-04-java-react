@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 12 | «Historia clínica» del paciente | Hoy dice «Próximamente». Decidir si ve las notas que el doctor escribe en la consulta | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-24 · 🧠 Claude Code · implementó T-070 · landing y página de instalación nuevas para celular, tablet y computadora; salen los testimonios inventados, las descargas que no existían, el newsletter y el chatbot · PR #NN
+- 2026-12-24 · 🧠 Claude Code · implementó T-070 · landing y página de instalación nuevas para celular, tablet y computadora; salen los testimonios inventados, las descargas que no existían, el newsletter y el chatbot · PR #61
 - 2026-12-24 · 🧠 Claude Code · implementó T-060 · salen de la app las pantallas con datos inventados y los accesos «Próximamente»; «Pre-Consulta» muestra el motivo real del turno · PR #59
 - 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57
 - 2026-12-23 · 🧠 Claude Code · implementó T-056 · el botón para entrar se ve, la página no encontrada dice cómo seguir y los íconos ya no dependen de internet · PR #56
