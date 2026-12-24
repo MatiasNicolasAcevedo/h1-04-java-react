@@ -1,4 +1,4 @@
-# Local development image (docker compose --profile app). To publish the client, see docs/SETUP.md.
+# Local development image (docker compose --profile app). To deploy the app, see docs/DEPLOY.md.
 FROM node:22-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./

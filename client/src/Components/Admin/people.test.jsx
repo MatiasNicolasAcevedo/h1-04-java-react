@@ -66,9 +66,9 @@ describe('patients of the admin', () => {
     ])
   })
 
-  it('finds them by name without accents, or by document', async () => {
+  it('finds them by name without accents, by document or by email', async () => {
     const user = renderAsAdmin(<Patients />)
-    const search = await screen.findByLabelText('Buscar paciente por nombre o documento')
+    const search = await screen.findByLabelText('Buscar paciente por nombre, documento o correo')
 
     await user.type(search, 'gomez')
     expect(cards()).toEqual([expect.stringContaining('Ana Gómez')])
@@ -76,6 +76,10 @@ describe('patients of the admin', () => {
     await user.clear(search)
     await user.type(search, '1111')
     expect(cards()).toEqual([expect.stringContaining('Juan Pérez')])
+
+    await user.clear(search)
+    await user.type(search, 'ana@')
+    expect(cards()).toEqual([expect.stringContaining('Ana Gómez')])
 
     await user.type(search, '9')
     expect(screen.getByText('No encontramos a nadie con esos datos.')).toBeInTheDocument()
