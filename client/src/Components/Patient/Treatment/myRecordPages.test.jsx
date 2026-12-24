@@ -7,8 +7,6 @@ import MyHistory from './MyHistory'
 import MyMedication from './MyMedication'
 import MyStudies from './MyStudies'
 import MyTreatments from './MyTreatments'
-import Nutrition from './Nutrition'
-import PhysicalActivity from './PhysicalActivity'
 
 const prescription = (id, medicationName, active = true) => ({
   id, active, medication: { medicationName }, doseSize: '50 mg', doseFrequency: 'Una vez al día',
@@ -110,14 +108,5 @@ describe('record of the patient, seen by themselves', () => {
 
     expect(await screen.findByText(message)).toBeInTheDocument()
     expect(screen.queryByRole('article')).not.toBeInTheDocument()
-  })
-
-  it.each([
-    ['exercise', <PhysicalActivity key='page' />],
-    ['nutrition', <Nutrition key='page' />],
-  ])('the plan of %s says that it is an example', (_name, page) => {
-    renderPage(page)
-
-    expect(screen.getByText(/Es un ejemplo.*no una indicación médica/)).toBeInTheDocument()
   })
 })

@@ -17,8 +17,6 @@ import MyHistory from "../Components/Patient/Treatment/MyHistory";
 import MyMedication from "../Components/Patient/Treatment/MyMedication";
 import MyStudies from "../Components/Patient/Treatment/MyStudies";
 import MyTreatments from "../Components/Patient/Treatment/MyTreatments";
-import Nutrition from "../Components/Patient/Treatment/Nutrition";
-import PhysicalActivity from "../Components/Patient/Treatment/PhysicalActivity";
 import NewTurn from "../Components/Patient/Turn/NewTurn/NewTurn.jsx";
 import TurnCalendar from "../Components/Patient/Turn/TurnCalendar/TurnCalendar.jsx";
 import ProfileConfiguration from "../Components/Patient/ProfileConfiguration/ProfileConfiguration.jsx";
@@ -37,10 +35,6 @@ import PrivateRoute from "./PrivateRoute.jsx";
 import DoctorConfiguration from "../Components/Doctor/DoctorConfiguration/DoctorConfiguration.jsx";
 import PatientList from "../Components/Doctor/PatientList/PatientList.jsx";
 import Download from "../Components/Download/Download.jsx";
-import TransplantHome from "../Components/Doctor/Transplant/TransplantHome.jsx";
-import TransplantProfile from "../Components/Doctor/Transplant/TransplantProfile.jsx";
-import TransplantMedicalData from "../Components/Doctor/Transplant/TransplantMedicalData.jsx";
-import TransplantSearch from "../Components/Doctor/Transplant/TransplantSearch.jsx";
 import RecipeRegister from "../Components/Doctor/Recipe/RecipeRegister.jsx";
 
 const Router = () => {
@@ -212,28 +206,6 @@ const Router = () => {
         />
         <Route
           exact
-          path='/treatment-physical-activity'
-          element={
-            <PrivateRoute role='PATIENT'>
-              <PatientLayout>
-                <PhysicalActivity />
-              </PatientLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/treatment-nutrition'
-          element={
-            <PrivateRoute role='PATIENT'>
-              <PatientLayout>
-                <Nutrition />
-              </PatientLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
           path='/profile-configuration'
           element={
             <PrivateRoute role='PATIENT'>
@@ -263,50 +235,6 @@ const Router = () => {
             <PrivateRoute role='DOCTOR'>
               <DoctorLayout>
                 <DoctorConfiguration />
-              </DoctorLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/transplantHome'
-          element={
-            <PrivateRoute role='DOCTOR'>
-              <DoctorLayout>
-                <TransplantHome />
-              </DoctorLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/transplantProfile/:id'
-          element={
-            <PrivateRoute role='DOCTOR'>
-              <DoctorLayout>
-                <TransplantProfile />
-              </DoctorLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/transplantMedicalData/:id'
-          element={
-            <PrivateRoute role='DOCTOR'>
-              <DoctorLayout>
-                <TransplantMedicalData />
-              </DoctorLayout>
-            </PrivateRoute>
-          }
-        />
-        <Route
-          exact
-          path='/transplantSearch/:id'
-          element={
-            <PrivateRoute role='DOCTOR'>
-              <DoctorLayout>
-                <TransplantSearch />
               </DoctorLayout>
             </PrivateRoute>
           }

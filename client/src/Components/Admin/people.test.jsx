@@ -220,6 +220,6 @@ describe('other pages of the admin', () => {
 
     expect(screen.getAllByRole('link')).toHaveLength(3)
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
-    expect(screen.getByText(/por correo desde la app: próximamente/)).toBeInTheDocument()
+    expect(screen.queryByText(/próximamente/i)).not.toBeInTheDocument()
   })
 })

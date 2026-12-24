@@ -34,4 +34,5 @@ CardPatient.propTypes = {
   name: PropTypes.string,
   date: PropTypes.string,
   description: PropTypes.string,
+  reason: PropTypes.string,
 };
