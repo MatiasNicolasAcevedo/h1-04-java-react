@@ -44,10 +44,12 @@ public class Financier {
 
     @Builder.Default
     @OneToMany(mappedBy = "financier", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
     private List<Doctor> doctors = new ArrayList<>();
 
     @Builder.Default
     @OneToMany(mappedBy = "financier", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
     private List<Patient> patients = new ArrayList<>();
 
 }

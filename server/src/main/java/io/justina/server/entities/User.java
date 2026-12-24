@@ -62,6 +62,7 @@ public class User implements UserDetails {
     private Institution institution;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
     private Doctor doctor;
 
     //UserDetails

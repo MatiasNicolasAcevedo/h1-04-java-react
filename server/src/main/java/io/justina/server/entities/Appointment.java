@@ -54,11 +54,13 @@ public class Appointment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "doctor_id", referencedColumnName = "id", nullable = false)
     @JsonBackReference
+    @ToString.Exclude
     private Doctor doctor;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", referencedColumnName = "id", nullable = false)
     @JsonBackReference
+    @ToString.Exclude
     private Patient patient;
 
 }

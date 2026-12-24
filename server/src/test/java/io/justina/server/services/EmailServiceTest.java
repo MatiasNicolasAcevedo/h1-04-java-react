@@ -6,6 +6,10 @@ import jakarta.mail.Session;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.mail.MailSendException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -13,10 +17,12 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(OutputCaptureExtension.class)
 class EmailServiceTest {
 
     private final JavaMailSender sender = mock(JavaMailSender.class);
@@ -37,6 +43,18 @@ class EmailServiceTest {
         assertThat(received.getSubject()).isEqualTo("Contraseña de Núñez");
         assertThat(html.getContentType()).containsIgnoringCase("charset=UTF-8");
         assertThat(html.getContent()).isEqualTo("<p>Tu contraseña está lista, Núñez</p>");
+    }
+
+    @Test
+    void sendHtmlEmail_whenItFails_logsItWithoutTheAddress(CapturedOutput output) throws Exception {
+        ReflectionTestUtils.setField(emailService, "javaMailSender", sender);
+        MimeMessage message = new MimeMessage((Session) null);
+        when(sender.createMimeMessage()).thenReturn(message);
+        doThrow(new MailSendException("Rejected: ana@example.com")).when(sender).send(message);
+
+        emailService.sendHtmlEmail("ana@example.com", "Bienvenido", "<p>Hola</p>");
+
+        assertThat(output).contains("MailSendException").doesNotContain("ana@example.com");
     }
 
     /** Written and read again, as it travels. */

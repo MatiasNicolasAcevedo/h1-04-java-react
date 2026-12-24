@@ -66,14 +66,12 @@ erDiagram
   TREATMENT ||--o{ MEDICAL_PRESCRIPTION : incluye
   MEDICAL_PRESCRIPTION }o--|| MEDICATION : receta
   MEDICATION }o--o| LABORATORY : fabrica
-  CROSS_TRANSPLANT ||--|| USER : sobre
 ```
 
 - Roles seed: `ADMIN`, `DOCTOR`, `PATIENT` (usados por el front) y `LABORATORY`, `FINANCIER`, `PHARMACY`, `PARENT_GUARDIAN`, `HEALTH_CENTER` (sin pantallas) (`data/DataLoaderRole.java`).
 - Doctor: especialidades, días y horarios disponibles como `@ElementCollection` de enums (`enumerations/`).
 - Turno: fecha, hora (`AvailableHours`) y estado (`AppointmentStatus`: pendiente, atendido o cancelado). Solo uno cancelado libera su horario. Se pide desde la próxima hora hasta un año adelante, según el reloj de `APP_TIME_ZONE` (`config/ClockConfig.java`).
 - Paciente: historia clínica y patologías como colecciones de texto; sus estudios (`PatientFile`) guardan el archivo en la base.
-- `CrossTransplant`: entidad sin endpoints todavía.
 - Diagrama ER original del equipo: [PDF en Drive](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing).
 
 ## Endpoints principales (79 operaciones; lista completa en Swagger)
