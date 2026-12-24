@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-086_
+_Actualizado: 2026-12-24 · por: 🧠 modelo de frontera (Claude Code) · sesión: T-064_
 
 ## En una línea
 MVP de hackatón (fork personal del repo del equipo) que compila y corre en local con PostgreSQL. Tiene permisos por rol, tests en back, front y punta a punta, y CI en cada PR. Los flujos médicos tienen tests en el back, que corre en Spring Boot 4.2.
@@ -8,8 +8,9 @@ MVP de hackatón (fork personal del repo del equipo) que compila y corre en loca
 - **La app está terminada como producto local:** los 3 roles trabajan con datos reales, en celular y en computadora. No quedan pantallas de muestra. Es un buen punto para pausar.
 - **No hay nada desplegado** (confirmado por el dueño el 2026-12-22). Para publicar, en un solo Docker o en varios: [DEPLOY](DEPLOY.md).
 - La versión la publica el dueño (decisión 11).
-- **Próximo paso:** T-064 · Video tráiler y video de demostración · **ejecuta: 🧠 modelo de frontera, con el 👤 dueño**, cuando el dueño dé por buena la versión final
-- **Qué hacer:** abrí una sesión nueva de Claude Code y escribí: «Empecemos los videos de T-064»
+- El tráiler y la demo para YouTube están hechos: [`videos/`](../videos/README.md).
+- **Próximo paso:** T-064 · Publicar los dos videos · **ejecuta: 👤 dueño**
+- **Qué hacer:** subí los videos a YouTube con los textos de [`videos/youtube/textos.md`](../videos/youtube/textos.md); después abrí una sesión nueva de Claude Code y escribí: «Estos son los enlaces de T-064: …»
 
 ## Salud
 | Check | Estado | Nota |
@@ -39,8 +40,8 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar la versión | Una sola, `v0.1.0`, sobre el último commit de `main` cuando esté todo revisado. No publicar la preparada sobre el PR #57: le falta la iteración 7 | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
+- 2026-12-24 · 🧠 Claude Code · implementó T-064 · tráiler de 0:42 y demo de 3:15, con guiones, miniaturas y textos para YouTube; se vuelven a generar con los programas de `videos/` · PR #68
 - 2026-12-24 · 🧠 Claude Code · implementó T-086 · en la agenda semanal, los días se pueden elegir por voz con el texto que muestran y los títulos siguen un orden; la pantalla se ve igual · PR #67
 - 2026-12-24 · 🧠 Claude Code · implementó T-085 · segundo chequeo desde un clon nuevo; el email de bienvenida ya no promete funciones que no existen · PR #66
 - 2026-12-24 · 🧠 Claude Code · implementó T-063 · las tareas hechas pasan al archivo y el backlog queda en lo que vale la pena retomar · PR #65
 - 2026-12-24 · 🧠 Claude Code · implementó T-062 · salen dependencias, clases y una tabla sin uso del back, y los errores de correo se registran sin datos personales · PR #64
-- 2026-12-24 · 🧠 Claude Code · implementó T-080 · el doctor dicta las notas con Groq si hay una clave, o con el navegador si no; antes el dictado se cortaba en la primera frase y no avisaba adónde iba el audio. Falta probarlo con una clave y una voz reales · PR #63

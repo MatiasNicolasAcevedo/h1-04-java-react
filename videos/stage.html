@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Justina.io</title>
+<style>
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('../client/node_modules/@fontsource-variable/josefin-sans/files/josefin-sans-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 700;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FCEADE; }
+  body { font-family: Inter, system-ui, 'Segoe UI', sans-serif; color: #1F2937; }
+  .scene { position: absolute; inset: 0; background: #FCEADE; overflow: hidden; }
+  .violet { --role: #6F4FA3; --dark: #573C85; --tint: #EADFF7; }
+  .coral { --role: #B3283F; --dark: #8F1D31; --tint: #FBD3D9; }
+  .teal { --role: #0B6668; --dark: #084E50; --tint: #C9ECEA; }
+  .blob { position: absolute; border-radius: 50%; background: var(--tint); }
+  h1, h2, .display { font-family: 'Josefin Sans', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1; white-space: pre-line; }
+
+  .laptop { position: absolute; }
+  .laptop .screen { position: absolute; inset: 0; border: 14px solid #1A1A1A; border-bottom-width: 14px; border-radius: 26px; background: #1A1A1A; overflow: hidden; box-shadow: 0 24px 50px rgba(87, 48, 28, .22); }
+  .phone .screen { position: absolute; inset: 0; border: 13px solid #1A1A1A; border-radius: 58px; background: #1A1A1A; overflow: hidden; box-shadow: 0 28px 56px rgba(87, 48, 28, .28); }
+  .phone { position: absolute; }
+  .view { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; background: #F0F8FF; }
+  .phone .view { border-radius: 46px; }
+  .camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .camera img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .cursor, .ring { position: absolute; left: 0; top: 0; }
+  .ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid #EA526F; }
+  .touch { width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(234, 82, 111, .38); border: 3px solid #EA526F; }
+  .base { position: absolute; left: -4%; right: -4%; height: 20px; border-radius: 0 0 20px 20px; background: #C9C5C2; }
+
+  .label { display: inline-block; padding: 12px 24px; border-radius: 10px; background: var(--role); color: #fff; font-size: 28px; font-weight: 600; }
+  .caption { font-size: 40px; line-height: 1.3; font-weight: 600; color: #1F2937; white-space: pre-line; }
+  .note { position: absolute; padding: 10px 18px; border-radius: 10px; background: #1F2937; color: #fff; font-size: 24px; font-weight: 500; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+</style>
+</head>
+<body>
+<script type="module">
+const ASSETS = '../client/src/Assets/'
+const clamp = (value) => Math.max(0, Math.min(1, value))
+const ease = (value) => 1 - (1 - clamp(value)) ** 3
+const between = (a, b, value) => a + (b - a) * value
+const inOut = (value) => (1 - Math.cos(Math.PI * clamp(value))) / 2
+const element = (parent, className = '', tag = 'div') => {
+  const node = Object.assign(document.createElement(tag), { className })
+  parent.append(node)
+  return node
+}
+const text = (parent, className, content, tag) => Object.assign(element(parent, className, tag), { textContent: content })
+const picture = (parent, src, style) => {
+  const image = element(parent, '', 'img')
+  image.src = src
+  Object.assign(image.style, style)
+  return image
+}
+const rise = (node, value, distance = 40) => {
+  node.style.opacity = ease(value)
+  node.style.transform = `translateY(${(1 - ease(value)) * distance}px)`
+}
+
+let timeline
+const loaded = new Map()
+const load = async (file) => {
+  if (!loaded.has(file)) {
+    const image = new Image()
+    image.src = `build/capture/${file}`
+    loaded.set(file, image.decode().then(() => image))
+    if (loaded.size > 40) loaded.delete(loaded.keys().next().value)
+  }
+  return loaded.get(file)
+}
+
+// A laptop or a phone with a screen inside
+const device = (parent, kind, { left, top, width }) => {
+  const { width: w, height: h } = timeline.viewports[kind]
+  const border = kind === 'phone' ? 13 : 14
+  const scale = (width - border * 2) / w
+  const body = element(parent, kind)
+  Object.assign(body.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${h * scale + border * 2}px` })
+  if (kind === 'laptop') element(body, 'base').style.top = `${h * scale + border * 2 - 6}px`
+  const view = element(element(body, 'screen'), 'view')
+  const camera = element(view, 'camera')
+  camera.style.width = `${w}px`
+  camera.style.height = `${h}px`
+  return { body, camera, scale, w, h, kind }
+}
+
+// Plays the events of a recording inside a device. It returns what changes in the picture, to know if two frames are equal
+const player = (machine, scene, previous) => {
+  const holder = element(machine.camera)
+  Object.assign(holder.style, { position: 'absolute', inset: 0 })
+  const ring = element(machine.camera, 'ring')
+  const cursor = element(machine.camera, machine.kind === 'phone' ? 'cursor touch' : 'cursor')
+  if (machine.kind !== 'phone') {
+    cursor.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" style="display:block;margin:-3px 0 0 -5px"><path d="M4 2l15 11-6.5 1.2 3.8 7.2-2.6 1.4-3.8-7.3L4 20z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  }
+  const moves = scene.events.filter(({ type }) => type === 'move')
+  const taps = scene.events.filter(({ type }) => type === 'tap')
+  const shots = scene.events.filter(({ type }) => type === 'shot')
+  const start = previous ?? { x: machine.w * 0.62, y: machine.h * 0.72, zoom: { scale: 1, x: 0, y: 0 } }
+  const zoom = { scale: 1, x: machine.w / 2, y: machine.h / 2, ...scene.zoom }
+  let shown
+  return async (t) => {
+    const { image } = shots.findLast((shot) => shot.start <= t + 1e-6) ?? shots[0]
+    if (image !== shown) {
+      holder.replaceChildren((await load(image)).cloneNode())
+      await holder.firstChild.decode()
+      shown = image
+    }
+    const last = moves.findLastIndex((move) => move.start <= t)
+    const from = last > 0 ? moves[last - 1] : start
+    const to = moves[last] ?? start
+    const progress = last < 0 ? 1 : inOut((t - to.start) / (to.end - to.start))
+    const x = between(from.x, to.x, progress)
+    const y = between(from.y, to.y, progress)
+    cursor.style.transform = `translate(${x}px, ${y}px)`
+    // On a phone there is a finger only when it touches
+    const near = moves.some((move) => t >= move.start && t <= move.end + 0.55)
+    if (machine.kind === 'phone') cursor.style.opacity = near ? 1 : 0
+    const tap = taps.findLast((one) => one.start <= t)
+    const wave = tap ? clamp((t - tap.start) / 0.45) : 1
+    ring.style.opacity = 1 - wave
+    ring.style.transform = `translate(${x}px, ${y}px) scale(${0.4 + wave * 1.2})`
+
+    const closer = inOut(t / 0.9)
+    const factor = between(start.zoom.scale, zoom.scale, closer)
+    const limit = (center, size) => Math.min(0, Math.max(size - size * factor, size / 2 - center * factor))
+    const goal = [limit(zoom.x, machine.w), limit(zoom.y, machine.h)]
+    const before = start.zoom.offset ?? [0, 0]
+    const offset = goal.map((value, axis) => between(before[axis], value, closer))
+    machine.camera.style.transform = `scale(${machine.scale}) translate(${offset[0]}px, ${offset[1]}px) scale(${factor})`
+    return [shown, x.toFixed(1), y.toFixed(1), near, wave.toFixed(2), factor.toFixed(4), offset.map((value) => value.toFixed(1))]
+  }
+}
+const lastPlace = (scene) => {
+  const move = scene.events.findLast(({ type }) => type === 'move')
+  const { laptop } = timeline.viewports
+  const zoom = { scale: 1, x: laptop.width / 2, y: laptop.height / 2, ...scene.zoom }
+  const limit = (center, size) => Math.min(0, Math.max(size - size * zoom.scale, size / 2 - center * zoom.scale))
+  return move && { x: move.x, y: move.y, zoom: { scale: zoom.scale, offset: [limit(zoom.x, laptop.width), limit(zoom.y, laptop.height)] } }
+}
+
+const captionOf = (scene, t) => {
+  const now = scene.start + t
+  const index = scene.captions.findIndex((one, i) => now >= one.start - 0.05 && now < (scene.captions[i + 1]?.start ?? one.end + 0.5) - 0.05)
+  return scene.captions[index]?.lines.join('\n') ?? ''
+}
+
+const blobs = (root, places) => {
+  for (const [left, top, size] of places) Object.assign(element(root, 'blob').style, { left: `${left}px`, top: `${top}px`, width: `${size}px`, height: `${size}px` })
+}
+
+const layouts = {
+  logo(root, scene) {
+    const box = element(root, 'center')
+    const heart = picture(box, `${ASSETS}Landing/heart.webp`, { width: '560px' })
+    const title = text(box, 'display', 'Justina.io', 'h1')
+    Object.assign(title.style, { fontSize: '170px', marginTop: '34px' })
+    const subtitle = text(box, '', scene.subtitle)
+    Object.assign(subtitle.style, { fontSize: '46px', fontWeight: 500, marginTop: '18px', color: '#4B5563' })
+    return (t) => {
+      const pop = ease(t / 0.9)
+      // It beats twice, like a heart
+      const beat = [1.1, 1.38].reduce((sum, at) => sum + Math.exp(-(((t - at) / 0.08) ** 2)), 0)
+      heart.style.transform = `scale(${0.6 + 0.4 * pop + 0.045 * beat})`
+      heart.style.opacity = pop
+      rise(title, (t - 0.35) / 0.7)
+      rise(subtitle, (t - 0.7) / 0.7)
+      return [t < 1.8 ? t : 0]
+    }
+  },
+  words(root, scene) {
+    root.style.background = 'var(--role)'
+    const box = element(root, 'center')
+    const lines = scene.words.map((word, index) => {
+      const line = text(box, 'display', word)
+      const accent = Math.floor(index / 2) === scene.accent
+      Object.assign(line.style, { fontSize: '156px', color: accent ? '#FCEADE' : '#fff', lineHeight: 1.05, marginTop: index === 2 ? '46px' : 0 })
+      return line
+    })
+    const { start, duration } = scene.voice
+    const local = start - scene.start
+    return (t) => {
+      lines.forEach((line, index) => rise(line, (t - local * 0.4 - (index * duration) / lines.length) / 0.5, 60))
+      return [t]
+    }
+  },
+  chapter(root, scene) {
+    root.style.background = 'var(--role)'
+    Object.assign(element(root, 'blob').style, { width: '1100px', height: '1100px', right: '-330px', top: '-10px', background: 'var(--dark)' })
+    const heart = picture(root, `${ASSETS}Landing/heart.webp`, { position: 'absolute', width: '560px', right: '80px', top: '330px' })
+    const box = element(root)
+    Object.assign(box.style, { position: 'absolute', left: '150px', top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', color: '#fff' })
+    const title = text(box, '', scene.title, 'h1')
+    title.style.fontSize = '150px'
+    const subtitle = text(box, '', scene.subtitle)
+    Object.assign(subtitle.style, { fontSize: '46px', fontWeight: 500, marginTop: '26px', maxWidth: '900px', lineHeight: 1.3 })
+    return (t) => {
+      heart.style.transform = `translateX(${(1 - ease(t / 0.8)) * 160}px)`
+      heart.style.opacity = ease(t / 0.8)
+      rise(title, t / 0.6)
+      rise(subtitle, (t - 0.2) / 0.6)
+      return [Math.min(t, 1)]
+    }
+  },
+  laptop(root, scene, previous) {
+    blobs(root, [[-260, 560, 760], [1500, -300, 720]])
+    const machine = device(root, 'laptop', { left: 208, top: 30, width: 1504 })
+    const play = player(machine, scene, previous && lastPlace(previous))
+    const label = text(root, 'label', scene.label)
+    Object.assign(label.style, { position: 'absolute', left: '40px', bottom: '44px' })
+    const caption = element(root, 'caption')
+    Object.assign(caption.style, { position: 'absolute', left: '410px', width: '1100px', top: '928px', height: '120px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' })
+    const note = scene.note && text(root, 'note', scene.note)
+    if (note) Object.assign(note.style, { right: '40px', bottom: '48px' })
+    return async (t) => {
+      caption.textContent = captionOf(scene, t)
+      return [caption.textContent, await play(t)]
+    }
+  },
+  phone(root, scene, previous) {
+    blobs(root, [[1010, 40, 1000]])
+    const machine = device(root, 'phone', { left: 1270, top: 36, width: 502 })
+    const play = player(machine, scene, previous && { ...lastPlace(previous), zoom: { scale: 1 } })
+    const box = element(root)
+    Object.assign(box.style, { position: 'absolute', left: '130px', top: '250px', width: '1000px' })
+    const label = text(box, 'label', scene.label)
+    const title = text(box, '', scene.title, 'h2')
+    Object.assign(title.style, { fontSize: '124px', marginTop: '40px', color: 'var(--role)' })
+    const caption = element(root, 'caption')
+    Object.assign(caption.style, { position: 'absolute', left: '130px', top: '760px', width: '1000px', fontSize: '44px' })
+    return async (t) => {
+      if (!previous) rise(label, (t - 0.1) / 0.5)
+      rise(title, (t - 0.1) / 0.6)
+      if (timeline.captions) caption.textContent = captionOf(scene, t)
+      return [Math.min(t, 0.8), caption.textContent, await play(t)]
+    }
+  },
+  split(root, scene, previous) {
+    blobs(root, [[980, -60, 1200]])
+    const machine = device(root, 'laptop', { left: 700, top: 215, width: 1160 })
+    const play = player(machine, scene, previous && lastPlace(previous))
+    const box = element(root)
+    Object.assign(box.style, { position: 'absolute', left: '90px', top: '290px', width: '620px' })
+    const label = text(box, 'label', scene.label)
+    const title = text(box, '', scene.title, 'h2')
+    Object.assign(title.style, { fontSize: '92px', marginTop: '36px', color: 'var(--role)' })
+    const note = scene.note && text(root, 'note', scene.note)
+    if (note) Object.assign(note.style, { left: '1160px', top: '960px' })
+    return async (t) => {
+      if (!previous) rise(label, (t - 0.1) / 0.5)
+      rise(title, (t - 0.1) / 0.6)
+      return [Math.min(t, 0.8), await play(t)]
+    }
+  },
+  devices(root, scene) {
+    blobs(root, [[-200, -240, 820], [1240, 380, 900]])
+    const pairs = scene.pairs.map(([laptop, phone]) => {
+      const group = element(root)
+      Object.assign(group.style, { position: 'absolute', inset: 0 })
+      const wide = device(group, 'laptop', { left: 170, top: 90, width: 1230 })
+      const tall = device(group, 'phone', { left: 1330, top: 120, width: 380 })
+      for (const [machine, name] of [[wide, laptop], [tall, phone]]) {
+        machine.camera.style.transform = `scale(${machine.scale})`
+        picture(machine.camera, `build/capture/${name}.jpg`)
+      }
+      return { group, wide, tall }
+    })
+    const label = text(root, 'label', scene.label)
+    Object.assign(label.style, { position: 'absolute', left: '40px', bottom: '44px' })
+    const caption = element(root, 'caption')
+    Object.assign(caption.style, { position: 'absolute', left: '410px', width: '1100px', top: '928px', height: '120px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' })
+    const each = (scene.end - scene.start) / pairs.length
+    return (t) => {
+      if (timeline.captions) caption.textContent = captionOf(scene, t)
+      const state = pairs.map(({ group, wide, tall }, index) => {
+        const enter = index ? inOut((t - index * each + 0.2) / 0.4) : 1
+        group.style.opacity = enter
+        const arrive = ease((t - index * each + 0.2) / 0.7)
+        if (index === 0) wide.body.style.transform = `translateY(${(1 - arrive) * 50}px)`
+        tall.body.style.transform = `translateY(${(1 - arrive) * 90}px)`
+        return [enter.toFixed(3), arrive.toFixed(3)]
+      })
+      return [caption.textContent, state]
+    }
+  },
+  end(root, scene) {
+    const box = element(root, 'center')
+    const heart = picture(box, `${ASSETS}Landing/heart.webp`, { width: '360px' })
+    const name = text(box, 'display', 'Justina.io', 'h1')
+    Object.assign(name.style, { fontSize: '130px', marginTop: '26px' })
+    const title = text(box, 'display', scene.title)
+    Object.assign(title.style, { fontSize: '66px', marginTop: '6px', color: '#6F4FA3' })
+    const link = text(box, '', 'github.com/MatiasNicolasAcevedo/h1-04-java-react')
+    Object.assign(link.style, { fontSize: '36px', fontWeight: 600, marginTop: '44px', padding: '20px 34px', borderRadius: '10px', background: '#6F4FA3', color: '#fff' })
+    const caption = element(box, 'caption')
+    Object.assign(caption.style, { height: timeline.captions ? '110px' : 0, marginTop: timeline.captions ? '34px' : 0, fontSize: '36px' })
+    const small = text(box, '', 'Personas y datos de ejemplo. Voz sintética.')
+    Object.assign(small.style, { fontSize: '26px', marginTop: '26px', color: '#4B5563' })
+    return (t) => {
+      const beat = [1.1, 1.38].reduce((sum, at) => sum + Math.exp(-(((t - at) / 0.08) ** 2)), 0)
+      heart.style.transform = `scale(${1 + 0.05 * beat})`
+      heart.style.opacity = ease(t / 0.5)
+      rise(name, (t - 0.1) / 0.6)
+      rise(title, (t - 0.35) / 0.6)
+      rise(link, (t - 0.7) / 0.6)
+      rise(small, (t - 0.9) / 0.6)
+      if (timeline.captions) caption.textContent = captionOf(scene, t)
+      return [Math.min(t, 2), caption.textContent]
+    }
+  },
+}
+
+const FADE = 0.35
+const mounted = new Map()
+const mount = async (index) => {
+  if (!mounted.has(index)) {
+    const scene = timeline.scenes[index]
+    const before = timeline.scenes[index - 1]
+    // The same device keeps its place: only the screen changes
+    const previous = before?.layout === scene.layout && before.label === scene.label && before.capture ? before : null
+    const root = element(document.body, `scene ${scene.color ?? 'violet'}`)
+    root.style.zIndex = index
+    mounted.set(index, { root, update: layouts[scene.layout](root, scene, previous), fades: index > 0 && !previous })
+    await Promise.all([...root.querySelectorAll('img')].map((image) => image.decode()))
+  }
+  return mounted.get(index)
+}
+
+window.prepare = async (data) => {
+  timeline = data
+  await document.fonts.load('700 100px "Josefin Sans"')
+  await document.fonts.ready
+}
+// Draws one moment. Two moments with the same answer are the same picture
+window.seek = async (time) => {
+  const index = Math.max(0, timeline.scenes.findLastIndex((scene) => scene.start <= time + 1e-6))
+  const t = time - timeline.scenes[index].start
+  const current = await mount(index)
+  const appear = current.fades ? inOut(t / FADE) : 1
+  current.root.style.opacity = appear
+  const state = [index, appear, await current.update(t)]
+  if (appear < 1) {
+    const { update, root } = await mount(index - 1)
+    root.style.opacity = 1
+    await update(timeline.scenes[index - 1].end - timeline.scenes[index - 1].start)
+  }
+  for (const [key, { root }] of mounted) {
+    if (key === index || (appear < 1 && key === index - 1)) continue
+    root.remove()
+    mounted.delete(key)
+  }
+  return JSON.stringify(state)
+}
+</script>
+</body>
+</html>

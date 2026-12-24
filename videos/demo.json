@@ -1,0 +1,46 @@
+{
+  "title": "Justina.io · Demostración completa",
+  "output": "demo",
+  "music": "calm",
+  "captions": true,
+  "scenes": [
+    { "id": "D01", "layout": "logo", "dialogue": "Esto es Justina: una aplicación para acompañar a quienes recibieron o esperan un trasplante.", "subtitle": "Demostración completa" },
+    { "id": "D02", "layout": "laptop", "label": "Bienvenida", "color": "violet", "capture": "landing", "dialogue": "Reúne sus turnos, su tratamiento y sus estudios en un solo lugar. Vamos a seguir a Lucía, una paciente de ejemplo, desde que le crean la cuenta hasta que ve su tratamiento en el celular." },
+
+    { "id": "C1", "layout": "chapter", "color": "violet", "number": 1, "title": "Administración", "subtitle": "La agenda de todos y las cuentas nuevas" },
+    { "id": "D03", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-agenda", "dialogue": "Empezamos por administración. Al entrar está la agenda de todos los médicos, y se puede ver la de uno solo." },
+    { "id": "D04", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-patients", "dialogue": "En Pacientes se busca por nombre, documento o correo. Lucía todavía no está, así que la agregamos." },
+    { "id": "D05", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-add-patient", "zoom": { "scale": 1.25, "x": 675, "y": 300 }, "dialogue": "Cargamos sus datos y su obra social, y guardamos. Con eso, Lucía ya tiene su cuenta." },
+    { "id": "D06", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-email", "zoom": { "scale": 1.3, "x": 560, "y": 300 }, "dialogue": "La contraseña le llega por correo. Acá usamos un buzón de prueba, y la tapamos para el video." },
+    { "id": "D07", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-doctors", "dialogue": "Los médicos se agregan igual, con su especialidad, su matrícula y los días que atienden." },
+    { "id": "D08", "layout": "laptop", "label": "Administración", "color": "violet", "capture": "admin-transplant", "dialogue": "Y en Trasplante está la documentación para las familias, con el texto de la Ley Justina." },
+
+    { "id": "C2", "layout": "chapter", "color": "coral", "number": 2, "title": "Paciente", "subtitle": "Pedir un turno desde el celular" },
+    { "id": "D09", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Su salud,\nen el celular.", "capture": "patient-login", "dialogue": "Lucía entra desde el celular. En su inicio va a ver el próximo turno y los accesos a su tratamiento." },
+    { "id": "D10", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Pide un\nturno.", "capture": "patient-new-appointment", "dialogue": "Para pedir un turno, elige la especialidad, el profesional y el tipo de consulta." },
+    { "id": "D11", "layout": "phone", "label": "Paciente", "color": "coral", "title": "El día y la hora\nque le sirven.", "capture": "patient-pick-date", "dialogue": "El calendario solo deja tocar los días con lugar. Elige el día y la hora, y confirma." },
+    { "id": "D12", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Sus turnos,\na la vista.", "capture": "patient-appointments", "dialogue": "El turno queda en su lista. Si no puede ir, lo cancela desde ahí." },
+    { "id": "D13", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Una urgencia,\nun toque.", "capture": "patient-urgency", "dialogue": "Y si tiene una urgencia, el corazón del menú la lleva a llamar al 107.", "say": "Y si tiene una urgencia, el corazón del menú la lleva a llamar al ciento siete." },
+
+    { "id": "C3", "layout": "chapter", "color": "teal", "number": 3, "title": "Doctor", "subtitle": "La consulta, de principio a fin" },
+    { "id": "D14", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-agenda", "dialogue": "Del otro lado, el doctor Álvarez abre su semana. El turno que pidió Lucía ya está en su agenda." },
+    { "id": "D15", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-before", "dialogue": "Antes de empezar, repasa el motivo, los tratamientos activos y la historia clínica. Si hace falta, cambia la fecha. Y si no, inicia la consulta." },
+    { "id": "D16", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-notes", "zoom": { "scale": 1.2, "x": 680, "y": 330 }, "dialogue": "Las notas se escriben o se dictan. La aplicación las pasa a texto, y el doctor las revisa antes de guardarlas.", "note": "Transcripción de ejemplo" },
+    { "id": "D17", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-study", "zoom": { "scale": 1.2, "x": 680, "y": 290 }, "dialogue": "Sin salir de la consulta, carga un estudio en PDF o en imagen. Queda en la ficha de la paciente, y se puede corregir o quitar.", "say": "Sin salir de la consulta, carga un estudio en pe de efe o en imagen. Queda en la ficha de la paciente, y se puede corregir o quitar." },
+    { "id": "D18", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-next", "dialogue": "Al cerrar, deja agendado el próximo control: elige el día y la hora entre los que tiene libres." },
+    { "id": "D19", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-prescription", "zoom": { "scale": 1.2, "x": 680, "y": 330 }, "dialogue": "Después arma la receta, con el medicamento, la dosis, cada cuánto y por cuánto tiempo. Y la suma a un tratamiento." },
+    { "id": "D20", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-sign", "dialogue": "La lee una vez más, y la firma." },
+    { "id": "D21", "layout": "laptop", "label": "Doctor", "color": "teal", "capture": "doctor-finish", "dialogue": "Guarda las notas y termina. En la agenda, Lucía ya figura como atendida." },
+
+    { "id": "C4", "layout": "chapter", "color": "coral", "number": 4, "title": "De vuelta\nen casa", "subtitle": "Lo que ve la paciente después de la consulta" },
+    { "id": "D22", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Qué tomar,\ny cada cuánto.", "capture": "patient-medication", "dialogue": "Lucía abre la aplicación y ya está todo: el próximo control y, en Medicación, qué tomar, en qué dosis y cada cuánto." },
+    { "id": "D23", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Sus estudios,\npara descargar.", "capture": "patient-studies", "dialogue": "En Estudios está el resultado que cargó su doctor, listo para descargar." },
+    { "id": "D24", "layout": "phone", "label": "Paciente", "color": "coral", "title": "Su historia,\nen sus manos.", "capture": "patient-history", "dialogue": "Y en Historia clínica puede leer lo que se anotó en la consulta." },
+
+    { "id": "C5", "layout": "chapter", "color": "violet", "number": 5, "title": "Donde\nhaga falta", "subtitle": "En la computadora o en el celular, con la ayuda a mano" },
+    { "id": "D25", "layout": "devices", "label": "En cada pantalla", "color": "violet", "pairs": [["patient-laptop", "patient-phone"], ["doctor-laptop", "doctor-phone"], ["admin-laptop", "admin-phone"]], "dialogue": "Todo esto funciona igual en la computadora y en el celular: para el paciente, para el doctor y para administración." },
+    { "id": "D26", "layout": "laptop", "label": "Manual", "color": "violet", "capture": "manual", "dialogue": "Cada pantalla tiene su ayuda, que abre un manual paso a paso, separado por rol." },
+    { "id": "D27", "layout": "laptop", "label": "Instalación", "color": "violet", "capture": "install", "dialogue": "Y se instala desde el navegador, con su propio ícono, sin pasar por una tienda." },
+    { "id": "D28", "layout": "end", "dialogue": "Justina nació en una hackatón de No Country, y lleva su nombre en homenaje a Justina Lo Cane. El código está en GitHub. Gracias por mirar.", "say": "Justina nació en una jácaton de Nou Cáuntri, y lleva su nombre en homenaje a Justina Lo Cane. El código está en guít jab. Gracias por mirar.", "title": "Pensada para vos", "pause": 2.5 }
+  ]
+}

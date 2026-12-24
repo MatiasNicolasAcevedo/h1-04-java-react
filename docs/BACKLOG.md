@@ -7,14 +7,11 @@
 > Próximo ID libre: T-087
 
 ## 🔨 En curso / en revisión (con su PR)
-- (vacío)
+- T-064 · P3 · M · 🧠 frontera + 👤 dueño · Tráiler y demo para YouTube: hechos, falta publicarlos y sumar los enlaces → [tarea](tasks/T-064-videos.md)
 
 ## ✅ Listas (la cola)
 
 - (vacía: la iteración 7, de cierre, está completa)
-
-**Última etapa, después de cerrar y revisar dos veces todo lo anterior (no empezar antes):**
-- T-064 · P3 · M · 🧠 frontera + 👤 dueño · Video tráiler y video de demostración para YouTube → [tarea](tasks/T-064-videos.md)
 
 _Las iteraciones 1 a 7 están completas: "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 

@@ -10,6 +10,7 @@ server/   API REST Spring Boot (puerto 8080)        → server/AGENTS.md
 client/   SPA React + Vite (puerto 5173)             → client/AGENTS.md
 e2e/      tests de punta a punta (Playwright)
 deploy/   compose y scripts para desplegar (con el Dockerfile de la raíz) → docs/DEPLOY.md
+videos/   tráiler y demo de YouTube, generados por código → videos/README.md
 scripts/  verify.sh (gate) · dev.sh (entorno local) · e2e.sh · docker-smoke.sh
 docs/     estado, tablero, tareas, specs, ADRs, auditorías, protocolos de agentes
 docker-compose.yml   PostgreSQL para desarrollo; con `--profile app`, la app completa

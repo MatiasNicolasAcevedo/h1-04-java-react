@@ -1,0 +1,18 @@
+{
+  "title": "Justina.io · Tráiler",
+  "output": "trailer",
+  "music": "bright",
+  "captions": false,
+  "scenes": [
+    { "id": "T01", "layout": "words", "color": "coral", "words": ["Un trasplante", "cambia una vida.", "Cuidarla es cosa", "de todos los días."], "accent": 1, "dialogue": "Un trasplante cambia una vida. Cuidarla es cosa de todos los días.", "pause": 0.5 },
+    { "id": "T02", "layout": "logo", "dialogue": "Justina reúne los turnos, el tratamiento y los estudios en un solo lugar.", "subtitle": "Turnos, tratamiento y estudios en un solo lugar" },
+    { "id": "T03", "layout": "phone", "label": "Pacientes", "color": "coral", "title": "Pedí tu turno,\nel día que te sirve.", "capture": "patient-pick-date", "dialogue": "El paciente pide su turno, en el día y la hora que le sirven." },
+    { "id": "T04", "layout": "phone", "label": "Pacientes", "color": "coral", "title": "Qué tomar,\ny cada cuánto.", "capture": "patient-medication", "dialogue": "Y tiene a mano qué tomar, en qué dosis y cada cuánto." },
+    { "id": "T05", "layout": "split", "label": "Doctores", "color": "teal", "title": "Hablá.\nJustina toma\nnota.", "capture": "doctor-notes", "note": "Transcripción de ejemplo", "dialogue": "El doctor atiende y dicta sus notas, sin perder de vista a la persona." },
+    { "id": "T06", "layout": "split", "label": "Doctores", "color": "teal", "title": "Recetá,\nrevisá\ny firmá.", "capture": "doctor-sign", "dialogue": "Firma la receta, y el paciente ya la ve en su celular." },
+    { "id": "T07", "layout": "split", "label": "Administración", "color": "violet", "title": "Toda la agenda,\nen una pantalla.", "capture": "admin-agenda", "dialogue": "Administración crea las cuentas y sigue la agenda de todos." },
+    { "id": "T08", "layout": "devices", "label": "En cada pantalla", "color": "violet", "pairs": [["doctor-laptop", "patient-phone"], ["patient-laptop", "doctor-phone"], ["admin-laptop", "admin-phone"]], "dialogue": "En el celular o en la computadora." },
+    { "id": "T09", "layout": "words", "color": "teal", "words": ["Con manual", "paso a paso.", "Lista para", "instalar."], "accent": 1, "dialogue": "Con un manual paso a paso, y lista para instalar." },
+    { "id": "T10", "layout": "end", "title": "Pensada para vos", "dialogue": "Justina. Pensada para vos.", "pause": 3 }
+  ]
+}
