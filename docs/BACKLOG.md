@@ -4,7 +4,7 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-086
+> Próximo ID libre: T-087
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
@@ -38,7 +38,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - «Pre-Consulta» no avisa si los tratamientos no se pudieron cargar · P3 · 🤖
 - «Estudios»: abrir otro formulario descarta lo escrito sin avisar, y un PDF se rechaza si el navegador no informa su tipo · P3 · 🤖
 - Los pedidos a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
-- Accesibilidad: unir cada error a su campo, mover el foco al abrir y cerrar formularios, y controlarla con axe en los E2E · P2 · 🧠
+- Accesibilidad: al elegir la fecha de un turno, los títulos «Día» y «Horario» saltean un nivel en la pantalla del paciente; unir cada error a su campo, mover el foco al abrir y cerrar formularios, y controlarla con axe en los E2E · P2 · 🧠
 - Dictado con el navegador (sin clave de Groq): probarlo en Chrome para Android, donde puede repetir palabras · P3 · 👤 dueño
 
 **Datos y seguridad**
@@ -63,6 +63,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Licencia del proyecto · P3 · 👤 dueño
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-086 · Accesibilidad de la agenda: nombres de los días y títulos · 2026-12-24 · [PR #67](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/67)
 - T-085 · Segundo chequeo final antes de `v0.1.0` · 2026-12-24 · [PR #66](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/66)
 - T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65)
 - T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64)
@@ -72,4 +73,3 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #61](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/61)
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
-- T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)

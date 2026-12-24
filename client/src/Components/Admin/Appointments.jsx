@@ -48,7 +48,7 @@ const Appointments = () => {
       <p className='w-20 shrink-0 font-semibold text-brand'>{formatHour(appointment.appointmentHour)}</p>
       <div className='min-w-0 flex-1 break-words text-gray-800'>
         <div className='flex flex-wrap items-start justify-between gap-2'>
-          <h4 className='font-semibold'>{appointment.fullnamePatient}</h4>
+          <h3 className='font-semibold'>{appointment.fullnamePatient}</h3>
           <AppointmentStatus status={appointment.status} date={appointment.appointmentDate} />
         </div>
         <p className='text-sm'>Con {appointment.fullnameDoctor}</p>

@@ -41,7 +41,9 @@ test('the patient books an appointment for a date, sees it and cancels it, and t
   const adminPage = await browser.newPage()
   await login(adminPage, 'admin1@admin.com', '/admin')
   await adminPage.getByLabel('Médico').selectOption(doctor)
-  const adminDay = adminPage.getByRole('button', { name: new RegExp(`^${date}: `) })
+  // The agenda names each day as its button shows it: "Lun 28 de diciembre"
+  const shortDate = date.replace(/^(\S{3})\S*/, '$1')
+  const adminDay = adminPage.getByRole('button', { name: new RegExp(`^${shortDate}: `) })
   await expect(async () => {
     if (!(await adminDay.isVisible())) await adminPage.getByRole('button', { name: 'Semana siguiente' }).click()
     await expect(adminDay).toBeVisible({ timeout: 100 })
