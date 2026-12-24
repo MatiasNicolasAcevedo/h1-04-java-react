@@ -119,6 +119,26 @@ test('the doctor books the next appointment and saves the notes', async ({ page 
   await expect(page.getByText('Atendido').first()).toBeVisible()
 })
 
+// The server has no key here, so its two answers are simulated. The recording is real
+test('the doctor dictates the notes', async ({ page }) => {
+  await page.route('**/v1/api/dictation/getStatus', (route) => route.fulfill({ json: { enabled: true } }))
+  const recordings = []
+  await page.route('**/v1/api/dictation/transcribe', (route) => {
+    recordings.push(route.request().postDataBuffer())
+    return route.fulfill({ json: { text: 'Presión normal.' } })
+  })
+  await page.reload()
+
+  await page.getByRole('button', { name: 'Dictar las notas' }).click()
+  await page.waitForTimeout(1000) // of voice
+  await page.getByRole('button', { name: 'Escuchando... tocá para parar' }).click()
+
+  await expect(page.getByLabel('Notas de la consulta')).toHaveValue('Presión normal.')
+  expect(recordings).toHaveLength(1)
+  expect(recordings[0].toString('latin1')).toContain('Content-Type: audio/webm')
+  expect(recordings[0].length).toBeGreaterThan(1000)
+})
+
 test('the doctor moves an appointment to another date', async ({ page }) => {
   const scheduled = async () =>
     (await api('get', `appointments/getByDoctorId/${doctorId}`)).filter((a) => a.status === 'SCHEDULED')

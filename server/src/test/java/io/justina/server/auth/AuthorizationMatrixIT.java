@@ -77,6 +77,7 @@ class AuthorizationMatrixIT {
     private static final String ALL = "ADMIN DOCTOR PATIENT";
     private static final String STAFF = "ADMIN DOCTOR";
     private static final String ADMIN = "ADMIN";
+    private static final String DOCTOR = "DOCTOR";
 
     private static final String APPOINTMENT = """
             {"doctorId": {ownDoctor}, "patientId": %s, "appointmentDate": "{nextFriday}", "appointmentHour": "%s",
@@ -233,6 +234,8 @@ class AuthorizationMatrixIT {
                 endpoint("PUT", "/institutions/updateInstitution/{institution}", "{\"name\": \"New\"}", ADMIN),
                 endpoint("DELETE", "/institutions/deactivateInstitution/{institution}", "", ADMIN),
 
+                read("/dictation/getStatus", DOCTOR),
+
                 read("/roles/getAllRoles", ADMIN),
                 read("/roles/getRoleById/{role}", ADMIN),
                 read("/roles/getRoleByName/ADMIN", ADMIN),
@@ -320,6 +323,17 @@ class AuthorizationMatrixIT {
         mockMvc.perform(as("DOCTOR", multipart(path).file("image", new byte[0]))).andExpect(status().isForbidden());
         mockMvc.perform(as("PATIENT", multipart(path).file("image", new byte[0]))).andExpect(status().isForbidden());
         mockMvc.perform(multipart(path).file("image", new byte[0])).andExpect(status().isUnauthorized());
+    }
+
+    /** Without a key, as in the tests, a doctor is told that it is off. */
+    @Test
+    void dictating_isOnlyForDoctors() throws Exception {
+        String path = API + "/dictation/transcribe";
+
+        mockMvc.perform(as("DOCTOR", multipart(path).file("audio", new byte[1]))).andExpect(status().isServiceUnavailable());
+        mockMvc.perform(as("ADMIN", multipart(path).file("audio", new byte[1]))).andExpect(status().isForbidden());
+        mockMvc.perform(as("PATIENT", multipart(path).file("audio", new byte[1]))).andExpect(status().isForbidden());
+        mockMvc.perform(multipart(path).file("audio", new byte[1])).andExpect(status().isUnauthorized());
     }
 
     @Test

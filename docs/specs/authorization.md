@@ -26,6 +26,7 @@ Matriz aprobada por el dueño el 2026-12-22 e implementada en [T-009](../tasks/T
 | treatments/{id}, medical-prescriptions/{id}: ver | ✅ | ✅ | propios |
 | medications, laboratories, financiers, institutions: ver | ✅ | ✅ | ✅ |
 | idem: crear, editar, desactivar | ✅ | ❌ | ❌ |
+| dictation: ver si está encendido, dictar (6) | ❌ | ✅ | ❌ |
 | roles, images (2), admin-register | ✅ | ❌ | ❌ |
 
 Los roles sin pantallas (`LABORATORY`, `FINANCIER`, `PHARMACY`, `PARENT_GUARDIAN`, `HEALTH_CENTER`) no acceden a nada.
@@ -38,6 +39,7 @@ Se tomó la opción más restrictiva que no rompe ninguna pantalla actual. El du
 3. **Turnos de un paciente pedidos por un doctor:** responde 200 con los propios en lugar de 403 (lo pedía «Pre-Consulta»; desde T-028 ninguna pantalla lo usa). En la ficha del paciente, un doctor ve completos los turnos que tiene con él; de los turnos con otros doctores, solo fecha, hora y estado, que hacen falta para agendar. Lo eligió Claude el 2026-12-23 (T-054), porque la matriz no lo define; antes también veía el tipo y el motivo.
 4. **Estudios quitados:** quitar un archivo no lo borra: deja de verse y de descargarse, también para el paciente, porque puede ser de otra persona. Solo doctores y admins ven la lista de quitados, con quién y cuándo, y pueden restaurarlos.
 5. **Turno atendido:** lo marca el doctor del turno o un admin, desde el día del turno en adelante. Después no se puede cancelar ni mover (409).
+6. **Dictado:** solo los doctores escriben notas de una consulta, y cada dictado se envía a un servicio externo con costo. Lo eligió Claude el 2026-12-24 (T-080).
 
 ## Respuestas
 - Sin token, con uno inválido o vencido, o con el de un usuario desactivado: 401. El login de un usuario desactivado responde igual que una clave incorrecta.

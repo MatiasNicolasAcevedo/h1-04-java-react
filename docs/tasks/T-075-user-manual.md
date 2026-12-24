@@ -31,8 +31,8 @@ Cada persona encuentra, en el celular o en la computadora, cómo hacer lo que ne
 
 ## Notas de implementación
 - Incluye lo que cambiaron T-058 (historia clínica), T-060 (limpieza) y T-070 (landing, que ahora enlaza al manual y le presta el encabezado).
-- El dictado se describe como está hoy, con la voz del navegador: quien lo cambie actualiza el capítulo «Atender una consulta».
+- El dictado se describe igual con Groq que con el navegador (T-080): quien lo cambie actualiza el capítulo «Atender una consulta».
 - «Ayuda» abre otra pestaña para no perder las notas de una consulta ni un formulario a medio completar.
 
 ## Resultado
-- PR: #60 · Qué cambió: manual por rol en la app y en `docs/MANUAL.md`, «Ayuda» en cada pantalla y capturas automáticas · Tests agregados: `Manual.test.jsx`, un caso en `layouts.test.jsx` y `e2e/tests/manual.spec.js` · Pendientes: el capítulo de la consulta cambia con el dictado nuevo
+- PR: #60 · Qué cambió: manual por rol en la app y en `docs/MANUAL.md`, «Ayuda» en cada pantalla y capturas automáticas · Tests agregados: `Manual.test.jsx`, un caso en `layouts.test.jsx` y `e2e/tests/manual.spec.js` · El dictado nuevo (T-080) ya está en el capítulo de la consulta

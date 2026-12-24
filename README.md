@@ -29,7 +29,7 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - ✅ Documentación sobre trasplante cruzado para el administrador.
 - ✅ Email de bienvenida con la contraseña de cada cuenta nueva. En local llega a un buzón de prueba, http://localhost:8025; para enviarlos de verdad, [configurá tu correo](docs/SETUP.md#variables-de-entorno).
 - 🚧 Fotos del documento (Cloudinary, solo por la API): requieren una cuenta propia.
-- 🧪 Dictado por voz en la consulta médica ([Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility)).
+- 🧪 Dictado por voz de las notas de la consulta: con [Groq](docs/SETUP.md#dictado-por-voz-opcional) si se configura una clave; si no, con el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility).
 
 **Cómo se usa:** [manual de usuario](docs/MANUAL.md), con capturas para paciente, doctor y administrador. En la app se abre desde «Ayuda» o en `/manual`, sin necesidad de una cuenta.
 

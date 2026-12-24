@@ -1,6 +1,7 @@
 package io.justina.server.handler;
 
 import io.justina.server.exceptions.ConflictException;
+import io.justina.server.exceptions.DictationException;
 import io.justina.server.exceptions.DocumentNumberAlreadyExistsException;
 import io.justina.server.exceptions.EmailAlreadyExistsException;
 import lombok.extern.slf4j.Slf4j;
@@ -43,6 +44,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<Map<String, Object>> handleConflict(ConflictException ex) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), null);
+    }
+
+    @ExceptionHandler(DictationException.class)
+    public ResponseEntity<Map<String, Object>> handleDictation(DictationException ex) {
+        return buildResponse(ex.getStatus(), ex.getMessage(), null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
