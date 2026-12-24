@@ -7,7 +7,7 @@ const MyHistory = () => (
     {(history) => (
       <>
         {history.length > 0 && (
-          <p className='mb-4 text-gray-600'>Lo que tu equipo médico anotó en tus consultas. Si algo no se entiende, preguntale en tu próximo turno.</p>
+          <p className='mb-4 text-gray-600'>Lo que anotó tu equipo médico, como lo escribió. Si algo no se entiende, preguntale en tu próximo turno.</p>
         )}
         <HistoryList
           history={history}

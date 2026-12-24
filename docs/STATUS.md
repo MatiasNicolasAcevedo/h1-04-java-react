@@ -37,7 +37,6 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 9 | Licencia | Acordarla con el equipo: el código es de varias personas | P3 |
 | 10 | Dependabot | Habilitarlo en *Settings → Advanced Security → Dependabot version updates*: en un fork no arranca solo | los PR semanales de dependencias |
 | 11 | Publicar `v0.1.0` | Una sola versión con todo lo actual, sobre el commit del PR #57 en `main`. Reemplaza a la que se había preparado en T-032, que quedó vieja | nada |
-| 12 | «Historia clínica» del paciente | Hoy dice «Próximamente». Decidir si ve las notas que el doctor escribe en la consulta | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
 - 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #58
