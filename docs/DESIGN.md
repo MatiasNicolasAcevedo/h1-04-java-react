@@ -35,9 +35,8 @@ El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral
 | Paciente del que trata la pantalla (doctor) | `Components/Doctor/PatientBanner` |
 | Campos | `InputComponent`, `SelectComponent`, `FieldError`; para otros, `fieldStyle.js` |
 | Mensaje en la pantalla / encima de ella | `Alert` / `SucessModal`, que usa `Dialog` |
-| Datos de ejemplo | `SampleDataNotice`, siempre que la pantalla no use datos reales |
 
 ## Textos
 - Español rioplatense, con tildes y sin mayúsculas sostenidas: «Cerrar sesión», «Historia clínica», «Trasplante».
-- Una pantalla nunca dice que hizo algo que no hizo: si todavía no está, lo aclara.
+- Una pantalla nunca dice que hizo algo que no hizo: si algo todavía no existe, no se muestra.
 - Todo listado tiene sus tres estados: cargando (`Spinner`), vacío (qué significa) y error (`Alert`, con qué hacer).

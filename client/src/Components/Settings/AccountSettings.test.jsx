@@ -43,6 +43,7 @@ describe.each(['DOCTOR', 'PATIENT'])('settings of a %s', (role) => {
     expect(screen.getByText('30111222')).toBeInTheDocument()
     expect(screen.getByText('Belgrano 123')).toBeInTheDocument()
     expect(screen.getByText('Teléfono').nextSibling).toHaveTextContent('Sin cargar')
+    expect(screen.queryByText('Próximamente')).not.toBeInTheDocument()
   })
 
   it('explains that the data could not be loaded, and still lets them log out', async () => {

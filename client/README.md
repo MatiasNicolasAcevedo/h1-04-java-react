@@ -3,8 +3,8 @@
 SPA en React 18 + Vite 5 + Tailwind 3. Vistas por rol:
 
 - **Doctor:** ver pacientes y turnos del día, ficha e historia clínica, seguimiento del tratamiento, recetas, consulta con dictado por voz.
-- **Paciente:** turnos (pedir, ver, calendario), plan de tratamiento (medicación, nutrición, actividad física, estudios), descarga de historia clínica, configuración de perfil.
-- **Admin:** agenda, alta/edición de doctores y pacientes, trasplante cruzado.
+- **Paciente:** turnos (pedir, ver, calendario), tratamiento, medicación y estudios, y sus datos.
+- **Admin:** agenda, listas y altas de doctores y pacientes, documentación de trasplante cruzado.
 
 Proyecto completo, stack y paso a paso del entorno entero: [README raíz](../README.md).
 
@@ -71,7 +71,7 @@ src/
   helpers/atoms/            componentes reutilizables (botones, inputs, cards)
   hooks/                    useSpeechRecognition
   test/                     preparación de los tests: MSW y renderWithProviders
-  Assets/                   imágenes y PDFs
+  Assets/                   imágenes
 ```
 
 Hoy no hay nada desplegado; para publicar: [docs/SETUP.md](../docs/SETUP.md#publicar-opcional). Contexto para agentes: [AGENTS.md](AGENTS.md).

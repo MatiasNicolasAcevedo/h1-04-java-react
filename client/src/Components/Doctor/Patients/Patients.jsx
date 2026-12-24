@@ -47,6 +47,7 @@ const CalendarPage = () => {
           time={appointment.appointmentHour}
           name={appointment.fullnamePatient}
           description={appointment.typeOfAppointment}
+          reason={appointment.appointmentDescription}
           date={appointment.appointmentDate}
           status={appointment.status}
         />

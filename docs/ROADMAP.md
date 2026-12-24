@@ -23,8 +23,8 @@ Evidencia de cada punto: [T-032](tasks/T-032-close-p0-and-release.md).
 
 ## P2 · Terminar → `v0.3.0`
 **Objetivo:** que lo que se ve en pantalla venga del back y funcione.
-**Criterio de salida:** sin pantallas con datos mock en los flujos principales; turnos de ejemplo; trasplante cruzado con API; recuperar contraseña; cada feature con su spec en `docs/specs/` y tests de integración/E2E. Ya está: turnos de ejemplo (T-053), y turnos, consulta y ficha con datos reales (T-040 a T-055).
-**Tareas principales:** specs de trasplante cruzado y recuperación de contraseña, y planes de ejercicio y comidas (Backlog P2).
+**Criterio de salida:** sin pantallas con datos mock en los flujos principales; turnos de ejemplo; recuperar contraseña; cada feature con su spec en `docs/specs/` y tests de integración/E2E. Ya está: turnos de ejemplo (T-053), y turnos, consulta y ficha con datos reales (T-040 a T-055).
+**Tareas principales:** spec de recuperación de contraseña (Backlog P2).
 
 ## P3 · Pulir para portfolio → `v1.0.0`
 **Objetivo:** pieza de portfolio presentable.

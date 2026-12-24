@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
-import { FiBell, FiLock, FiLogOut } from "react-icons/fi";
+import { FiLogOut } from "react-icons/fi";
 import DoctorContext from "../../context/DoctorContext";
 import Alert from "../../helpers/atoms/Alert";
 import Button from "../../helpers/atoms/Button";
@@ -16,11 +16,6 @@ const personalData = ({ email, phone, document, address }) => [
   ["Teléfono", phone],
   ["Domicilio", join(address?.street, address?.number, address?.district)],
   ["Ciudad", join(address?.city, address?.province)],
-];
-
-const COMING_SOON = [
-  { label: "Notificaciones", icon: FiBell },
-  { label: "Seguridad y privacidad", icon: FiLock },
 ];
 
 const CARD = "mb-5 rounded-[10px] border border-gray-200 bg-white px-5 shadow-sm";
@@ -83,15 +78,6 @@ const AccountSettings = ({ load, image }) => {
           </dl>
         </>
       )}
-      <ul className={`${CARD} divide-y divide-gray-200`}>
-        {COMING_SOON.map(({ label, icon: Icon }) => (
-          <li key={label} className='flex items-center gap-3 py-4 text-gray-600'>
-            <Icon className='h-5 w-5 shrink-0' aria-hidden='true' />
-            <span className='flex-1'>{label}</span>
-            <span className='text-sm'>Próximamente</span>
-          </li>
-        ))}
-      </ul>
       <Button variant='secondary' onClick={handleLogout}>
         <FiLogOut aria-hidden='true' />
         Cerrar sesión
