@@ -8,6 +8,7 @@ import io.justina.server.repositories.UserRepository;
 import io.justina.server.services.impl.EmailService;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,6 +66,16 @@ class InitialPasswordIT {
         login(email, emailedPassword(email))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.role").value(role.toUpperCase()));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"doctor, Hacer recetas", "patient, Pedir", "doctor, New Account", "patient, New Account"})
+    void welcomeEmail_talksToThePersonAboutTheirRole(String role, String text) throws Exception {
+        create(role, "new@example.com", 1);
+
+        ArgumentCaptor<String> html = ArgumentCaptor.forClass(String.class);
+        verify(emailService).sendHtmlEmail(eq("new@example.com"), eq("Tu cuenta de Justina.io"), html.capture());
+        assertThat(html.getValue()).contains(text);
     }
 
     @ParameterizedTest
