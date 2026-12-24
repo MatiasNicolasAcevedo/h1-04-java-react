@@ -28,7 +28,7 @@ Justina.io (por la [Ley Justina](https://www.argentina.gob.ar/sites/default/file
 - ✅ Listas y altas de pacientes y médicos por el administrador.
 - ✅ Documentación sobre trasplante cruzado para el administrador.
 - 🚧 Emails (Gmail SMTP) y fotos del documento (Cloudinary, solo por la API): requieren credenciales propias. Sin email, la contraseña de una cuenta nueva no le llega a nadie: [cómo fijarla](docs/SETUP.md#back-serverenv-copiado-de-serverenvexample).
-- 🧪 Dictado por voz en la consulta médica ([Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility)).
+- 🧪 Dictado por voz de las notas de la consulta: con [Groq](docs/SETUP.md#dictado-por-voz-opcional) si se configura una clave; si no, con el [reconocimiento de voz del navegador](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition#browser_compatibility).
 
 Estado detallado y próximos pasos: [docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md).
 

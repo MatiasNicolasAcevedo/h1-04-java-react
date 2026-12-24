@@ -9,6 +9,7 @@ flowchart LR
   S -- JPA/Hibernate --> DB[(PostgreSQL 16)]
   S -- SMTP --> M[Gmail]
   S -- SDK --> CL[Cloudinary<br/>imágenes]
+  S -. audio del dictado, solo con clave .-> G[Groq<br/>voz a texto]
   S -. ping cada 14 min, solo si está habilitado .-> S
 ```
 
@@ -74,7 +75,7 @@ erDiagram
 - `CrossTransplant`: entidad sin endpoints todavía.
 - Diagrama ER original del equipo: [PDF en Drive](https://drive.google.com/file/d/1EWk72gLBysvzqzxzEhsiv4TPakScYo5L/view?usp=sharing).
 
-## Endpoints principales (77 operaciones; lista completa en Swagger)
+## Endpoints principales (79 operaciones; lista completa en Swagger)
 
 "Pantalla que lo usa": `grep` de `client/src/services/*.js` y de sus llamadas en `client/src/Components` (2026-10-10). Rutas relativas a `client/src/Components/`; "vía contexto" = la llamada está en `context/DoctorContext.jsx`.
 
@@ -89,6 +90,7 @@ erDiagram
 | Recetas | `/v1/api/medical-prescriptions` | CRUD + deactivate | create → `Doctor/Recipe/` |
 | Catálogos | `/v1/api/{medications,laboratories,financiers,institutions,roles}` | CRUD + deactivate | getAllMedications → `Doctor/Recipe/` · getAllFinanciers → `Admin/PersonForm.jsx` · resto → ninguna |
 | Imágenes | `/v1/api/images/upload` | subida a Cloudinary | ninguna |
+| Dictado | `/v1/api/dictation` | getStatus, transcribe (reenvía el audio a Groq; apagado sin `GROQ_API_KEY`) | `Doctor/Consultation/` |
 | Health | `/v1/api/render/health` | público, texto plano | ninguna (lo usa `ServerWakeUpScheduler`, si está habilitado) |
 
 Errores (`handler/GlobalExceptionHandler`): `{status, error, message}`, siempre en JSON. Un body inválido da 400 y suma `errors: [{field, message}]`; una ruta inexistente, 404; lo inesperado, 500 sin detalles, que quedan en el log. Nunca se repite lo que mandó la persona. Los controllers que atrapan sus excepciones responden solo `{message}`.
