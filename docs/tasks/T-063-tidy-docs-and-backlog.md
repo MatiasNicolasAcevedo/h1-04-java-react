@@ -19,4 +19,4 @@ Con 58 tareas hechas mezcladas con las pendientes y un backlog de más de 50 lí
 - [x] Restaurar dos veces seguidas con `ON_ERROR_STOP` y `--single-transaction` funciona en PostgreSQL 16.
 
 ## Resultado
-- PR: PR_LINK · Tests: — (solo documentación)
+- PR: [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65) · Tests: — (solo documentación)

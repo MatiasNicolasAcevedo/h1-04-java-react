@@ -61,7 +61,7 @@ _Recortado en T-063: quedó lo que mejora la app o su mantenimiento. Los detalle
 - Licencia del proyecto · P3 · 👤 dueño
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
-- T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · PR_LINK
+- T-063 · Ordenar los documentos y recortar el backlog · 2026-12-24 · [PR #65](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/65)
 - T-062 · Limpiar el back: dependencias, clases y registros que sobraban · 2026-12-24 · [PR #64](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/64)
 - T-080 · Dictar las notas de la consulta con Groq (opcional) · 2026-12-24 · [PR #63](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/63)
 - T-075 · Manual de usuario y ayuda en cada pantalla · 2026-12-24 · [PR #60](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/60)
