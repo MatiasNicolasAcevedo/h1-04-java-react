@@ -1,10 +1,11 @@
-import { useContext, useEffect } from "react";
+import { Suspense, useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { FiLogOut } from "react-icons/fi";
 import logo from "../../Assets/Imgs/logo.png";
 import miniLogo from "../../Assets/Imgs/miniLogo.png";
 import DoctorContext from "../../context/DoctorContext";
+import Spinner from "../../helpers/atoms/Spinner";
 
 const isCurrent = ({ to, paths = [] }, pathname) =>
   [to, ...paths].some((path) => path === pathname || pathname.startsWith(`${path}/`));
@@ -97,7 +98,10 @@ const AppLayout = ({ sections, children }) => {
         </button>
       </header>
 
-      <main className='mx-auto w-full max-w-2xl px-4 pt-5 pb-24 md:px-8 md:py-8'>{children}</main>
+      <main className='mx-auto w-full max-w-2xl px-4 pt-5 pb-24 md:px-8 md:py-8'>
+        {/* The menu stays in place while the page downloads */}
+        <Suspense fallback={<Spinner />}>{children}</Suspense>
+      </main>
 
       <nav
         aria-label='Menú principal'
