@@ -35,9 +35,15 @@ El texto cumple el contraste AA (4,5:1). Los colores claros de cada área (coral
 | Paciente del que trata la pantalla (doctor) | `Components/Doctor/PatientBanner` |
 | Campos | `InputComponent`, `SelectComponent`, `FieldError`; para otros, `fieldStyle.js` |
 | Mensaje en la pantalla / encima de ella | `Alert` / `SucessModal`, que usa `Dialog` |
-| Datos de ejemplo | `SampleDataNotice`, siempre que la pantalla no use datos reales |
 
 ## Textos
 - Español rioplatense, con tildes y sin mayúsculas sostenidas: «Cerrar sesión», «Historia clínica», «Trasplante».
-- Una pantalla nunca dice que hizo algo que no hizo: si todavía no está, lo aclara.
+- Una pantalla nunca dice que hizo algo que no hizo: si algo todavía no existe, no se muestra.
 - Todo listado tiene sus tres estados: cargando (`Spinner`), vacío (qué significa) y error (`Alert`, con qué hacer).
+
+## Páginas públicas (landing y `/download`)
+- Tienen marca propia, la de la landing original: durazno de fondo, violeta en los botones, y coral, verde agua y violeta para cada rol. Son los colores `landing` de `client/tailwind.config.js`, oscurecidos donde llevan texto. Los títulos usan Josefin Sans (`font-display`), que viene con la app.
+- Piezas en `client/src/Components/Landing/`: `SiteHeader`, `FooterLanding`, `PublicButton`, `ExternalLink` y `DeviceFrame` (celular y notebook).
+- Las pantallas que se muestran son reales. Si cambian, se sacan de nuevo con `e2e/landing-screens.mjs`.
+- Prometen solo lo que la app hace hoy: sin testimonios, cifras ni descargas inventadas.
+- Las imágenes van en WebP, con `width` y `height`, y `loading='lazy'` si no están en la primera pantalla.

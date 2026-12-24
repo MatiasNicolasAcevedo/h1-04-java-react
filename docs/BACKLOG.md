@@ -4,14 +4,19 @@
 > las 👤 que no bloquean nada van al final con "(no bloquea la cola)" · una tarea con PR abierto o rama remota `*/T-NNN-*` está tomada ·
 > cada **iteración** termina en un punto sano para pausar: al cerrarla, decidí si seguís o frenás ahí ·
 > formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-058
+> Próximo ID libre: T-085 (T-058 a T-084 están reservados)
 
 ## 🔨 En curso / en revisión (con su PR)
 - (vacío)
 
 ## ✅ Listas (la cola)
 
-- (vacío: hay que preparar la iteración 7 desde el backlog)
+- T-061 · P1 · M · 🧠 frontera · Desplegar en un solo Docker o en varios, sin perder los datos al reiniciar
+- T-062 · P1 · S · 🧠 frontera · Limpiar el back: dependencias, clases y registros que sobran
+- T-063 · P1 · S · 🧠 frontera · Ordenar los documentos y recortar el backlog
+
+**Última etapa, después de cerrar y revisar dos veces todo lo anterior (no empezar antes):**
+- T-064 · P3 · M · 🧠 frontera + 👤 dueño · Video tráiler y video de demostración general para YouTube
 
 _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor guarden de verdad): "Hecho reciente" y [archivo](archive/tasks/hecho.md)._
 
@@ -23,14 +28,13 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 
 ## 📥 Backlog (sin refinar: una línea, sin archivo de tarea todavía)
 - Caracterización del resto: editar y desactivar doctores, y ver turnos (tratamientos y ficha: T-033 y T-034) · P1 · 🤖
-- Resto de `npm audit` (Vite, Vitest, React Router y chatbot: versiones mayores) · P1 · 🧠
+- Resto de `npm audit` (Vite, Vitest y React Router: versiones mayores) · P1 · 🧠
 - Swagger UI no permite probar `addDocumentImages`: no declara `consumes = MULTIPART_FORM_DATA_VALUE` (antes de T-035 tampoco se podía) · P3 · 🤖
 - `Appointment`, `Doctor` y `Patient` se incluyen entre sí en su `@ToString`: imprimir uno termina en `StackOverflowError`; excluir las relaciones · P3 · 🤖
 - Adoptar los valores por defecto de Jackson 3 y quitar `use-jackson2-defaults` (T-042): antes, que `AvailableHours` no redefina `toString()`, que además rompe los horarios si se pide o se envía YAML · P3 · 🧠
 - Java 21 como target (`java.version`), imagen `eclipse-temurin` en `Dockerfile` · P1 · 🧠
 - Vite 5 → 7/8 (y con él Vitest 3 → 5, MSW 2 → 3), React 18 → 19, React Router 7 (6.30 ya avisa de los *future flags* en desarrollo), ESLint 9 flat config · P1 · 🧠
 - Tailwind 3 → 4 · P1 · 🧠
-- Quitar o reemplazar `react-simple-chatbot` (arrastra 8 de las 9 vulnerabilidades altas que deja T-022) · P1 · 🧠 · decisión del dueño
 - Flyway + perfiles `dev`/`demo`/`prod`, `ddl-auto=validate`; quitar entonces el control de arranque de `JwtService` (T-026), que supone una sola instancia del back; el esquema de partida es el de Hibernate 7, que suma `UNIQUE` en `doctor_schedule`, `doctor_specialties` y `doctor_workdays` (T-042) · P1 · 🧠 · [ADR 0001](adr/0001-postgresql-as-only-database.md)
 - Quitar driver MySQL y `javax.mail-api` · P1 · 🤖
 - Logger en lugar de `System.out` y `printStackTrace`; niveles por perfil; no registrar `e.getMessage()` de errores de correo, que puede traer el email del paciente, ni el `documentType` rechazado (`PatientServiceImpl.java:120`), donde alguien puede haber cargado el número de documento · P1 · 🤖
@@ -48,7 +52,6 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Quien use la API directo con archivos mucho más grandes que el límite puede no ver el 413: evaluar `server.tomcat.max-swallow-size` · P3 · 🧠
 - Corregir un estudio reemplaza los datos anteriores sin dejar registro, y restaurarlo borra quién lo había quitado: evaluar un historial de cambios de la ficha · P2 · 🧠
 - Las entradas de la historia clínica no tienen fecha ni autor, y la base no garantiza su orden (falta `@OrderColumn` en `Patient.java`); los estudios tampoco guardan quién los cargó · P1 · 🧠
-- «Pre-Consulta» muestra como «Motivo de la cita» los tratamientos del paciente, no el motivo del turno (`PreviousConsultation.jsx`) · P2 · 🤖
 - Notas de la consulta: si el doctor sale de la pantalla mientras se guardan y falla, las notas se conservan pero nada le avisa · P3 · 🤖
 - Los pedidos del front a la API no tienen límite de tiempo: si no responde, la pantalla queda cargando · P2 · 🧠
 - Guardar una receta en un solo pedido: hoy son tres (receta, tratamiento y unirlos), y si se pierde la respuesta de uno, el reintento puede repetir ese paso · P2 · 🧠
@@ -58,9 +61,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - El paciente no puede cambiar la fecha de un turno: tiene que cancelarlo y pedir otro (en la API, mover es de doctores y admins) · P2 · 🧠
 - Avisar al paciente por email cuando el doctor le reagenda o le agenda un turno: hoy solo lo ve al entrar · P2 · 🧠
 - Al editar una receta, el 404 sin cuerpo no distingue si falta la receta o el medicamento (resolver con `ProblemDetail`) · P2 · 🧠
-- Planes de ejercicio y de comidas del paciente en la API (hoy son un ejemplo avisado) · P2 · 🧠
 - «Historia clínica» para el paciente: decidir si ve las notas de sus consultas, que la API ya le permite leer · P2 · decisión del dueño
-- Spec de trasplante cruzado (`CrossTransplant` sin endpoints) · P2 · 🧠
 - Recuperar contraseña (endpoint + email) · P2 · 🧠
 - Mailpit en docker-compose para probar emails en local · P2 · 🤖
 - Paginación en listados (`getAll*`) y revisión de N+1 · P2 · 🧠
@@ -78,10 +79,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Rate limiting del login · P2 · 🧠
 - JWT en `localStorage`: evaluar cookie httpOnly (ADR) · P2 · 🧠
 - Partir `Routers.jsx` (441 líneas, casi todas repiten `PrivateRoute` y el menú de cada rol) · P3 · 🤖
-- Newsletter de la landing: guardar los correos (hoy dice «Próximamente») · P3 · 🧠
 - Si el navegador corta un pedido, el back lo registra como `ERROR Unexpected error`: tratar aparte `AsyncRequestNotUsableException` (`GlobalExceptionHandler`) · P3 · 🤖
-- Overflow horizontal de la landing en 768 px · P3 · 🤖
-- Lazy routes para bajar el bundle de 547 kB · P3 · 🤖
 - Accesibilidad con axe en E2E · P3 · 🤖
 - Capturas propias en `docs/images/`, badges de cobertura · P3 · 🤖
 - Regla `no-console` en ESLint · P3 · 🤖
@@ -91,12 +89,13 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - Volver a publicar la app y automatizar el deploy desde CI (hoy no hay nada desplegado) · P3 · 🧠
 - Quitar `container_name` de `docker-compose.yml` para poder usar varios clones a la vez (y ajustar README, que lo nombra) · P3 · 🤖
 - Admin: editar y desactivar cuentas de pacientes y médicos; desactivar necesita antes cómo volver a activarlas, que falta en la API · P2 · 🧠
-- Admin: enviar por correo los documentos de «Trasplante cruzado» (falta en la API) · P3 · 🧠
 - Al crear una cuenta, buscar el correo y el documento repetidos entre todos los usuarios y contestar 409 con el motivo: hoy un médico con el correo de un paciente recibe un 500, y el 400 de pacientes incluye el texto del error de SQL · P2 · 🧠
 - Accesibilidad: unir cada `FieldError` a su campo (`aria-describedby`, `aria-invalid`) y mover el foco al abrir y cerrar los formularios · P2 · 🧠
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
+- T-070 · Landing y página de instalación nuevas, con pantallas reales · 2026-12-24 · [PR #NN](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/NN)
+- T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)
 - T-056 · Ingreso y página no encontrada claros, con las mismas piezas · 2026-12-23 · [PR #56](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/56)
 - T-055 · El admin ve y agrega pacientes y médicos de verdad, con el menú compartido · 2026-12-23 · [PR #55](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/55)
@@ -105,5 +104,3 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - T-053 · Turnos de ejemplo al levantar la app · 2026-12-23 · [PR #53](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/53)
 - T-050 · El doctor reagenda un turno · 2026-12-23 · [PR #51](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/51)
 - T-051 · Inicio real del paciente y turnos con las mismas piezas · 2026-12-23 · [PR #50](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/50)
-- T-049 · La agenda del admin muestra los turnos reales · 2026-12-23 · [PR #49](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/49)
-- T-048 · Pantallas del doctor con las mismas piezas · 2026-12-23 · [PR #48](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/48)

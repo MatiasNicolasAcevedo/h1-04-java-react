@@ -26,8 +26,8 @@ const Hero = () => (
         <img
           src={heart}
           alt=''
-          width='979'
-          height='746'
+          width='800'
+          height='610'
           className='absolute left-1/2 top-0 h-auto w-[74%] -translate-x-1/2'
         />
         <Laptop

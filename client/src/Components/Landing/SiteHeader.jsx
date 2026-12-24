@@ -46,7 +46,7 @@ const SiteHeader = () => {
       </a>
       <div className='mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6'>
         <Link to='/' className='flex min-h-11 shrink-0 items-center gap-2' aria-label='Justina.io, inicio'>
-          <img src={heart} alt='' width='979' height='746' className='h-8 w-auto' />
+          <img src={heart} alt='' width='800' height='610' className='h-8 w-auto' />
           <img src={miniLogo} alt='' width='235' height='56' className='h-5 w-auto sm:h-6' />
         </Link>
         <nav aria-label='Principal' className='hidden lg:block'>

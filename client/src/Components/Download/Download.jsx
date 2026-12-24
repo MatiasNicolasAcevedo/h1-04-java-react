@@ -74,7 +74,7 @@ const Download = () => {
               </p>
             </div>
             <div className='relative mx-auto -mb-24 w-full max-w-xs md:-mb-40'>
-              <img src={heart} alt='' width='979' height='746' className='h-auto w-full' />
+              <img src={heart} alt='' width='800' height='610' className='h-auto w-full' />
               <Phone
                 src={patientAppointments}
                 alt='Turnos de un paciente en el celular'
