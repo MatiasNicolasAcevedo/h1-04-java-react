@@ -94,7 +94,7 @@ _Las iteraciones 1 a 6 están completas (la 6 hizo que las pantallas del doctor 
 - La API pide 8 números en el documento para todos los tipos: no entran un pasaporte con letras ni un DNI de 7 · P2 · 🧠
 
 ## 🏁 Hecho reciente (máx. 10; las más viejas → archive/tasks/)
-- T-061 · Desplegar en un solo Docker o en varios, sin perder los datos · 2026-12-24 · PR_LINK
+- T-061 · Desplegar en un solo Docker o en varios, sin perder los datos · 2026-12-24 · [PR #62](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/62)
 - T-058 · El paciente lee su historia clínica · 2026-12-24 · [PR #58](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/58)
 - T-060 · Quitar pantallas, accesos e imágenes que no funcionaban · 2026-12-24 · [PR #59](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/59)
 - T-057 · Revisión final antes de publicar `v0.1.0` · 2026-12-23 · [PR #57](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/57)

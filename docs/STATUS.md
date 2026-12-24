@@ -40,7 +40,7 @@ Con recomendación, para resolverlas rápido: en una sesión alcanza con «acept
 | 11 | Publicar `v0.1.0` | Una sola versión con todo lo actual, sobre el commit del PR #57 en `main`. Reemplaza a la que se había preparado en T-032, que quedó vieja | nada |
 
 ## Últimas sesiones (máx. 5; las anteriores → archive/log/AAAA-MM.md)
-- 2026-12-24 · 🧠 Claude Code · implementó T-061 · la app se despliega en un contenedor o en varios, conserva los datos al reiniciar, y en local los emails llegan a un buzón de prueba · PR_REF
+- 2026-12-24 · 🧠 Claude Code · implementó T-061 · la app se despliega en un contenedor o en varios, conserva los datos al reiniciar, y en local los emails llegan a un buzón de prueba · PR #62
 - 2026-12-24 · 🧠 Claude Code · implementó T-058 · el paciente lee su historia clínica completa y el doctor ve el aviso al escribir las notas · PR #58
 - 2026-12-24 · 🧠 Claude Code · implementó T-060 · salen de la app las pantallas con datos inventados y los accesos «Próximamente»; «Pre-Consulta» muestra el motivo real del turno · PR #59
 - 2026-12-23 · 🧠 Claude Code · revisó el cierre (T-057) · la app recorrida con los 3 roles desde un clon nuevo; la landing ya no finge una suscripción y las indicaciones extras de una receta son opcionales · PR #57

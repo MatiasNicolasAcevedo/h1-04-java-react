@@ -26,4 +26,4 @@ El dueño va a desplegar por su cuenta, en un solo Docker o en varios. El `serve
 - Sin verificar: una publicación real con HTTPS y el envío por Gmail.
 
 ## Resultado
-- PR: PR_LINK · Tests: `MasterDataLoaderIT`, `JwtServiceTest` y el job `docker` del CI
+- PR: [PR #62](https://github.com/MatiasNicolasAcevedo/h1-04-java-react/pull/62) · Tests: `MasterDataLoaderIT`, `JwtServiceTest` y el job `docker` del CI
